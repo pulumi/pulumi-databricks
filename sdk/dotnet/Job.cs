@@ -116,6 +116,7 @@ namespace Pulumi.Databricks
         /// (Bool) Whenever the job is always running, like a Spark Streaming application, on every update restart the current active run or start it again, if nothing it is not running. False by default. Any job runs are started with `Parameters` specified in `SparkJarTask` or `SparkSubmitTask` or `SparkPythonTask` or `NotebookTask` blocks.
         /// </summary>
         [Output("alwaysRunning")]
+        [Obsolete(@"always_running will be replaced by ControlRunState in the next major release.")]
         public Output<bool?> AlwaysRunning { get; private set; } = null!;
 
         /// <summary>
@@ -139,6 +140,7 @@ namespace Pulumi.Databricks
         public Output<bool?> ControlRunState { get; private set; } = null!;
 
         [Output("dbtTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Output<Outputs.JobDbtTask?> DbtTask { get; private set; } = null!;
 
         [Output("deployment")]
@@ -208,12 +210,14 @@ namespace Pulumi.Databricks
         public Output<int?> MaxConcurrentRuns { get; private set; } = null!;
 
         [Output("maxRetries")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Output<int?> MaxRetries { get; private set; } = null!;
 
         /// <summary>
         /// (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
         /// </summary>
         [Output("minRetryIntervalMillis")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Output<int?> MinRetryIntervalMillis { get; private set; } = null!;
 
         /// <summary>
@@ -226,6 +230,7 @@ namespace Pulumi.Databricks
         public Output<Outputs.JobNewCluster?> NewCluster { get; private set; } = null!;
 
         [Output("notebookTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Output<Outputs.JobNotebookTask?> NotebookTask { get; private set; } = null!;
 
         /// <summary>
@@ -252,6 +257,7 @@ namespace Pulumi.Databricks
         public Output<string?> PerformanceTarget { get; private set; } = null!;
 
         [Output("pipelineTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Output<Outputs.JobPipelineTask?> PipelineTask { get; private set; } = null!;
 
         /// <summary>
@@ -261,6 +267,7 @@ namespace Pulumi.Databricks
         public Output<Outputs.JobProviderConfig> ProviderConfig { get; private set; } = null!;
 
         [Output("pythonWheelTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Output<Outputs.JobPythonWheelTask?> PythonWheelTask { get; private set; } = null!;
 
         /// <summary>
@@ -270,6 +277,7 @@ namespace Pulumi.Databricks
         public Output<Outputs.JobQueue?> Queue { get; private set; } = null!;
 
         [Output("retryOnTimeout")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Output<bool?> RetryOnTimeout { get; private set; } = null!;
 
         /// <summary>
@@ -279,6 +287,7 @@ namespace Pulumi.Databricks
         public Output<Outputs.JobRunAs> RunAs { get; private set; } = null!;
 
         [Output("runJobTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Output<Outputs.JobRunJobTask?> RunJobTask { get; private set; } = null!;
 
         /// <summary>
@@ -288,12 +297,15 @@ namespace Pulumi.Databricks
         public Output<Outputs.JobSchedule?> Schedule { get; private set; } = null!;
 
         [Output("sparkJarTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Output<Outputs.JobSparkJarTask?> SparkJarTask { get; private set; } = null!;
 
         [Output("sparkPythonTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Output<Outputs.JobSparkPythonTask?> SparkPythonTask { get; private set; } = null!;
 
         [Output("sparkSubmitTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Output<Outputs.JobSparkSubmitTask?> SparkSubmitTask { get; private set; } = null!;
 
         /// <summary>
@@ -388,6 +400,7 @@ namespace Pulumi.Databricks
         /// (Bool) Whenever the job is always running, like a Spark Streaming application, on every update restart the current active run or start it again, if nothing it is not running. False by default. Any job runs are started with `Parameters` specified in `SparkJarTask` or `SparkSubmitTask` or `SparkPythonTask` or `NotebookTask` blocks.
         /// </summary>
         [Input("alwaysRunning")]
+        [Obsolete(@"always_running will be replaced by ControlRunState in the next major release.")]
         public Input<bool>? AlwaysRunning { get; set; }
 
         /// <summary>
@@ -411,6 +424,7 @@ namespace Pulumi.Databricks
         public Input<bool>? ControlRunState { get; set; }
 
         [Input("dbtTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobDbtTaskArgs>? DbtTask { get; set; }
 
         [Input("deployment")]
@@ -502,12 +516,14 @@ namespace Pulumi.Databricks
         public Input<int>? MaxConcurrentRuns { get; set; }
 
         [Input("maxRetries")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<int>? MaxRetries { get; set; }
 
         /// <summary>
         /// (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
         /// </summary>
         [Input("minRetryIntervalMillis")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<int>? MinRetryIntervalMillis { get; set; }
 
         /// <summary>
@@ -520,6 +536,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.JobNewClusterArgs>? NewCluster { get; set; }
 
         [Input("notebookTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobNotebookTaskArgs>? NotebookTask { get; set; }
 
         /// <summary>
@@ -552,6 +569,7 @@ namespace Pulumi.Databricks
         public Input<string>? PerformanceTarget { get; set; }
 
         [Input("pipelineTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobPipelineTaskArgs>? PipelineTask { get; set; }
 
         /// <summary>
@@ -561,6 +579,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.JobProviderConfigArgs>? ProviderConfig { get; set; }
 
         [Input("pythonWheelTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobPythonWheelTaskArgs>? PythonWheelTask { get; set; }
 
         /// <summary>
@@ -570,6 +589,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.JobQueueArgs>? Queue { get; set; }
 
         [Input("retryOnTimeout")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<bool>? RetryOnTimeout { get; set; }
 
         /// <summary>
@@ -579,6 +599,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.JobRunAsArgs>? RunAs { get; set; }
 
         [Input("runJobTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobRunJobTaskArgs>? RunJobTask { get; set; }
 
         /// <summary>
@@ -588,12 +609,15 @@ namespace Pulumi.Databricks
         public Input<Inputs.JobScheduleArgs>? Schedule { get; set; }
 
         [Input("sparkJarTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobSparkJarTaskArgs>? SparkJarTask { get; set; }
 
         [Input("sparkPythonTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobSparkPythonTaskArgs>? SparkPythonTask { get; set; }
 
         [Input("sparkSubmitTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobSparkSubmitTaskArgs>? SparkSubmitTask { get; set; }
 
         [Input("tags")]
@@ -661,6 +685,7 @@ namespace Pulumi.Databricks
         /// (Bool) Whenever the job is always running, like a Spark Streaming application, on every update restart the current active run or start it again, if nothing it is not running. False by default. Any job runs are started with `Parameters` specified in `SparkJarTask` or `SparkSubmitTask` or `SparkPythonTask` or `NotebookTask` blocks.
         /// </summary>
         [Input("alwaysRunning")]
+        [Obsolete(@"always_running will be replaced by ControlRunState in the next major release.")]
         public Input<bool>? AlwaysRunning { get; set; }
 
         /// <summary>
@@ -684,6 +709,7 @@ namespace Pulumi.Databricks
         public Input<bool>? ControlRunState { get; set; }
 
         [Input("dbtTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobDbtTaskGetArgs>? DbtTask { get; set; }
 
         [Input("deployment")]
@@ -775,12 +801,14 @@ namespace Pulumi.Databricks
         public Input<int>? MaxConcurrentRuns { get; set; }
 
         [Input("maxRetries")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<int>? MaxRetries { get; set; }
 
         /// <summary>
         /// (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
         /// </summary>
         [Input("minRetryIntervalMillis")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<int>? MinRetryIntervalMillis { get; set; }
 
         /// <summary>
@@ -793,6 +821,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.JobNewClusterGetArgs>? NewCluster { get; set; }
 
         [Input("notebookTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobNotebookTaskGetArgs>? NotebookTask { get; set; }
 
         /// <summary>
@@ -825,6 +854,7 @@ namespace Pulumi.Databricks
         public Input<string>? PerformanceTarget { get; set; }
 
         [Input("pipelineTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobPipelineTaskGetArgs>? PipelineTask { get; set; }
 
         /// <summary>
@@ -834,6 +864,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.JobProviderConfigGetArgs>? ProviderConfig { get; set; }
 
         [Input("pythonWheelTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobPythonWheelTaskGetArgs>? PythonWheelTask { get; set; }
 
         /// <summary>
@@ -843,6 +874,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.JobQueueGetArgs>? Queue { get; set; }
 
         [Input("retryOnTimeout")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<bool>? RetryOnTimeout { get; set; }
 
         /// <summary>
@@ -852,6 +884,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.JobRunAsGetArgs>? RunAs { get; set; }
 
         [Input("runJobTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobRunJobTaskGetArgs>? RunJobTask { get; set; }
 
         /// <summary>
@@ -861,12 +894,15 @@ namespace Pulumi.Databricks
         public Input<Inputs.JobScheduleGetArgs>? Schedule { get; set; }
 
         [Input("sparkJarTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobSparkJarTaskGetArgs>? SparkJarTask { get; set; }
 
         [Input("sparkPythonTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobSparkPythonTaskGetArgs>? SparkPythonTask { get; set; }
 
         [Input("sparkSubmitTask")]
+        [Obsolete(@"should be used inside a task block and not inside a job block")]
         public Input<Inputs.JobSparkSubmitTaskGetArgs>? SparkSubmitTask { get; set; }
 
         [Input("tags")]

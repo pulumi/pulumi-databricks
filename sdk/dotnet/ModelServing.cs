@@ -269,6 +269,7 @@ namespace Pulumi.Databricks
         /// A list of rate limit blocks to be applied to the serving endpoint. *Note: only external and foundation model endpoints are supported as of now.*
         /// </summary>
         [Output("rateLimits")]
+        [Obsolete(@"Please use AI Gateway to manage rate limits.")]
         public Output<ImmutableArray<Outputs.ModelServingRateLimit>> RateLimits { get; private set; } = null!;
 
         /// <summary>

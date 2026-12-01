@@ -14,6 +14,7 @@ namespace Pulumi.Databricks.Outputs
     public sealed class PipelineClusterInitScript
     {
         public readonly Outputs.PipelineClusterInitScriptAbfss? Abfss;
+        [Obsolete(@"For init scripts use 'volumes', 'workspace' or cloud storage location instead of 'dbfs'.")]
         public readonly Outputs.PipelineClusterInitScriptDbfs? Dbfs;
         /// <summary>
         /// specifies path to a file in Databricks Workspace to include as source. Actual path is specified as `Path` attribute inside the block.
@@ -41,7 +42,9 @@ namespace Pulumi.Databricks.Outputs
             Outputs.PipelineClusterInitScriptWorkspace? workspace)
         {
             Abfss = abfss;
+#pragma warning disable CS0618
             Dbfs = dbfs;
+#pragma warning restore CS0618
             File = file;
             Gcs = gcs;
             S3 = s3;

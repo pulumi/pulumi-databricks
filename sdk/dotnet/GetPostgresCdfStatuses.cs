@@ -37,11 +37,9 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["cdfTableStates"] = .ToDictionary(item =&gt; {
-        ///             var status = item.Value;
+        ///         ["cdfTableStates"] = .ToDictionary(status =&gt; {
         ///             return status.PostgresTable;
-        ///         }, item =&gt; {
-        ///             var status = item.Value;
+        ///         }, status =&gt; {
         ///             return status.State;
         ///         }),
         ///     };
@@ -77,11 +75,9 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["cdfTableStates"] = .ToDictionary(item =&gt; {
-        ///             var status = item.Value;
+        ///         ["cdfTableStates"] = .ToDictionary(status =&gt; {
         ///             return status.PostgresTable;
-        ///         }, item =&gt; {
-        ///             var status = item.Value;
+        ///         }, status =&gt; {
         ///             return status.State;
         ///         }),
         ///     };
@@ -117,11 +113,9 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["cdfTableStates"] = .ToDictionary(item =&gt; {
-        ///             var status = item.Value;
+        ///         ["cdfTableStates"] = .ToDictionary(status =&gt; {
         ///             return status.PostgresTable;
-        ///         }, item =&gt; {
-        ///             var status = item.Value;
+        ///         }, status =&gt; {
         ///             return status.State;
         ///         }),
         ///     };

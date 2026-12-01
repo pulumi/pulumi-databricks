@@ -124,6 +124,7 @@ namespace Pulumi.Databricks
     public partial class MwsPrivateAccessSettings : global::Pulumi.CustomResource
     {
         [Output("accountId")]
+        [Obsolete(@"Configuring `AccountId` at the resource-level is deprecated; please specify it in the `provider {}` configuration block instead")]
         public Output<string> AccountId { get; private set; } = null!;
 
         /// <summary>
@@ -209,6 +210,7 @@ namespace Pulumi.Databricks
     public sealed class MwsPrivateAccessSettingsArgs : global::Pulumi.ResourceArgs
     {
         [Input("accountId")]
+        [Obsolete(@"Configuring `AccountId` at the resource-level is deprecated; please specify it in the `provider {}` configuration block instead")]
         public Input<string>? AccountId { get; set; }
 
         [Input("allowedVpcEndpointIds")]
@@ -262,6 +264,7 @@ namespace Pulumi.Databricks
     public sealed class MwsPrivateAccessSettingsState : global::Pulumi.ResourceArgs
     {
         [Input("accountId")]
+        [Obsolete(@"Configuring `AccountId` at the resource-level is deprecated; please specify it in the `provider {}` configuration block instead")]
         public Input<string>? AccountId { get; set; }
 
         [Input("allowedVpcEndpointIds")]

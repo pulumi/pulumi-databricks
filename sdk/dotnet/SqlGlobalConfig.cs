@@ -93,6 +93,7 @@ namespace Pulumi.Databricks
         public Output<ImmutableDictionary<string, string>?> DataAccessConfig { get; private set; } = null!;
 
         [Output("enableServerlessCompute")]
+        [Obsolete(@"This field is intended as an internal API and may be removed from the Databricks Terraform provider in the future")]
         public Output<bool> EnableServerlessCompute { get; private set; } = null!;
 
         /// <summary>
@@ -184,6 +185,7 @@ namespace Pulumi.Databricks
         }
 
         [Input("enableServerlessCompute")]
+        [Obsolete(@"This field is intended as an internal API and may be removed from the Databricks Terraform provider in the future")]
         public Input<bool>? EnableServerlessCompute { get; set; }
 
         /// <summary>
@@ -243,6 +245,7 @@ namespace Pulumi.Databricks
         }
 
         [Input("enableServerlessCompute")]
+        [Obsolete(@"This field is intended as an internal API and may be removed from the Databricks Terraform provider in the future")]
         public Input<bool>? EnableServerlessCompute { get; set; }
 
         /// <summary>

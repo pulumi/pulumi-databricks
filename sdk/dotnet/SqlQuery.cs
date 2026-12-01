@@ -195,6 +195,7 @@ namespace Pulumi.Databricks
         public Output<string?> RunAsRole { get; private set; } = null!;
 
         [Output("schedule")]
+        [Obsolete(@"Operations on `databricks.SqlQuery` schedules are deprecated. Please use `databricks.Job` resource to schedule a `SqlTask`.")]
         public Output<Outputs.SqlQuerySchedule?> Schedule { get; private set; } = null!;
 
         [Output("tags")]
@@ -300,6 +301,7 @@ namespace Pulumi.Databricks
         public Input<string>? RunAsRole { get; set; }
 
         [Input("schedule")]
+        [Obsolete(@"Operations on `databricks.SqlQuery` schedules are deprecated. Please use `databricks.Job` resource to schedule a `SqlTask`.")]
         public Input<Inputs.SqlQueryScheduleArgs>? Schedule { get; set; }
 
         [Input("tags")]
@@ -372,6 +374,7 @@ namespace Pulumi.Databricks
         public Input<string>? RunAsRole { get; set; }
 
         [Input("schedule")]
+        [Obsolete(@"Operations on `databricks.SqlQuery` schedules are deprecated. Please use `databricks.Job` resource to schedule a `SqlTask`.")]
         public Input<Inputs.SqlQueryScheduleGetArgs>? Schedule { get; set; }
 
         [Input("tags")]

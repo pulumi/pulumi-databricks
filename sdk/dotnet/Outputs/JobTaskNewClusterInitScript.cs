@@ -14,6 +14,7 @@ namespace Pulumi.Databricks.Outputs
     public sealed class JobTaskNewClusterInitScript
     {
         public readonly Outputs.JobTaskNewClusterInitScriptAbfss? Abfss;
+        [Obsolete(@"For init scripts use 'volumes', 'workspace' or cloud storage location instead of 'dbfs'.")]
         public readonly Outputs.JobTaskNewClusterInitScriptDbfs? Dbfs;
         /// <summary>
         /// block consisting of single string fields:
@@ -41,7 +42,9 @@ namespace Pulumi.Databricks.Outputs
             Outputs.JobTaskNewClusterInitScriptWorkspace? workspace)
         {
             Abfss = abfss;
+#pragma warning disable CS0618
             Dbfs = dbfs;
+#pragma warning restore CS0618
             File = file;
             Gcs = gcs;
             S3 = s3;

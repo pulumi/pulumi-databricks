@@ -44,6 +44,7 @@ namespace Pulumi.Databricks
         public Output<int> ObjectId { get; private set; } = null!;
 
         [Output("objectType")]
+        [Obsolete(@"Always is a notebook")]
         public Output<string> ObjectType { get; private set; } = null!;
 
         /// <summary>
@@ -147,6 +148,7 @@ namespace Pulumi.Databricks
         public Input<int>? ObjectId { get; set; }
 
         [Input("objectType")]
+        [Obsolete(@"Always is a notebook")]
         public Input<string>? ObjectType { get; set; }
 
         /// <summary>
@@ -200,6 +202,7 @@ namespace Pulumi.Databricks
         public Input<int>? ObjectId { get; set; }
 
         [Input("objectType")]
+        [Obsolete(@"Always is a notebook")]
         public Input<string>? ObjectType { get; set; }
 
         /// <summary>

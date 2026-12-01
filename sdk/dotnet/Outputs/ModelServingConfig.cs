@@ -24,6 +24,7 @@ namespace Pulumi.Databricks.Outputs
         /// <summary>
         /// Each block represents a served model for the endpoint to serve. A model serving endpoint can have up to 10 served models.
         /// </summary>
+        [Obsolete(@"Please use 'config.served_entities' instead of 'config.served_models'.")]
         public readonly ImmutableArray<Outputs.ModelServingConfigServedModel> ServedModels;
         /// <summary>
         /// A single block represents the traffic split configuration amongst the served models.
@@ -42,7 +43,9 @@ namespace Pulumi.Databricks.Outputs
         {
             AutoCaptureConfig = autoCaptureConfig;
             ServedEntities = servedEntities;
+#pragma warning disable CS0618
             ServedModels = servedModels;
+#pragma warning restore CS0618
             TrafficConfig = trafficConfig;
         }
     }

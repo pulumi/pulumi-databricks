@@ -82,6 +82,7 @@ namespace Pulumi.Databricks
         /// **(Deprecated)** Maintained for backwards compatibility and will be removed in a later version. It should now be specified under a provider instance where `host = "https://accounts.cloud.databricks.com"`
         /// </summary>
         [Output("accountId")]
+        [Obsolete(@"`AccountId` should be set as part of the Databricks Config, not in the resource.")]
         public Output<string?> AccountId { get; private set; } = null!;
 
         /// <summary>
@@ -161,6 +162,7 @@ namespace Pulumi.Databricks
         /// **(Deprecated)** Maintained for backwards compatibility and will be removed in a later version. It should now be specified under a provider instance where `host = "https://accounts.cloud.databricks.com"`
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"`AccountId` should be set as part of the Databricks Config, not in the resource.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
@@ -202,6 +204,7 @@ namespace Pulumi.Databricks
         /// **(Deprecated)** Maintained for backwards compatibility and will be removed in a later version. It should now be specified under a provider instance where `host = "https://accounts.cloud.databricks.com"`
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"`AccountId` should be set as part of the Databricks Config, not in the resource.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>

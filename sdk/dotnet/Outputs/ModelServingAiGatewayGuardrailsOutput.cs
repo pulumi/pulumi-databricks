@@ -16,6 +16,7 @@ namespace Pulumi.Databricks.Outputs
         /// <summary>
         /// List of invalid keywords. AI guardrail uses keyword or string matching to decide if the keyword exists in the request or response content.
         /// </summary>
+        [Obsolete(@"Please use 'pii' and 'safety' instead.")]
         public readonly ImmutableArray<string> InvalidKeywords;
         /// <summary>
         /// Block with configuration for guardrail PII filter:
@@ -28,6 +29,7 @@ namespace Pulumi.Databricks.Outputs
         /// <summary>
         /// The list of allowed topics. Given a chat request, this guardrail flags the request if its topic is not in the allowed topics.
         /// </summary>
+        [Obsolete(@"Please use 'pii' and 'safety' instead.")]
         public readonly ImmutableArray<string> ValidTopics;
 
         [OutputConstructor]
@@ -40,10 +42,14 @@ namespace Pulumi.Databricks.Outputs
 
             ImmutableArray<string> validTopics)
         {
+#pragma warning disable CS0618
             InvalidKeywords = invalidKeywords;
+#pragma warning restore CS0618
             Pii = pii;
             Safety = safety;
+#pragma warning disable CS0618
             ValidTopics = validTopics;
+#pragma warning restore CS0618
         }
     }
 }

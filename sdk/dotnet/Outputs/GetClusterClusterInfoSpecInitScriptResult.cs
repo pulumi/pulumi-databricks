@@ -14,6 +14,7 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetClusterClusterInfoSpecInitScriptResult
     {
         public readonly Outputs.GetClusterClusterInfoSpecInitScriptAbfssResult? Abfss;
+        [Obsolete(@"For init scripts use 'volumes', 'workspace' or cloud storage location instead of 'dbfs'.")]
         public readonly Outputs.GetClusterClusterInfoSpecInitScriptDbfsResult? Dbfs;
         public readonly Outputs.GetClusterClusterInfoSpecInitScriptFileResult? File;
         public readonly Outputs.GetClusterClusterInfoSpecInitScriptGcsResult? Gcs;
@@ -38,7 +39,9 @@ namespace Pulumi.Databricks.Outputs
             Outputs.GetClusterClusterInfoSpecInitScriptWorkspaceResult? workspace)
         {
             Abfss = abfss;
+#pragma warning disable CS0618
             Dbfs = dbfs;
+#pragma warning restore CS0618
             File = file;
             Gcs = gcs;
             S3 = s3;

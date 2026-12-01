@@ -13,7 +13,9 @@ namespace Pulumi.Databricks.Outputs
     [OutputType]
     public sealed class MwsWorkspacesGcpManagedNetworkConfig
     {
+        [Obsolete(@"gcp_managed_network_config.gke_cluster_pod_ip_range is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-databricks-workspace")]
         public readonly string? GkeClusterPodIpRange;
+        [Obsolete(@"gcp_managed_network_config.gke_cluster_service_ip_range is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-databricks-workspace")]
         public readonly string? GkeClusterServiceIpRange;
         public readonly string SubnetCidr;
 
@@ -25,8 +27,12 @@ namespace Pulumi.Databricks.Outputs
 
             string subnetCidr)
         {
+#pragma warning disable CS0618
             GkeClusterPodIpRange = gkeClusterPodIpRange;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             GkeClusterServiceIpRange = gkeClusterServiceIpRange;
+#pragma warning restore CS0618
             SubnetCidr = subnetCidr;
         }
     }

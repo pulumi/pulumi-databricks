@@ -16,6 +16,7 @@ namespace Pulumi.Databricks.Inputs
         /// Ignored. This data source always operates against the account configured on the provider.
         /// </summary>
         [Input("workspaceId", required: true)]
+        [Obsolete(@"workspace_id is ignored for account-only resources.")]
         public Input<string> WorkspaceId { get; set; } = null!;
 
         public GetMwsWorkspacesProviderConfigInputArgs()

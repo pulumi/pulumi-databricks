@@ -40,8 +40,7 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["gatewayNames"] = .Select(gateway =&gt; 
-        ///         {
+        ///         ["gatewayNames"] = .Select(gateway =&gt; {
         ///             return gateway.Name;
         ///         }).ToList(),
         ///     };
@@ -80,8 +79,7 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["gatewayNames"] = .Select(gateway =&gt; 
-        ///         {
+        ///         ["gatewayNames"] = .Select(gateway =&gt; {
         ///             return gateway.Name;
         ///         }).ToList(),
         ///     };
@@ -120,8 +118,7 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["gatewayNames"] = .Select(gateway =&gt; 
-        ///         {
+        ///         ["gatewayNames"] = .Select(gateway =&gt; {
         ///             return gateway.Name;
         ///         }).ToList(),
         ///     };

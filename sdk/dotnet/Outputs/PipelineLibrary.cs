@@ -27,6 +27,7 @@ namespace Pulumi.Databricks.Outputs
         /// specifies path to a Databricks Notebook to include as source. Actual path is specified as `Path` attribute inside the block.
         /// </summary>
         public readonly Outputs.PipelineLibraryNotebook? Notebook;
+        [Obsolete(@"The 'whl' field is deprecated")]
         public readonly string? Whl;
 
         [OutputConstructor]
@@ -48,7 +49,9 @@ namespace Pulumi.Databricks.Outputs
             Jar = jar;
             Maven = maven;
             Notebook = notebook;
+#pragma warning disable CS0618
             Whl = whl;
+#pragma warning restore CS0618
         }
     }
 }

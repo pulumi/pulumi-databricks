@@ -229,6 +229,7 @@ namespace Pulumi.Databricks
         public string? AwsPartition { get; set; }
 
         [Input("databricksAccountId")]
+        [Obsolete(@"databricks_account_id will be will be removed in the next major release.")]
         public string? DatabricksAccountId { get; set; }
 
         /// <summary>
@@ -258,6 +259,7 @@ namespace Pulumi.Databricks
         public Input<string>? AwsPartition { get; set; }
 
         [Input("databricksAccountId")]
+        [Obsolete(@"databricks_account_id will be will be removed in the next major release.")]
         public Input<string>? DatabricksAccountId { get; set; }
 
         /// <summary>
@@ -283,6 +285,7 @@ namespace Pulumi.Databricks
     public sealed class GetAwsAssumeRolePolicyResult
     {
         public readonly string? AwsPartition;
+        [Obsolete(@"databricks_account_id will be will be removed in the next major release.")]
         public readonly string? DatabricksAccountId;
         public readonly string ExternalId;
         public readonly bool? ForLogDelivery;
@@ -310,7 +313,9 @@ namespace Pulumi.Databricks
             string json)
         {
             AwsPartition = awsPartition;
+#pragma warning disable CS0618
             DatabricksAccountId = databricksAccountId;
+#pragma warning restore CS0618
             ExternalId = externalId;
             ForLogDelivery = forLogDelivery;
             Id = id;

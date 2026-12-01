@@ -37,12 +37,10 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["endpointNames"] = .Select(endpoint =&gt; 
-        ///         {
+        ///         ["endpointNames"] = .Select(endpoint =&gt; {
         ///             return endpoint.Name;
         ///         }).ToList(),
-        ///         ["endpointTypes"] = .Select(endpoint =&gt; 
-        ///         {
+        ///         ["endpointTypes"] = .Select(endpoint =&gt; {
         ///             return endpoint.Status?.EndpointType;
         ///         }).ToList(),
         ///     };
@@ -78,12 +76,10 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["endpointNames"] = .Select(endpoint =&gt; 
-        ///         {
+        ///         ["endpointNames"] = .Select(endpoint =&gt; {
         ///             return endpoint.Name;
         ///         }).ToList(),
-        ///         ["endpointTypes"] = .Select(endpoint =&gt; 
-        ///         {
+        ///         ["endpointTypes"] = .Select(endpoint =&gt; {
         ///             return endpoint.Status?.EndpointType;
         ///         }).ToList(),
         ///     };
@@ -119,12 +115,10 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["endpointNames"] = .Select(endpoint =&gt; 
-        ///         {
+        ///         ["endpointNames"] = .Select(endpoint =&gt; {
         ///             return endpoint.Name;
         ///         }).ToList(),
-        ///         ["endpointTypes"] = .Select(endpoint =&gt; 
-        ///         {
+        ///         ["endpointTypes"] = .Select(endpoint =&gt; {
         ///             return endpoint.Status?.EndpointType;
         ///         }).ToList(),
         ///     };

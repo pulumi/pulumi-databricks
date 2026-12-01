@@ -217,6 +217,7 @@ namespace Pulumi.Databricks
         /// if we should limit the search only to runtimes supporting AWS Graviton CPUs. Default to `False`. _Deprecated with DBR 14.0 release. DBR version compiled for Graviton will be automatically installed when nodes with Graviton CPUs are specified in the cluster configuration._
         /// </summary>
         [Input("graviton")]
+        [Obsolete(@"Not required anymore - it's automatically enabled on the Graviton-based node types")]
         public bool? Graviton { get; set; }
 
         /// <summary>
@@ -247,6 +248,7 @@ namespace Pulumi.Databricks
         /// if we should limit the search only to Photon runtimes. Default to `False`. *Deprecated with DBR 14.0 release. Specify `runtime_engine=\"PHOTON\"` in the cluster configuration instead!*
         /// </summary>
         [Input("photon")]
+        [Obsolete(@"Specify runtime_engine=""PHOTON"" in the cluster configuration")]
         public bool? Photon { get; set; }
 
         /// <summary>
@@ -297,6 +299,7 @@ namespace Pulumi.Databricks
         /// if we should limit the search only to runtimes supporting AWS Graviton CPUs. Default to `False`. _Deprecated with DBR 14.0 release. DBR version compiled for Graviton will be automatically installed when nodes with Graviton CPUs are specified in the cluster configuration._
         /// </summary>
         [Input("graviton")]
+        [Obsolete(@"Not required anymore - it's automatically enabled on the Graviton-based node types")]
         public Input<bool>? Graviton { get; set; }
 
         /// <summary>
@@ -327,6 +330,7 @@ namespace Pulumi.Databricks
         /// if we should limit the search only to Photon runtimes. Default to `False`. *Deprecated with DBR 14.0 release. Specify `runtime_engine=\"PHOTON\"` in the cluster configuration instead!*
         /// </summary>
         [Input("photon")]
+        [Obsolete(@"Specify runtime_engine=""PHOTON"" in the cluster configuration")]
         public Input<bool>? Photon { get; set; }
 
         /// <summary>
@@ -360,6 +364,7 @@ namespace Pulumi.Databricks
         public readonly bool? Beta;
         public readonly bool? Genomics;
         public readonly bool? Gpu;
+        [Obsolete(@"Not required anymore - it's automatically enabled on the Graviton-based node types")]
         public readonly bool? Graviton;
         /// <summary>
         /// Databricks Runtime version, that can be used as `SparkVersion` field in databricks_job, databricks_cluster, or databricks_instance_pool.
@@ -368,6 +373,7 @@ namespace Pulumi.Databricks
         public readonly bool? Latest;
         public readonly bool? LongTermSupport;
         public readonly bool? Ml;
+        [Obsolete(@"Specify runtime_engine=""PHOTON"" in the cluster configuration")]
         public readonly bool? Photon;
         public readonly Outputs.GetSparkVersionProviderConfigResult ProviderConfig;
         public readonly string? Scala;
@@ -402,12 +408,16 @@ namespace Pulumi.Databricks
             Beta = beta;
             Genomics = genomics;
             Gpu = gpu;
+#pragma warning disable CS0618
             Graviton = graviton;
+#pragma warning restore CS0618
             Id = id;
             Latest = latest;
             LongTermSupport = longTermSupport;
             Ml = ml;
+#pragma warning disable CS0618
             Photon = photon;
+#pragma warning restore CS0618
             ProviderConfig = providerConfig;
             Scala = scala;
             SparkVersion = sparkVersion;

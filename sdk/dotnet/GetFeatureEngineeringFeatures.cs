@@ -38,8 +38,7 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["featureNames"] = .Select(f =&gt; 
-        ///         {
+        ///         ["featureNames"] = .Select(f =&gt; {
         ///             return f.FullName;
         ///         }).ToList(),
         ///     };
@@ -76,8 +75,7 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["featureNames"] = .Select(f =&gt; 
-        ///         {
+        ///         ["featureNames"] = .Select(f =&gt; {
         ///             return f.FullName;
         ///         }).ToList(),
         ///     };
@@ -114,8 +112,7 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["featureNames"] = .Select(f =&gt; 
-        ///         {
+        ///         ["featureNames"] = .Select(f =&gt; {
         ///             return f.FullName;
         ///         }).ToList(),
         ///     };

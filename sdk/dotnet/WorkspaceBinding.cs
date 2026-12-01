@@ -61,6 +61,7 @@ namespace Pulumi.Databricks
         public Output<string?> BindingType { get; private set; } = null!;
 
         [Output("catalogName")]
+        [Obsolete(@"Please use 'securable_name' and 'securable_type instead.")]
         public Output<string?> CatalogName { get; private set; } = null!;
 
         /// <summary>
@@ -140,6 +141,7 @@ namespace Pulumi.Databricks
         public Input<string>? BindingType { get; set; }
 
         [Input("catalogName")]
+        [Obsolete(@"Please use 'securable_name' and 'securable_type instead.")]
         public Input<string>? CatalogName { get; set; }
 
         /// <summary>
@@ -181,6 +183,7 @@ namespace Pulumi.Databricks
         public Input<string>? BindingType { get; set; }
 
         [Input("catalogName")]
+        [Obsolete(@"Please use 'securable_name' and 'securable_type instead.")]
         public Input<string>? CatalogName { get; set; }
 
         /// <summary>

@@ -37,12 +37,10 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["roleNames"] = .Select(role =&gt; 
-        ///         {
+        ///         ["roleNames"] = .Select(role =&gt; {
         ///             return role.Name;
         ///         }).ToList(),
-        ///         ["roleIdentityTypes"] = .Select(role =&gt; 
-        ///         {
+        ///         ["roleIdentityTypes"] = .Select(role =&gt; {
         ///             return role.Status?.IdentityType;
         ///         }).ToList(),
         ///     };
@@ -78,12 +76,10 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["roleNames"] = .Select(role =&gt; 
-        ///         {
+        ///         ["roleNames"] = .Select(role =&gt; {
         ///             return role.Name;
         ///         }).ToList(),
-        ///         ["roleIdentityTypes"] = .Select(role =&gt; 
-        ///         {
+        ///         ["roleIdentityTypes"] = .Select(role =&gt; {
         ///             return role.Status?.IdentityType;
         ///         }).ToList(),
         ///     };
@@ -119,12 +115,10 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["roleNames"] = .Select(role =&gt; 
-        ///         {
+        ///         ["roleNames"] = .Select(role =&gt; {
         ///             return role.Name;
         ///         }).ToList(),
-        ///         ["roleIdentityTypes"] = .Select(role =&gt; 
-        ///         {
+        ///         ["roleIdentityTypes"] = .Select(role =&gt; {
         ///             return role.Status?.IdentityType;
         ///         }).ToList(),
         ///     };

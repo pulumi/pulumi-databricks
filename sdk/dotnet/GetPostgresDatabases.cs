@@ -37,12 +37,10 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["databaseNames"] = .Select(db =&gt; 
-        ///         {
+        ///         ["databaseNames"] = .Select(db =&gt; {
         ///             return db.Name;
         ///         }).ToList(),
-        ///         ["postgresDatabaseNames"] = .Select(db =&gt; 
-        ///         {
+        ///         ["postgresDatabaseNames"] = .Select(db =&gt; {
         ///             return db.Status?.PostgresDatabase;
         ///         }).ToList(),
         ///     };
@@ -78,12 +76,10 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["databaseNames"] = .Select(db =&gt; 
-        ///         {
+        ///         ["databaseNames"] = .Select(db =&gt; {
         ///             return db.Name;
         ///         }).ToList(),
-        ///         ["postgresDatabaseNames"] = .Select(db =&gt; 
-        ///         {
+        ///         ["postgresDatabaseNames"] = .Select(db =&gt; {
         ///             return db.Status?.PostgresDatabase;
         ///         }).ToList(),
         ///     };
@@ -119,12 +115,10 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["databaseNames"] = .Select(db =&gt; 
-        ///         {
+        ///         ["databaseNames"] = .Select(db =&gt; {
         ///             return db.Name;
         ///         }).ToList(),
-        ///         ["postgresDatabaseNames"] = .Select(db =&gt; 
-        ///         {
+        ///         ["postgresDatabaseNames"] = .Select(db =&gt; {
         ///             return db.Status?.PostgresDatabase;
         ///         }).ToList(),
         ///     };

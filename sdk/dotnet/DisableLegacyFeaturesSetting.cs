@@ -76,6 +76,7 @@ namespace Pulumi.Databricks
         public Output<string> Etag { get; private set; } = null!;
 
         [Output("providerConfig")]
+        [Obsolete(@"provider_config has no effect on this account-only resource and will be removed in a future major release.")]
         public Output<Outputs.DisableLegacyFeaturesSettingProviderConfig> ProviderConfig { get; private set; } = null!;
 
         [Output("settingName")]
@@ -137,6 +138,7 @@ namespace Pulumi.Databricks
         public Input<string>? Etag { get; set; }
 
         [Input("providerConfig")]
+        [Obsolete(@"provider_config has no effect on this account-only resource and will be removed in a future major release.")]
         public Input<Inputs.DisableLegacyFeaturesSettingProviderConfigArgs>? ProviderConfig { get; set; }
 
         [Input("settingName")]
@@ -160,6 +162,7 @@ namespace Pulumi.Databricks
         public Input<string>? Etag { get; set; }
 
         [Input("providerConfig")]
+        [Obsolete(@"provider_config has no effect on this account-only resource and will be removed in a future major release.")]
         public Input<Inputs.DisableLegacyFeaturesSettingProviderConfigGetArgs>? ProviderConfig { get; set; }
 
         [Input("settingName")]
