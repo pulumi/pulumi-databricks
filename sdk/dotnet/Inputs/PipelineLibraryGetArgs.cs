@@ -37,6 +37,7 @@ namespace Pulumi.Databricks.Inputs
         public Input<Inputs.PipelineLibraryNotebookGetArgs>? Notebook { get; set; }
 
         [Input("whl")]
+        [Obsolete(@"The 'whl' field is deprecated")]
         public Input<string>? Whl { get; set; }
 
         public PipelineLibraryGetArgs()

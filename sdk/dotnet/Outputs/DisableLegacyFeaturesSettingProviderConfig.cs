@@ -13,12 +13,15 @@ namespace Pulumi.Databricks.Outputs
     [OutputType]
     public sealed class DisableLegacyFeaturesSettingProviderConfig
     {
+        [Obsolete(@"workspace_id is ignored for account-only resources.")]
         public readonly string? WorkspaceId;
 
         [OutputConstructor]
         private DisableLegacyFeaturesSettingProviderConfig(string? workspaceId)
         {
+#pragma warning disable CS0618
             WorkspaceId = workspaceId;
+#pragma warning restore CS0618
         }
     }
 }

@@ -13,6 +13,7 @@ namespace Pulumi.Databricks.Inputs
     public sealed class DisableLegacyFeaturesSettingProviderConfigGetArgs : global::Pulumi.ResourceArgs
     {
         [Input("workspaceId")]
+        [Obsolete(@"workspace_id is ignored for account-only resources.")]
         public Input<string>? WorkspaceId { get; set; }
 
         public DisableLegacyFeaturesSettingProviderConfigGetArgs()

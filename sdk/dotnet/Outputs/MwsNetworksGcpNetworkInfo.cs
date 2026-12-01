@@ -17,7 +17,9 @@ namespace Pulumi.Databricks.Outputs
         /// The Google Cloud project ID of the VPC network.
         /// </summary>
         public readonly string NetworkProjectId;
+        [Obsolete(@"gcp_network_info.pod_ip_range_name is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-vpc")]
         public readonly string? PodIpRangeName;
+        [Obsolete(@"gcp_network_info.service_ip_range_name is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-vpc")]
         public readonly string? ServiceIpRangeName;
         /// <summary>
         /// The ID of the subnet associated with this network.
@@ -47,8 +49,12 @@ namespace Pulumi.Databricks.Outputs
             string vpcId)
         {
             NetworkProjectId = networkProjectId;
+#pragma warning disable CS0618
             PodIpRangeName = podIpRangeName;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             ServiceIpRangeName = serviceIpRangeName;
+#pragma warning restore CS0618
             SubnetId = subnetId;
             SubnetRegion = subnetRegion;
             VpcId = vpcId;

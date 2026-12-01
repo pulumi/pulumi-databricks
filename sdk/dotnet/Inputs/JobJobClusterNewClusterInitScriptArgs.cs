@@ -16,6 +16,7 @@ namespace Pulumi.Databricks.Inputs
         public Input<Inputs.JobJobClusterNewClusterInitScriptAbfssArgs>? Abfss { get; set; }
 
         [Input("dbfs")]
+        [Obsolete(@"For init scripts use 'volumes', 'workspace' or cloud storage location instead of 'dbfs'.")]
         public Input<Inputs.JobJobClusterNewClusterInitScriptDbfsArgs>? Dbfs { get; set; }
 
         /// <summary>

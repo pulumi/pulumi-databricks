@@ -495,7 +495,9 @@ namespace Pulumi.Databricks
         /// <summary>
         /// (Deprecated) Set of instance profile ARNs, that can be modified by databricks.GroupInstanceProfile resource. Use `Roles` instead.
         /// </summary>
+        [Obsolete(@"Please use `Roles` instead")]
         public readonly ImmutableArray<string> InstanceProfiles;
+        [Obsolete(@"Please use `Users`, `ServicePrincipals`, and `ChildGroups` instead")]
         public readonly ImmutableArray<string> Members;
         public readonly Outputs.GetGroupProviderConfigResult ProviderConfig;
         public readonly bool? Recursive;
@@ -564,8 +566,12 @@ namespace Pulumi.Databricks
             ExternalId = externalId;
             Groups = groups;
             Id = id;
+#pragma warning disable CS0618
             InstanceProfiles = instanceProfiles;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Members = members;
+#pragma warning restore CS0618
             ProviderConfig = providerConfig;
             Recursive = recursive;
             Roles = roles;

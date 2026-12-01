@@ -151,6 +151,7 @@ namespace Pulumi.Databricks
         /// This data source is account-only and has no workspace context, so `ProviderConfig` has no effect and will be removed in a future major release. The block consists of the following field:
         /// </summary>
         [Input("providerConfig")]
+        [Obsolete(@"provider_config has no effect on this account-only resource and will be removed in a future major release.")]
         public Inputs.GetMwsCredentialsProviderConfigArgs? ProviderConfig { get; set; }
 
         public GetMwsCredentialsArgs()
@@ -177,6 +178,7 @@ namespace Pulumi.Databricks
         /// This data source is account-only and has no workspace context, so `ProviderConfig` has no effect and will be removed in a future major release. The block consists of the following field:
         /// </summary>
         [Input("providerConfig")]
+        [Obsolete(@"provider_config has no effect on this account-only resource and will be removed in a future major release.")]
         public Input<Inputs.GetMwsCredentialsProviderConfigInputArgs>? ProviderConfig { get; set; }
 
         public GetMwsCredentialsInvokeArgs()
@@ -197,6 +199,7 @@ namespace Pulumi.Databricks
         /// name-to-id map for all of the credentials in the account
         /// </summary>
         public readonly ImmutableDictionary<string, string> Ids;
+        [Obsolete(@"provider_config has no effect on this account-only resource and will be removed in a future major release.")]
         public readonly Outputs.GetMwsCredentialsProviderConfigResult ProviderConfig;
 
         [OutputConstructor]
@@ -209,7 +212,9 @@ namespace Pulumi.Databricks
         {
             Id = id;
             Ids = ids;
+#pragma warning disable CS0618
             ProviderConfig = providerConfig;
+#pragma warning restore CS0618
         }
     }
 }

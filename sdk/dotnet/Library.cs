@@ -193,6 +193,7 @@ namespace Pulumi.Databricks
         /// Path to the EGG library. Installing Python egg files is deprecated and is not supported in Databricks Runtime 14.0 and above. Use `Whl` or `Pypi` instead.
         /// </summary>
         [Output("egg")]
+        [Obsolete(@"The `Egg` library type is deprecated. Please use `Whl` or `Pypi` instead.")]
         public Output<string?> Egg { get; private set; } = null!;
 
         /// <summary>
@@ -298,6 +299,7 @@ namespace Pulumi.Databricks
         /// Path to the EGG library. Installing Python egg files is deprecated and is not supported in Databricks Runtime 14.0 and above. Use `Whl` or `Pypi` instead.
         /// </summary>
         [Input("egg")]
+        [Obsolete(@"The `Egg` library type is deprecated. Please use `Whl` or `Pypi` instead.")]
         public Input<string>? Egg { get; set; }
 
         /// <summary>
@@ -365,6 +367,7 @@ namespace Pulumi.Databricks
         /// Path to the EGG library. Installing Python egg files is deprecated and is not supported in Databricks Runtime 14.0 and above. Use `Whl` or `Pypi` instead.
         /// </summary>
         [Input("egg")]
+        [Obsolete(@"The `Egg` library type is deprecated. Please use `Whl` or `Pypi` instead.")]
         public Input<string>? Egg { get; set; }
 
         /// <summary>

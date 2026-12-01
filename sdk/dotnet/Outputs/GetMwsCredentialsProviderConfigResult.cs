@@ -16,12 +16,15 @@ namespace Pulumi.Databricks.Outputs
         /// <summary>
         /// Ignored. This data source always operates against the account configured on the provider.
         /// </summary>
+        [Obsolete(@"workspace_id is ignored for account-only resources.")]
         public readonly string WorkspaceId;
 
         [OutputConstructor]
         private GetMwsCredentialsProviderConfigResult(string workspaceId)
         {
+#pragma warning disable CS0618
             WorkspaceId = workspaceId;
+#pragma warning restore CS0618
         }
     }
 }

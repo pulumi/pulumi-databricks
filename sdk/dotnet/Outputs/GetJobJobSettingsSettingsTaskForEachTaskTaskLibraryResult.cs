@@ -14,6 +14,7 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetJobJobSettingsSettingsTaskForEachTaskTaskLibraryResult
     {
         public readonly Outputs.GetJobJobSettingsSettingsTaskForEachTaskTaskLibraryCranResult? Cran;
+        [Obsolete(@"The `Egg` library type is deprecated. Please use `Whl` or `Pypi` instead.")]
         public readonly string? Egg;
         public readonly string? Jar;
         public readonly Outputs.GetJobJobSettingsSettingsTaskForEachTaskTaskLibraryMavenResult? Maven;
@@ -44,7 +45,9 @@ namespace Pulumi.Databricks.Outputs
             string? whl)
         {
             Cran = cran;
+#pragma warning disable CS0618
             Egg = egg;
+#pragma warning restore CS0618
             Jar = jar;
             Maven = maven;
             ProviderConfig = providerConfig;

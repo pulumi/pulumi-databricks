@@ -151,6 +151,7 @@ namespace Pulumi.Databricks
         public string Bucket { get; set; } = null!;
 
         [Input("databricksAccountId")]
+        [Obsolete(@"databricks_account_id will be will be removed in the next major release.")]
         public string? DatabricksAccountId { get; set; }
 
         /// <summary>
@@ -186,6 +187,7 @@ namespace Pulumi.Databricks
         public Input<string> Bucket { get; set; } = null!;
 
         [Input("databricksAccountId")]
+        [Obsolete(@"databricks_account_id will be will be removed in the next major release.")]
         public Input<string>? DatabricksAccountId { get; set; }
 
         /// <summary>
@@ -212,6 +214,7 @@ namespace Pulumi.Databricks
     {
         public readonly string? AwsPartition;
         public readonly string Bucket;
+        [Obsolete(@"databricks_account_id will be will be removed in the next major release.")]
         public readonly string? DatabricksAccountId;
         public readonly string? DatabricksE2AccountId;
         public readonly string? FullAccessRole;
@@ -242,7 +245,9 @@ namespace Pulumi.Databricks
         {
             AwsPartition = awsPartition;
             Bucket = bucket;
+#pragma warning disable CS0618
             DatabricksAccountId = databricksAccountId;
+#pragma warning restore CS0618
             DatabricksE2AccountId = databricksE2AccountId;
             FullAccessRole = fullAccessRole;
             Id = id;

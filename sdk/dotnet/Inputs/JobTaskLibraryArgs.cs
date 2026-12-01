@@ -16,6 +16,7 @@ namespace Pulumi.Databricks.Inputs
         public Input<Inputs.JobTaskLibraryCranArgs>? Cran { get; set; }
 
         [Input("egg")]
+        [Obsolete(@"The `Egg` library type is deprecated. Please use `Whl` or `Pypi` instead.")]
         public Input<string>? Egg { get; set; }
 
         [Input("jar")]

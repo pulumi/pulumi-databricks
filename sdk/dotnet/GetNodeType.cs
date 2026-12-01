@@ -230,6 +230,7 @@ namespace Pulumi.Databricks
         /// if we should limit the search only to nodes with AWS Graviton or Azure Cobalt CPUs. Default to _false_. *Use `Arm` instead!*
         /// </summary>
         [Input("graviton")]
+        [Obsolete(@"Use `Arm` instead")]
         public bool? Graviton { get; set; }
 
         /// <summary>
@@ -341,6 +342,7 @@ namespace Pulumi.Databricks
         /// if we should limit the search only to nodes with AWS Graviton or Azure Cobalt CPUs. Default to _false_. *Use `Arm` instead!*
         /// </summary>
         [Input("graviton")]
+        [Obsolete(@"Use `Arm` instead")]
         public Input<bool>? Graviton { get; set; }
 
         /// <summary>
@@ -423,6 +425,7 @@ namespace Pulumi.Databricks
         public readonly string? Category;
         public readonly bool? Fleet;
         public readonly int? GbPerCore;
+        [Obsolete(@"Use `Arm` instead")]
         public readonly bool? Graviton;
         /// <summary>
         /// node type, that can be used for databricks_job, databricks_cluster, or databricks_instance_pool.
@@ -477,7 +480,9 @@ namespace Pulumi.Databricks
             Category = category;
             Fleet = fleet;
             GbPerCore = gbPerCore;
+#pragma warning disable CS0618
             Graviton = graviton;
+#pragma warning restore CS0618
             Id = id;
             IsIoCacheEnabled = isIoCacheEnabled;
             LocalDisk = localDisk;

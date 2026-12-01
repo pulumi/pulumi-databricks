@@ -13,9 +13,11 @@ namespace Pulumi.Databricks.Inputs
     public sealed class MwsWorkspacesGcpManagedNetworkConfigArgs : global::Pulumi.ResourceArgs
     {
         [Input("gkeClusterPodIpRange")]
+        [Obsolete(@"gcp_managed_network_config.gke_cluster_pod_ip_range is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-databricks-workspace")]
         public Input<string>? GkeClusterPodIpRange { get; set; }
 
         [Input("gkeClusterServiceIpRange")]
+        [Obsolete(@"gcp_managed_network_config.gke_cluster_service_ip_range is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-databricks-workspace")]
         public Input<string>? GkeClusterServiceIpRange { get; set; }
 
         [Input("subnetCidr", required: true)]

@@ -16,6 +16,7 @@ namespace Pulumi.Databricks.Inputs
         public Inputs.GetClusterClusterInfoSpecLibraryCranArgs? Cran { get; set; }
 
         [Input("egg")]
+        [Obsolete(@"The `Egg` library type is deprecated. Please use `Whl` or `Pypi` instead.")]
         public string? Egg { get; set; }
 
         [Input("jar")]

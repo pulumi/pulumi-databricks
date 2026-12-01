@@ -19,9 +19,11 @@ namespace Pulumi.Databricks.Inputs
         public Input<string> NetworkProjectId { get; set; } = null!;
 
         [Input("podIpRangeName")]
+        [Obsolete(@"gcp_network_info.pod_ip_range_name is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-vpc")]
         public Input<string>? PodIpRangeName { get; set; }
 
         [Input("serviceIpRangeName")]
+        [Obsolete(@"gcp_network_info.service_ip_range_name is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-vpc")]
         public Input<string>? ServiceIpRangeName { get; set; }
 
         /// <summary>

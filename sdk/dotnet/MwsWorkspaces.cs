@@ -446,6 +446,7 @@ namespace Pulumi.Databricks
         public Output<ImmutableDictionary<string, string>?> CustomTags { get; private set; } = null!;
 
         [Output("customerManagedKeyId")]
+        [Obsolete(@"Use ManagedServicesCustomerManagedKeyId instead")]
         public Output<string?> CustomerManagedKeyId { get; private set; } = null!;
 
         /// <summary>
@@ -481,6 +482,7 @@ namespace Pulumi.Databricks
         public Output<string> GcpWorkspaceSa { get; private set; } = null!;
 
         [Output("gkeConfig")]
+        [Obsolete(@"gke_config is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-databricks-workspace")]
         public Output<Outputs.MwsWorkspacesGkeConfig?> GkeConfig { get; private set; } = null!;
 
         [Output("isNoPublicIpEnabled")]
@@ -676,6 +678,7 @@ namespace Pulumi.Databricks
         }
 
         [Input("customerManagedKeyId")]
+        [Obsolete(@"Use ManagedServicesCustomerManagedKeyId instead")]
         public Input<string>? CustomerManagedKeyId { get; set; }
 
         /// <summary>
@@ -699,6 +702,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.MwsWorkspacesGcpManagedNetworkConfigArgs>? GcpManagedNetworkConfig { get; set; }
 
         [Input("gkeConfig")]
+        [Obsolete(@"gke_config is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-databricks-workspace")]
         public Input<Inputs.MwsWorkspacesGkeConfigArgs>? GkeConfig { get; set; }
 
         [Input("isNoPublicIpEnabled")]
@@ -852,6 +856,7 @@ namespace Pulumi.Databricks
         }
 
         [Input("customerManagedKeyId")]
+        [Obsolete(@"Use ManagedServicesCustomerManagedKeyId instead")]
         public Input<string>? CustomerManagedKeyId { get; set; }
 
         /// <summary>
@@ -887,6 +892,7 @@ namespace Pulumi.Databricks
         public Input<string>? GcpWorkspaceSa { get; set; }
 
         [Input("gkeConfig")]
+        [Obsolete(@"gke_config is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-databricks-workspace")]
         public Input<Inputs.MwsWorkspacesGkeConfigGetArgs>? GkeConfig { get; set; }
 
         [Input("isNoPublicIpEnabled")]

@@ -105,6 +105,7 @@ namespace Pulumi.Databricks
         public Output<int> CreationTime { get; private set; } = null!;
 
         [Output("description")]
+        [Obsolete(@"Remove the description attribute as it no longer is used and will be removed in a future version.")]
         public Output<string?> Description { get; private set; } = null!;
 
         [Output("experimentId")]
@@ -196,6 +197,7 @@ namespace Pulumi.Databricks
         public Input<int>? CreationTime { get; set; }
 
         [Input("description")]
+        [Obsolete(@"Remove the description attribute as it no longer is used and will be removed in a future version.")]
         public Input<string>? Description { get; set; }
 
         [Input("experimentId")]
@@ -255,6 +257,7 @@ namespace Pulumi.Databricks
         public Input<int>? CreationTime { get; set; }
 
         [Input("description")]
+        [Obsolete(@"Remove the description attribute as it no longer is used and will be removed in a future version.")]
         public Input<string>? Description { get; set; }
 
         [Input("experimentId")]

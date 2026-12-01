@@ -37,8 +37,7 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["cdfConfigNames"] = .Select(config =&gt; 
-        ///         {
+        ///         ["cdfConfigNames"] = .Select(config =&gt; {
         ///             return config.Name;
         ///         }).ToList(),
         ///     };
@@ -74,8 +73,7 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["cdfConfigNames"] = .Select(config =&gt; 
-        ///         {
+        ///         ["cdfConfigNames"] = .Select(config =&gt; {
         ///             return config.Name;
         ///         }).ToList(),
         ///     };
@@ -111,8 +109,7 @@ namespace Pulumi.Databricks
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["cdfConfigNames"] = .Select(config =&gt; 
-        ///         {
+        ///         ["cdfConfigNames"] = .Select(config =&gt; {
         ///             return config.Name;
         ///         }).ToList(),
         ///     };

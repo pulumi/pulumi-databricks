@@ -57,6 +57,7 @@ namespace Pulumi.Databricks
         /// Default catalog used for this assignment. Please use databricks.DefaultNamespaceSetting instead.
         /// </summary>
         [Output("defaultCatalogName")]
+        [Obsolete(@"Use databricks.DefaultNamespaceSetting resource instead")]
         public Output<string> DefaultCatalogName { get; private set; } = null!;
 
         /// <summary>
@@ -133,6 +134,7 @@ namespace Pulumi.Databricks
         /// Default catalog used for this assignment. Please use databricks.DefaultNamespaceSetting instead.
         /// </summary>
         [Input("defaultCatalogName")]
+        [Obsolete(@"Use databricks.DefaultNamespaceSetting resource instead")]
         public Input<string>? DefaultCatalogName { get; set; }
 
         /// <summary>
@@ -171,6 +173,7 @@ namespace Pulumi.Databricks
         /// Default catalog used for this assignment. Please use databricks.DefaultNamespaceSetting instead.
         /// </summary>
         [Input("defaultCatalogName")]
+        [Obsolete(@"Use databricks.DefaultNamespaceSetting resource instead")]
         public Input<string>? DefaultCatalogName { get; set; }
 
         /// <summary>
