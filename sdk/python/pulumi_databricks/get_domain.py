@@ -255,7 +255,7 @@ def get_domain(name: Optional[_builtins.str] = None,
         technical_owner_ids=pulumi.get(__ret__, 'technical_owner_ids'),
         update_time=pulumi.get(__ret__, 'update_time'))
 def get_domain_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                      provider_config: pulumi.Input[Optional[Optional[Union['GetDomainProviderConfigArgs', 'GetDomainProviderConfigArgsDict', 'outputs.GetDomainProviderConfigResult']]]] = None,
+                      provider_config: pulumi.Input[Optional[Union['GetDomainProviderConfigArgs', 'GetDomainProviderConfigArgsDict', 'outputs.GetDomainProviderConfigResult']]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

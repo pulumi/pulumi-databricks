@@ -132,11 +132,11 @@ def get_agent_kit_sessions(filter: Optional[_builtins.str] = None,
         parent=pulumi.get(__ret__, 'parent'),
         provider_config=pulumi.get(__ret__, 'provider_config'),
         sessions=pulumi.get(__ret__, 'sessions'))
-def get_agent_kit_sessions_output(filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_agent_kit_sessions_output(filter: pulumi.Input[Optional[_builtins.str]] = None,
+                                  order_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                  page_size: pulumi.Input[Optional[_builtins.int]] = None,
                                   parent: pulumi.Input[Optional[_builtins.str]] = None,
-                                  provider_config: pulumi.Input[Optional[Optional[Union['GetAgentKitSessionsProviderConfigArgs', 'GetAgentKitSessionsProviderConfigArgsDict', 'outputs.GetAgentKitSessionsProviderConfigResult']]]] = None,
+                                  provider_config: pulumi.Input[Optional[Union['GetAgentKitSessionsProviderConfigArgs', 'GetAgentKitSessionsProviderConfigArgsDict', 'outputs.GetAgentKitSessionsProviderConfigResult']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentKitSessionsResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

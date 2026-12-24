@@ -120,8 +120,8 @@ def get_instance_pool(name: Optional[_builtins.str] = None,
         pool_info=pulumi.get(__ret__, 'pool_info'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
 def get_instance_pool_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                             pool_info: pulumi.Input[Optional[Optional[Union['GetInstancePoolPoolInfoArgs', 'GetInstancePoolPoolInfoArgsDict', 'outputs.GetInstancePoolPoolInfoResult']]]] = None,
-                             provider_config: pulumi.Input[Optional[Optional[Union['GetInstancePoolProviderConfigArgs', 'GetInstancePoolProviderConfigArgsDict', 'outputs.GetInstancePoolProviderConfigResult']]]] = None,
+                             pool_info: pulumi.Input[Optional[Union['GetInstancePoolPoolInfoArgs', 'GetInstancePoolPoolInfoArgsDict', 'outputs.GetInstancePoolPoolInfoResult']]] = None,
+                             provider_config: pulumi.Input[Optional[Union['GetInstancePoolProviderConfigArgs', 'GetInstancePoolProviderConfigArgsDict', 'outputs.GetInstancePoolProviderConfigResult']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstancePoolResult]:
     """
     Retrieves information about databricks_instance_pool.

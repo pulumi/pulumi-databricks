@@ -205,7 +205,7 @@ def get_ai_search_index(name: Optional[_builtins.str] = None,
         provider_config=pulumi.get(__ret__, 'provider_config'),
         status=pulumi.get(__ret__, 'status'))
 def get_ai_search_index_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                               provider_config: pulumi.Input[Optional[Optional[Union['GetAiSearchIndexProviderConfigArgs', 'GetAiSearchIndexProviderConfigArgsDict', 'outputs.GetAiSearchIndexProviderConfigResult']]]] = None,
+                               provider_config: pulumi.Input[Optional[Union['GetAiSearchIndexProviderConfigArgs', 'GetAiSearchIndexProviderConfigArgsDict', 'outputs.GetAiSearchIndexProviderConfigResult']]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiSearchIndexResult]:
     """
     [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)

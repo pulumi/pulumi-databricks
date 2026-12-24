@@ -217,7 +217,7 @@ def get_genie_agent(name: Optional[_builtins.str] = None,
         update_time=pulumi.get(__ret__, 'update_time'),
         warehouse_id=pulumi.get(__ret__, 'warehouse_id'))
 def get_genie_agent_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                           provider_config: pulumi.Input[Optional[Optional[Union['GetGenieAgentProviderConfigArgs', 'GetGenieAgentProviderConfigArgsDict', 'outputs.GetGenieAgentProviderConfigResult']]]] = None,
+                           provider_config: pulumi.Input[Optional[Union['GetGenieAgentProviderConfigArgs', 'GetGenieAgentProviderConfigArgsDict', 'outputs.GetGenieAgentProviderConfigResult']]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenieAgentResult]:
     """
     [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)

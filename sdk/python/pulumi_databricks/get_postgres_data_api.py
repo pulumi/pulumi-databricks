@@ -163,7 +163,7 @@ def get_postgres_data_api(name: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         update_time=pulumi.get(__ret__, 'update_time'))
 def get_postgres_data_api_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                 provider_config: pulumi.Input[Optional[Optional[Union['GetPostgresDataApiProviderConfigArgs', 'GetPostgresDataApiProviderConfigArgsDict', 'outputs.GetPostgresDataApiProviderConfigResult']]]] = None,
+                                 provider_config: pulumi.Input[Optional[Union['GetPostgresDataApiProviderConfigArgs', 'GetPostgresDataApiProviderConfigArgsDict', 'outputs.GetPostgresDataApiProviderConfigResult']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPostgresDataApiResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

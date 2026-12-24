@@ -201,7 +201,7 @@ def get_workspace_iam_workspace_assignment_v2(name: Optional[_builtins.str] = No
         provider_config=pulumi.get(__ret__, 'provider_config'),
         workspace_id=pulumi.get(__ret__, 'workspace_id'))
 def get_workspace_iam_workspace_assignment_v2_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     provider_config: pulumi.Input[Optional[Optional[Union['GetWorkspaceIamWorkspaceAssignmentV2ProviderConfigArgs', 'GetWorkspaceIamWorkspaceAssignmentV2ProviderConfigArgsDict', 'outputs.GetWorkspaceIamWorkspaceAssignmentV2ProviderConfigResult']]]] = None,
+                                                     provider_config: pulumi.Input[Optional[Union['GetWorkspaceIamWorkspaceAssignmentV2ProviderConfigArgs', 'GetWorkspaceIamWorkspaceAssignmentV2ProviderConfigArgsDict', 'outputs.GetWorkspaceIamWorkspaceAssignmentV2ProviderConfigResult']]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceIamWorkspaceAssignmentV2Result]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

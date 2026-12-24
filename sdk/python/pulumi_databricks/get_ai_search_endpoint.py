@@ -311,7 +311,7 @@ def get_ai_search_endpoint(name: Optional[_builtins.str] = None,
         update_time=pulumi.get(__ret__, 'update_time'),
         usage_policy_id=pulumi.get(__ret__, 'usage_policy_id'))
 def get_ai_search_endpoint_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                  provider_config: pulumi.Input[Optional[Optional[Union['GetAiSearchEndpointProviderConfigArgs', 'GetAiSearchEndpointProviderConfigArgsDict', 'outputs.GetAiSearchEndpointProviderConfigResult']]]] = None,
+                                  provider_config: pulumi.Input[Optional[Union['GetAiSearchEndpointProviderConfigArgs', 'GetAiSearchEndpointProviderConfigArgsDict', 'outputs.GetAiSearchEndpointProviderConfigResult']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiSearchEndpointResult]:
     """
     [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)

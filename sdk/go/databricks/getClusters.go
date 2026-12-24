@@ -84,7 +84,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := databricks.GetClusters(ctx, &databricks.GetClustersArgs{
-//				FilterBy: databricks.GetClustersFilterBy{
+//				FilterBy: &databricks.GetClustersFilterBy{
 //					ClusterStates: []string{
 //						"RUNNING",
 //					},
@@ -94,7 +94,7 @@ import (
 //				return err
 //			}
 //			_, err = databricks.GetClusters(ctx, &databricks.GetClustersArgs{
-//				FilterBy: databricks.GetClustersFilterBy{
+//				FilterBy: &databricks.GetClustersFilterBy{
 //					PolicyId: pulumi.StringRef("1234-5678-9012"),
 //				},
 //			}, nil)
@@ -102,7 +102,7 @@ import (
 //				return err
 //			}
 //			_, err = databricks.GetClusters(ctx, &databricks.GetClustersArgs{
-//				FilterBy: databricks.GetClustersFilterBy{
+//				FilterBy: &databricks.GetClustersFilterBy{
 //					ClusterSources: []string{
 //						"API",
 //					},
@@ -112,7 +112,7 @@ import (
 //				return err
 //			}
 //			_, err = databricks.GetClusters(ctx, &databricks.GetClustersArgs{
-//				FilterBy: databricks.GetClustersFilterBy{
+//				FilterBy: &databricks.GetClustersFilterBy{
 //					IsPinned: pulumi.BoolRef(true),
 //				},
 //			}, nil)

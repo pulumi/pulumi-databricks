@@ -156,12 +156,12 @@ def get_job(id: Optional[_builtins.str] = None,
         job_settings=pulumi.get(__ret__, 'job_settings'),
         name=pulumi.get(__ret__, 'name'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
-def get_job_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                   job_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                   job_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                   job_settings: pulumi.Input[Optional[Optional[Union['GetJobJobSettingsArgs', 'GetJobJobSettingsArgsDict', 'outputs.GetJobJobSettingsResult']]]] = None,
-                   name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                   provider_config: pulumi.Input[Optional[Optional[Union['GetJobProviderConfigArgs', 'GetJobProviderConfigArgsDict', 'outputs.GetJobProviderConfigResult']]]] = None,
+def get_job_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                   job_id: pulumi.Input[Optional[_builtins.str]] = None,
+                   job_name: pulumi.Input[Optional[_builtins.str]] = None,
+                   job_settings: pulumi.Input[Optional[Union['GetJobJobSettingsArgs', 'GetJobJobSettingsArgsDict', 'outputs.GetJobJobSettingsResult']]] = None,
+                   name: pulumi.Input[Optional[_builtins.str]] = None,
+                   provider_config: pulumi.Input[Optional[Union['GetJobProviderConfigArgs', 'GetJobProviderConfigArgsDict', 'outputs.GetJobProviderConfigResult']]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetJobResult]:
     """
     Retrieves the settings of Job by name or by id. Complements the feature of the get_jobs data source.

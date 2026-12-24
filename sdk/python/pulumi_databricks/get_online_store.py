@@ -158,7 +158,7 @@ def get_online_store(name: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         usage_policy_id=pulumi.get(__ret__, 'usage_policy_id'))
 def get_online_store_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                            provider_config: pulumi.Input[Optional[Optional[Union['GetOnlineStoreProviderConfigArgs', 'GetOnlineStoreProviderConfigArgsDict', 'outputs.GetOnlineStoreProviderConfigResult']]]] = None,
+                            provider_config: pulumi.Input[Optional[Union['GetOnlineStoreProviderConfigArgs', 'GetOnlineStoreProviderConfigArgsDict', 'outputs.GetOnlineStoreProviderConfigResult']]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOnlineStoreResult]:
     """
     [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)

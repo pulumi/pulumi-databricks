@@ -117,9 +117,9 @@ def get_ai_search_endpoints(page_size: Optional[_builtins.int] = None,
         page_size=pulumi.get(__ret__, 'page_size'),
         parent=pulumi.get(__ret__, 'parent'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
-def get_ai_search_endpoints_output(page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_ai_search_endpoints_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
                                    parent: pulumi.Input[Optional[_builtins.str]] = None,
-                                   provider_config: pulumi.Input[Optional[Optional[Union['GetAiSearchEndpointsProviderConfigArgs', 'GetAiSearchEndpointsProviderConfigArgsDict', 'outputs.GetAiSearchEndpointsProviderConfigResult']]]] = None,
+                                   provider_config: pulumi.Input[Optional[Union['GetAiSearchEndpointsProviderConfigArgs', 'GetAiSearchEndpointsProviderConfigArgsDict', 'outputs.GetAiSearchEndpointsProviderConfigResult']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiSearchEndpointsResult]:
     """
     [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)

@@ -121,8 +121,8 @@ def get_account_iam_users_v2(filter: Optional[_builtins.str] = None,
         page_size=pulumi.get(__ret__, 'page_size'),
         parent=pulumi.get(__ret__, 'parent'),
         users=pulumi.get(__ret__, 'users'))
-def get_account_iam_users_v2_output(filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_account_iam_users_v2_output(filter: pulumi.Input[Optional[_builtins.str]] = None,
+                                    page_size: pulumi.Input[Optional[_builtins.int]] = None,
                                     parent: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountIamUsersV2Result]:
     """

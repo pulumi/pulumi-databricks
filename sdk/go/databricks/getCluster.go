@@ -37,7 +37,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			myCluster, err := databricks.GetClusters(ctx, &databricks.GetClustersArgs{
 //				ClusterNameContains: pulumi.StringRef("my-cluster"),
-//				FilterBy: databricks.GetClustersFilterBy{
+//				FilterBy: &databricks.GetClustersFilterBy{
 //					ClusterStates: []string{
 //						"RUNNING",
 //					},

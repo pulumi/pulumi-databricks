@@ -144,10 +144,10 @@ def get_secret_ucs(catalog_name: Optional[_builtins.str] = None,
         provider_config=pulumi.get(__ret__, 'provider_config'),
         schema_name=pulumi.get(__ret__, 'schema_name'),
         secrets=pulumi.get(__ret__, 'secrets'))
-def get_secret_ucs_output(catalog_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                          provider_config: pulumi.Input[Optional[Optional[Union['GetSecretUcsProviderConfigArgs', 'GetSecretUcsProviderConfigArgsDict', 'outputs.GetSecretUcsProviderConfigResult']]]] = None,
-                          schema_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_secret_ucs_output(catalog_name: pulumi.Input[Optional[_builtins.str]] = None,
+                          page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                          provider_config: pulumi.Input[Optional[Union['GetSecretUcsProviderConfigArgs', 'GetSecretUcsProviderConfigArgsDict', 'outputs.GetSecretUcsProviderConfigResult']]] = None,
+                          schema_name: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecretUcsResult]:
     """
     [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)

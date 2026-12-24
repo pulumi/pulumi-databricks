@@ -105,8 +105,8 @@ def get_database_instances(page_size: Optional[_builtins.int] = None,
         database_instances=pulumi.get(__ret__, 'database_instances'),
         page_size=pulumi.get(__ret__, 'page_size'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
-def get_database_instances_output(page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                  provider_config: pulumi.Input[Optional[Optional[Union['GetDatabaseInstancesProviderConfigArgs', 'GetDatabaseInstancesProviderConfigArgsDict', 'outputs.GetDatabaseInstancesProviderConfigResult']]]] = None,
+def get_database_instances_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                                  provider_config: pulumi.Input[Optional[Union['GetDatabaseInstancesProviderConfigArgs', 'GetDatabaseInstancesProviderConfigArgsDict', 'outputs.GetDatabaseInstancesProviderConfigResult']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabaseInstancesResult]:
     """
     [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)

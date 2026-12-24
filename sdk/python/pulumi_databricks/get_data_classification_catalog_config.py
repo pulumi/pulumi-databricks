@@ -149,7 +149,7 @@ def get_data_classification_catalog_config(name: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
 def get_data_classification_catalog_config_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  provider_config: pulumi.Input[Optional[Optional[Union['GetDataClassificationCatalogConfigProviderConfigArgs', 'GetDataClassificationCatalogConfigProviderConfigArgsDict', 'outputs.GetDataClassificationCatalogConfigProviderConfigResult']]]] = None,
+                                                  provider_config: pulumi.Input[Optional[Union['GetDataClassificationCatalogConfigProviderConfigArgs', 'GetDataClassificationCatalogConfigProviderConfigArgsDict', 'outputs.GetDataClassificationCatalogConfigProviderConfigResult']]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDataClassificationCatalogConfigResult]:
     """
     [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)

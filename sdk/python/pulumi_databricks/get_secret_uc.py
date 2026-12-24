@@ -288,7 +288,7 @@ def get_secret_uc(full_name: Optional[_builtins.str] = None,
         updated_by=pulumi.get(__ret__, 'updated_by'),
         value=pulumi.get(__ret__, 'value'))
 def get_secret_uc_output(full_name: pulumi.Input[Optional[_builtins.str]] = None,
-                         provider_config: pulumi.Input[Optional[Optional[Union['GetSecretUcProviderConfigArgs', 'GetSecretUcProviderConfigArgsDict', 'outputs.GetSecretUcProviderConfigResult']]]] = None,
+                         provider_config: pulumi.Input[Optional[Union['GetSecretUcProviderConfigArgs', 'GetSecretUcProviderConfigArgsDict', 'outputs.GetSecretUcProviderConfigResult']]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecretUcResult]:
     """
     [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)

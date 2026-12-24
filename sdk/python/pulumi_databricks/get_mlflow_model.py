@@ -215,13 +215,13 @@ def get_mlflow_model(description: Optional[_builtins.str] = None,
         provider_config=pulumi.get(__ret__, 'provider_config'),
         tags=pulumi.get(__ret__, 'tags'),
         user_id=pulumi.get(__ret__, 'user_id'))
-def get_mlflow_model_output(description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            latest_versions: pulumi.Input[Optional[Optional[Sequence[Union['GetMlflowModelLatestVersionArgs', 'GetMlflowModelLatestVersionArgsDict', 'outputs.GetMlflowModelLatestVersionResult']]]]] = None,
+def get_mlflow_model_output(description: pulumi.Input[Optional[_builtins.str]] = None,
+                            latest_versions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMlflowModelLatestVersionArgs', 'GetMlflowModelLatestVersionArgsDict', 'outputs.GetMlflowModelLatestVersionResult']]]]] = None,
                             name: pulumi.Input[Optional[_builtins.str]] = None,
-                            permission_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            provider_config: pulumi.Input[Optional[Optional[Union['GetMlflowModelProviderConfigArgs', 'GetMlflowModelProviderConfigArgsDict', 'outputs.GetMlflowModelProviderConfigResult']]]] = None,
-                            tags: pulumi.Input[Optional[Optional[Sequence[Union['GetMlflowModelTagArgs', 'GetMlflowModelTagArgsDict', 'outputs.GetMlflowModelTagResult']]]]] = None,
-                            user_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            permission_level: pulumi.Input[Optional[_builtins.str]] = None,
+                            provider_config: pulumi.Input[Optional[Union['GetMlflowModelProviderConfigArgs', 'GetMlflowModelProviderConfigArgsDict', 'outputs.GetMlflowModelProviderConfigResult']]] = None,
+                            tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMlflowModelTagArgs', 'GetMlflowModelTagArgsDict', 'outputs.GetMlflowModelTagResult']]]]] = None,
+                            user_id: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMlflowModelResult]:
     """
     Retrieves the settings of MlflowModel by name.

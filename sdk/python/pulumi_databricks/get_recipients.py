@@ -102,8 +102,8 @@ def get_recipients(provider_config: Optional[Union['GetRecipientsProviderConfigA
     return AwaitableGetRecipientsResult(
         provider_config=pulumi.get(__ret__, 'provider_config'),
         recipients=pulumi.get(__ret__, 'recipients'))
-def get_recipients_output(provider_config: pulumi.Input[Optional[Optional[Union['GetRecipientsProviderConfigArgs', 'GetRecipientsProviderConfigArgsDict', 'outputs.GetRecipientsProviderConfigResult']]]] = None,
-                          recipients: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_recipients_output(provider_config: pulumi.Input[Optional[Union['GetRecipientsProviderConfigArgs', 'GetRecipientsProviderConfigArgsDict', 'outputs.GetRecipientsProviderConfigResult']]] = None,
+                          recipients: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRecipientsResult]:
     """
     Retrieves a set of Recipient names, that were created by Pulumi or manually.

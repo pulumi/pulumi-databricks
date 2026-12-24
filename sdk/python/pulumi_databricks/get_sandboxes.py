@@ -99,8 +99,8 @@ def get_sandboxes(page_size: Optional[_builtins.int] = None,
         page_size=pulumi.get(__ret__, 'page_size'),
         provider_config=pulumi.get(__ret__, 'provider_config'),
         sandboxes=pulumi.get(__ret__, 'sandboxes'))
-def get_sandboxes_output(page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                         provider_config: pulumi.Input[Optional[Optional[Union['GetSandboxesProviderConfigArgs', 'GetSandboxesProviderConfigArgsDict', 'outputs.GetSandboxesProviderConfigResult']]]] = None,
+def get_sandboxes_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                         provider_config: pulumi.Input[Optional[Union['GetSandboxesProviderConfigArgs', 'GetSandboxesProviderConfigArgsDict', 'outputs.GetSandboxesProviderConfigResult']]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSandboxesResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

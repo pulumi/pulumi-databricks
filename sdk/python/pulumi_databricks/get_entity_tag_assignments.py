@@ -144,8 +144,8 @@ def get_entity_tag_assignments(entity_name: Optional[_builtins.str] = None,
         tag_assignments=pulumi.get(__ret__, 'tag_assignments'))
 def get_entity_tag_assignments_output(entity_name: pulumi.Input[Optional[_builtins.str]] = None,
                                       entity_type: pulumi.Input[Optional[_builtins.str]] = None,
-                                      max_results: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                      provider_config: pulumi.Input[Optional[Optional[Union['GetEntityTagAssignmentsProviderConfigArgs', 'GetEntityTagAssignmentsProviderConfigArgsDict', 'outputs.GetEntityTagAssignmentsProviderConfigResult']]]] = None,
+                                      max_results: pulumi.Input[Optional[_builtins.int]] = None,
+                                      provider_config: pulumi.Input[Optional[Union['GetEntityTagAssignmentsProviderConfigArgs', 'GetEntityTagAssignmentsProviderConfigArgsDict', 'outputs.GetEntityTagAssignmentsProviderConfigResult']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEntityTagAssignmentsResult]:
     """
     [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)

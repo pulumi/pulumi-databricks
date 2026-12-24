@@ -111,8 +111,8 @@ def get_materialized_features_feature_tags(feature_name: Optional[_builtins.str]
         provider_config=pulumi.get(__ret__, 'provider_config'),
         table_name=pulumi.get(__ret__, 'table_name'))
 def get_materialized_features_feature_tags_output(feature_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                  provider_config: pulumi.Input[Optional[Optional[Union['GetMaterializedFeaturesFeatureTagsProviderConfigArgs', 'GetMaterializedFeaturesFeatureTagsProviderConfigArgsDict', 'outputs.GetMaterializedFeaturesFeatureTagsProviderConfigResult']]]] = None,
+                                                  page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                                                  provider_config: pulumi.Input[Optional[Union['GetMaterializedFeaturesFeatureTagsProviderConfigArgs', 'GetMaterializedFeaturesFeatureTagsProviderConfigArgsDict', 'outputs.GetMaterializedFeaturesFeatureTagsProviderConfigResult']]] = None,
                                                   table_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMaterializedFeaturesFeatureTagsResult]:
     """

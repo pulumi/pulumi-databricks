@@ -101,9 +101,9 @@ def get_supervisor_agent_tools(page_size: Optional[_builtins.int] = None,
         parent=pulumi.get(__ret__, 'parent'),
         provider_config=pulumi.get(__ret__, 'provider_config'),
         tools=pulumi.get(__ret__, 'tools'))
-def get_supervisor_agent_tools_output(page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_supervisor_agent_tools_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
                                       parent: pulumi.Input[Optional[_builtins.str]] = None,
-                                      provider_config: pulumi.Input[Optional[Optional[Union['GetSupervisorAgentToolsProviderConfigArgs', 'GetSupervisorAgentToolsProviderConfigArgsDict', 'outputs.GetSupervisorAgentToolsProviderConfigResult']]]] = None,
+                                      provider_config: pulumi.Input[Optional[Union['GetSupervisorAgentToolsProviderConfigArgs', 'GetSupervisorAgentToolsProviderConfigArgsDict', 'outputs.GetSupervisorAgentToolsProviderConfigResult']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSupervisorAgentToolsResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

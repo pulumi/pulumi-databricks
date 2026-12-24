@@ -165,11 +165,11 @@ def get_cluster(cluster_id: Optional[_builtins.str] = None,
         cluster_name=pulumi.get(__ret__, 'cluster_name'),
         id=pulumi.get(__ret__, 'id'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
-def get_cluster_output(cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       cluster_info: pulumi.Input[Optional[Optional[Union['GetClusterClusterInfoArgs', 'GetClusterClusterInfoArgsDict', 'outputs.GetClusterClusterInfoResult']]]] = None,
-                       cluster_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       provider_config: pulumi.Input[Optional[Optional[Union['GetClusterProviderConfigArgs', 'GetClusterProviderConfigArgsDict', 'outputs.GetClusterProviderConfigResult']]]] = None,
+def get_cluster_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       cluster_info: pulumi.Input[Optional[Union['GetClusterClusterInfoArgs', 'GetClusterClusterInfoArgsDict', 'outputs.GetClusterClusterInfoResult']]] = None,
+                       cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
+                       id: pulumi.Input[Optional[_builtins.str]] = None,
+                       provider_config: pulumi.Input[Optional[Union['GetClusterProviderConfigArgs', 'GetClusterProviderConfigArgsDict', 'outputs.GetClusterProviderConfigResult']]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterResult]:
     """
     Retrieves information about a Cluster using its id. This could be retrieved programmatically using get_clusters data source.

@@ -135,8 +135,8 @@ def get_volumes(catalog_name: Optional[_builtins.str] = None,
         provider_config=pulumi.get(__ret__, 'provider_config'),
         schema_name=pulumi.get(__ret__, 'schema_name'))
 def get_volumes_output(catalog_name: pulumi.Input[Optional[_builtins.str]] = None,
-                       ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       provider_config: pulumi.Input[Optional[Optional[Union['GetVolumesProviderConfigArgs', 'GetVolumesProviderConfigArgsDict', 'outputs.GetVolumesProviderConfigResult']]]] = None,
+                       ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       provider_config: pulumi.Input[Optional[Union['GetVolumesProviderConfigArgs', 'GetVolumesProviderConfigArgsDict', 'outputs.GetVolumesProviderConfigResult']]] = None,
                        schema_name: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVolumesResult]:
     """

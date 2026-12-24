@@ -149,7 +149,7 @@ def get_workspace_iam_workspace_identity_detail_v2(name: Optional[_builtins.str]
         provider_config=pulumi.get(__ret__, 'provider_config'),
         workspace_identity_status=pulumi.get(__ret__, 'workspace_identity_status'))
 def get_workspace_iam_workspace_identity_detail_v2_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                                          provider_config: pulumi.Input[Optional[Optional[Union['GetWorkspaceIamWorkspaceIdentityDetailV2ProviderConfigArgs', 'GetWorkspaceIamWorkspaceIdentityDetailV2ProviderConfigArgsDict', 'outputs.GetWorkspaceIamWorkspaceIdentityDetailV2ProviderConfigResult']]]] = None,
+                                                          provider_config: pulumi.Input[Optional[Union['GetWorkspaceIamWorkspaceIdentityDetailV2ProviderConfigArgs', 'GetWorkspaceIamWorkspaceIdentityDetailV2ProviderConfigArgsDict', 'outputs.GetWorkspaceIamWorkspaceIdentityDetailV2ProviderConfigResult']]] = None,
                                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceIamWorkspaceIdentityDetailV2Result]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

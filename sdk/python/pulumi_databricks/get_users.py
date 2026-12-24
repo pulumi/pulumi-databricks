@@ -151,11 +151,11 @@ def get_users(api: Optional[_builtins.str] = None,
         filter=pulumi.get(__ret__, 'filter'),
         provider_config=pulumi.get(__ret__, 'provider_config'),
         users=pulumi.get(__ret__, 'users'))
-def get_users_output(api: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     extra_attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     provider_config: pulumi.Input[Optional[Optional[Union['GetUsersProviderConfigArgs', 'GetUsersProviderConfigArgsDict', 'outputs.GetUsersProviderConfigResult']]]] = None,
-                     users: pulumi.Input[Optional[Optional[Sequence[Union['GetUsersUserArgs', 'GetUsersUserArgsDict', 'outputs.GetUsersUserResult']]]]] = None,
+def get_users_output(api: pulumi.Input[Optional[_builtins.str]] = None,
+                     extra_attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                     filter: pulumi.Input[Optional[_builtins.str]] = None,
+                     provider_config: pulumi.Input[Optional[Union['GetUsersProviderConfigArgs', 'GetUsersProviderConfigArgsDict', 'outputs.GetUsersProviderConfigResult']]] = None,
+                     users: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUsersUserArgs', 'GetUsersUserArgsDict', 'outputs.GetUsersUserResult']]]]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUsersResult]:
     """
     Retrieves information about multiple User resources.

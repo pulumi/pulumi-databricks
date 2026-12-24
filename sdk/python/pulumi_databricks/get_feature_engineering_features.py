@@ -136,8 +136,8 @@ def get_feature_engineering_features(catalog_name: Optional[_builtins.str] = Non
         provider_config=pulumi.get(__ret__, 'provider_config'),
         schema_name=pulumi.get(__ret__, 'schema_name'))
 def get_feature_engineering_features_output(catalog_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                            page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                            provider_config: pulumi.Input[Optional[Optional[Union['GetFeatureEngineeringFeaturesProviderConfigArgs', 'GetFeatureEngineeringFeaturesProviderConfigArgsDict', 'outputs.GetFeatureEngineeringFeaturesProviderConfigResult']]]] = None,
+                                            page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                                            provider_config: pulumi.Input[Optional[Union['GetFeatureEngineeringFeaturesProviderConfigArgs', 'GetFeatureEngineeringFeaturesProviderConfigArgsDict', 'outputs.GetFeatureEngineeringFeaturesProviderConfigResult']]] = None,
                                             schema_name: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFeatureEngineeringFeaturesResult]:
     """

@@ -114,8 +114,8 @@ def get_serving_endpoints(endpoints: Optional[Sequence[Union['GetServingEndpoint
     return AwaitableGetServingEndpointsResult(
         endpoints=pulumi.get(__ret__, 'endpoints'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
-def get_serving_endpoints_output(endpoints: pulumi.Input[Optional[Optional[Sequence[Union['GetServingEndpointsEndpointArgs', 'GetServingEndpointsEndpointArgsDict', 'outputs.GetServingEndpointsEndpointResult']]]]] = None,
-                                 provider_config: pulumi.Input[Optional[Optional[Union['GetServingEndpointsProviderConfigArgs', 'GetServingEndpointsProviderConfigArgsDict', 'outputs.GetServingEndpointsProviderConfigResult']]]] = None,
+def get_serving_endpoints_output(endpoints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServingEndpointsEndpointArgs', 'GetServingEndpointsEndpointArgsDict', 'outputs.GetServingEndpointsEndpointResult']]]]] = None,
+                                 provider_config: pulumi.Input[Optional[Union['GetServingEndpointsProviderConfigArgs', 'GetServingEndpointsProviderConfigArgsDict', 'outputs.GetServingEndpointsProviderConfigResult']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServingEndpointsResult]:
     """
     This resource allows you to get information about [Model Serving](https://docs.databricks.com/machine-learning/model-serving/index.html) endpoints in Databricks.

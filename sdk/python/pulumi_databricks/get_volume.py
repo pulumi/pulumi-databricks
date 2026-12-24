@@ -144,10 +144,10 @@ def get_volume(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         provider_config=pulumi.get(__ret__, 'provider_config'),
         volume_info=pulumi.get(__ret__, 'volume_info'))
-def get_volume_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_volume_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                       name: pulumi.Input[Optional[_builtins.str]] = None,
-                      provider_config: pulumi.Input[Optional[Optional[Union['GetVolumeProviderConfigArgs', 'GetVolumeProviderConfigArgsDict', 'outputs.GetVolumeProviderConfigResult']]]] = None,
-                      volume_info: pulumi.Input[Optional[Optional[Union['GetVolumeVolumeInfoArgs', 'GetVolumeVolumeInfoArgsDict', 'outputs.GetVolumeVolumeInfoResult']]]] = None,
+                      provider_config: pulumi.Input[Optional[Union['GetVolumeProviderConfigArgs', 'GetVolumeProviderConfigArgsDict', 'outputs.GetVolumeProviderConfigResult']]] = None,
+                      volume_info: pulumi.Input[Optional[Union['GetVolumeVolumeInfoArgs', 'GetVolumeVolumeInfoArgsDict', 'outputs.GetVolumeVolumeInfoResult']]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVolumeResult]:
     """
     Retrieves details about Volume that was created by Pulumi or manually.

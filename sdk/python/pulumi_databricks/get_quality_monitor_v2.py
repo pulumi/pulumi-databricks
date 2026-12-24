@@ -146,7 +146,7 @@ def get_quality_monitor_v2(object_id: Optional[_builtins.str] = None,
         validity_check_configurations=pulumi.get(__ret__, 'validity_check_configurations'))
 def get_quality_monitor_v2_output(object_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   object_type: pulumi.Input[Optional[_builtins.str]] = None,
-                                  provider_config: pulumi.Input[Optional[Optional[Union['GetQualityMonitorV2ProviderConfigArgs', 'GetQualityMonitorV2ProviderConfigArgsDict', 'outputs.GetQualityMonitorV2ProviderConfigResult']]]] = None,
+                                  provider_config: pulumi.Input[Optional[Union['GetQualityMonitorV2ProviderConfigArgs', 'GetQualityMonitorV2ProviderConfigArgsDict', 'outputs.GetQualityMonitorV2ProviderConfigResult']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetQualityMonitorV2Result]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

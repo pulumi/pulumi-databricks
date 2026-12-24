@@ -140,10 +140,10 @@ def get_registered_model(full_name: Optional[_builtins.str] = None,
         model_infos=pulumi.get(__ret__, 'model_infos'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
 def get_registered_model_output(full_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                include_aliases: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                include_browse: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                model_infos: pulumi.Input[Optional[Optional[Sequence[Union['GetRegisteredModelModelInfoArgs', 'GetRegisteredModelModelInfoArgsDict', 'outputs.GetRegisteredModelModelInfoResult']]]]] = None,
-                                provider_config: pulumi.Input[Optional[Optional[Union['GetRegisteredModelProviderConfigArgs', 'GetRegisteredModelProviderConfigArgsDict', 'outputs.GetRegisteredModelProviderConfigResult']]]] = None,
+                                include_aliases: pulumi.Input[Optional[_builtins.bool]] = None,
+                                include_browse: pulumi.Input[Optional[_builtins.bool]] = None,
+                                model_infos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRegisteredModelModelInfoArgs', 'GetRegisteredModelModelInfoArgsDict', 'outputs.GetRegisteredModelModelInfoResult']]]]] = None,
+                                provider_config: pulumi.Input[Optional[Union['GetRegisteredModelProviderConfigArgs', 'GetRegisteredModelProviderConfigArgsDict', 'outputs.GetRegisteredModelProviderConfigResult']]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegisteredModelResult]:
     """
     This resource allows you to get information about [Model in Unity Catalog](https://docs.databricks.com/en/mlflow/models-in-uc.html) in Databricks.

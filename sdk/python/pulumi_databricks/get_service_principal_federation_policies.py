@@ -104,7 +104,7 @@ def get_service_principal_federation_policies(page_size: Optional[_builtins.int]
         page_size=pulumi.get(__ret__, 'page_size'),
         policies=pulumi.get(__ret__, 'policies'),
         service_principal_id=pulumi.get(__ret__, 'service_principal_id'))
-def get_service_principal_federation_policies_output(page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_service_principal_federation_policies_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
                                                      service_principal_id: pulumi.Input[Optional[_builtins.int]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServicePrincipalFederationPoliciesResult]:
     """

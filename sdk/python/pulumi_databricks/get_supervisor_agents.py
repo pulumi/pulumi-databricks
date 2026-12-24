@@ -90,8 +90,8 @@ def get_supervisor_agents(page_size: Optional[_builtins.int] = None,
         page_size=pulumi.get(__ret__, 'page_size'),
         provider_config=pulumi.get(__ret__, 'provider_config'),
         supervisor_agents=pulumi.get(__ret__, 'supervisor_agents'))
-def get_supervisor_agents_output(page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                 provider_config: pulumi.Input[Optional[Optional[Union['GetSupervisorAgentsProviderConfigArgs', 'GetSupervisorAgentsProviderConfigArgsDict', 'outputs.GetSupervisorAgentsProviderConfigResult']]]] = None,
+def get_supervisor_agents_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                                 provider_config: pulumi.Input[Optional[Union['GetSupervisorAgentsProviderConfigArgs', 'GetSupervisorAgentsProviderConfigArgsDict', 'outputs.GetSupervisorAgentsProviderConfigResult']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSupervisorAgentsResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

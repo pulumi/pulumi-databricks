@@ -139,7 +139,7 @@ def get_dbfs_file_paths(path: Optional[_builtins.str] = None,
         provider_config=pulumi.get(__ret__, 'provider_config'),
         recursive=pulumi.get(__ret__, 'recursive'))
 def get_dbfs_file_paths_output(path: pulumi.Input[Optional[_builtins.str]] = None,
-                               provider_config: pulumi.Input[Optional[Optional[Union['GetDbfsFilePathsProviderConfigArgs', 'GetDbfsFilePathsProviderConfigArgsDict', 'outputs.GetDbfsFilePathsProviderConfigResult']]]] = None,
+                               provider_config: pulumi.Input[Optional[Union['GetDbfsFilePathsProviderConfigArgs', 'GetDbfsFilePathsProviderConfigArgsDict', 'outputs.GetDbfsFilePathsProviderConfigResult']]] = None,
                                recursive: pulumi.Input[Optional[_builtins.bool]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbfsFilePathsResult]:
     """

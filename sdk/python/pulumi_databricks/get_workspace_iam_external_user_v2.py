@@ -201,7 +201,7 @@ def get_workspace_iam_external_user_v2(name: Optional[_builtins.str] = None,
         provider_config=pulumi.get(__ret__, 'provider_config'),
         username=pulumi.get(__ret__, 'username'))
 def get_workspace_iam_external_user_v2_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                              provider_config: pulumi.Input[Optional[Optional[Union['GetWorkspaceIamExternalUserV2ProviderConfigArgs', 'GetWorkspaceIamExternalUserV2ProviderConfigArgsDict', 'outputs.GetWorkspaceIamExternalUserV2ProviderConfigResult']]]] = None,
+                                              provider_config: pulumi.Input[Optional[Union['GetWorkspaceIamExternalUserV2ProviderConfigArgs', 'GetWorkspaceIamExternalUserV2ProviderConfigArgsDict', 'outputs.GetWorkspaceIamExternalUserV2ProviderConfigResult']]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceIamExternalUserV2Result]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

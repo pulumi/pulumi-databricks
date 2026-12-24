@@ -142,10 +142,10 @@ def get_schema(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         provider_config=pulumi.get(__ret__, 'provider_config'),
         schema_info=pulumi.get(__ret__, 'schema_info'))
-def get_schema_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_schema_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                       name: pulumi.Input[Optional[_builtins.str]] = None,
-                      provider_config: pulumi.Input[Optional[Optional[Union['GetSchemaProviderConfigArgs', 'GetSchemaProviderConfigArgsDict', 'outputs.GetSchemaProviderConfigResult']]]] = None,
-                      schema_info: pulumi.Input[Optional[Optional[Union['GetSchemaSchemaInfoArgs', 'GetSchemaSchemaInfoArgsDict', 'outputs.GetSchemaSchemaInfoResult']]]] = None,
+                      provider_config: pulumi.Input[Optional[Union['GetSchemaProviderConfigArgs', 'GetSchemaProviderConfigArgsDict', 'outputs.GetSchemaProviderConfigResult']]] = None,
+                      schema_info: pulumi.Input[Optional[Union['GetSchemaSchemaInfoArgs', 'GetSchemaSchemaInfoArgsDict', 'outputs.GetSchemaSchemaInfoResult']]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSchemaResult]:
     """
     Retrieves details about Schema that was created by Pulumi or manually.

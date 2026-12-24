@@ -96,7 +96,7 @@ def get_account_iam_workspace_assignments_v2(page_size: Optional[_builtins.int] 
         page_size=pulumi.get(__ret__, 'page_size'),
         parent=pulumi.get(__ret__, 'parent'),
         workspace_assignments=pulumi.get(__ret__, 'workspace_assignments'))
-def get_account_iam_workspace_assignments_v2_output(page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_account_iam_workspace_assignments_v2_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
                                                     parent: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountIamWorkspaceAssignmentsV2Result]:
     """

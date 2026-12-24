@@ -176,7 +176,7 @@ def get_postgres_catalog(name: Optional[_builtins.str] = None,
         uid=pulumi.get(__ret__, 'uid'),
         update_time=pulumi.get(__ret__, 'update_time'))
 def get_postgres_catalog_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                provider_config: pulumi.Input[Optional[Optional[Union['GetPostgresCatalogProviderConfigArgs', 'GetPostgresCatalogProviderConfigArgsDict', 'outputs.GetPostgresCatalogProviderConfigResult']]]] = None,
+                                provider_config: pulumi.Input[Optional[Union['GetPostgresCatalogProviderConfigArgs', 'GetPostgresCatalogProviderConfigArgsDict', 'outputs.GetPostgresCatalogProviderConfigResult']]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPostgresCatalogResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

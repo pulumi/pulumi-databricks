@@ -41,7 +41,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := databricks.GetWorkspaceIamExternalGroupV2(ctx, &databricks.GetWorkspaceIamExternalGroupV2Args{
 //				Name: "external-groups/11111111-2222-3333-4444-555555555555",
-//				ProviderConfig: databricks.GetWorkspaceIamExternalGroupV2ProviderConfig{
+//				ProviderConfig: &databricks.GetWorkspaceIamExternalGroupV2ProviderConfig{
 //					WorkspaceId: "1234567890123456",
 //				},
 //			}, nil)

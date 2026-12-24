@@ -167,7 +167,7 @@ def get_rfa_access_request_destinations(full_name: Optional[_builtins.str] = Non
         securable=pulumi.get(__ret__, 'securable'),
         securable_type=pulumi.get(__ret__, 'securable_type'))
 def get_rfa_access_request_destinations_output(full_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                               provider_config: pulumi.Input[Optional[Optional[Union['GetRfaAccessRequestDestinationsProviderConfigArgs', 'GetRfaAccessRequestDestinationsProviderConfigArgsDict', 'outputs.GetRfaAccessRequestDestinationsProviderConfigResult']]]] = None,
+                                               provider_config: pulumi.Input[Optional[Union['GetRfaAccessRequestDestinationsProviderConfigArgs', 'GetRfaAccessRequestDestinationsProviderConfigArgsDict', 'outputs.GetRfaAccessRequestDestinationsProviderConfigResult']]] = None,
                                                securable_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRfaAccessRequestDestinationsResult]:
     """

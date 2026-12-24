@@ -191,7 +191,7 @@ def get_agent_kit_managed_memory_store(name: Optional[_builtins.str] = None,
         update_time=pulumi.get(__ret__, 'update_time'),
         workspace_id=pulumi.get(__ret__, 'workspace_id'))
 def get_agent_kit_managed_memory_store_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                              provider_config: pulumi.Input[Optional[Optional[Union['GetAgentKitManagedMemoryStoreProviderConfigArgs', 'GetAgentKitManagedMemoryStoreProviderConfigArgsDict', 'outputs.GetAgentKitManagedMemoryStoreProviderConfigResult']]]] = None,
+                                              provider_config: pulumi.Input[Optional[Union['GetAgentKitManagedMemoryStoreProviderConfigArgs', 'GetAgentKitManagedMemoryStoreProviderConfigArgsDict', 'outputs.GetAgentKitManagedMemoryStoreProviderConfigResult']]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentKitManagedMemoryStoreResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

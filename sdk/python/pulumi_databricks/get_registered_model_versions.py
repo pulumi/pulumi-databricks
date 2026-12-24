@@ -115,8 +115,8 @@ def get_registered_model_versions(full_name: Optional[_builtins.str] = None,
         model_versions=pulumi.get(__ret__, 'model_versions'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
 def get_registered_model_versions_output(full_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                         model_versions: pulumi.Input[Optional[Optional[Sequence[Union['GetRegisteredModelVersionsModelVersionArgs', 'GetRegisteredModelVersionsModelVersionArgsDict', 'outputs.GetRegisteredModelVersionsModelVersionResult']]]]] = None,
-                                         provider_config: pulumi.Input[Optional[Optional[Union['GetRegisteredModelVersionsProviderConfigArgs', 'GetRegisteredModelVersionsProviderConfigArgsDict', 'outputs.GetRegisteredModelVersionsProviderConfigResult']]]] = None,
+                                         model_versions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRegisteredModelVersionsModelVersionArgs', 'GetRegisteredModelVersionsModelVersionArgsDict', 'outputs.GetRegisteredModelVersionsModelVersionResult']]]]] = None,
+                                         provider_config: pulumi.Input[Optional[Union['GetRegisteredModelVersionsProviderConfigArgs', 'GetRegisteredModelVersionsProviderConfigArgsDict', 'outputs.GetRegisteredModelVersionsProviderConfigResult']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegisteredModelVersionsResult]:
     """
     This resource allows you to get information about versions of [Model in Unity Catalog](https://docs.databricks.com/en/mlflow/models-in-uc.html).

@@ -118,9 +118,9 @@ def get_domains(page_size: Optional[_builtins.int] = None,
         page_size=pulumi.get(__ret__, 'page_size'),
         parent_domain_id=pulumi.get(__ret__, 'parent_domain_id'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
-def get_domains_output(page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                       parent_domain_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       provider_config: pulumi.Input[Optional[Optional[Union['GetDomainsProviderConfigArgs', 'GetDomainsProviderConfigArgsDict', 'outputs.GetDomainsProviderConfigResult']]]] = None,
+def get_domains_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                       parent_domain_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       provider_config: pulumi.Input[Optional[Union['GetDomainsProviderConfigArgs', 'GetDomainsProviderConfigArgsDict', 'outputs.GetDomainsProviderConfigResult']]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

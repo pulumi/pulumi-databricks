@@ -145,9 +145,9 @@ def get_functions(catalog_name: Optional[_builtins.str] = None,
         provider_config=pulumi.get(__ret__, 'provider_config'),
         schema_name=pulumi.get(__ret__, 'schema_name'))
 def get_functions_output(catalog_name: pulumi.Input[Optional[_builtins.str]] = None,
-                         functions: pulumi.Input[Optional[Optional[Sequence[Union['GetFunctionsFunctionArgs', 'GetFunctionsFunctionArgsDict', 'outputs.GetFunctionsFunctionResult']]]]] = None,
-                         include_browse: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                         provider_config: pulumi.Input[Optional[Optional[Union['GetFunctionsProviderConfigArgs', 'GetFunctionsProviderConfigArgsDict', 'outputs.GetFunctionsProviderConfigResult']]]] = None,
+                         functions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFunctionsFunctionArgs', 'GetFunctionsFunctionArgsDict', 'outputs.GetFunctionsFunctionResult']]]]] = None,
+                         include_browse: pulumi.Input[Optional[_builtins.bool]] = None,
+                         provider_config: pulumi.Input[Optional[Union['GetFunctionsProviderConfigArgs', 'GetFunctionsProviderConfigArgsDict', 'outputs.GetFunctionsProviderConfigResult']]] = None,
                          schema_name: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFunctionsResult]:
     """
