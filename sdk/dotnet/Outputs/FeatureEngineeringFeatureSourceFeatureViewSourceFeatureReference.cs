@@ -13,9 +13,6 @@ namespace Pulumi.Databricks.Outputs
     [OutputType]
     public sealed class FeatureEngineeringFeatureSourceFeatureViewSourceFeatureReference
     {
-        /// <summary>
-        /// The three-part full name of the upstream Feature
-        /// </summary>
         public readonly string Feature;
 
         [OutputConstructor]

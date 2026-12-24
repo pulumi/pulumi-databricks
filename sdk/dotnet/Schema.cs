@@ -14,7 +14,7 @@ namespace Pulumi.Databricks
     /// 
     /// Within a metastore, Unity Catalog provides a 3-level namespace for organizing data: Catalogs, Databases (also called Schemas), and Tables / Views.
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// 
     /// A `databricks.Schema` is contained within databricks.Catalog and can contain tables &amp; views.
     /// 
@@ -119,6 +119,12 @@ namespace Pulumi.Databricks
         /// </summary>
         [Output("schemaId")]
         public Output<string> SchemaId { get; private set; } = null!;
+
+        /// <summary>
+        /// Configuration for secrets stored in this schema. The block contains:
+        /// </summary>
+        [Output("secretStorage")]
+        public Output<Outputs.SchemaSecretStorage?> SecretStorage { get; private set; } = null!;
 
         /// <summary>
         /// Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&amp;`, etc., they should be percent-encoded (space &gt; `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
@@ -230,6 +236,12 @@ namespace Pulumi.Databricks
         public Input<Inputs.SchemaProviderConfigArgs>? ProviderConfig { get; set; }
 
         /// <summary>
+        /// Configuration for secrets stored in this schema. The block contains:
+        /// </summary>
+        [Input("secretStorage")]
+        public Input<Inputs.SchemaSecretStorageArgs>? SecretStorage { get; set; }
+
+        /// <summary>
         /// Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&amp;`, etc., they should be percent-encoded (space &gt; `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
         /// </summary>
         [Input("storageRoot")]
@@ -305,6 +317,12 @@ namespace Pulumi.Databricks
         /// </summary>
         [Input("schemaId")]
         public Input<string>? SchemaId { get; set; }
+
+        /// <summary>
+        /// Configuration for secrets stored in this schema. The block contains:
+        /// </summary>
+        [Input("secretStorage")]
+        public Input<Inputs.SchemaSecretStorageGetArgs>? SecretStorage { get; set; }
 
         /// <summary>
         /// Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&amp;`, etc., they should be percent-encoded (space &gt; `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.

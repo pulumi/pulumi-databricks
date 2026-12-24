@@ -105,6 +105,9 @@ namespace Pulumi.Databricks.Inputs
         [Input("schemaId")]
         public string? SchemaId { get; set; }
 
+        [Input("secretStorage")]
+        public Inputs.GetSchemaSchemaInfoSecretStorageArgs? SecretStorage { get; set; }
+
         /// <summary>
         /// the storage location on the cloud.
         /// </summary>

@@ -4,6 +4,7 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.databricks.outputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig;
 import com.pulumi.databricks.outputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskPowerBiModel;
 import com.pulumi.databricks.outputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskTable;
 import java.lang.Boolean;
@@ -16,6 +17,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask {
     private @Nullable String connectionResourceName;
+    private @Nullable GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig incrementalRefreshConfig;
     private @Nullable GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskPowerBiModel powerBiModel;
     private @Nullable Boolean refreshAfterUpdate;
     private @Nullable List<GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskTable> tables;
@@ -24,6 +26,9 @@ public final class GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask {
     private GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask() {}
     public Optional<String> connectionResourceName() {
         return Optional.ofNullable(this.connectionResourceName);
+    }
+    public Optional<GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig> incrementalRefreshConfig() {
+        return Optional.ofNullable(this.incrementalRefreshConfig);
     }
     public Optional<GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskPowerBiModel> powerBiModel() {
         return Optional.ofNullable(this.powerBiModel);
@@ -48,6 +53,7 @@ public final class GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String connectionResourceName;
+        private @Nullable GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig incrementalRefreshConfig;
         private @Nullable GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskPowerBiModel powerBiModel;
         private @Nullable Boolean refreshAfterUpdate;
         private @Nullable List<GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskTable> tables;
@@ -56,6 +62,7 @@ public final class GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask {
         public Builder(GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.connectionResourceName = defaults.connectionResourceName;
+    	      this.incrementalRefreshConfig = defaults.incrementalRefreshConfig;
     	      this.powerBiModel = defaults.powerBiModel;
     	      this.refreshAfterUpdate = defaults.refreshAfterUpdate;
     	      this.tables = defaults.tables;
@@ -66,6 +73,12 @@ public final class GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask {
         public Builder connectionResourceName(@Nullable String connectionResourceName) {
 
             this.connectionResourceName = connectionResourceName;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder incrementalRefreshConfig(@Nullable GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig incrementalRefreshConfig) {
+
+            this.incrementalRefreshConfig = incrementalRefreshConfig;
             return this;
         }
         @CustomType.Setter
@@ -98,6 +111,7 @@ public final class GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask {
         public GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask build() {
             final var _resultValue = new GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask();
             _resultValue.connectionResourceName = connectionResourceName;
+            _resultValue.incrementalRefreshConfig = incrementalRefreshConfig;
             _resultValue.powerBiModel = powerBiModel;
             _resultValue.refreshAfterUpdate = refreshAfterUpdate;
             _resultValue.tables = tables;

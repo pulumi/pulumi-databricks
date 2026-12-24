@@ -17,6 +17,13 @@ public final class GetCurrentMetastoreMetastoreInfoArgs extends com.pulumi.resou
 
     public static final GetCurrentMetastoreMetastoreInfoArgs Empty = new GetCurrentMetastoreMetastoreInfoArgs();
 
+    @Import(name="cleanRoomSecureConnectEnablement")
+    private @Nullable Output<String> cleanRoomSecureConnectEnablement;
+
+    public Optional<Output<String>> cleanRoomSecureConnectEnablement() {
+        return Optional.ofNullable(this.cleanRoomSecureConnectEnablement);
+    }
+
     @Import(name="cloud")
     private @Nullable Output<String> cloud;
 
@@ -112,6 +119,13 @@ public final class GetCurrentMetastoreMetastoreInfoArgs extends com.pulumi.resou
      */
     public Optional<Output<String>> deltaSharingScope() {
         return Optional.ofNullable(this.deltaSharingScope);
+    }
+
+    @Import(name="deltaSharingSecureConnectEnablement")
+    private @Nullable Output<String> deltaSharingSecureConnectEnablement;
+
+    public Optional<Output<String>> deltaSharingSecureConnectEnablement() {
+        return Optional.ofNullable(this.deltaSharingSecureConnectEnablement);
     }
 
     @Import(name="externalAccessEnabled")
@@ -289,6 +303,7 @@ public final class GetCurrentMetastoreMetastoreInfoArgs extends com.pulumi.resou
     private GetCurrentMetastoreMetastoreInfoArgs() {}
 
     private GetCurrentMetastoreMetastoreInfoArgs(GetCurrentMetastoreMetastoreInfoArgs $) {
+        this.cleanRoomSecureConnectEnablement = $.cleanRoomSecureConnectEnablement;
         this.cloud = $.cloud;
         this.createdAt = $.createdAt;
         this.createdBy = $.createdBy;
@@ -296,6 +311,7 @@ public final class GetCurrentMetastoreMetastoreInfoArgs extends com.pulumi.resou
         this.deltaSharingOrganizationName = $.deltaSharingOrganizationName;
         this.deltaSharingRecipientTokenLifetimeInSeconds = $.deltaSharingRecipientTokenLifetimeInSeconds;
         this.deltaSharingScope = $.deltaSharingScope;
+        this.deltaSharingSecureConnectEnablement = $.deltaSharingSecureConnectEnablement;
         this.externalAccessEnabled = $.externalAccessEnabled;
         this.globalMetastoreId = $.globalMetastoreId;
         this.metastoreId = $.metastoreId;
@@ -326,6 +342,15 @@ public final class GetCurrentMetastoreMetastoreInfoArgs extends com.pulumi.resou
 
         public Builder(GetCurrentMetastoreMetastoreInfoArgs defaults) {
             $ = new GetCurrentMetastoreMetastoreInfoArgs(Objects.requireNonNull(defaults));
+        }
+
+        public Builder cleanRoomSecureConnectEnablement(@Nullable Output<String> cleanRoomSecureConnectEnablement) {
+            $.cleanRoomSecureConnectEnablement = cleanRoomSecureConnectEnablement;
+            return this;
+        }
+
+        public Builder cleanRoomSecureConnectEnablement(String cleanRoomSecureConnectEnablement) {
+            return cleanRoomSecureConnectEnablement(Output.of(cleanRoomSecureConnectEnablement));
         }
 
         public Builder cloud(@Nullable Output<String> cloud) {
@@ -461,6 +486,15 @@ public final class GetCurrentMetastoreMetastoreInfoArgs extends com.pulumi.resou
          */
         public Builder deltaSharingScope(String deltaSharingScope) {
             return deltaSharingScope(Output.of(deltaSharingScope));
+        }
+
+        public Builder deltaSharingSecureConnectEnablement(@Nullable Output<String> deltaSharingSecureConnectEnablement) {
+            $.deltaSharingSecureConnectEnablement = deltaSharingSecureConnectEnablement;
+            return this;
+        }
+
+        public Builder deltaSharingSecureConnectEnablement(String deltaSharingSecureConnectEnablement) {
+            return deltaSharingSecureConnectEnablement(Output.of(deltaSharingSecureConnectEnablement));
         }
 
         public Builder externalAccessEnabled(@Nullable Output<Boolean> externalAccessEnabled) {

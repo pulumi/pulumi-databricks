@@ -25,11 +25,21 @@ import javax.annotation.Nullable;
  * 
  * &gt; This resource can only be used with an account-level provider!
  * 
- * &gt; This feature is available on Azure, and in Public Preview on AWS.
+ * &gt; This feature is available on Azure, and in Public Preview on AWS. GCP support described below requires the Plugin Framework implementation and access to the corresponding GCP feature.
  * 
  * ## Plugin Framework Opt-In
  * 
  * A Plugin Framework implementation of this resource is available. The default remains the SDK V2 implementation; to opt in, set the environment variable `export DATABRICKS_TF_ENABLED_PF_RESOURCES=&#34;databricks.MwsNccPrivateEndpointRule&#34;`. Once opted in, `pulumi up` waits for the rule to leave `CREATING` before returning: `PENDING` and `ESTABLISHED` succeed, while a `CREATE_FAILED`, `REJECTED`, `DISCONNECTED`, or `EXPIRED` connection state surfaces as an apply-time error instead of on the next plan.
+ * 
+ * GCP support is provided only through Plugin Framework. The default SDKv2 implementation is unchanged and does not support updating GCP targets. Set the opt-in variable in every environment running Pulumi, including CI:
+ * 
+ * ```sh
+ * export DATABRICKS_TF_ENABLED_PF_RESOURCES=databricks_mws_ncc_private_endpoint_rule
+ * ```
+ * 
+ * This selects Plugin Framework for every `databricks.MwsNccPrivateEndpointRule` resource in the run, not for individual resource blocks. AWS and Azure remain supported.
+ * 
+ * To opt an existing SDKv2-managed GCP rule into Plugin Framework, keep its Pulumi configuration and state, enable the opt-in, and run `pulumi preview` to review the result before applying. SDKv2 stored `allVpcScServices = false` and `serviceAttachment = &#34;&#34;` for selectors left out of the configuration, while Plugin Framework leaves them unset, so the first plan may show a one-time in-place update of those values to `null`. Applying it changes only Pulumi state: it sends no API request and never replaces the rule. Selectors set explicitly, including `allVpcScServices = false` or `serviceAttachment = &#34;&#34;`, are kept as written. No manual state editing or re-import is needed. Target validation is performed by the API when applying, not during planning.
  * 
  * ## Example Usage
  * 
@@ -128,6 +138,48 @@ import javax.annotation.Nullable;
  *             .networkConnectivityConfigId(ncc.networkConnectivityConfigId())
  *             .endpointService("com.amazonaws.vpce.us-west-2.vpce-svc-xyz")
  *             .domainNames("subdomain.internal.net")
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * Create a GCP Private Service Connect rule for selected Google APIs after enabling Plugin Framework as shown above.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.databricks.MwsNccPrivateEndpointRule;
+ * import com.pulumi.databricks.MwsNccPrivateEndpointRuleArgs;
+ * import com.pulumi.databricks.inputs.MwsNccPrivateEndpointRuleGcpEndpointArgs;
+ * import com.pulumi.databricks.inputs.MwsNccPrivateEndpointRuleGcpEndpointGoogleApiEndpointsArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var googleApis = new MwsNccPrivateEndpointRule("googleApis", MwsNccPrivateEndpointRuleArgs.builder()
+ *             .networkConnectivityConfigId(ncc.get("networkConnectivityConfigId"))
+ *             .gcpEndpoint(MwsNccPrivateEndpointRuleGcpEndpointArgs.builder()
+ *                 .googleApiEndpoints(MwsNccPrivateEndpointRuleGcpEndpointGoogleApiEndpointsArgs.builder()
+ *                     .endpoints(                    
+ *                         "storage.googleapis.com",
+ *                         "bigquery.googleapis.com")
+ *                     .build())
+ *                 .build())
  *             .build());
  * 
  *     }
@@ -248,14 +300,14 @@ public class MwsNccPrivateEndpointRule extends com.pulumi.resources.CustomResour
         return Codegen.optional(this.domainNames);
     }
     /**
-     * Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+     * Activation status for AWS S3 endpoints and GCP Google API targets (`googleApiEndpoints` or `allVpcScServices = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
      * 
      */
     @Export(name="enabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabled;
 
     /**
-     * @return Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+     * @return Activation status for AWS S3 endpoints and GCP Google API targets (`googleApiEndpoints` or `allVpcScServices = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
      * 
      */
     public Output<Boolean> enabled() {
@@ -303,9 +355,17 @@ public class MwsNccPrivateEndpointRule extends com.pulumi.resources.CustomResour
     public Output<String> errorMessage() {
         return this.errorMessage;
     }
+    /**
+     * Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `serviceAttachment` forces a new resource.
+     * 
+     */
     @Export(name="gcpEndpoint", refs={MwsNccPrivateEndpointRuleGcpEndpoint.class}, tree="[0]")
     private Output</* @Nullable */ MwsNccPrivateEndpointRuleGcpEndpoint> gcpEndpoint;
 
+    /**
+     * @return Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `serviceAttachment` forces a new resource.
+     * 
+     */
     public Output<Optional<MwsNccPrivateEndpointRuleGcpEndpoint>> gcpEndpoint() {
         return Codegen.optional(this.gcpEndpoint);
     }

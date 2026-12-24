@@ -12,6 +12,9 @@ namespace Pulumi.Databricks.Inputs
 
     public sealed class GetCurrentMetastoreMetastoreInfoInputArgs : global::Pulumi.ResourceArgs
     {
+        [Input("cleanRoomSecureConnectEnablement")]
+        public Input<string>? CleanRoomSecureConnectEnablement { get; set; }
+
         [Input("cloud")]
         public Input<string>? Cloud { get; set; }
 
@@ -50,6 +53,9 @@ namespace Pulumi.Databricks.Inputs
         /// </summary>
         [Input("deltaSharingScope")]
         public Input<string>? DeltaSharingScope { get; set; }
+
+        [Input("deltaSharingSecureConnectEnablement")]
+        public Input<string>? DeltaSharingSecureConnectEnablement { get; set; }
 
         [Input("externalAccessEnabled")]
         public Input<bool>? ExternalAccessEnabled { get; set; }

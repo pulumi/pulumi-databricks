@@ -43,6 +43,10 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly int? MaxProvisionedThroughput;
         /// <summary>
+        /// The maximum number of replicas (GPU instances serving the model) that a custom model on GPU can scale up to. Running replicas can briefly exceed it during updates. Conflicts with `WorkloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+        /// </summary>
+        public readonly int? MaxReplicas;
+        /// <summary>
         /// The minimum provisioned concurrency that the endpoint can scale down to. Conflicts with `WorkloadSize`.
         /// </summary>
         public readonly int? MinProvisionedConcurrency;
@@ -50,6 +54,10 @@ namespace Pulumi.Databricks.Outputs
         /// The minimum tokens per second that the endpoint can scale down to.
         /// </summary>
         public readonly int? MinProvisionedThroughput;
+        /// <summary>
+        /// The minimum number of replicas (GPU instances serving the model) that a custom model on GPU can scale down to. Defaults to `0`, and must be `0` with scale-to-zero. Running replicas can briefly fall below it during startup and recovery. Conflicts with `WorkloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+        /// </summary>
+        public readonly int? MinReplicas;
         /// <summary>
         /// The name of a served entity. It must be unique across an endpoint. A served entity name can consist of alphanumeric characters, dashes, and underscores. If not specified for an external model, this field defaults to `external_model.name`, with '.' and ':' replaced with '-', and if not specified for other entities, it defaults to -.
         /// </summary>
@@ -86,9 +94,13 @@ namespace Pulumi.Databricks.Outputs
 
             int? maxProvisionedThroughput,
 
+            int? maxReplicas,
+
             int? minProvisionedConcurrency,
 
             int? minProvisionedThroughput,
+
+            int? minReplicas,
 
             string? name,
 
@@ -108,8 +120,10 @@ namespace Pulumi.Databricks.Outputs
             InstanceProfileArn = instanceProfileArn;
             MaxProvisionedConcurrency = maxProvisionedConcurrency;
             MaxProvisionedThroughput = maxProvisionedThroughput;
+            MaxReplicas = maxReplicas;
             MinProvisionedConcurrency = minProvisionedConcurrency;
             MinProvisionedThroughput = minProvisionedThroughput;
+            MinReplicas = minReplicas;
             Name = name;
             ProvisionedModelUnits = provisionedModelUnits;
             ScaleToZeroEnabled = scaleToZeroEnabled;

@@ -25,7 +25,7 @@ public final class GetAppSpacesSpace {
      */
     private String assumeGroupId;
     /**
-     * @return (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+     * @return (string) - The creation time of the app space. Formatted timestamp in ISO 8601
      * 
      */
     private String createTime;
@@ -70,27 +70,33 @@ public final class GetAppSpacesSpace {
      */
     private List<GetAppSpacesSpaceResource> resources;
     /**
-     * @return (string) - The service principal client ID for the app space
+     * @return (string) - OAuth client ID of the app space&#39;s service principal
      * 
      */
     private String servicePrincipalClientId;
     /**
-     * @return (integer) - The service principal ID for the app space
+     * @return (integer) - Numeric ID of the app space&#39;s service principal
      * 
      */
     private Integer servicePrincipalId;
     /**
-     * @return (string) - The service principal name for the app space
+     * @return (string) - Display name of the app space&#39;s service principal
      * 
      */
     private String servicePrincipalName;
+    /**
+     * @return (string) - The kind of app space. A default space is available to every workspace user and can&#39;t be
+     * updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+     * 
+     */
+    private String spaceType;
     /**
      * @return (SpaceStatus) - The status of the app space
      * 
      */
     private GetAppSpacesSpaceStatus status;
     /**
-     * @return (string) - The update time of the app space. Formatted timestamp in ISO 6801
+     * @return (string) - The update time of the app space. Formatted timestamp in ISO 8601
      * 
      */
     private String updateTime;
@@ -105,7 +111,8 @@ public final class GetAppSpacesSpace {
      */
     private String usagePolicyId;
     /**
-     * @return (list of string) - OAuth scopes for apps in the space
+     * @return (list of string) - API scopes that apps in the space can request for user authorization. See
+     * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
      * 
      */
     private List<String> userApiScopes;
@@ -121,7 +128,7 @@ public final class GetAppSpacesSpace {
         return this.assumeGroupId;
     }
     /**
-     * @return (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+     * @return (string) - The creation time of the app space. Formatted timestamp in ISO 8601
      * 
      */
     public String createTime() {
@@ -184,25 +191,33 @@ public final class GetAppSpacesSpace {
         return this.resources;
     }
     /**
-     * @return (string) - The service principal client ID for the app space
+     * @return (string) - OAuth client ID of the app space&#39;s service principal
      * 
      */
     public String servicePrincipalClientId() {
         return this.servicePrincipalClientId;
     }
     /**
-     * @return (integer) - The service principal ID for the app space
+     * @return (integer) - Numeric ID of the app space&#39;s service principal
      * 
      */
     public Integer servicePrincipalId() {
         return this.servicePrincipalId;
     }
     /**
-     * @return (string) - The service principal name for the app space
+     * @return (string) - Display name of the app space&#39;s service principal
      * 
      */
     public String servicePrincipalName() {
         return this.servicePrincipalName;
+    }
+    /**
+     * @return (string) - The kind of app space. A default space is available to every workspace user and can&#39;t be
+     * updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+     * 
+     */
+    public String spaceType() {
+        return this.spaceType;
     }
     /**
      * @return (SpaceStatus) - The status of the app space
@@ -212,7 +227,7 @@ public final class GetAppSpacesSpace {
         return this.status;
     }
     /**
-     * @return (string) - The update time of the app space. Formatted timestamp in ISO 6801
+     * @return (string) - The update time of the app space. Formatted timestamp in ISO 8601
      * 
      */
     public String updateTime() {
@@ -233,7 +248,8 @@ public final class GetAppSpacesSpace {
         return this.usagePolicyId;
     }
     /**
-     * @return (list of string) - OAuth scopes for apps in the space
+     * @return (list of string) - API scopes that apps in the space can request for user authorization. See
+     * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
      * 
      */
     public List<String> userApiScopes() {
@@ -262,6 +278,7 @@ public final class GetAppSpacesSpace {
         private String servicePrincipalClientId;
         private Integer servicePrincipalId;
         private String servicePrincipalName;
+        private String spaceType;
         private GetAppSpacesSpaceStatus status;
         private String updateTime;
         private String updater;
@@ -283,6 +300,7 @@ public final class GetAppSpacesSpace {
     	      this.servicePrincipalClientId = defaults.servicePrincipalClientId;
     	      this.servicePrincipalId = defaults.servicePrincipalId;
     	      this.servicePrincipalName = defaults.servicePrincipalName;
+    	      this.spaceType = defaults.spaceType;
     	      this.status = defaults.status;
     	      this.updateTime = defaults.updateTime;
     	      this.updater = defaults.updater;
@@ -399,6 +417,14 @@ public final class GetAppSpacesSpace {
             return this;
         }
         @CustomType.Setter
+        public Builder spaceType(String spaceType) {
+            if (spaceType == null) {
+              throw new MissingRequiredPropertyException("GetAppSpacesSpace", "spaceType");
+            }
+            this.spaceType = spaceType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder status(GetAppSpacesSpaceStatus status) {
             if (status == null) {
               throw new MissingRequiredPropertyException("GetAppSpacesSpace", "status");
@@ -456,6 +482,7 @@ public final class GetAppSpacesSpace {
             _resultValue.servicePrincipalClientId = servicePrincipalClientId;
             _resultValue.servicePrincipalId = servicePrincipalId;
             _resultValue.servicePrincipalName = servicePrincipalName;
+            _resultValue.spaceType = spaceType;
             _resultValue.status = status;
             _resultValue.updateTime = updateTime;
             _resultValue.updater = updater;

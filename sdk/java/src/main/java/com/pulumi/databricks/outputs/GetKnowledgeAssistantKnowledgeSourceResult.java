@@ -36,27 +36,29 @@ public final class GetKnowledgeAssistantKnowledgeSourceResult {
      */
     private String displayName;
     /**
-     * @return (FileTableSpec)
+     * @return (FileTableSpec) - Specification for a Unity Catalog table that contains file content
      * 
      */
     private GetKnowledgeAssistantKnowledgeSourceFileTable fileTable;
     /**
-     * @return (FilesSpec)
+     * @return (FilesSpec) - Specification for a Unity Catalog volume path that contains files
      * 
      */
     private GetKnowledgeAssistantKnowledgeSourceFiles files;
     /**
-     * @return (string)
+     * @return (string) - The ID of the knowledge source. It is the last segment of `name`
      * 
      */
     private String id;
     /**
-     * @return (IndexSpec)
+     * @return (IndexSpec) - Specification for a Vector Search index source
      * 
      */
     private GetKnowledgeAssistantKnowledgeSourceIndex index;
     /**
-     * @return (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+     * @return (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+     * been ingested. The server sets this field as ingestion progresses; it is not the time
+     * the source was created
      * 
      */
     private String knowledgeCutoffTime;
@@ -69,13 +71,15 @@ public final class GetKnowledgeAssistantKnowledgeSourceResult {
     private @Nullable GetKnowledgeAssistantKnowledgeSourceProviderConfig providerConfig;
     /**
      * @return (string) - The type of the source: &#34;index&#34;, &#34;files&#34;, or &#34;fileTable&#34;.
+     * It must match the spec field that is set in the same request.
      * Required when creating a Knowledge Source.
      * When updating a Knowledge Source, this field is ignored
      * 
      */
     private String sourceType;
     /**
-     * @return (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+     * @return (string) - The ingestion state of the knowledge source.
+     * The server sets this field as it ingests the source&#39;s content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
      * 
      */
     private String state;
@@ -107,35 +111,37 @@ public final class GetKnowledgeAssistantKnowledgeSourceResult {
         return this.displayName;
     }
     /**
-     * @return (FileTableSpec)
+     * @return (FileTableSpec) - Specification for a Unity Catalog table that contains file content
      * 
      */
     public GetKnowledgeAssistantKnowledgeSourceFileTable fileTable() {
         return this.fileTable;
     }
     /**
-     * @return (FilesSpec)
+     * @return (FilesSpec) - Specification for a Unity Catalog volume path that contains files
      * 
      */
     public GetKnowledgeAssistantKnowledgeSourceFiles files() {
         return this.files;
     }
     /**
-     * @return (string)
+     * @return (string) - The ID of the knowledge source. It is the last segment of `name`
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (IndexSpec)
+     * @return (IndexSpec) - Specification for a Vector Search index source
      * 
      */
     public GetKnowledgeAssistantKnowledgeSourceIndex index() {
         return this.index;
     }
     /**
-     * @return (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+     * @return (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+     * been ingested. The server sets this field as ingestion progresses; it is not the time
+     * the source was created
      * 
      */
     public String knowledgeCutoffTime() {
@@ -154,6 +160,7 @@ public final class GetKnowledgeAssistantKnowledgeSourceResult {
     }
     /**
      * @return (string) - The type of the source: &#34;index&#34;, &#34;files&#34;, or &#34;fileTable&#34;.
+     * It must match the spec field that is set in the same request.
      * Required when creating a Knowledge Source.
      * When updating a Knowledge Source, this field is ignored
      * 
@@ -162,7 +169,8 @@ public final class GetKnowledgeAssistantKnowledgeSourceResult {
         return this.sourceType;
     }
     /**
-     * @return (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+     * @return (string) - The ingestion state of the knowledge source.
+     * The server sets this field as it ingests the source&#39;s content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
      * 
      */
     public String state() {

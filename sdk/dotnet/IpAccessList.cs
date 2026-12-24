@@ -14,7 +14,7 @@ namespace Pulumi.Databricks
     /// 
     /// Security-conscious enterprises that use cloud SaaS applications need to restrict access to their own employees. Authentication helps to prove user identity, but that does not enforce network location of the users. Accessing a cloud service from an unsecured network can pose security risks to an enterprise, especially when the user may have authorized access to sensitive or personal data. Enterprise network perimeters apply security policies and limit access to external services (for example, firewalls, proxies, DLP, and logging), so access beyond these controls are assumed to be untrusted. Please see [IP Access List](https://docs.databricks.com/security/network/ip-access-list.html) for full feature documentation.
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// 
     /// &gt; The total number of IP addresses and CIDR scopes provided across all ACL Lists in a workspace can not exceed 1000.  Refer to the docs above for specifics.
     /// 
@@ -67,6 +67,24 @@ namespace Pulumi.Databricks
     /// * databricks.MwsPrivateAccessSettings to create a [Private Access Setting](https://docs.databricks.com/administration-guide/cloud-configurations/aws/privatelink.html#step-5-create-a-private-access-settings-configuration-using-the-databricks-account-api) that can be used as part of a databricks.MwsWorkspaces resource to create a [Databricks Workspace that leverages AWS PrivateLink](https://docs.databricks.com/administration-guide/cloud-configurations/aws/privatelink.html).
     /// * databricks.Permissions to manage [access control](https://docs.databricks.com/security/access-control/index.html) in Databricks workspace.
     /// * databricks.Grants to manage data access in Unity Catalog.
+    /// 
+    /// ## Import
+    /// 
+    /// The databricks.IpAccessList can be imported using its list ID.
+    /// 
+    /// To find the list ID, list the workspace's IP access lists and take the `ListId` of the entry whose `Label` matches the list you want to import. With the [Databricks CLI](https://docs.databricks.com/dev-tools/cli/index.html):
+    /// 
+    /// ```sh
+    /// databricks ip-access-lists list -o json | jq -r '.[] | select(.label == "allow_in") | .list_id'
+    /// ```
+    /// 
+    /// Or call the [IP Access Lists API](https://docs.databricks.com/api/workspace/ipaccesslists/list) directly, here through the CLI's authenticated `Api` command:
+    /// 
+    /// ```sh
+    /// databricks api get /api/2.0/ip-access-lists | jq -r '.ip_access_lists[] | select(.label == "allow_in") | .list_id'
+    /// ```
+    /// 
+    /// Then import the list using that ID:
     /// </summary>
     [DatabricksResourceType("databricks:index/ipAccessList:IpAccessList")]
     public partial class IpAccessList : global::Pulumi.CustomResource

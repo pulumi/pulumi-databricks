@@ -22,17 +22,13 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GenieAgentDefinitionInstructionsJoinSpec> JoinSpecs;
         /// <summary>
-        /// Unity Catalog SQL functions the generated SQL may call
-        /// </summary>
-        public readonly ImmutableArray<Outputs.GenieAgentDefinitionInstructionsSqlFunction> SqlFunctions;
-        /// <summary>
         /// Reusable SQL filters, expressions, and measures
         /// </summary>
         public readonly Outputs.GenieAgentDefinitionInstructionsSqlSnippets? SqlSnippets;
         /// <summary>
-        /// General text instructions. At most one text instruction is supported
+        /// The general text instruction
         /// </summary>
-        public readonly ImmutableArray<Outputs.GenieAgentDefinitionInstructionsTextInstruction> TextInstructions;
+        public readonly Outputs.GenieAgentDefinitionInstructionsTextInstruction? TextInstruction;
 
         [OutputConstructor]
         private GenieAgentDefinitionInstructions(
@@ -40,17 +36,14 @@ namespace Pulumi.Databricks.Outputs
 
             ImmutableArray<Outputs.GenieAgentDefinitionInstructionsJoinSpec> joinSpecs,
 
-            ImmutableArray<Outputs.GenieAgentDefinitionInstructionsSqlFunction> sqlFunctions,
-
             Outputs.GenieAgentDefinitionInstructionsSqlSnippets? sqlSnippets,
 
-            ImmutableArray<Outputs.GenieAgentDefinitionInstructionsTextInstruction> textInstructions)
+            Outputs.GenieAgentDefinitionInstructionsTextInstruction? textInstruction)
         {
             ExampleQuestionSqls = exampleQuestionSqls;
             JoinSpecs = joinSpecs;
-            SqlFunctions = sqlFunctions;
             SqlSnippets = sqlSnippets;
-            TextInstructions = textInstructions;
+            TextInstruction = textInstruction;
         }
     }
 }

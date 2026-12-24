@@ -37,8 +37,10 @@ class AccountSettingV2Args:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  operational_email_custom_recipient: pulumi.Input[Optional['AccountSettingV2OperationalEmailCustomRecipientArgs']] = None,
                  personal_compute: pulumi.Input[Optional['AccountSettingV2PersonalComputeArgs']] = None,
+                 repo_allowlist_permission: pulumi.Input[Optional['AccountSettingV2RepoAllowlistPermissionArgs']] = None,
                  restrict_workspace_admins: pulumi.Input[Optional['AccountSettingV2RestrictWorkspaceAdminsArgs']] = None,
                  string_val: pulumi.Input[Optional['AccountSettingV2StringValArgs']] = None,
+                 workspace_dashboard_theme: pulumi.Input[Optional['AccountSettingV2WorkspaceDashboardThemeArgs']] = None,
                  workspace_label: pulumi.Input[Optional['AccountSettingV2WorkspaceLabelArgs']] = None):
         """
         The set of arguments for constructing a AccountSettingV2 resource.
@@ -56,11 +58,13 @@ class AccountSettingV2Args:
         :param pulumi.Input['AccountSettingV2EffectiveRestrictWorkspaceAdminsArgs'] effective_restrict_workspace_admins: Effective setting value for restrict_workspace_admins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
         :param pulumi.Input['AccountSettingV2EffectiveWorkspaceLabelArgs'] effective_workspace_label: Effective setting value for workspace_label setting. This is the final effective value of setting. To set a value use workspace_label
         :param pulumi.Input['AccountSettingV2IntegerValArgs'] integer_val: Setting value for integer type setting. This is the setting value set by consumers, check effective_integer_val for final setting value
-        :param pulumi.Input[_builtins.str] name: Name of the setting
+        :param pulumi.Input[_builtins.str] name: Name of the setting. The settings metadata endpoint lists the names available at each scope
         :param pulumi.Input['AccountSettingV2OperationalEmailCustomRecipientArgs'] operational_email_custom_recipient: Setting value for operational_email_custom_recipient setting. This is the setting value set by consumers, check effective_operational_email_custom_recipient for final setting value
         :param pulumi.Input['AccountSettingV2PersonalComputeArgs'] personal_compute: Setting value for personal_compute setting. This is the setting value set by consumers, check effective_personal_compute for final setting value
+        :param pulumi.Input['AccountSettingV2RepoAllowlistPermissionArgs'] repo_allowlist_permission: Saved Git folder allowlist permission. Check effective_repo_allowlist_permission for the evaluated value
         :param pulumi.Input['AccountSettingV2RestrictWorkspaceAdminsArgs'] restrict_workspace_admins: Setting value for restrict_workspace_admins setting. This is the setting value set by consumers, check effective_restrict_workspace_admins for final setting value
         :param pulumi.Input['AccountSettingV2StringValArgs'] string_val: Setting value for string type setting. This is the setting value set by consumers, check effective_string_val for final setting value
+        :param pulumi.Input['AccountSettingV2WorkspaceDashboardThemeArgs'] workspace_dashboard_theme: Setting value for the workspace_dashboard_theme setting. This is the setting value set by consumers. Check effective_workspace_dashboard_theme for the final setting value
         :param pulumi.Input['AccountSettingV2WorkspaceLabelArgs'] workspace_label: Setting value for workspace_label setting. This is the setting value set by consumers, check effective_workspace_label for final setting value
         """
         if aibi_dashboard_embedding_access_policy is not None:
@@ -95,10 +99,14 @@ class AccountSettingV2Args:
             pulumi.set(__self__, "operational_email_custom_recipient", operational_email_custom_recipient)
         if personal_compute is not None:
             pulumi.set(__self__, "personal_compute", personal_compute)
+        if repo_allowlist_permission is not None:
+            pulumi.set(__self__, "repo_allowlist_permission", repo_allowlist_permission)
         if restrict_workspace_admins is not None:
             pulumi.set(__self__, "restrict_workspace_admins", restrict_workspace_admins)
         if string_val is not None:
             pulumi.set(__self__, "string_val", string_val)
+        if workspace_dashboard_theme is not None:
+            pulumi.set(__self__, "workspace_dashboard_theme", workspace_dashboard_theme)
         if workspace_label is not None:
             pulumi.set(__self__, "workspace_label", workspace_label)
 
@@ -262,7 +270,7 @@ class AccountSettingV2Args:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the setting
+        Name of the setting. The settings metadata endpoint lists the names available at each scope
         """
         return pulumi.get(self, "name")
 
@@ -295,6 +303,18 @@ class AccountSettingV2Args:
         pulumi.set(self, "personal_compute", value)
 
     @_builtins.property
+    @pulumi.getter(name="repoAllowlistPermission")
+    def repo_allowlist_permission(self) -> pulumi.Input[Optional['AccountSettingV2RepoAllowlistPermissionArgs']]:
+        """
+        Saved Git folder allowlist permission. Check effective_repo_allowlist_permission for the evaluated value
+        """
+        return pulumi.get(self, "repo_allowlist_permission")
+
+    @repo_allowlist_permission.setter
+    def repo_allowlist_permission(self, value: pulumi.Input[Optional['AccountSettingV2RepoAllowlistPermissionArgs']]):
+        pulumi.set(self, "repo_allowlist_permission", value)
+
+    @_builtins.property
     @pulumi.getter(name="restrictWorkspaceAdmins")
     def restrict_workspace_admins(self) -> pulumi.Input[Optional['AccountSettingV2RestrictWorkspaceAdminsArgs']]:
         """
@@ -317,6 +337,18 @@ class AccountSettingV2Args:
     @string_val.setter
     def string_val(self, value: pulumi.Input[Optional['AccountSettingV2StringValArgs']]):
         pulumi.set(self, "string_val", value)
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceDashboardTheme")
+    def workspace_dashboard_theme(self) -> pulumi.Input[Optional['AccountSettingV2WorkspaceDashboardThemeArgs']]:
+        """
+        Setting value for the workspace_dashboard_theme setting. This is the setting value set by consumers. Check effective_workspace_dashboard_theme for the final setting value
+        """
+        return pulumi.get(self, "workspace_dashboard_theme")
+
+    @workspace_dashboard_theme.setter
+    def workspace_dashboard_theme(self, value: pulumi.Input[Optional['AccountSettingV2WorkspaceDashboardThemeArgs']]):
+        pulumi.set(self, "workspace_dashboard_theme", value)
 
     @_builtins.property
     @pulumi.getter(name="workspaceLabel")
@@ -349,15 +381,19 @@ class _AccountSettingV2State:
                  effective_integer_val: pulumi.Input[Optional['AccountSettingV2EffectiveIntegerValArgs']] = None,
                  effective_operational_email_custom_recipient: pulumi.Input[Optional['AccountSettingV2EffectiveOperationalEmailCustomRecipientArgs']] = None,
                  effective_personal_compute: pulumi.Input[Optional['AccountSettingV2EffectivePersonalComputeArgs']] = None,
+                 effective_repo_allowlist_permission: pulumi.Input[Optional['AccountSettingV2EffectiveRepoAllowlistPermissionArgs']] = None,
                  effective_restrict_workspace_admins: pulumi.Input[Optional['AccountSettingV2EffectiveRestrictWorkspaceAdminsArgs']] = None,
                  effective_string_val: pulumi.Input[Optional['AccountSettingV2EffectiveStringValArgs']] = None,
+                 effective_workspace_dashboard_theme: pulumi.Input[Optional['AccountSettingV2EffectiveWorkspaceDashboardThemeArgs']] = None,
                  effective_workspace_label: pulumi.Input[Optional['AccountSettingV2EffectiveWorkspaceLabelArgs']] = None,
                  integer_val: pulumi.Input[Optional['AccountSettingV2IntegerValArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  operational_email_custom_recipient: pulumi.Input[Optional['AccountSettingV2OperationalEmailCustomRecipientArgs']] = None,
                  personal_compute: pulumi.Input[Optional['AccountSettingV2PersonalComputeArgs']] = None,
+                 repo_allowlist_permission: pulumi.Input[Optional['AccountSettingV2RepoAllowlistPermissionArgs']] = None,
                  restrict_workspace_admins: pulumi.Input[Optional['AccountSettingV2RestrictWorkspaceAdminsArgs']] = None,
                  string_val: pulumi.Input[Optional['AccountSettingV2StringValArgs']] = None,
+                 workspace_dashboard_theme: pulumi.Input[Optional['AccountSettingV2WorkspaceDashboardThemeArgs']] = None,
                  workspace_label: pulumi.Input[Optional['AccountSettingV2WorkspaceLabelArgs']] = None):
         """
         Input properties used for looking up and filtering AccountSettingV2 resources.
@@ -377,15 +413,19 @@ class _AccountSettingV2State:
         :param pulumi.Input['AccountSettingV2EffectiveIntegerValArgs'] effective_integer_val: (IntegerMessage) - Effective setting value for integer type setting. This is the final effective value of setting. To set a value use integer_val
         :param pulumi.Input['AccountSettingV2EffectiveOperationalEmailCustomRecipientArgs'] effective_operational_email_custom_recipient: (OperationalEmailCustomRecipientMessage) - Effective setting value for operational_email_custom_recipient setting. This is the final effective value of setting. To set a value use operational_email_custom_recipient
         :param pulumi.Input['AccountSettingV2EffectivePersonalComputeArgs'] effective_personal_compute: Effective setting value for personal_compute setting. This is the final effective value of setting. To set a value use personal_compute
+        :param pulumi.Input['AccountSettingV2EffectiveRepoAllowlistPermissionArgs'] effective_repo_allowlist_permission: (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
         :param pulumi.Input['AccountSettingV2EffectiveRestrictWorkspaceAdminsArgs'] effective_restrict_workspace_admins: Effective setting value for restrict_workspace_admins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
         :param pulumi.Input['AccountSettingV2EffectiveStringValArgs'] effective_string_val: (StringMessage) - Effective setting value for string type setting. This is the final effective value of setting. To set a value use string_val
+        :param pulumi.Input['AccountSettingV2EffectiveWorkspaceDashboardThemeArgs'] effective_workspace_dashboard_theme: (DashboardTheme) - Effective setting value for the workspace_dashboard_theme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
         :param pulumi.Input['AccountSettingV2EffectiveWorkspaceLabelArgs'] effective_workspace_label: Effective setting value for workspace_label setting. This is the final effective value of setting. To set a value use workspace_label
         :param pulumi.Input['AccountSettingV2IntegerValArgs'] integer_val: Setting value for integer type setting. This is the setting value set by consumers, check effective_integer_val for final setting value
-        :param pulumi.Input[_builtins.str] name: Name of the setting
+        :param pulumi.Input[_builtins.str] name: Name of the setting. The settings metadata endpoint lists the names available at each scope
         :param pulumi.Input['AccountSettingV2OperationalEmailCustomRecipientArgs'] operational_email_custom_recipient: Setting value for operational_email_custom_recipient setting. This is the setting value set by consumers, check effective_operational_email_custom_recipient for final setting value
         :param pulumi.Input['AccountSettingV2PersonalComputeArgs'] personal_compute: Setting value for personal_compute setting. This is the setting value set by consumers, check effective_personal_compute for final setting value
+        :param pulumi.Input['AccountSettingV2RepoAllowlistPermissionArgs'] repo_allowlist_permission: Saved Git folder allowlist permission. Check effective_repo_allowlist_permission for the evaluated value
         :param pulumi.Input['AccountSettingV2RestrictWorkspaceAdminsArgs'] restrict_workspace_admins: Setting value for restrict_workspace_admins setting. This is the setting value set by consumers, check effective_restrict_workspace_admins for final setting value
         :param pulumi.Input['AccountSettingV2StringValArgs'] string_val: Setting value for string type setting. This is the setting value set by consumers, check effective_string_val for final setting value
+        :param pulumi.Input['AccountSettingV2WorkspaceDashboardThemeArgs'] workspace_dashboard_theme: Setting value for the workspace_dashboard_theme setting. This is the setting value set by consumers. Check effective_workspace_dashboard_theme for the final setting value
         :param pulumi.Input['AccountSettingV2WorkspaceLabelArgs'] workspace_label: Setting value for workspace_label setting. This is the setting value set by consumers, check effective_workspace_label for final setting value
         """
         if aibi_dashboard_embedding_access_policy is not None:
@@ -418,10 +458,14 @@ class _AccountSettingV2State:
             pulumi.set(__self__, "effective_operational_email_custom_recipient", effective_operational_email_custom_recipient)
         if effective_personal_compute is not None:
             pulumi.set(__self__, "effective_personal_compute", effective_personal_compute)
+        if effective_repo_allowlist_permission is not None:
+            pulumi.set(__self__, "effective_repo_allowlist_permission", effective_repo_allowlist_permission)
         if effective_restrict_workspace_admins is not None:
             pulumi.set(__self__, "effective_restrict_workspace_admins", effective_restrict_workspace_admins)
         if effective_string_val is not None:
             pulumi.set(__self__, "effective_string_val", effective_string_val)
+        if effective_workspace_dashboard_theme is not None:
+            pulumi.set(__self__, "effective_workspace_dashboard_theme", effective_workspace_dashboard_theme)
         if effective_workspace_label is not None:
             pulumi.set(__self__, "effective_workspace_label", effective_workspace_label)
         if integer_val is not None:
@@ -432,10 +476,14 @@ class _AccountSettingV2State:
             pulumi.set(__self__, "operational_email_custom_recipient", operational_email_custom_recipient)
         if personal_compute is not None:
             pulumi.set(__self__, "personal_compute", personal_compute)
+        if repo_allowlist_permission is not None:
+            pulumi.set(__self__, "repo_allowlist_permission", repo_allowlist_permission)
         if restrict_workspace_admins is not None:
             pulumi.set(__self__, "restrict_workspace_admins", restrict_workspace_admins)
         if string_val is not None:
             pulumi.set(__self__, "string_val", string_val)
+        if workspace_dashboard_theme is not None:
+            pulumi.set(__self__, "workspace_dashboard_theme", workspace_dashboard_theme)
         if workspace_label is not None:
             pulumi.set(__self__, "workspace_label", workspace_label)
 
@@ -620,6 +668,18 @@ class _AccountSettingV2State:
         pulumi.set(self, "effective_personal_compute", value)
 
     @_builtins.property
+    @pulumi.getter(name="effectiveRepoAllowlistPermission")
+    def effective_repo_allowlist_permission(self) -> pulumi.Input[Optional['AccountSettingV2EffectiveRepoAllowlistPermissionArgs']]:
+        """
+        (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+        """
+        return pulumi.get(self, "effective_repo_allowlist_permission")
+
+    @effective_repo_allowlist_permission.setter
+    def effective_repo_allowlist_permission(self, value: pulumi.Input[Optional['AccountSettingV2EffectiveRepoAllowlistPermissionArgs']]):
+        pulumi.set(self, "effective_repo_allowlist_permission", value)
+
+    @_builtins.property
     @pulumi.getter(name="effectiveRestrictWorkspaceAdmins")
     def effective_restrict_workspace_admins(self) -> pulumi.Input[Optional['AccountSettingV2EffectiveRestrictWorkspaceAdminsArgs']]:
         """
@@ -642,6 +702,18 @@ class _AccountSettingV2State:
     @effective_string_val.setter
     def effective_string_val(self, value: pulumi.Input[Optional['AccountSettingV2EffectiveStringValArgs']]):
         pulumi.set(self, "effective_string_val", value)
+
+    @_builtins.property
+    @pulumi.getter(name="effectiveWorkspaceDashboardTheme")
+    def effective_workspace_dashboard_theme(self) -> pulumi.Input[Optional['AccountSettingV2EffectiveWorkspaceDashboardThemeArgs']]:
+        """
+        (DashboardTheme) - Effective setting value for the workspace_dashboard_theme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+        """
+        return pulumi.get(self, "effective_workspace_dashboard_theme")
+
+    @effective_workspace_dashboard_theme.setter
+    def effective_workspace_dashboard_theme(self, value: pulumi.Input[Optional['AccountSettingV2EffectiveWorkspaceDashboardThemeArgs']]):
+        pulumi.set(self, "effective_workspace_dashboard_theme", value)
 
     @_builtins.property
     @pulumi.getter(name="effectiveWorkspaceLabel")
@@ -671,7 +743,7 @@ class _AccountSettingV2State:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the setting
+        Name of the setting. The settings metadata endpoint lists the names available at each scope
         """
         return pulumi.get(self, "name")
 
@@ -704,6 +776,18 @@ class _AccountSettingV2State:
         pulumi.set(self, "personal_compute", value)
 
     @_builtins.property
+    @pulumi.getter(name="repoAllowlistPermission")
+    def repo_allowlist_permission(self) -> pulumi.Input[Optional['AccountSettingV2RepoAllowlistPermissionArgs']]:
+        """
+        Saved Git folder allowlist permission. Check effective_repo_allowlist_permission for the evaluated value
+        """
+        return pulumi.get(self, "repo_allowlist_permission")
+
+    @repo_allowlist_permission.setter
+    def repo_allowlist_permission(self, value: pulumi.Input[Optional['AccountSettingV2RepoAllowlistPermissionArgs']]):
+        pulumi.set(self, "repo_allowlist_permission", value)
+
+    @_builtins.property
     @pulumi.getter(name="restrictWorkspaceAdmins")
     def restrict_workspace_admins(self) -> pulumi.Input[Optional['AccountSettingV2RestrictWorkspaceAdminsArgs']]:
         """
@@ -726,6 +810,18 @@ class _AccountSettingV2State:
     @string_val.setter
     def string_val(self, value: pulumi.Input[Optional['AccountSettingV2StringValArgs']]):
         pulumi.set(self, "string_val", value)
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceDashboardTheme")
+    def workspace_dashboard_theme(self) -> pulumi.Input[Optional['AccountSettingV2WorkspaceDashboardThemeArgs']]:
+        """
+        Setting value for the workspace_dashboard_theme setting. This is the setting value set by consumers. Check effective_workspace_dashboard_theme for the final setting value
+        """
+        return pulumi.get(self, "workspace_dashboard_theme")
+
+    @workspace_dashboard_theme.setter
+    def workspace_dashboard_theme(self, value: pulumi.Input[Optional['AccountSettingV2WorkspaceDashboardThemeArgs']]):
+        pulumi.set(self, "workspace_dashboard_theme", value)
 
     @_builtins.property
     @pulumi.getter(name="workspaceLabel")
@@ -762,8 +858,10 @@ class AccountSettingV2(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  operational_email_custom_recipient: pulumi.Input[Optional[Union['AccountSettingV2OperationalEmailCustomRecipientArgs', 'AccountSettingV2OperationalEmailCustomRecipientArgsDict', 'outputs.AccountSettingV2OperationalEmailCustomRecipient']]] = None,
                  personal_compute: pulumi.Input[Optional[Union['AccountSettingV2PersonalComputeArgs', 'AccountSettingV2PersonalComputeArgsDict', 'outputs.AccountSettingV2PersonalCompute']]] = None,
+                 repo_allowlist_permission: pulumi.Input[Optional[Union['AccountSettingV2RepoAllowlistPermissionArgs', 'AccountSettingV2RepoAllowlistPermissionArgsDict', 'outputs.AccountSettingV2RepoAllowlistPermission']]] = None,
                  restrict_workspace_admins: pulumi.Input[Optional[Union['AccountSettingV2RestrictWorkspaceAdminsArgs', 'AccountSettingV2RestrictWorkspaceAdminsArgsDict', 'outputs.AccountSettingV2RestrictWorkspaceAdmins']]] = None,
                  string_val: pulumi.Input[Optional[Union['AccountSettingV2StringValArgs', 'AccountSettingV2StringValArgsDict', 'outputs.AccountSettingV2StringVal']]] = None,
+                 workspace_dashboard_theme: pulumi.Input[Optional[Union['AccountSettingV2WorkspaceDashboardThemeArgs', 'AccountSettingV2WorkspaceDashboardThemeArgsDict', 'outputs.AccountSettingV2WorkspaceDashboardTheme']]] = None,
                  workspace_label: pulumi.Input[Optional[Union['AccountSettingV2WorkspaceLabelArgs', 'AccountSettingV2WorkspaceLabelArgsDict', 'outputs.AccountSettingV2WorkspaceLabel']]] = None,
                  __props__=None):
         """
@@ -807,11 +905,13 @@ class AccountSettingV2(pulumi.CustomResource):
         :param pulumi.Input[Union['AccountSettingV2EffectiveRestrictWorkspaceAdminsArgs', 'AccountSettingV2EffectiveRestrictWorkspaceAdminsArgsDict', 'outputs.AccountSettingV2EffectiveRestrictWorkspaceAdmins']] effective_restrict_workspace_admins: Effective setting value for restrict_workspace_admins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
         :param pulumi.Input[Union['AccountSettingV2EffectiveWorkspaceLabelArgs', 'AccountSettingV2EffectiveWorkspaceLabelArgsDict', 'outputs.AccountSettingV2EffectiveWorkspaceLabel']] effective_workspace_label: Effective setting value for workspace_label setting. This is the final effective value of setting. To set a value use workspace_label
         :param pulumi.Input[Union['AccountSettingV2IntegerValArgs', 'AccountSettingV2IntegerValArgsDict', 'outputs.AccountSettingV2IntegerVal']] integer_val: Setting value for integer type setting. This is the setting value set by consumers, check effective_integer_val for final setting value
-        :param pulumi.Input[_builtins.str] name: Name of the setting
+        :param pulumi.Input[_builtins.str] name: Name of the setting. The settings metadata endpoint lists the names available at each scope
         :param pulumi.Input[Union['AccountSettingV2OperationalEmailCustomRecipientArgs', 'AccountSettingV2OperationalEmailCustomRecipientArgsDict', 'outputs.AccountSettingV2OperationalEmailCustomRecipient']] operational_email_custom_recipient: Setting value for operational_email_custom_recipient setting. This is the setting value set by consumers, check effective_operational_email_custom_recipient for final setting value
         :param pulumi.Input[Union['AccountSettingV2PersonalComputeArgs', 'AccountSettingV2PersonalComputeArgsDict', 'outputs.AccountSettingV2PersonalCompute']] personal_compute: Setting value for personal_compute setting. This is the setting value set by consumers, check effective_personal_compute for final setting value
+        :param pulumi.Input[Union['AccountSettingV2RepoAllowlistPermissionArgs', 'AccountSettingV2RepoAllowlistPermissionArgsDict', 'outputs.AccountSettingV2RepoAllowlistPermission']] repo_allowlist_permission: Saved Git folder allowlist permission. Check effective_repo_allowlist_permission for the evaluated value
         :param pulumi.Input[Union['AccountSettingV2RestrictWorkspaceAdminsArgs', 'AccountSettingV2RestrictWorkspaceAdminsArgsDict', 'outputs.AccountSettingV2RestrictWorkspaceAdmins']] restrict_workspace_admins: Setting value for restrict_workspace_admins setting. This is the setting value set by consumers, check effective_restrict_workspace_admins for final setting value
         :param pulumi.Input[Union['AccountSettingV2StringValArgs', 'AccountSettingV2StringValArgsDict', 'outputs.AccountSettingV2StringVal']] string_val: Setting value for string type setting. This is the setting value set by consumers, check effective_string_val for final setting value
+        :param pulumi.Input[Union['AccountSettingV2WorkspaceDashboardThemeArgs', 'AccountSettingV2WorkspaceDashboardThemeArgsDict', 'outputs.AccountSettingV2WorkspaceDashboardTheme']] workspace_dashboard_theme: Setting value for the workspace_dashboard_theme setting. This is the setting value set by consumers. Check effective_workspace_dashboard_theme for the final setting value
         :param pulumi.Input[Union['AccountSettingV2WorkspaceLabelArgs', 'AccountSettingV2WorkspaceLabelArgsDict', 'outputs.AccountSettingV2WorkspaceLabel']] workspace_label: Setting value for workspace_label setting. This is the setting value set by consumers, check effective_workspace_label for final setting value
         """
         ...
@@ -877,8 +977,10 @@ class AccountSettingV2(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  operational_email_custom_recipient: pulumi.Input[Optional[Union['AccountSettingV2OperationalEmailCustomRecipientArgs', 'AccountSettingV2OperationalEmailCustomRecipientArgsDict', 'outputs.AccountSettingV2OperationalEmailCustomRecipient']]] = None,
                  personal_compute: pulumi.Input[Optional[Union['AccountSettingV2PersonalComputeArgs', 'AccountSettingV2PersonalComputeArgsDict', 'outputs.AccountSettingV2PersonalCompute']]] = None,
+                 repo_allowlist_permission: pulumi.Input[Optional[Union['AccountSettingV2RepoAllowlistPermissionArgs', 'AccountSettingV2RepoAllowlistPermissionArgsDict', 'outputs.AccountSettingV2RepoAllowlistPermission']]] = None,
                  restrict_workspace_admins: pulumi.Input[Optional[Union['AccountSettingV2RestrictWorkspaceAdminsArgs', 'AccountSettingV2RestrictWorkspaceAdminsArgsDict', 'outputs.AccountSettingV2RestrictWorkspaceAdmins']]] = None,
                  string_val: pulumi.Input[Optional[Union['AccountSettingV2StringValArgs', 'AccountSettingV2StringValArgsDict', 'outputs.AccountSettingV2StringVal']]] = None,
+                 workspace_dashboard_theme: pulumi.Input[Optional[Union['AccountSettingV2WorkspaceDashboardThemeArgs', 'AccountSettingV2WorkspaceDashboardThemeArgsDict', 'outputs.AccountSettingV2WorkspaceDashboardTheme']]] = None,
                  workspace_label: pulumi.Input[Optional[Union['AccountSettingV2WorkspaceLabelArgs', 'AccountSettingV2WorkspaceLabelArgsDict', 'outputs.AccountSettingV2WorkspaceLabel']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -905,15 +1007,19 @@ class AccountSettingV2(pulumi.CustomResource):
             __props__.__dict__["name"] = name
             __props__.__dict__["operational_email_custom_recipient"] = operational_email_custom_recipient
             __props__.__dict__["personal_compute"] = personal_compute
+            __props__.__dict__["repo_allowlist_permission"] = repo_allowlist_permission
             __props__.__dict__["restrict_workspace_admins"] = restrict_workspace_admins
             __props__.__dict__["string_val"] = string_val
+            __props__.__dict__["workspace_dashboard_theme"] = workspace_dashboard_theme
             __props__.__dict__["workspace_label"] = workspace_label
             __props__.__dict__["effective_allowed_apps_user_api_scopes"] = None
             __props__.__dict__["effective_boolean_val"] = None
             __props__.__dict__["effective_collaboration_platform_connectivity"] = None
             __props__.__dict__["effective_integer_val"] = None
             __props__.__dict__["effective_operational_email_custom_recipient"] = None
+            __props__.__dict__["effective_repo_allowlist_permission"] = None
             __props__.__dict__["effective_string_val"] = None
+            __props__.__dict__["effective_workspace_dashboard_theme"] = None
         super(AccountSettingV2, __self__).__init__(
             'databricks:index/accountSettingV2:AccountSettingV2',
             resource_name,
@@ -939,15 +1045,19 @@ class AccountSettingV2(pulumi.CustomResource):
             effective_integer_val: pulumi.Input[Optional[Union['AccountSettingV2EffectiveIntegerValArgs', 'AccountSettingV2EffectiveIntegerValArgsDict', 'outputs.AccountSettingV2EffectiveIntegerVal']]] = None,
             effective_operational_email_custom_recipient: pulumi.Input[Optional[Union['AccountSettingV2EffectiveOperationalEmailCustomRecipientArgs', 'AccountSettingV2EffectiveOperationalEmailCustomRecipientArgsDict', 'outputs.AccountSettingV2EffectiveOperationalEmailCustomRecipient']]] = None,
             effective_personal_compute: pulumi.Input[Optional[Union['AccountSettingV2EffectivePersonalComputeArgs', 'AccountSettingV2EffectivePersonalComputeArgsDict', 'outputs.AccountSettingV2EffectivePersonalCompute']]] = None,
+            effective_repo_allowlist_permission: pulumi.Input[Optional[Union['AccountSettingV2EffectiveRepoAllowlistPermissionArgs', 'AccountSettingV2EffectiveRepoAllowlistPermissionArgsDict', 'outputs.AccountSettingV2EffectiveRepoAllowlistPermission']]] = None,
             effective_restrict_workspace_admins: pulumi.Input[Optional[Union['AccountSettingV2EffectiveRestrictWorkspaceAdminsArgs', 'AccountSettingV2EffectiveRestrictWorkspaceAdminsArgsDict', 'outputs.AccountSettingV2EffectiveRestrictWorkspaceAdmins']]] = None,
             effective_string_val: pulumi.Input[Optional[Union['AccountSettingV2EffectiveStringValArgs', 'AccountSettingV2EffectiveStringValArgsDict', 'outputs.AccountSettingV2EffectiveStringVal']]] = None,
+            effective_workspace_dashboard_theme: pulumi.Input[Optional[Union['AccountSettingV2EffectiveWorkspaceDashboardThemeArgs', 'AccountSettingV2EffectiveWorkspaceDashboardThemeArgsDict', 'outputs.AccountSettingV2EffectiveWorkspaceDashboardTheme']]] = None,
             effective_workspace_label: pulumi.Input[Optional[Union['AccountSettingV2EffectiveWorkspaceLabelArgs', 'AccountSettingV2EffectiveWorkspaceLabelArgsDict', 'outputs.AccountSettingV2EffectiveWorkspaceLabel']]] = None,
             integer_val: pulumi.Input[Optional[Union['AccountSettingV2IntegerValArgs', 'AccountSettingV2IntegerValArgsDict', 'outputs.AccountSettingV2IntegerVal']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             operational_email_custom_recipient: pulumi.Input[Optional[Union['AccountSettingV2OperationalEmailCustomRecipientArgs', 'AccountSettingV2OperationalEmailCustomRecipientArgsDict', 'outputs.AccountSettingV2OperationalEmailCustomRecipient']]] = None,
             personal_compute: pulumi.Input[Optional[Union['AccountSettingV2PersonalComputeArgs', 'AccountSettingV2PersonalComputeArgsDict', 'outputs.AccountSettingV2PersonalCompute']]] = None,
+            repo_allowlist_permission: pulumi.Input[Optional[Union['AccountSettingV2RepoAllowlistPermissionArgs', 'AccountSettingV2RepoAllowlistPermissionArgsDict', 'outputs.AccountSettingV2RepoAllowlistPermission']]] = None,
             restrict_workspace_admins: pulumi.Input[Optional[Union['AccountSettingV2RestrictWorkspaceAdminsArgs', 'AccountSettingV2RestrictWorkspaceAdminsArgsDict', 'outputs.AccountSettingV2RestrictWorkspaceAdmins']]] = None,
             string_val: pulumi.Input[Optional[Union['AccountSettingV2StringValArgs', 'AccountSettingV2StringValArgsDict', 'outputs.AccountSettingV2StringVal']]] = None,
+            workspace_dashboard_theme: pulumi.Input[Optional[Union['AccountSettingV2WorkspaceDashboardThemeArgs', 'AccountSettingV2WorkspaceDashboardThemeArgsDict', 'outputs.AccountSettingV2WorkspaceDashboardTheme']]] = None,
             workspace_label: pulumi.Input[Optional[Union['AccountSettingV2WorkspaceLabelArgs', 'AccountSettingV2WorkspaceLabelArgsDict', 'outputs.AccountSettingV2WorkspaceLabel']]] = None) -> 'AccountSettingV2':
         """
         Get an existing AccountSettingV2 resource's state with the given name, id, and optional extra
@@ -971,15 +1081,19 @@ class AccountSettingV2(pulumi.CustomResource):
         :param pulumi.Input[Union['AccountSettingV2EffectiveIntegerValArgs', 'AccountSettingV2EffectiveIntegerValArgsDict', 'outputs.AccountSettingV2EffectiveIntegerVal']] effective_integer_val: (IntegerMessage) - Effective setting value for integer type setting. This is the final effective value of setting. To set a value use integer_val
         :param pulumi.Input[Union['AccountSettingV2EffectiveOperationalEmailCustomRecipientArgs', 'AccountSettingV2EffectiveOperationalEmailCustomRecipientArgsDict', 'outputs.AccountSettingV2EffectiveOperationalEmailCustomRecipient']] effective_operational_email_custom_recipient: (OperationalEmailCustomRecipientMessage) - Effective setting value for operational_email_custom_recipient setting. This is the final effective value of setting. To set a value use operational_email_custom_recipient
         :param pulumi.Input[Union['AccountSettingV2EffectivePersonalComputeArgs', 'AccountSettingV2EffectivePersonalComputeArgsDict', 'outputs.AccountSettingV2EffectivePersonalCompute']] effective_personal_compute: Effective setting value for personal_compute setting. This is the final effective value of setting. To set a value use personal_compute
+        :param pulumi.Input[Union['AccountSettingV2EffectiveRepoAllowlistPermissionArgs', 'AccountSettingV2EffectiveRepoAllowlistPermissionArgsDict', 'outputs.AccountSettingV2EffectiveRepoAllowlistPermission']] effective_repo_allowlist_permission: (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
         :param pulumi.Input[Union['AccountSettingV2EffectiveRestrictWorkspaceAdminsArgs', 'AccountSettingV2EffectiveRestrictWorkspaceAdminsArgsDict', 'outputs.AccountSettingV2EffectiveRestrictWorkspaceAdmins']] effective_restrict_workspace_admins: Effective setting value for restrict_workspace_admins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
         :param pulumi.Input[Union['AccountSettingV2EffectiveStringValArgs', 'AccountSettingV2EffectiveStringValArgsDict', 'outputs.AccountSettingV2EffectiveStringVal']] effective_string_val: (StringMessage) - Effective setting value for string type setting. This is the final effective value of setting. To set a value use string_val
+        :param pulumi.Input[Union['AccountSettingV2EffectiveWorkspaceDashboardThemeArgs', 'AccountSettingV2EffectiveWorkspaceDashboardThemeArgsDict', 'outputs.AccountSettingV2EffectiveWorkspaceDashboardTheme']] effective_workspace_dashboard_theme: (DashboardTheme) - Effective setting value for the workspace_dashboard_theme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
         :param pulumi.Input[Union['AccountSettingV2EffectiveWorkspaceLabelArgs', 'AccountSettingV2EffectiveWorkspaceLabelArgsDict', 'outputs.AccountSettingV2EffectiveWorkspaceLabel']] effective_workspace_label: Effective setting value for workspace_label setting. This is the final effective value of setting. To set a value use workspace_label
         :param pulumi.Input[Union['AccountSettingV2IntegerValArgs', 'AccountSettingV2IntegerValArgsDict', 'outputs.AccountSettingV2IntegerVal']] integer_val: Setting value for integer type setting. This is the setting value set by consumers, check effective_integer_val for final setting value
-        :param pulumi.Input[_builtins.str] name: Name of the setting
+        :param pulumi.Input[_builtins.str] name: Name of the setting. The settings metadata endpoint lists the names available at each scope
         :param pulumi.Input[Union['AccountSettingV2OperationalEmailCustomRecipientArgs', 'AccountSettingV2OperationalEmailCustomRecipientArgsDict', 'outputs.AccountSettingV2OperationalEmailCustomRecipient']] operational_email_custom_recipient: Setting value for operational_email_custom_recipient setting. This is the setting value set by consumers, check effective_operational_email_custom_recipient for final setting value
         :param pulumi.Input[Union['AccountSettingV2PersonalComputeArgs', 'AccountSettingV2PersonalComputeArgsDict', 'outputs.AccountSettingV2PersonalCompute']] personal_compute: Setting value for personal_compute setting. This is the setting value set by consumers, check effective_personal_compute for final setting value
+        :param pulumi.Input[Union['AccountSettingV2RepoAllowlistPermissionArgs', 'AccountSettingV2RepoAllowlistPermissionArgsDict', 'outputs.AccountSettingV2RepoAllowlistPermission']] repo_allowlist_permission: Saved Git folder allowlist permission. Check effective_repo_allowlist_permission for the evaluated value
         :param pulumi.Input[Union['AccountSettingV2RestrictWorkspaceAdminsArgs', 'AccountSettingV2RestrictWorkspaceAdminsArgsDict', 'outputs.AccountSettingV2RestrictWorkspaceAdmins']] restrict_workspace_admins: Setting value for restrict_workspace_admins setting. This is the setting value set by consumers, check effective_restrict_workspace_admins for final setting value
         :param pulumi.Input[Union['AccountSettingV2StringValArgs', 'AccountSettingV2StringValArgsDict', 'outputs.AccountSettingV2StringVal']] string_val: Setting value for string type setting. This is the setting value set by consumers, check effective_string_val for final setting value
+        :param pulumi.Input[Union['AccountSettingV2WorkspaceDashboardThemeArgs', 'AccountSettingV2WorkspaceDashboardThemeArgsDict', 'outputs.AccountSettingV2WorkspaceDashboardTheme']] workspace_dashboard_theme: Setting value for the workspace_dashboard_theme setting. This is the setting value set by consumers. Check effective_workspace_dashboard_theme for the final setting value
         :param pulumi.Input[Union['AccountSettingV2WorkspaceLabelArgs', 'AccountSettingV2WorkspaceLabelArgsDict', 'outputs.AccountSettingV2WorkspaceLabel']] workspace_label: Setting value for workspace_label setting. This is the setting value set by consumers, check effective_workspace_label for final setting value
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1001,15 +1115,19 @@ class AccountSettingV2(pulumi.CustomResource):
         __props__.__dict__["effective_integer_val"] = effective_integer_val
         __props__.__dict__["effective_operational_email_custom_recipient"] = effective_operational_email_custom_recipient
         __props__.__dict__["effective_personal_compute"] = effective_personal_compute
+        __props__.__dict__["effective_repo_allowlist_permission"] = effective_repo_allowlist_permission
         __props__.__dict__["effective_restrict_workspace_admins"] = effective_restrict_workspace_admins
         __props__.__dict__["effective_string_val"] = effective_string_val
+        __props__.__dict__["effective_workspace_dashboard_theme"] = effective_workspace_dashboard_theme
         __props__.__dict__["effective_workspace_label"] = effective_workspace_label
         __props__.__dict__["integer_val"] = integer_val
         __props__.__dict__["name"] = name
         __props__.__dict__["operational_email_custom_recipient"] = operational_email_custom_recipient
         __props__.__dict__["personal_compute"] = personal_compute
+        __props__.__dict__["repo_allowlist_permission"] = repo_allowlist_permission
         __props__.__dict__["restrict_workspace_admins"] = restrict_workspace_admins
         __props__.__dict__["string_val"] = string_val
+        __props__.__dict__["workspace_dashboard_theme"] = workspace_dashboard_theme
         __props__.__dict__["workspace_label"] = workspace_label
         return AccountSettingV2(resource_name, opts=opts, __props__=__props__)
 
@@ -1031,15 +1149,19 @@ class AccountSettingV2(pulumi.CustomResource):
             effective_integer_val: pulumi.Input[Optional[Union['AccountSettingV2EffectiveIntegerValArgs', 'AccountSettingV2EffectiveIntegerValArgsDict', 'outputs.AccountSettingV2EffectiveIntegerVal']]] = None,
             effective_operational_email_custom_recipient: pulumi.Input[Optional[Union['AccountSettingV2EffectiveOperationalEmailCustomRecipientArgs', 'AccountSettingV2EffectiveOperationalEmailCustomRecipientArgsDict', 'outputs.AccountSettingV2EffectiveOperationalEmailCustomRecipient']]] = None,
             effective_personal_compute: pulumi.Input[Optional[Union['AccountSettingV2EffectivePersonalComputeArgs', 'AccountSettingV2EffectivePersonalComputeArgsDict', 'outputs.AccountSettingV2EffectivePersonalCompute']]] = None,
+            effective_repo_allowlist_permission: pulumi.Input[Optional[Union['AccountSettingV2EffectiveRepoAllowlistPermissionArgs', 'AccountSettingV2EffectiveRepoAllowlistPermissionArgsDict', 'outputs.AccountSettingV2EffectiveRepoAllowlistPermission']]] = None,
             effective_restrict_workspace_admins: pulumi.Input[Optional[Union['AccountSettingV2EffectiveRestrictWorkspaceAdminsArgs', 'AccountSettingV2EffectiveRestrictWorkspaceAdminsArgsDict', 'outputs.AccountSettingV2EffectiveRestrictWorkspaceAdmins']]] = None,
             effective_string_val: pulumi.Input[Optional[Union['AccountSettingV2EffectiveStringValArgs', 'AccountSettingV2EffectiveStringValArgsDict', 'outputs.AccountSettingV2EffectiveStringVal']]] = None,
+            effective_workspace_dashboard_theme: pulumi.Input[Optional[Union['AccountSettingV2EffectiveWorkspaceDashboardThemeArgs', 'AccountSettingV2EffectiveWorkspaceDashboardThemeArgsDict', 'outputs.AccountSettingV2EffectiveWorkspaceDashboardTheme']]] = None,
             effective_workspace_label: pulumi.Input[Optional[Union['AccountSettingV2EffectiveWorkspaceLabelArgs', 'AccountSettingV2EffectiveWorkspaceLabelArgsDict', 'outputs.AccountSettingV2EffectiveWorkspaceLabel']]] = None,
             integer_val: pulumi.Input[Optional[Union['AccountSettingV2IntegerValArgs', 'AccountSettingV2IntegerValArgsDict', 'outputs.AccountSettingV2IntegerVal']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             operational_email_custom_recipient: pulumi.Input[Optional[Union['AccountSettingV2OperationalEmailCustomRecipientArgs', 'AccountSettingV2OperationalEmailCustomRecipientArgsDict', 'outputs.AccountSettingV2OperationalEmailCustomRecipient']]] = None,
             personal_compute: pulumi.Input[Optional[Union['AccountSettingV2PersonalComputeArgs', 'AccountSettingV2PersonalComputeArgsDict', 'outputs.AccountSettingV2PersonalCompute']]] = None,
+            repo_allowlist_permission: pulumi.Input[Optional[Union['AccountSettingV2RepoAllowlistPermissionArgs', 'AccountSettingV2RepoAllowlistPermissionArgsDict', 'outputs.AccountSettingV2RepoAllowlistPermission']]] = None,
             restrict_workspace_admins: pulumi.Input[Optional[Union['AccountSettingV2RestrictWorkspaceAdminsArgs', 'AccountSettingV2RestrictWorkspaceAdminsArgsDict', 'outputs.AccountSettingV2RestrictWorkspaceAdmins']]] = None,
             string_val: pulumi.Input[Optional[Union['AccountSettingV2StringValArgs', 'AccountSettingV2StringValArgsDict', 'outputs.AccountSettingV2StringVal']]] = None,
+            workspace_dashboard_theme: pulumi.Input[Optional[Union['AccountSettingV2WorkspaceDashboardThemeArgs', 'AccountSettingV2WorkspaceDashboardThemeArgsDict', 'outputs.AccountSettingV2WorkspaceDashboardTheme']]] = None,
             workspace_label: pulumi.Input[Optional[Union['AccountSettingV2WorkspaceLabelArgs', 'AccountSettingV2WorkspaceLabelArgsDict', 'outputs.AccountSettingV2WorkspaceLabel']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["aibiDashboardEmbeddingAccessPolicy"] = aibi_dashboard_embedding_access_policy
@@ -1057,15 +1179,19 @@ class AccountSettingV2(pulumi.CustomResource):
         __props__["effectiveIntegerVal"] = effective_integer_val
         __props__["effectiveOperationalEmailCustomRecipient"] = effective_operational_email_custom_recipient
         __props__["effectivePersonalCompute"] = effective_personal_compute
+        __props__["effectiveRepoAllowlistPermission"] = effective_repo_allowlist_permission
         __props__["effectiveRestrictWorkspaceAdmins"] = effective_restrict_workspace_admins
         __props__["effectiveStringVal"] = effective_string_val
+        __props__["effectiveWorkspaceDashboardTheme"] = effective_workspace_dashboard_theme
         __props__["effectiveWorkspaceLabel"] = effective_workspace_label
         __props__["integerVal"] = integer_val
         __props__["name"] = name
         __props__["operationalEmailCustomRecipient"] = operational_email_custom_recipient
         __props__["personalCompute"] = personal_compute
+        __props__["repoAllowlistPermission"] = repo_allowlist_permission
         __props__["restrictWorkspaceAdmins"] = restrict_workspace_admins
         __props__["stringVal"] = string_val
+        __props__["workspaceDashboardTheme"] = workspace_dashboard_theme
         __props__["workspaceLabel"] = workspace_label
         return pulumi.runtime.exists_resource(None, 'databricks:index/accountSettingV2:AccountSettingV2', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -1190,6 +1316,14 @@ class AccountSettingV2(pulumi.CustomResource):
         return pulumi.get(self, "effective_personal_compute")
 
     @_builtins.property
+    @pulumi.getter(name="effectiveRepoAllowlistPermission")
+    def effective_repo_allowlist_permission(self) -> pulumi.Output['outputs.AccountSettingV2EffectiveRepoAllowlistPermission']:
+        """
+        (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+        """
+        return pulumi.get(self, "effective_repo_allowlist_permission")
+
+    @_builtins.property
     @pulumi.getter(name="effectiveRestrictWorkspaceAdmins")
     def effective_restrict_workspace_admins(self) -> pulumi.Output[Optional['outputs.AccountSettingV2EffectiveRestrictWorkspaceAdmins']]:
         """
@@ -1204,6 +1338,14 @@ class AccountSettingV2(pulumi.CustomResource):
         (StringMessage) - Effective setting value for string type setting. This is the final effective value of setting. To set a value use string_val
         """
         return pulumi.get(self, "effective_string_val")
+
+    @_builtins.property
+    @pulumi.getter(name="effectiveWorkspaceDashboardTheme")
+    def effective_workspace_dashboard_theme(self) -> pulumi.Output['outputs.AccountSettingV2EffectiveWorkspaceDashboardTheme']:
+        """
+        (DashboardTheme) - Effective setting value for the workspace_dashboard_theme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+        """
+        return pulumi.get(self, "effective_workspace_dashboard_theme")
 
     @_builtins.property
     @pulumi.getter(name="effectiveWorkspaceLabel")
@@ -1225,7 +1367,7 @@ class AccountSettingV2(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of the setting
+        Name of the setting. The settings metadata endpoint lists the names available at each scope
         """
         return pulumi.get(self, "name")
 
@@ -1246,6 +1388,14 @@ class AccountSettingV2(pulumi.CustomResource):
         return pulumi.get(self, "personal_compute")
 
     @_builtins.property
+    @pulumi.getter(name="repoAllowlistPermission")
+    def repo_allowlist_permission(self) -> pulumi.Output[Optional['outputs.AccountSettingV2RepoAllowlistPermission']]:
+        """
+        Saved Git folder allowlist permission. Check effective_repo_allowlist_permission for the evaluated value
+        """
+        return pulumi.get(self, "repo_allowlist_permission")
+
+    @_builtins.property
     @pulumi.getter(name="restrictWorkspaceAdmins")
     def restrict_workspace_admins(self) -> pulumi.Output[Optional['outputs.AccountSettingV2RestrictWorkspaceAdmins']]:
         """
@@ -1260,6 +1410,14 @@ class AccountSettingV2(pulumi.CustomResource):
         Setting value for string type setting. This is the setting value set by consumers, check effective_string_val for final setting value
         """
         return pulumi.get(self, "string_val")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceDashboardTheme")
+    def workspace_dashboard_theme(self) -> pulumi.Output[Optional['outputs.AccountSettingV2WorkspaceDashboardTheme']]:
+        """
+        Setting value for the workspace_dashboard_theme setting. This is the setting value set by consumers. Check effective_workspace_dashboard_theme for the final setting value
+        """
+        return pulumi.get(self, "workspace_dashboard_theme")
 
     @_builtins.property
     @pulumi.getter(name="workspaceLabel")

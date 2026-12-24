@@ -85,7 +85,9 @@ class GetDisasterRecoveryStableUrlResult:
     def name(self) -> _builtins.str:
         """
         (string) - Fully qualified resource name.
-        Format: accounts/{account_id}/stable-urls/{stable_url_id}
+        Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+        The server builds the name from `stable_url_id` on create and ignores any
+        value set in the create request
         """
         return pulumi.get(self, "name")
 
@@ -150,7 +152,9 @@ def get_disaster_recovery_stable_url(name: Optional[_builtins.str] = None,
 
 
     :param _builtins.str name: Fully qualified resource name.
-           Format: accounts/{account_id}/stable-urls/{stable_url_id}
+           Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+           The server builds the name from `stable_url_id` on create and ignores any
+           value set in the create request
     """
     __args__ = dict()
     __args__['name'] = name
@@ -188,7 +192,9 @@ def get_disaster_recovery_stable_url_output(name: pulumi.Input[Optional[_builtin
 
 
     :param _builtins.str name: Fully qualified resource name.
-           Format: accounts/{account_id}/stable-urls/{stable_url_id}
+           Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+           The server builds the name from `stable_url_id` on create and ignores any
+           value set in the create request
     """
     __args__ = dict()
     __args__['name'] = name

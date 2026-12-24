@@ -14,7 +14,7 @@ namespace Pulumi.Databricks
     /// 
     /// The `databricks.RestrictWorkspaceAdminsSetting` resource lets you control the capabilities of workspace admins.
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// 
     /// With the status set to `ALLOW_ALL`, workspace admins can:
     /// 

@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetFeatureEngineeringFeaturesFeatureSourceFeatureViewSourceFeatureReference {
     /**
-     * @return (string) - The three-part full name of the upstream Feature
+     * @return (FeatureReference) - The upstream Feature whose stored keys are selected
      * 
      */
     private String feature;
 
     private GetFeatureEngineeringFeaturesFeatureSourceFeatureViewSourceFeatureReference() {}
     /**
-     * @return (string) - The three-part full name of the upstream Feature
+     * @return (FeatureReference) - The upstream Feature whose stored keys are selected
      * 
      */
     public String feature() {

@@ -18,7 +18,7 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly Outputs.GetSupervisorAgentToolsToolAppResult App;
         /// <summary>
-        /// (string) - Description of what this tool does (user-facing)
+        /// (string) - A description of what the tool does. It is shown to users of the Supervisor Agent
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -26,8 +26,7 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly Outputs.GetSupervisorAgentToolsToolGenieSpaceResult GenieSpace;
         /// <summary>
-        /// (string, deprecated) - Deprecated: use SpaceId instead. Still REQUIRED for backward compatibility
-        /// until a future API version removes it
+        /// (string, deprecated) - Deprecated: The ID of the Genie space to attach
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -35,7 +34,7 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly Outputs.GetSupervisorAgentToolsToolKnowledgeAssistantResult KnowledgeAssistant;
         /// <summary>
-        /// (string) - Full uc volume name
+        /// (string) - The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -43,11 +42,12 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly Outputs.GetSupervisorAgentToolsToolProviderConfigResult? ProviderConfig;
         /// <summary>
-        /// (string) - User specified id of the Tool
+        /// (string) - The ID of the tool. It is the last segment of `Name`
         /// </summary>
         public readonly string ToolId;
         /// <summary>
-        /// (string) - Tool type. Must be one of: "GenieSpace", "KnowledgeAssistant", "UcFunction", "UcConnection", "UcMcp", "app", "volume", "dashboard", "ServingEndpoint", "table", "VectorSearchIndex", "catalog", "schema", "SupervisorAgent", "DatabricksWebSearch", "skill". The legacy values "LakeviewDashboard", "UcTable", and "WebSearch" are also accepted and remain equivalent to "dashboard", "table", and "DatabricksWebSearch" respectively. The "DatabricksWebSearch" ToolType maps to the `WebSearch` spec field
+        /// (string) - The type of tool to attach. It must match the spec field that is set in the same request:
+        /// "GenieSpace", "KnowledgeAssistant", "UcFunction", "UcConnection", "app", or "volume"
         /// </summary>
         public readonly string ToolType;
         /// <summary>

@@ -23,23 +23,31 @@ class OboTokenArgs:
     def __init__(__self__, *,
                  application_id: pulumi.Input[_builtins.str],
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_autoscoping: pulumi.Input[Optional[_builtins.bool]] = None,
                  lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
-                 provider_config: pulumi.Input[Optional['OboTokenProviderConfigArgs']] = None):
+                 provider_config: pulumi.Input[Optional['OboTokenProviderConfigArgs']] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a OboToken resource.
 
         :param pulumi.Input[_builtins.str] application_id: Application ID of ServicePrincipal to create a PAT token for.
         :param pulumi.Input[_builtins.str] comment: Comment that describes the purpose of the token.
+        :param pulumi.Input[_builtins.bool] disable_autoscoping: When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
         :param pulumi.Input[_builtins.int] lifetime_seconds: The number of seconds before the token expires. Token resource is re-created when it expires. If no lifetime is specified, the token remains valid indefinitely.
         :param pulumi.Input['OboTokenProviderConfigArgs'] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { create_before_destroy = true }`.
         """
         pulumi.set(__self__, "application_id", application_id)
         if comment is not None:
             pulumi.set(__self__, "comment", comment)
+        if disable_autoscoping is not None:
+            pulumi.set(__self__, "disable_autoscoping", disable_autoscoping)
         if lifetime_seconds is not None:
             pulumi.set(__self__, "lifetime_seconds", lifetime_seconds)
         if provider_config is not None:
             pulumi.set(__self__, "provider_config", provider_config)
+        if scopes is not None:
+            pulumi.set(__self__, "scopes", scopes)
 
     @_builtins.property
     @pulumi.getter(name="applicationId")
@@ -66,6 +74,18 @@ class OboTokenArgs:
         pulumi.set(self, "comment", value)
 
     @_builtins.property
+    @pulumi.getter(name="disableAutoscoping")
+    def disable_autoscoping(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+        """
+        return pulumi.get(self, "disable_autoscoping")
+
+    @disable_autoscoping.setter
+    def disable_autoscoping(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "disable_autoscoping", value)
+
+    @_builtins.property
     @pulumi.getter(name="lifetimeSeconds")
     def lifetime_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -89,32 +109,56 @@ class OboTokenArgs:
     def provider_config(self, value: pulumi.Input[Optional['OboTokenProviderConfigArgs']]):
         pulumi.set(self, "provider_config", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { create_before_destroy = true }`.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "scopes", value)
+
 
 @pulumi.input_type
 class _OboTokenState:
     def __init__(__self__, *,
                  application_id: pulumi.Input[Optional[_builtins.str]] = None,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_autoscoping: pulumi.Input[Optional[_builtins.bool]] = None,
+                 effective_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  provider_config: pulumi.Input[Optional['OboTokenProviderConfigArgs']] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  token_value: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering OboToken resources.
 
         :param pulumi.Input[_builtins.str] application_id: Application ID of ServicePrincipal to create a PAT token for.
         :param pulumi.Input[_builtins.str] comment: Comment that describes the purpose of the token.
+        :param pulumi.Input[_builtins.bool] disable_autoscoping: When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] effective_scopes: The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effective_scopes` alone never replaces the token.
         :param pulumi.Input[_builtins.int] lifetime_seconds: The number of seconds before the token expires. Token resource is re-created when it expires. If no lifetime is specified, the token remains valid indefinitely.
         :param pulumi.Input['OboTokenProviderConfigArgs'] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { create_before_destroy = true }`.
         :param pulumi.Input[_builtins.str] token_value: **Sensitive** value of the newly-created token.
         """
         if application_id is not None:
             pulumi.set(__self__, "application_id", application_id)
         if comment is not None:
             pulumi.set(__self__, "comment", comment)
+        if disable_autoscoping is not None:
+            pulumi.set(__self__, "disable_autoscoping", disable_autoscoping)
+        if effective_scopes is not None:
+            pulumi.set(__self__, "effective_scopes", effective_scopes)
         if lifetime_seconds is not None:
             pulumi.set(__self__, "lifetime_seconds", lifetime_seconds)
         if provider_config is not None:
             pulumi.set(__self__, "provider_config", provider_config)
+        if scopes is not None:
+            pulumi.set(__self__, "scopes", scopes)
         if token_value is not None:
             pulumi.set(__self__, "token_value", token_value)
 
@@ -143,6 +187,30 @@ class _OboTokenState:
         pulumi.set(self, "comment", value)
 
     @_builtins.property
+    @pulumi.getter(name="disableAutoscoping")
+    def disable_autoscoping(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+        """
+        return pulumi.get(self, "disable_autoscoping")
+
+    @disable_autoscoping.setter
+    def disable_autoscoping(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "disable_autoscoping", value)
+
+    @_builtins.property
+    @pulumi.getter(name="effectiveScopes")
+    def effective_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effective_scopes` alone never replaces the token.
+        """
+        return pulumi.get(self, "effective_scopes")
+
+    @effective_scopes.setter
+    def effective_scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "effective_scopes", value)
+
+    @_builtins.property
     @pulumi.getter(name="lifetimeSeconds")
     def lifetime_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -167,6 +235,18 @@ class _OboTokenState:
         pulumi.set(self, "provider_config", value)
 
     @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { create_before_destroy = true }`.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
     @pulumi.getter(name="tokenValue")
     def token_value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -187,15 +267,17 @@ class OboToken(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  application_id: pulumi.Input[Optional[_builtins.str]] = None,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_autoscoping: pulumi.Input[Optional[_builtins.bool]] = None,
                  lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  provider_config: pulumi.Input[Optional[Union['OboTokenProviderConfigArgs', 'OboTokenProviderConfigArgsDict', 'outputs.OboTokenProviderConfig']]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
         [API Documentation](https://docs.databricks.com/api/workspace/tokenmanagement)
 
         This resource creates [On-Behalf-Of tokens](https://docs.databricks.com/administration-guide/users-groups/service-principals.html#manage-personal-access-tokens-for-a-service-principal) for a ServicePrincipal in Databricks workspaces on AWS and GCP.  In general it's best to use OAuth authentication using client ID and secret, and use this resource mostly for integrations that doesn't support OAuth.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         > To create On-Behalf-Of token for Azure Service Principal, configure Pulumi provider to use Azure service principal's client ID and secret, and use `Token` resource to create a personal access token.
 
@@ -220,6 +302,10 @@ class OboToken(pulumi.CustomResource):
             application_id=this.application_id,
             comment=this.display_name.apply(lambda display_name: f"PAT on behalf of {display_name}"),
             lifetime_seconds=3600,
+            scopes=[
+                "clusters",
+                "sql",
+            ],
             opts = pulumi.ResourceOptions(depends_on=[token_usage]))
         pulumi.export("obo", this_obo_token.token_value)
         ```
@@ -240,6 +326,17 @@ class OboToken(pulumi.CustomResource):
             comment=this.display_name.apply(lambda display_name: f"PAT on behalf of {display_name}"),
             lifetime_seconds=3600,
             opts = pulumi.ResourceOptions(depends_on=[this_group_member]))
+        ```
+
+        Autoscoping lets the workspace reduce unused token scopes. To request a token without autoscoping, set `disable_autoscoping` to `true` and omit `scopes`:
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        without_autoscoping = databricks.OboToken("without_autoscoping",
+            application_id=this["applicationId"],
+            disable_autoscoping=True)
         ```
 
         ## Related Resources
@@ -262,8 +359,10 @@ class OboToken(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] application_id: Application ID of ServicePrincipal to create a PAT token for.
         :param pulumi.Input[_builtins.str] comment: Comment that describes the purpose of the token.
+        :param pulumi.Input[_builtins.bool] disable_autoscoping: When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
         :param pulumi.Input[_builtins.int] lifetime_seconds: The number of seconds before the token expires. Token resource is re-created when it expires. If no lifetime is specified, the token remains valid indefinitely.
         :param pulumi.Input[Union['OboTokenProviderConfigArgs', 'OboTokenProviderConfigArgsDict', 'outputs.OboTokenProviderConfig']] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { create_before_destroy = true }`.
         """
         ...
     @overload
@@ -276,7 +375,7 @@ class OboToken(pulumi.CustomResource):
 
         This resource creates [On-Behalf-Of tokens](https://docs.databricks.com/administration-guide/users-groups/service-principals.html#manage-personal-access-tokens-for-a-service-principal) for a ServicePrincipal in Databricks workspaces on AWS and GCP.  In general it's best to use OAuth authentication using client ID and secret, and use this resource mostly for integrations that doesn't support OAuth.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         > To create On-Behalf-Of token for Azure Service Principal, configure Pulumi provider to use Azure service principal's client ID and secret, and use `Token` resource to create a personal access token.
 
@@ -301,6 +400,10 @@ class OboToken(pulumi.CustomResource):
             application_id=this.application_id,
             comment=this.display_name.apply(lambda display_name: f"PAT on behalf of {display_name}"),
             lifetime_seconds=3600,
+            scopes=[
+                "clusters",
+                "sql",
+            ],
             opts = pulumi.ResourceOptions(depends_on=[token_usage]))
         pulumi.export("obo", this_obo_token.token_value)
         ```
@@ -321,6 +424,17 @@ class OboToken(pulumi.CustomResource):
             comment=this.display_name.apply(lambda display_name: f"PAT on behalf of {display_name}"),
             lifetime_seconds=3600,
             opts = pulumi.ResourceOptions(depends_on=[this_group_member]))
+        ```
+
+        Autoscoping lets the workspace reduce unused token scopes. To request a token without autoscoping, set `disable_autoscoping` to `true` and omit `scopes`:
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        without_autoscoping = databricks.OboToken("without_autoscoping",
+            application_id=this["applicationId"],
+            disable_autoscoping=True)
         ```
 
         ## Related Resources
@@ -356,8 +470,10 @@ class OboToken(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  application_id: pulumi.Input[Optional[_builtins.str]] = None,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_autoscoping: pulumi.Input[Optional[_builtins.bool]] = None,
                  lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  provider_config: pulumi.Input[Optional[Union['OboTokenProviderConfigArgs', 'OboTokenProviderConfigArgsDict', 'outputs.OboTokenProviderConfig']]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -371,8 +487,11 @@ class OboToken(pulumi.CustomResource):
                 raise TypeError("Missing required property 'application_id'")
             __props__.__dict__["application_id"] = application_id
             __props__.__dict__["comment"] = comment
+            __props__.__dict__["disable_autoscoping"] = disable_autoscoping
             __props__.__dict__["lifetime_seconds"] = lifetime_seconds
             __props__.__dict__["provider_config"] = provider_config
+            __props__.__dict__["scopes"] = scopes
+            __props__.__dict__["effective_scopes"] = None
             __props__.__dict__["token_value"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["tokenValue"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
@@ -388,8 +507,11 @@ class OboToken(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             application_id: pulumi.Input[Optional[_builtins.str]] = None,
             comment: pulumi.Input[Optional[_builtins.str]] = None,
+            disable_autoscoping: pulumi.Input[Optional[_builtins.bool]] = None,
+            effective_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
             provider_config: pulumi.Input[Optional[Union['OboTokenProviderConfigArgs', 'OboTokenProviderConfigArgsDict', 'outputs.OboTokenProviderConfig']]] = None,
+            scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             token_value: pulumi.Input[Optional[_builtins.str]] = None) -> 'OboToken':
         """
         Get an existing OboToken resource's state with the given name, id, and optional extra
@@ -400,8 +522,11 @@ class OboToken(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] application_id: Application ID of ServicePrincipal to create a PAT token for.
         :param pulumi.Input[_builtins.str] comment: Comment that describes the purpose of the token.
+        :param pulumi.Input[_builtins.bool] disable_autoscoping: When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] effective_scopes: The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effective_scopes` alone never replaces the token.
         :param pulumi.Input[_builtins.int] lifetime_seconds: The number of seconds before the token expires. Token resource is re-created when it expires. If no lifetime is specified, the token remains valid indefinitely.
         :param pulumi.Input[Union['OboTokenProviderConfigArgs', 'OboTokenProviderConfigArgsDict', 'outputs.OboTokenProviderConfig']] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { create_before_destroy = true }`.
         :param pulumi.Input[_builtins.str] token_value: **Sensitive** value of the newly-created token.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -410,8 +535,11 @@ class OboToken(pulumi.CustomResource):
 
         __props__.__dict__["application_id"] = application_id
         __props__.__dict__["comment"] = comment
+        __props__.__dict__["disable_autoscoping"] = disable_autoscoping
+        __props__.__dict__["effective_scopes"] = effective_scopes
         __props__.__dict__["lifetime_seconds"] = lifetime_seconds
         __props__.__dict__["provider_config"] = provider_config
+        __props__.__dict__["scopes"] = scopes
         __props__.__dict__["token_value"] = token_value
         return OboToken(resource_name, opts=opts, __props__=__props__)
 
@@ -420,14 +548,20 @@ class OboToken(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             application_id: pulumi.Input[Optional[_builtins.str]] = None,
             comment: pulumi.Input[Optional[_builtins.str]] = None,
+            disable_autoscoping: pulumi.Input[Optional[_builtins.bool]] = None,
+            effective_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
             provider_config: pulumi.Input[Optional[Union['OboTokenProviderConfigArgs', 'OboTokenProviderConfigArgsDict', 'outputs.OboTokenProviderConfig']]] = None,
+            scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             token_value: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["applicationId"] = application_id
         __props__["comment"] = comment
+        __props__["disableAutoscoping"] = disable_autoscoping
+        __props__["effectiveScopes"] = effective_scopes
         __props__["lifetimeSeconds"] = lifetime_seconds
         __props__["providerConfig"] = provider_config
+        __props__["scopes"] = scopes
         __props__["tokenValue"] = token_value
         return pulumi.runtime.exists_resource(None, 'databricks:index/oboToken:OboToken', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -448,6 +582,22 @@ class OboToken(pulumi.CustomResource):
         return pulumi.get(self, "comment")
 
     @_builtins.property
+    @pulumi.getter(name="disableAutoscoping")
+    def disable_autoscoping(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+        """
+        return pulumi.get(self, "disable_autoscoping")
+
+    @_builtins.property
+    @pulumi.getter(name="effectiveScopes")
+    def effective_scopes(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effective_scopes` alone never replaces the token.
+        """
+        return pulumi.get(self, "effective_scopes")
+
+    @_builtins.property
     @pulumi.getter(name="lifetimeSeconds")
     def lifetime_seconds(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
@@ -462,6 +612,14 @@ class OboToken(pulumi.CustomResource):
         Configure the provider for management through account provider. This block consists of the following fields:
         """
         return pulumi.get(self, "provider_config")
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { create_before_destroy = true }`.
+        """
+        return pulumi.get(self, "scopes")
 
     @_builtins.property
     @pulumi.getter(name="tokenValue")

@@ -53,14 +53,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of connection. Possible values are: `BIGQUERY`, `CONFLUENCE`, `DATABRICKS`, `GA4_RAW_DATA`, `GITHUB`, `GLUE`, `HIVE_METASTORE`, `HTTP`, `HUBSPOT`, `META_MARKETING`, `MYSQL`, `ORACLE`, `OUTLOOK`, `POSTGRESQL`, `POWER_BI`, `REDSHIFT`, `SALESFORCE`, `SALESFORCE_DATA_CLOUD`, `SERVICENOW`, `SMARTSHEET`, `SNOWFLAKE`, `SQLDW`, `SQLSERVER`, `TERADATA`, `WORKDAY_RAAS`, or `ZENDESK`. For an up-to-date list of connection types and required options, see the [documentation](https://docs.databricks.com/query-federation/index.html#supported-data-sources). Change forces creation of a new resource.
+     * The type of connection. Possible values include: `AWS_SECRETS_MANAGER`, `AZURE_KEY_VAULT`, `BIGQUERY`, `CONFLUENCE`, `DATABRICKS`, `DBT_PLATFORM`, `DYNAMICS365`, `GA4_RAW_DATA`, `GCP_SECRET_MANAGER`, `GITHUB`, `GLUE`, `GOOGLE_ADS`, `GOOGLE_CLOUD_LAKEHOUSE`, `HIVE_METASTORE`, `HTTP`, `HUBSPOT`, `JDBC`, `KAFKA`, `KINESIS`, `META_MARKETING`, `MYSQL`, `NETSUITE`, `ONELAKE`, `ORACLE`, `OUTLOOK`, `PALANTIR`, `POSTGRESQL`, `POWER_BI`, `REDSHIFT`, `SALESFORCE`, `SALESFORCE_DATA_CLOUD`, `SALESFORCE_DATA_CLOUD_FILE_SHARING`, `SERVICENOW`, `SFTP`, `SHAREPOINT`, `SMARTSHEET`, `SNOWFLAKE`, `SQLDW`, `SQLSERVER`, `TERADATA`, `TIKTOK_ADS`, `WORKDAY_DATA_CONNECT`, `WORKDAY_RAAS`, and `ZENDESK`. For the kinds of connections and the pages that describe each, see [Unity Catalog connections](https://docs.databricks.com/aws/en/connect/uc-connections). The `connectionType` field of [Create a connection](https://docs.databricks.com/api/uc-connections/v1/create-connection) in the REST API reference lists many of these values. These pages describe connections of some of the types: [AWS Secrets Manager secrets in Unity Catalog](https://docs.databricks.com/aws/en/security/secrets/external-secrets) for `AWS_SECRETS_MANAGER`, [Azure Key Vault secrets in Unity Catalog](https://learn.microsoft.com/azure/databricks/security/secrets/external-secrets) for `AZURE_KEY_VAULT`, [dbt platform task for jobs](https://docs.databricks.com/aws/en/jobs/tasks/dbt-platform) for `DBT_PLATFORM`, [Configure data source for Microsoft Dynamics 365 ingestion](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/d365-source-setup) for `DYNAMICS365`, [Google Cloud Secret Manager secrets in Unity Catalog](https://docs.databricks.com/gcp/en/security/secrets/external-secrets) for `GCP_SECRET_MANAGER`, [Google Ads connector](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/google-ads) for `GOOGLE_ADS`, [Enable Google Cloud Lakehouse catalog federation](https://docs.databricks.com/gcp/en/query-federation/google-cloud-lakehouse) for `GOOGLE_CLOUD_LAKEHOUSE`, [JDBC connection](https://docs.databricks.com/aws/en/connect/jdbc-connection) for `JDBC`, the Kinesis [Authentication](https://docs.databricks.com/aws/en/connect/streaming/kinesis/authentication) page for `KINESIS`, [Create a NetSuite connection](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/netsuite-connection) for `NETSUITE`, [Palantir Foundry catalog federation](https://docs.databricks.com/aws/en/query-federation/palantir-foundry) for `PALANTIR`, [Lakehouse Federation for Salesforce Data 360 File Sharing](https://docs.databricks.com/aws/en/query-federation/salesforce-data-cloud-file-sharing) for `SALESFORCE_DATA_CLOUD_FILE_SHARING`, [TikTok Ads connector](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/tiktok-ads) for `TIKTOK_ADS`, and [Workday Data Connect catalog federation](https://docs.databricks.com/aws/en/query-federation/workday-data-connect) for `WORKDAY_DATA_CONNECT`. This resource can&#39;t create a connection whose only authentication option is browser-based OAuth (U2M), such as a Google Ads or TikTok Ads connection. The note in [Create connections programmatically](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/#create-connections-programmatically) lists those connectors. Change forces creation of a new resource.
      * 
      */
     @Import(name="connectionType")
     private @Nullable Output<String> connectionType;
 
     /**
-     * @return The type of connection. Possible values are: `BIGQUERY`, `CONFLUENCE`, `DATABRICKS`, `GA4_RAW_DATA`, `GITHUB`, `GLUE`, `HIVE_METASTORE`, `HTTP`, `HUBSPOT`, `META_MARKETING`, `MYSQL`, `ORACLE`, `OUTLOOK`, `POSTGRESQL`, `POWER_BI`, `REDSHIFT`, `SALESFORCE`, `SALESFORCE_DATA_CLOUD`, `SERVICENOW`, `SMARTSHEET`, `SNOWFLAKE`, `SQLDW`, `SQLSERVER`, `TERADATA`, `WORKDAY_RAAS`, or `ZENDESK`. For an up-to-date list of connection types and required options, see the [documentation](https://docs.databricks.com/query-federation/index.html#supported-data-sources). Change forces creation of a new resource.
+     * @return The type of connection. Possible values include: `AWS_SECRETS_MANAGER`, `AZURE_KEY_VAULT`, `BIGQUERY`, `CONFLUENCE`, `DATABRICKS`, `DBT_PLATFORM`, `DYNAMICS365`, `GA4_RAW_DATA`, `GCP_SECRET_MANAGER`, `GITHUB`, `GLUE`, `GOOGLE_ADS`, `GOOGLE_CLOUD_LAKEHOUSE`, `HIVE_METASTORE`, `HTTP`, `HUBSPOT`, `JDBC`, `KAFKA`, `KINESIS`, `META_MARKETING`, `MYSQL`, `NETSUITE`, `ONELAKE`, `ORACLE`, `OUTLOOK`, `PALANTIR`, `POSTGRESQL`, `POWER_BI`, `REDSHIFT`, `SALESFORCE`, `SALESFORCE_DATA_CLOUD`, `SALESFORCE_DATA_CLOUD_FILE_SHARING`, `SERVICENOW`, `SFTP`, `SHAREPOINT`, `SMARTSHEET`, `SNOWFLAKE`, `SQLDW`, `SQLSERVER`, `TERADATA`, `TIKTOK_ADS`, `WORKDAY_DATA_CONNECT`, `WORKDAY_RAAS`, and `ZENDESK`. For the kinds of connections and the pages that describe each, see [Unity Catalog connections](https://docs.databricks.com/aws/en/connect/uc-connections). The `connectionType` field of [Create a connection](https://docs.databricks.com/api/uc-connections/v1/create-connection) in the REST API reference lists many of these values. These pages describe connections of some of the types: [AWS Secrets Manager secrets in Unity Catalog](https://docs.databricks.com/aws/en/security/secrets/external-secrets) for `AWS_SECRETS_MANAGER`, [Azure Key Vault secrets in Unity Catalog](https://learn.microsoft.com/azure/databricks/security/secrets/external-secrets) for `AZURE_KEY_VAULT`, [dbt platform task for jobs](https://docs.databricks.com/aws/en/jobs/tasks/dbt-platform) for `DBT_PLATFORM`, [Configure data source for Microsoft Dynamics 365 ingestion](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/d365-source-setup) for `DYNAMICS365`, [Google Cloud Secret Manager secrets in Unity Catalog](https://docs.databricks.com/gcp/en/security/secrets/external-secrets) for `GCP_SECRET_MANAGER`, [Google Ads connector](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/google-ads) for `GOOGLE_ADS`, [Enable Google Cloud Lakehouse catalog federation](https://docs.databricks.com/gcp/en/query-federation/google-cloud-lakehouse) for `GOOGLE_CLOUD_LAKEHOUSE`, [JDBC connection](https://docs.databricks.com/aws/en/connect/jdbc-connection) for `JDBC`, the Kinesis [Authentication](https://docs.databricks.com/aws/en/connect/streaming/kinesis/authentication) page for `KINESIS`, [Create a NetSuite connection](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/netsuite-connection) for `NETSUITE`, [Palantir Foundry catalog federation](https://docs.databricks.com/aws/en/query-federation/palantir-foundry) for `PALANTIR`, [Lakehouse Federation for Salesforce Data 360 File Sharing](https://docs.databricks.com/aws/en/query-federation/salesforce-data-cloud-file-sharing) for `SALESFORCE_DATA_CLOUD_FILE_SHARING`, [TikTok Ads connector](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/tiktok-ads) for `TIKTOK_ADS`, and [Workday Data Connect catalog federation](https://docs.databricks.com/aws/en/query-federation/workday-data-connect) for `WORKDAY_DATA_CONNECT`. This resource can&#39;t create a connection whose only authentication option is browser-based OAuth (U2M), such as a Google Ads or TikTok Ads connection. The note in [Create connections programmatically](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/#create-connections-programmatically) lists those connectors. Change forces creation of a new resource.
      * 
      */
     public Optional<Output<String>> connectionType() {
@@ -173,18 +173,58 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of key-value properties attached to the securable. The required keys depend on the connection type, e.g. `host`, `port`, `user`, `password`, `authorizationEndpoint`, `clientId`, `clientSecret`, or `GoogleServiceAccountKeyJson`. Please consult the [documentation](https://docs.databricks.com/query-federation/index.html#supported-data-sources) for the required options. This field is sensitive.
+     * A map of key-value properties attached to the securable. The keys it takes depend on the connection type and the authentication method, e.g. `host`, `port`, `user`, `password`, `authorizationEndpoint`, `clientId`, `clientSecret`, or `GoogleServiceAccountKeyJson`. A whole value in the form `{{secrets/&lt;catalog&gt;.&lt;schema&gt;.&lt;secret&gt;}}` references a Unity Catalog secret. For the options of each connector and authentication method, see that connector&#39;s page in the Databricks documentation, for example the pages that [Connect to external databases and catalogs](https://docs.databricks.com/aws/en/query-federation/) links for query and catalog federation, the pages that [Connect to managed ingestion sources](https://docs.databricks.com/aws/en/connect/managed-ingestion) and [Lakeflow Connect connector concepts](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/) link for Lakeflow Connect, [Connect to external HTTP services](https://docs.databricks.com/aws/en/query-federation/http) for `HTTP`, and [Create a Power BI connection in Unity Catalog for orchestration](https://learn.microsoft.com/azure/databricks/partners/bi/power-bi/uc-connect) for `POWER_BI`. This field is sensitive.
      * 
      */
     @Import(name="options")
     private @Nullable Output<Map<String,String>> options;
 
     /**
-     * @return A map of key-value properties attached to the securable. The required keys depend on the connection type, e.g. `host`, `port`, `user`, `password`, `authorizationEndpoint`, `clientId`, `clientSecret`, or `GoogleServiceAccountKeyJson`. Please consult the [documentation](https://docs.databricks.com/query-federation/index.html#supported-data-sources) for the required options. This field is sensitive.
+     * @return A map of key-value properties attached to the securable. The keys it takes depend on the connection type and the authentication method, e.g. `host`, `port`, `user`, `password`, `authorizationEndpoint`, `clientId`, `clientSecret`, or `GoogleServiceAccountKeyJson`. A whole value in the form `{{secrets/&lt;catalog&gt;.&lt;schema&gt;.&lt;secret&gt;}}` references a Unity Catalog secret. For the options of each connector and authentication method, see that connector&#39;s page in the Databricks documentation, for example the pages that [Connect to external databases and catalogs](https://docs.databricks.com/aws/en/query-federation/) links for query and catalog federation, the pages that [Connect to managed ingestion sources](https://docs.databricks.com/aws/en/connect/managed-ingestion) and [Lakeflow Connect connector concepts](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/) link for Lakeflow Connect, [Connect to external HTTP services](https://docs.databricks.com/aws/en/query-federation/http) for `HTTP`, and [Create a Power BI connection in Unity Catalog for orchestration](https://learn.microsoft.com/azure/databricks/partners/bi/power-bi/uc-connect) for `POWER_BI`. This field is sensitive.
      * 
      */
     public Optional<Output<Map<String,String>>> options() {
         return Optional.ofNullable(this.options);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only, JSON-encoded map of credential options (use `jsonencode()`) that are merged into `options` when the connection is created or updated, but never stored in the Pulumi state. Supported keys are `user`, `password`, `personalAccessToken`, `accessToken`, `clientSecret`, `pemPrivateKey`, `pemKeyPassphrase`, `OAuthPvtKey`, `GoogleServiceAccountKeyJson`, `bearerToken`, `sslKeystoreKey`, `sslKeyPassword`, `schemaRegistryApiSecret`, plus any key ending in `password`, `passphrase`, `secret`, `token`, `apiKey`, `privateKey`, `sslKey`, `keystoreKey`, `certificate`, `certificates` or `certificateChain` (case-insensitive), e.g. `clientPrivateKey`, `userProvidedServerCertificate` or `sslKeystoreCertificateChain`. Other options, such as `host`, `tokenEndpoint` or `trustServerCertificate`, must be set in `options`. A key can&#39;t be set in both `options` and `optionsWo`. Requires Pulumi 1.11.0 or later and must be used together with `optionsWoVersion`.
+     * 
+     * &gt; Pulumi can&#39;t detect changes made outside of Pulumi to options set in `optionsWo`, as their values aren&#39;t stored in the state. Changing `optionsWo` alone doesn&#39;t show up in the plan either: increment `optionsWoVersion` to apply it.
+     * 
+     * `optionsWo` doesn&#39;t accept `serviceAccountJson`, `clientCertificatePem` or `clientPrivateKeyPem`, so set these keys in `options`, where Pulumi stores their values in the state. To keep a SharePoint private key out of the state, set `clientPrivateKeyPem` to a `{{secrets/...}}` reference, which [Create a SharePoint connection](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/sharepoint-connection) allows. When the API response leaves out a credential key set in `options` that `optionsWo` doesn&#39;t list by name above (from `user` to `schemaRegistryApiSecret`), such as `clientPrivateKeyPem`, a plan after a refresh can show a change to `options`.
+     * 
+     */
+    @Import(name="optionsWo")
+    private @Nullable Output<String> optionsWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only, JSON-encoded map of credential options (use `jsonencode()`) that are merged into `options` when the connection is created or updated, but never stored in the Pulumi state. Supported keys are `user`, `password`, `personalAccessToken`, `accessToken`, `clientSecret`, `pemPrivateKey`, `pemKeyPassphrase`, `OAuthPvtKey`, `GoogleServiceAccountKeyJson`, `bearerToken`, `sslKeystoreKey`, `sslKeyPassword`, `schemaRegistryApiSecret`, plus any key ending in `password`, `passphrase`, `secret`, `token`, `apiKey`, `privateKey`, `sslKey`, `keystoreKey`, `certificate`, `certificates` or `certificateChain` (case-insensitive), e.g. `clientPrivateKey`, `userProvidedServerCertificate` or `sslKeystoreCertificateChain`. Other options, such as `host`, `tokenEndpoint` or `trustServerCertificate`, must be set in `options`. A key can&#39;t be set in both `options` and `optionsWo`. Requires Pulumi 1.11.0 or later and must be used together with `optionsWoVersion`.
+     * 
+     * &gt; Pulumi can&#39;t detect changes made outside of Pulumi to options set in `optionsWo`, as their values aren&#39;t stored in the state. Changing `optionsWo` alone doesn&#39;t show up in the plan either: increment `optionsWoVersion` to apply it.
+     * 
+     * `optionsWo` doesn&#39;t accept `serviceAccountJson`, `clientCertificatePem` or `clientPrivateKeyPem`, so set these keys in `options`, where Pulumi stores their values in the state. To keep a SharePoint private key out of the state, set `clientPrivateKeyPem` to a `{{secrets/...}}` reference, which [Create a SharePoint connection](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/sharepoint-connection) allows. When the API response leaves out a credential key set in `options` that `optionsWo` doesn&#39;t list by name above (from `user` to `schemaRegistryApiSecret`), such as `clientPrivateKeyPem`, a plan after a refresh can show a change to `options`.
+     * 
+     */
+    public Optional<Output<String>> optionsWo() {
+        return Optional.ofNullable(this.optionsWo);
+    }
+
+    /**
+     * Use together with `optionsWo` to trigger an update. Increment this value (starting at 1) when an update to `optionsWo` is required.
+     * 
+     */
+    @Import(name="optionsWoVersion")
+    private @Nullable Output<Integer> optionsWoVersion;
+
+    /**
+     * @return Use together with `optionsWo` to trigger an update. Increment this value (starting at 1) when an update to `optionsWo` is required.
+     * 
+     */
+    public Optional<Output<Integer>> optionsWoVersion() {
+        return Optional.ofNullable(this.optionsWoVersion);
     }
 
     /**
@@ -277,13 +317,6 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.readOnly);
     }
 
-    @Import(name="secrets")
-    private @Nullable Output<Map<String,String>> secrets;
-
-    public Optional<Output<Map<String,String>>> secrets() {
-        return Optional.ofNullable(this.secrets);
-    }
-
     /**
      * Securable type.
      * 
@@ -358,13 +391,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         this.metastoreId = $.metastoreId;
         this.name = $.name;
         this.options = $.options;
+        this.optionsWo = $.optionsWo;
+        this.optionsWoVersion = $.optionsWoVersion;
         this.owner = $.owner;
         this.parent = $.parent;
         this.properties = $.properties;
         this.providerConfig = $.providerConfig;
         this.provisioningInfos = $.provisioningInfos;
         this.readOnly = $.readOnly;
-        this.secrets = $.secrets;
         this.securableType = $.securableType;
         this.updatedAt = $.updatedAt;
         this.updatedBy = $.updatedBy;
@@ -432,7 +466,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionType The type of connection. Possible values are: `BIGQUERY`, `CONFLUENCE`, `DATABRICKS`, `GA4_RAW_DATA`, `GITHUB`, `GLUE`, `HIVE_METASTORE`, `HTTP`, `HUBSPOT`, `META_MARKETING`, `MYSQL`, `ORACLE`, `OUTLOOK`, `POSTGRESQL`, `POWER_BI`, `REDSHIFT`, `SALESFORCE`, `SALESFORCE_DATA_CLOUD`, `SERVICENOW`, `SMARTSHEET`, `SNOWFLAKE`, `SQLDW`, `SQLSERVER`, `TERADATA`, `WORKDAY_RAAS`, or `ZENDESK`. For an up-to-date list of connection types and required options, see the [documentation](https://docs.databricks.com/query-federation/index.html#supported-data-sources). Change forces creation of a new resource.
+         * @param connectionType The type of connection. Possible values include: `AWS_SECRETS_MANAGER`, `AZURE_KEY_VAULT`, `BIGQUERY`, `CONFLUENCE`, `DATABRICKS`, `DBT_PLATFORM`, `DYNAMICS365`, `GA4_RAW_DATA`, `GCP_SECRET_MANAGER`, `GITHUB`, `GLUE`, `GOOGLE_ADS`, `GOOGLE_CLOUD_LAKEHOUSE`, `HIVE_METASTORE`, `HTTP`, `HUBSPOT`, `JDBC`, `KAFKA`, `KINESIS`, `META_MARKETING`, `MYSQL`, `NETSUITE`, `ONELAKE`, `ORACLE`, `OUTLOOK`, `PALANTIR`, `POSTGRESQL`, `POWER_BI`, `REDSHIFT`, `SALESFORCE`, `SALESFORCE_DATA_CLOUD`, `SALESFORCE_DATA_CLOUD_FILE_SHARING`, `SERVICENOW`, `SFTP`, `SHAREPOINT`, `SMARTSHEET`, `SNOWFLAKE`, `SQLDW`, `SQLSERVER`, `TERADATA`, `TIKTOK_ADS`, `WORKDAY_DATA_CONNECT`, `WORKDAY_RAAS`, and `ZENDESK`. For the kinds of connections and the pages that describe each, see [Unity Catalog connections](https://docs.databricks.com/aws/en/connect/uc-connections). The `connectionType` field of [Create a connection](https://docs.databricks.com/api/uc-connections/v1/create-connection) in the REST API reference lists many of these values. These pages describe connections of some of the types: [AWS Secrets Manager secrets in Unity Catalog](https://docs.databricks.com/aws/en/security/secrets/external-secrets) for `AWS_SECRETS_MANAGER`, [Azure Key Vault secrets in Unity Catalog](https://learn.microsoft.com/azure/databricks/security/secrets/external-secrets) for `AZURE_KEY_VAULT`, [dbt platform task for jobs](https://docs.databricks.com/aws/en/jobs/tasks/dbt-platform) for `DBT_PLATFORM`, [Configure data source for Microsoft Dynamics 365 ingestion](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/d365-source-setup) for `DYNAMICS365`, [Google Cloud Secret Manager secrets in Unity Catalog](https://docs.databricks.com/gcp/en/security/secrets/external-secrets) for `GCP_SECRET_MANAGER`, [Google Ads connector](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/google-ads) for `GOOGLE_ADS`, [Enable Google Cloud Lakehouse catalog federation](https://docs.databricks.com/gcp/en/query-federation/google-cloud-lakehouse) for `GOOGLE_CLOUD_LAKEHOUSE`, [JDBC connection](https://docs.databricks.com/aws/en/connect/jdbc-connection) for `JDBC`, the Kinesis [Authentication](https://docs.databricks.com/aws/en/connect/streaming/kinesis/authentication) page for `KINESIS`, [Create a NetSuite connection](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/netsuite-connection) for `NETSUITE`, [Palantir Foundry catalog federation](https://docs.databricks.com/aws/en/query-federation/palantir-foundry) for `PALANTIR`, [Lakehouse Federation for Salesforce Data 360 File Sharing](https://docs.databricks.com/aws/en/query-federation/salesforce-data-cloud-file-sharing) for `SALESFORCE_DATA_CLOUD_FILE_SHARING`, [TikTok Ads connector](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/tiktok-ads) for `TIKTOK_ADS`, and [Workday Data Connect catalog federation](https://docs.databricks.com/aws/en/query-federation/workday-data-connect) for `WORKDAY_DATA_CONNECT`. This resource can&#39;t create a connection whose only authentication option is browser-based OAuth (U2M), such as a Google Ads or TikTok Ads connection. The note in [Create connections programmatically](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/#create-connections-programmatically) lists those connectors. Change forces creation of a new resource.
          * 
          * @return builder
          * 
@@ -443,7 +477,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionType The type of connection. Possible values are: `BIGQUERY`, `CONFLUENCE`, `DATABRICKS`, `GA4_RAW_DATA`, `GITHUB`, `GLUE`, `HIVE_METASTORE`, `HTTP`, `HUBSPOT`, `META_MARKETING`, `MYSQL`, `ORACLE`, `OUTLOOK`, `POSTGRESQL`, `POWER_BI`, `REDSHIFT`, `SALESFORCE`, `SALESFORCE_DATA_CLOUD`, `SERVICENOW`, `SMARTSHEET`, `SNOWFLAKE`, `SQLDW`, `SQLSERVER`, `TERADATA`, `WORKDAY_RAAS`, or `ZENDESK`. For an up-to-date list of connection types and required options, see the [documentation](https://docs.databricks.com/query-federation/index.html#supported-data-sources). Change forces creation of a new resource.
+         * @param connectionType The type of connection. Possible values include: `AWS_SECRETS_MANAGER`, `AZURE_KEY_VAULT`, `BIGQUERY`, `CONFLUENCE`, `DATABRICKS`, `DBT_PLATFORM`, `DYNAMICS365`, `GA4_RAW_DATA`, `GCP_SECRET_MANAGER`, `GITHUB`, `GLUE`, `GOOGLE_ADS`, `GOOGLE_CLOUD_LAKEHOUSE`, `HIVE_METASTORE`, `HTTP`, `HUBSPOT`, `JDBC`, `KAFKA`, `KINESIS`, `META_MARKETING`, `MYSQL`, `NETSUITE`, `ONELAKE`, `ORACLE`, `OUTLOOK`, `PALANTIR`, `POSTGRESQL`, `POWER_BI`, `REDSHIFT`, `SALESFORCE`, `SALESFORCE_DATA_CLOUD`, `SALESFORCE_DATA_CLOUD_FILE_SHARING`, `SERVICENOW`, `SFTP`, `SHAREPOINT`, `SMARTSHEET`, `SNOWFLAKE`, `SQLDW`, `SQLSERVER`, `TERADATA`, `TIKTOK_ADS`, `WORKDAY_DATA_CONNECT`, `WORKDAY_RAAS`, and `ZENDESK`. For the kinds of connections and the pages that describe each, see [Unity Catalog connections](https://docs.databricks.com/aws/en/connect/uc-connections). The `connectionType` field of [Create a connection](https://docs.databricks.com/api/uc-connections/v1/create-connection) in the REST API reference lists many of these values. These pages describe connections of some of the types: [AWS Secrets Manager secrets in Unity Catalog](https://docs.databricks.com/aws/en/security/secrets/external-secrets) for `AWS_SECRETS_MANAGER`, [Azure Key Vault secrets in Unity Catalog](https://learn.microsoft.com/azure/databricks/security/secrets/external-secrets) for `AZURE_KEY_VAULT`, [dbt platform task for jobs](https://docs.databricks.com/aws/en/jobs/tasks/dbt-platform) for `DBT_PLATFORM`, [Configure data source for Microsoft Dynamics 365 ingestion](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/d365-source-setup) for `DYNAMICS365`, [Google Cloud Secret Manager secrets in Unity Catalog](https://docs.databricks.com/gcp/en/security/secrets/external-secrets) for `GCP_SECRET_MANAGER`, [Google Ads connector](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/google-ads) for `GOOGLE_ADS`, [Enable Google Cloud Lakehouse catalog federation](https://docs.databricks.com/gcp/en/query-federation/google-cloud-lakehouse) for `GOOGLE_CLOUD_LAKEHOUSE`, [JDBC connection](https://docs.databricks.com/aws/en/connect/jdbc-connection) for `JDBC`, the Kinesis [Authentication](https://docs.databricks.com/aws/en/connect/streaming/kinesis/authentication) page for `KINESIS`, [Create a NetSuite connection](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/netsuite-connection) for `NETSUITE`, [Palantir Foundry catalog federation](https://docs.databricks.com/aws/en/query-federation/palantir-foundry) for `PALANTIR`, [Lakehouse Federation for Salesforce Data 360 File Sharing](https://docs.databricks.com/aws/en/query-federation/salesforce-data-cloud-file-sharing) for `SALESFORCE_DATA_CLOUD_FILE_SHARING`, [TikTok Ads connector](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/tiktok-ads) for `TIKTOK_ADS`, and [Workday Data Connect catalog federation](https://docs.databricks.com/aws/en/query-federation/workday-data-connect) for `WORKDAY_DATA_CONNECT`. This resource can&#39;t create a connection whose only authentication option is browser-based OAuth (U2M), such as a Google Ads or TikTok Ads connection. The note in [Create connections programmatically](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/#create-connections-programmatically) lists those connectors. Change forces creation of a new resource.
          * 
          * @return builder
          * 
@@ -600,7 +634,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param options A map of key-value properties attached to the securable. The required keys depend on the connection type, e.g. `host`, `port`, `user`, `password`, `authorizationEndpoint`, `clientId`, `clientSecret`, or `GoogleServiceAccountKeyJson`. Please consult the [documentation](https://docs.databricks.com/query-federation/index.html#supported-data-sources) for the required options. This field is sensitive.
+         * @param options A map of key-value properties attached to the securable. The keys it takes depend on the connection type and the authentication method, e.g. `host`, `port`, `user`, `password`, `authorizationEndpoint`, `clientId`, `clientSecret`, or `GoogleServiceAccountKeyJson`. A whole value in the form `{{secrets/&lt;catalog&gt;.&lt;schema&gt;.&lt;secret&gt;}}` references a Unity Catalog secret. For the options of each connector and authentication method, see that connector&#39;s page in the Databricks documentation, for example the pages that [Connect to external databases and catalogs](https://docs.databricks.com/aws/en/query-federation/) links for query and catalog federation, the pages that [Connect to managed ingestion sources](https://docs.databricks.com/aws/en/connect/managed-ingestion) and [Lakeflow Connect connector concepts](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/) link for Lakeflow Connect, [Connect to external HTTP services](https://docs.databricks.com/aws/en/query-federation/http) for `HTTP`, and [Create a Power BI connection in Unity Catalog for orchestration](https://learn.microsoft.com/azure/databricks/partners/bi/power-bi/uc-connect) for `POWER_BI`. This field is sensitive.
          * 
          * @return builder
          * 
@@ -611,13 +645,65 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param options A map of key-value properties attached to the securable. The required keys depend on the connection type, e.g. `host`, `port`, `user`, `password`, `authorizationEndpoint`, `clientId`, `clientSecret`, or `GoogleServiceAccountKeyJson`. Please consult the [documentation](https://docs.databricks.com/query-federation/index.html#supported-data-sources) for the required options. This field is sensitive.
+         * @param options A map of key-value properties attached to the securable. The keys it takes depend on the connection type and the authentication method, e.g. `host`, `port`, `user`, `password`, `authorizationEndpoint`, `clientId`, `clientSecret`, or `GoogleServiceAccountKeyJson`. A whole value in the form `{{secrets/&lt;catalog&gt;.&lt;schema&gt;.&lt;secret&gt;}}` references a Unity Catalog secret. For the options of each connector and authentication method, see that connector&#39;s page in the Databricks documentation, for example the pages that [Connect to external databases and catalogs](https://docs.databricks.com/aws/en/query-federation/) links for query and catalog federation, the pages that [Connect to managed ingestion sources](https://docs.databricks.com/aws/en/connect/managed-ingestion) and [Lakeflow Connect connector concepts](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/) link for Lakeflow Connect, [Connect to external HTTP services](https://docs.databricks.com/aws/en/query-federation/http) for `HTTP`, and [Create a Power BI connection in Unity Catalog for orchestration](https://learn.microsoft.com/azure/databricks/partners/bi/power-bi/uc-connect) for `POWER_BI`. This field is sensitive.
          * 
          * @return builder
          * 
          */
         public Builder options(Map<String,String> options) {
             return options(Output.of(options));
+        }
+
+        /**
+         * @param optionsWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only, JSON-encoded map of credential options (use `jsonencode()`) that are merged into `options` when the connection is created or updated, but never stored in the Pulumi state. Supported keys are `user`, `password`, `personalAccessToken`, `accessToken`, `clientSecret`, `pemPrivateKey`, `pemKeyPassphrase`, `OAuthPvtKey`, `GoogleServiceAccountKeyJson`, `bearerToken`, `sslKeystoreKey`, `sslKeyPassword`, `schemaRegistryApiSecret`, plus any key ending in `password`, `passphrase`, `secret`, `token`, `apiKey`, `privateKey`, `sslKey`, `keystoreKey`, `certificate`, `certificates` or `certificateChain` (case-insensitive), e.g. `clientPrivateKey`, `userProvidedServerCertificate` or `sslKeystoreCertificateChain`. Other options, such as `host`, `tokenEndpoint` or `trustServerCertificate`, must be set in `options`. A key can&#39;t be set in both `options` and `optionsWo`. Requires Pulumi 1.11.0 or later and must be used together with `optionsWoVersion`.
+         * 
+         * &gt; Pulumi can&#39;t detect changes made outside of Pulumi to options set in `optionsWo`, as their values aren&#39;t stored in the state. Changing `optionsWo` alone doesn&#39;t show up in the plan either: increment `optionsWoVersion` to apply it.
+         * 
+         * `optionsWo` doesn&#39;t accept `serviceAccountJson`, `clientCertificatePem` or `clientPrivateKeyPem`, so set these keys in `options`, where Pulumi stores their values in the state. To keep a SharePoint private key out of the state, set `clientPrivateKeyPem` to a `{{secrets/...}}` reference, which [Create a SharePoint connection](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/sharepoint-connection) allows. When the API response leaves out a credential key set in `options` that `optionsWo` doesn&#39;t list by name above (from `user` to `schemaRegistryApiSecret`), such as `clientPrivateKeyPem`, a plan after a refresh can show a change to `options`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder optionsWo(@Nullable Output<String> optionsWo) {
+            $.optionsWo = optionsWo;
+            return this;
+        }
+
+        /**
+         * @param optionsWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only, JSON-encoded map of credential options (use `jsonencode()`) that are merged into `options` when the connection is created or updated, but never stored in the Pulumi state. Supported keys are `user`, `password`, `personalAccessToken`, `accessToken`, `clientSecret`, `pemPrivateKey`, `pemKeyPassphrase`, `OAuthPvtKey`, `GoogleServiceAccountKeyJson`, `bearerToken`, `sslKeystoreKey`, `sslKeyPassword`, `schemaRegistryApiSecret`, plus any key ending in `password`, `passphrase`, `secret`, `token`, `apiKey`, `privateKey`, `sslKey`, `keystoreKey`, `certificate`, `certificates` or `certificateChain` (case-insensitive), e.g. `clientPrivateKey`, `userProvidedServerCertificate` or `sslKeystoreCertificateChain`. Other options, such as `host`, `tokenEndpoint` or `trustServerCertificate`, must be set in `options`. A key can&#39;t be set in both `options` and `optionsWo`. Requires Pulumi 1.11.0 or later and must be used together with `optionsWoVersion`.
+         * 
+         * &gt; Pulumi can&#39;t detect changes made outside of Pulumi to options set in `optionsWo`, as their values aren&#39;t stored in the state. Changing `optionsWo` alone doesn&#39;t show up in the plan either: increment `optionsWoVersion` to apply it.
+         * 
+         * `optionsWo` doesn&#39;t accept `serviceAccountJson`, `clientCertificatePem` or `clientPrivateKeyPem`, so set these keys in `options`, where Pulumi stores their values in the state. To keep a SharePoint private key out of the state, set `clientPrivateKeyPem` to a `{{secrets/...}}` reference, which [Create a SharePoint connection](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/sharepoint-connection) allows. When the API response leaves out a credential key set in `options` that `optionsWo` doesn&#39;t list by name above (from `user` to `schemaRegistryApiSecret`), such as `clientPrivateKeyPem`, a plan after a refresh can show a change to `options`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder optionsWo(String optionsWo) {
+            return optionsWo(Output.of(optionsWo));
+        }
+
+        /**
+         * @param optionsWoVersion Use together with `optionsWo` to trigger an update. Increment this value (starting at 1) when an update to `optionsWo` is required.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder optionsWoVersion(@Nullable Output<Integer> optionsWoVersion) {
+            $.optionsWoVersion = optionsWoVersion;
+            return this;
+        }
+
+        /**
+         * @param optionsWoVersion Use together with `optionsWo` to trigger an update. Increment this value (starting at 1) when an update to `optionsWo` is required.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder optionsWoVersion(Integer optionsWoVersion) {
+            return optionsWoVersion(Output.of(optionsWoVersion));
         }
 
         /**
@@ -754,15 +840,6 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder readOnly(Boolean readOnly) {
             return readOnly(Output.of(readOnly));
-        }
-
-        public Builder secrets(@Nullable Output<Map<String,String>> secrets) {
-            $.secrets = secrets;
-            return this;
-        }
-
-        public Builder secrets(Map<String,String> secrets) {
-            return secrets(Output.of(secrets));
         }
 
         /**

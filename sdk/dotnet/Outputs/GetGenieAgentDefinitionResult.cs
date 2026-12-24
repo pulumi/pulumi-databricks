@@ -22,13 +22,13 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly Outputs.GetGenieAgentDefinitionConfigResult? Config;
         /// <summary>
-        /// (GenieAgentDataSources) - The data the Genie Agent can access
-        /// </summary>
-        public readonly Outputs.GetGenieAgentDefinitionDataSourcesResult? DataSources;
-        /// <summary>
         /// (GenieAgentInstructions) - Instructions and SQL that guide how the Genie Agent answers questions
         /// </summary>
         public readonly Outputs.GetGenieAgentDefinitionInstructionsResult? Instructions;
+        /// <summary>
+        /// (GenieAgentResources) - The resources the Genie Agent can use: data, SQL functions, connections, and sub-agents
+        /// </summary>
+        public readonly Outputs.GetGenieAgentDefinitionResourcesResult? Resources;
 
         [OutputConstructor]
         private GetGenieAgentDefinitionResult(
@@ -36,14 +36,14 @@ namespace Pulumi.Databricks.Outputs
 
             Outputs.GetGenieAgentDefinitionConfigResult? config,
 
-            Outputs.GetGenieAgentDefinitionDataSourcesResult? dataSources,
+            Outputs.GetGenieAgentDefinitionInstructionsResult? instructions,
 
-            Outputs.GetGenieAgentDefinitionInstructionsResult? instructions)
+            Outputs.GetGenieAgentDefinitionResourcesResult? resources)
         {
             Benchmarks = benchmarks;
             Config = config;
-            DataSources = dataSources;
             Instructions = instructions;
+            Resources = resources;
         }
     }
 }

@@ -36,15 +36,20 @@ class AgentKitManagedMemoryEntryArgs:
         :param pulumi.Input[_builtins.str] actor_id: Customer-provided identifier for the actor whose memory this entry represents
         :param pulumi.Input[_builtins.str] parent: Memory store that will contain the entry, in the form
                `memory-stores/{managed_memory_store_id}`
-        :param pulumi.Input[_builtins.str] path: Absolute, case-sensitive path identifying the entry within its actor and optional session.
+        :param pulumi.Input[_builtins.str] path: Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+               `session_id` is not ignored, its optional session.
                Paths must begin with `/` and must not contain empty, `.` or `..` segments
         :param pulumi.Input[_builtins.str] content: Optional free-form memory content
         :param pulumi.Input[_builtins.str] description: Human-readable description of the memory entry
-        :param pulumi.Input[_builtins.str] managed_memory_entry_id: Optional caller-selected memory entry ID. The service generates an ID when omitted
+        :param pulumi.Input[_builtins.str] managed_memory_entry_id: Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+               underscores, and it becomes the last segment of the entry's `name`. The service generates a
+               UUID when it is omitted
         :param pulumi.Input['AgentKitManagedMemoryEntryProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
-        :param pulumi.Input[_builtins.str] session_id: Optional identifier for the session associated with this memory entry. When omitted, the
+        :param pulumi.Input[_builtins.str] session_id: Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+               field, writes store no session and responses omit it. Otherwise, an omitted value means the
                entry applies across the actor's sessions
-        :param pulumi.Input[_builtins.str] source_type: Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+        :param pulumi.Input[_builtins.str] source_type: Which writer created this entry. Caller sets this on Create; immutable after creation.
+               The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
         """
         pulumi.set(__self__, "actor_id", actor_id)
         pulumi.set(__self__, "parent", parent)
@@ -91,7 +96,8 @@ class AgentKitManagedMemoryEntryArgs:
     @pulumi.getter
     def path(self) -> pulumi.Input[_builtins.str]:
         """
-        Absolute, case-sensitive path identifying the entry within its actor and optional session.
+        Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+        `session_id` is not ignored, its optional session.
         Paths must begin with `/` and must not contain empty, `.` or `..` segments
         """
         return pulumi.get(self, "path")
@@ -128,7 +134,9 @@ class AgentKitManagedMemoryEntryArgs:
     @pulumi.getter(name="managedMemoryEntryId")
     def managed_memory_entry_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional caller-selected memory entry ID. The service generates an ID when omitted
+        Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+        underscores, and it becomes the last segment of the entry's `name`. The service generates a
+        UUID when it is omitted
         """
         return pulumi.get(self, "managed_memory_entry_id")
 
@@ -152,7 +160,8 @@ class AgentKitManagedMemoryEntryArgs:
     @pulumi.getter(name="sessionId")
     def session_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional identifier for the session associated with this memory entry. When omitted, the
+        Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+        field, writes store no session and responses omit it. Otherwise, an omitted value means the
         entry applies across the actor's sessions
         """
         return pulumi.get(self, "session_id")
@@ -165,7 +174,8 @@ class AgentKitManagedMemoryEntryArgs:
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+        Which writer created this entry. Caller sets this on Create; immutable after creation.
+        The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
         """
         return pulumi.get(self, "source_type")
 
@@ -196,18 +206,23 @@ class _AgentKitManagedMemoryEntryState:
         :param pulumi.Input[_builtins.str] content: Optional free-form memory content
         :param pulumi.Input[_builtins.str] create_time: (string) - Time when the entry was created
         :param pulumi.Input[_builtins.str] description: Human-readable description of the memory entry
-        :param pulumi.Input[_builtins.str] managed_memory_entry_id: Optional caller-selected memory entry ID. The service generates an ID when omitted
+        :param pulumi.Input[_builtins.str] managed_memory_entry_id: Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+               underscores, and it becomes the last segment of the entry's `name`. The service generates a
+               UUID when it is omitted
         :param pulumi.Input[_builtins.str] name: (string) - Resource name in the form
                `memory-stores/{managed_memory_store_id}/entries/{managed_memory_entry_id}`.
                Required for updates; assigned by the service on creation
         :param pulumi.Input[_builtins.str] parent: Memory store that will contain the entry, in the form
                `memory-stores/{managed_memory_store_id}`
-        :param pulumi.Input[_builtins.str] path: Absolute, case-sensitive path identifying the entry within its actor and optional session.
+        :param pulumi.Input[_builtins.str] path: Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+               `session_id` is not ignored, its optional session.
                Paths must begin with `/` and must not contain empty, `.` or `..` segments
         :param pulumi.Input['AgentKitManagedMemoryEntryProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
-        :param pulumi.Input[_builtins.str] session_id: Optional identifier for the session associated with this memory entry. When omitted, the
+        :param pulumi.Input[_builtins.str] session_id: Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+               field, writes store no session and responses omit it. Otherwise, an omitted value means the
                entry applies across the actor's sessions
-        :param pulumi.Input[_builtins.str] source_type: Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+        :param pulumi.Input[_builtins.str] source_type: Which writer created this entry. Caller sets this on Create; immutable after creation.
+               The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
         :param pulumi.Input[_builtins.str] update_time: (string) - Time when the entry was last updated
         """
         if actor_id is not None:
@@ -287,7 +302,9 @@ class _AgentKitManagedMemoryEntryState:
     @pulumi.getter(name="managedMemoryEntryId")
     def managed_memory_entry_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional caller-selected memory entry ID. The service generates an ID when omitted
+        Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+        underscores, and it becomes the last segment of the entry's `name`. The service generates a
+        UUID when it is omitted
         """
         return pulumi.get(self, "managed_memory_entry_id")
 
@@ -326,7 +343,8 @@ class _AgentKitManagedMemoryEntryState:
     @pulumi.getter
     def path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Absolute, case-sensitive path identifying the entry within its actor and optional session.
+        Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+        `session_id` is not ignored, its optional session.
         Paths must begin with `/` and must not contain empty, `.` or `..` segments
         """
         return pulumi.get(self, "path")
@@ -351,7 +369,8 @@ class _AgentKitManagedMemoryEntryState:
     @pulumi.getter(name="sessionId")
     def session_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional identifier for the session associated with this memory entry. When omitted, the
+        Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+        field, writes store no session and responses omit it. Otherwise, an omitted value means the
         entry applies across the actor's sessions
         """
         return pulumi.get(self, "session_id")
@@ -364,7 +383,8 @@ class _AgentKitManagedMemoryEntryState:
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+        Which writer created this entry. Caller sets this on Create; immutable after creation.
+        The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
         """
         return pulumi.get(self, "source_type")
 
@@ -412,15 +432,20 @@ class AgentKitManagedMemoryEntry(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] actor_id: Customer-provided identifier for the actor whose memory this entry represents
         :param pulumi.Input[_builtins.str] content: Optional free-form memory content
         :param pulumi.Input[_builtins.str] description: Human-readable description of the memory entry
-        :param pulumi.Input[_builtins.str] managed_memory_entry_id: Optional caller-selected memory entry ID. The service generates an ID when omitted
+        :param pulumi.Input[_builtins.str] managed_memory_entry_id: Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+               underscores, and it becomes the last segment of the entry's `name`. The service generates a
+               UUID when it is omitted
         :param pulumi.Input[_builtins.str] parent: Memory store that will contain the entry, in the form
                `memory-stores/{managed_memory_store_id}`
-        :param pulumi.Input[_builtins.str] path: Absolute, case-sensitive path identifying the entry within its actor and optional session.
+        :param pulumi.Input[_builtins.str] path: Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+               `session_id` is not ignored, its optional session.
                Paths must begin with `/` and must not contain empty, `.` or `..` segments
         :param pulumi.Input[Union['AgentKitManagedMemoryEntryProviderConfigArgs', 'AgentKitManagedMemoryEntryProviderConfigArgsDict', 'outputs.AgentKitManagedMemoryEntryProviderConfig']] provider_config: Configure the provider for management through account provider.
-        :param pulumi.Input[_builtins.str] session_id: Optional identifier for the session associated with this memory entry. When omitted, the
+        :param pulumi.Input[_builtins.str] session_id: Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+               field, writes store no session and responses omit it. Otherwise, an omitted value means the
                entry applies across the actor's sessions
-        :param pulumi.Input[_builtins.str] source_type: Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+        :param pulumi.Input[_builtins.str] source_type: Which writer created this entry. Caller sets this on Create; immutable after creation.
+               The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
         """
         ...
     @overload
@@ -518,18 +543,23 @@ class AgentKitManagedMemoryEntry(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] content: Optional free-form memory content
         :param pulumi.Input[_builtins.str] create_time: (string) - Time when the entry was created
         :param pulumi.Input[_builtins.str] description: Human-readable description of the memory entry
-        :param pulumi.Input[_builtins.str] managed_memory_entry_id: Optional caller-selected memory entry ID. The service generates an ID when omitted
+        :param pulumi.Input[_builtins.str] managed_memory_entry_id: Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+               underscores, and it becomes the last segment of the entry's `name`. The service generates a
+               UUID when it is omitted
         :param pulumi.Input[_builtins.str] name: (string) - Resource name in the form
                `memory-stores/{managed_memory_store_id}/entries/{managed_memory_entry_id}`.
                Required for updates; assigned by the service on creation
         :param pulumi.Input[_builtins.str] parent: Memory store that will contain the entry, in the form
                `memory-stores/{managed_memory_store_id}`
-        :param pulumi.Input[_builtins.str] path: Absolute, case-sensitive path identifying the entry within its actor and optional session.
+        :param pulumi.Input[_builtins.str] path: Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+               `session_id` is not ignored, its optional session.
                Paths must begin with `/` and must not contain empty, `.` or `..` segments
         :param pulumi.Input[Union['AgentKitManagedMemoryEntryProviderConfigArgs', 'AgentKitManagedMemoryEntryProviderConfigArgsDict', 'outputs.AgentKitManagedMemoryEntryProviderConfig']] provider_config: Configure the provider for management through account provider.
-        :param pulumi.Input[_builtins.str] session_id: Optional identifier for the session associated with this memory entry. When omitted, the
+        :param pulumi.Input[_builtins.str] session_id: Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+               field, writes store no session and responses omit it. Otherwise, an omitted value means the
                entry applies across the actor's sessions
-        :param pulumi.Input[_builtins.str] source_type: Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+        :param pulumi.Input[_builtins.str] source_type: Which writer created this entry. Caller sets this on Create; immutable after creation.
+               The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
         :param pulumi.Input[_builtins.str] update_time: (string) - Time when the entry was last updated
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -616,7 +646,9 @@ class AgentKitManagedMemoryEntry(pulumi.CustomResource):
     @pulumi.getter(name="managedMemoryEntryId")
     def managed_memory_entry_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Optional caller-selected memory entry ID. The service generates an ID when omitted
+        Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+        underscores, and it becomes the last segment of the entry's `name`. The service generates a
+        UUID when it is omitted
         """
         return pulumi.get(self, "managed_memory_entry_id")
 
@@ -643,7 +675,8 @@ class AgentKitManagedMemoryEntry(pulumi.CustomResource):
     @pulumi.getter
     def path(self) -> pulumi.Output[_builtins.str]:
         """
-        Absolute, case-sensitive path identifying the entry within its actor and optional session.
+        Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+        `session_id` is not ignored, its optional session.
         Paths must begin with `/` and must not contain empty, `.` or `..` segments
         """
         return pulumi.get(self, "path")
@@ -660,7 +693,8 @@ class AgentKitManagedMemoryEntry(pulumi.CustomResource):
     @pulumi.getter(name="sessionId")
     def session_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Optional identifier for the session associated with this memory entry. When omitted, the
+        Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+        field, writes store no session and responses omit it. Otherwise, an omitted value means the
         entry applies across the actor's sessions
         """
         return pulumi.get(self, "session_id")
@@ -669,7 +703,8 @@ class AgentKitManagedMemoryEntry(pulumi.CustomResource):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+        Which writer created this entry. Caller sets this on Create; immutable after creation.
+        The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
         """
         return pulumi.get(self, "source_type")
 

@@ -135,6 +135,7 @@ namespace Pulumi.Databricks
         /// <summary>
         /// The resource name of the default warehouse override.
         /// Format: default-warehouse-overrides/{default_warehouse_override_id}
+        /// Responses always contain the numeric user ID, even when the request used `Me`
         /// </summary>
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
@@ -156,6 +157,7 @@ namespace Pulumi.Databricks
         /// <summary>
         /// The resource name of the default warehouse override.
         /// Format: default-warehouse-overrides/{default_warehouse_override_id}
+        /// Responses always contain the numeric user ID, even when the request used `Me`
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -177,12 +179,13 @@ namespace Pulumi.Databricks
     public sealed class GetWarehousesDefaultWarehouseOverrideResult
     {
         /// <summary>
-        /// (string) - The ID component of the resource name (user ID)
+        /// (string) - The numeric ID of the user that the override applies to. It is the last component of `Name`
         /// </summary>
         public readonly string DefaultWarehouseOverrideId;
         /// <summary>
         /// (string) - The resource name of the default warehouse override.
         /// Format: default-warehouse-overrides/{default_warehouse_override_id}
+        /// Responses always contain the numeric user ID, even when the request used `Me`
         /// </summary>
         public readonly string Name;
         public readonly Outputs.GetWarehousesDefaultWarehouseOverrideProviderConfigResult? ProviderConfig;
@@ -191,8 +194,8 @@ namespace Pulumi.Databricks
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// (string) - The specific warehouse ID when type is CUSTOM.
-        /// Not set for LAST_SELECTED type
+        /// (string) - The ID of the SQL warehouse to preselect when `Type` is `CUSTOM`. It is required for `CUSTOM`
+        /// and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
         /// </summary>
         public readonly string WarehouseId;
 

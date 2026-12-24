@@ -5,6 +5,7 @@ package com.pulumi.databricks.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.databricks.inputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsAdobeAnalyticsOptionsArgs;
 import com.pulumi.databricks.inputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsApiSourceConnectorOptionsArgs;
 import com.pulumi.databricks.inputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsConfluenceOptionsArgs;
 import com.pulumi.databricks.inputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsGdriveOptionsArgs;
@@ -30,6 +31,13 @@ import javax.annotation.Nullable;
 public final class PipelineIngestionDefinitionObjectSchemaConnectorOptionsArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final PipelineIngestionDefinitionObjectSchemaConnectorOptionsArgs Empty = new PipelineIngestionDefinitionObjectSchemaConnectorOptionsArgs();
+
+    @Import(name="adobeAnalyticsOptions")
+    private @Nullable Output<PipelineIngestionDefinitionObjectSchemaConnectorOptionsAdobeAnalyticsOptionsArgs> adobeAnalyticsOptions;
+
+    public Optional<Output<PipelineIngestionDefinitionObjectSchemaConnectorOptionsAdobeAnalyticsOptionsArgs>> adobeAnalyticsOptions() {
+        return Optional.ofNullable(this.adobeAnalyticsOptions);
+    }
 
     @Import(name="apiSourceConnectorOptions")
     private @Nullable Output<PipelineIngestionDefinitionObjectSchemaConnectorOptionsApiSourceConnectorOptionsArgs> apiSourceConnectorOptions;
@@ -153,6 +161,7 @@ public final class PipelineIngestionDefinitionObjectSchemaConnectorOptionsArgs e
     private PipelineIngestionDefinitionObjectSchemaConnectorOptionsArgs() {}
 
     private PipelineIngestionDefinitionObjectSchemaConnectorOptionsArgs(PipelineIngestionDefinitionObjectSchemaConnectorOptionsArgs $) {
+        this.adobeAnalyticsOptions = $.adobeAnalyticsOptions;
         this.apiSourceConnectorOptions = $.apiSourceConnectorOptions;
         this.confluenceOptions = $.confluenceOptions;
         this.gdriveOptions = $.gdriveOptions;
@@ -188,6 +197,15 @@ public final class PipelineIngestionDefinitionObjectSchemaConnectorOptionsArgs e
 
         public Builder(PipelineIngestionDefinitionObjectSchemaConnectorOptionsArgs defaults) {
             $ = new PipelineIngestionDefinitionObjectSchemaConnectorOptionsArgs(Objects.requireNonNull(defaults));
+        }
+
+        public Builder adobeAnalyticsOptions(@Nullable Output<PipelineIngestionDefinitionObjectSchemaConnectorOptionsAdobeAnalyticsOptionsArgs> adobeAnalyticsOptions) {
+            $.adobeAnalyticsOptions = adobeAnalyticsOptions;
+            return this;
+        }
+
+        public Builder adobeAnalyticsOptions(PipelineIngestionDefinitionObjectSchemaConnectorOptionsAdobeAnalyticsOptionsArgs adobeAnalyticsOptions) {
+            return adobeAnalyticsOptions(Output.of(adobeAnalyticsOptions));
         }
 
         public Builder apiSourceConnectorOptions(@Nullable Output<PipelineIngestionDefinitionObjectSchemaConnectorOptionsApiSourceConnectorOptionsArgs> apiSourceConnectorOptions) {

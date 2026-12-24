@@ -4,6 +4,7 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.databricks.outputs.FeatureEngineeringFeatureSourceDeltaTableSourceDatePartition;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.List;
@@ -14,6 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class FeatureEngineeringFeatureSourceDeltaTableSource {
     private @Nullable String dataframeSchema;
+    private @Nullable FeatureEngineeringFeatureSourceDeltaTableSourceDatePartition datePartition;
     private @Nullable List<String> entityColumns;
     private @Nullable String filterCondition;
     /**
@@ -33,6 +35,9 @@ public final class FeatureEngineeringFeatureSourceDeltaTableSource {
     private FeatureEngineeringFeatureSourceDeltaTableSource() {}
     public Optional<String> dataframeSchema() {
         return Optional.ofNullable(this.dataframeSchema);
+    }
+    public Optional<FeatureEngineeringFeatureSourceDeltaTableSourceDatePartition> datePartition() {
+        return Optional.ofNullable(this.datePartition);
     }
     public List<String> entityColumns() {
         return this.entityColumns == null ? List.of() : this.entityColumns;
@@ -70,6 +75,7 @@ public final class FeatureEngineeringFeatureSourceDeltaTableSource {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String dataframeSchema;
+        private @Nullable FeatureEngineeringFeatureSourceDeltaTableSourceDatePartition datePartition;
         private @Nullable List<String> entityColumns;
         private @Nullable String filterCondition;
         private String fullName;
@@ -79,6 +85,7 @@ public final class FeatureEngineeringFeatureSourceDeltaTableSource {
         public Builder(FeatureEngineeringFeatureSourceDeltaTableSource defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.dataframeSchema = defaults.dataframeSchema;
+    	      this.datePartition = defaults.datePartition;
     	      this.entityColumns = defaults.entityColumns;
     	      this.filterCondition = defaults.filterCondition;
     	      this.fullName = defaults.fullName;
@@ -90,6 +97,12 @@ public final class FeatureEngineeringFeatureSourceDeltaTableSource {
         public Builder dataframeSchema(@Nullable String dataframeSchema) {
 
             this.dataframeSchema = dataframeSchema;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder datePartition(@Nullable FeatureEngineeringFeatureSourceDeltaTableSourceDatePartition datePartition) {
+
+            this.datePartition = datePartition;
             return this;
         }
         @CustomType.Setter
@@ -130,6 +143,7 @@ public final class FeatureEngineeringFeatureSourceDeltaTableSource {
         public FeatureEngineeringFeatureSourceDeltaTableSource build() {
             final var _resultValue = new FeatureEngineeringFeatureSourceDeltaTableSource();
             _resultValue.dataframeSchema = dataframeSchema;
+            _resultValue.datePartition = datePartition;
             _resultValue.entityColumns = entityColumns;
             _resultValue.filterCondition = filterCondition;
             _resultValue.fullName = fullName;

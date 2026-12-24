@@ -6,6 +6,7 @@ package com.pulumi.databricks.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.databricks.inputs.SchemaProviderConfigArgs;
+import com.pulumi.databricks.inputs.SchemaSecretStorageArgs;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.Map;
@@ -161,6 +162,21 @@ public final class SchemaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Configuration for secrets stored in this schema. The block contains:
+     * 
+     */
+    @Import(name="secretStorage")
+    private @Nullable Output<SchemaSecretStorageArgs> secretStorage;
+
+    /**
+     * @return Configuration for secrets stored in this schema. The block contains:
+     * 
+     */
+    public Optional<Output<SchemaSecretStorageArgs>> secretStorage() {
+        return Optional.ofNullable(this.secretStorage);
+    }
+
+    /**
      * Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&amp;`, etc., they should be percent-encoded (space &gt; `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
      * 
      */
@@ -188,6 +204,7 @@ public final class SchemaState extends com.pulumi.resources.ResourceArgs {
         this.properties = $.properties;
         this.providerConfig = $.providerConfig;
         this.schemaId = $.schemaId;
+        this.secretStorage = $.secretStorage;
         this.storageRoot = $.storageRoot;
     }
 
@@ -405,6 +422,27 @@ public final class SchemaState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder schemaId(String schemaId) {
             return schemaId(Output.of(schemaId));
+        }
+
+        /**
+         * @param secretStorage Configuration for secrets stored in this schema. The block contains:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretStorage(@Nullable Output<SchemaSecretStorageArgs> secretStorage) {
+            $.secretStorage = secretStorage;
+            return this;
+        }
+
+        /**
+         * @param secretStorage Configuration for secrets stored in this schema. The block contains:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretStorage(SchemaSecretStorageArgs secretStorage) {
+            return secretStorage(Output.of(secretStorage));
         }
 
         /**

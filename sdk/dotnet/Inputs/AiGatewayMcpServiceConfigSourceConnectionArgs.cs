@@ -24,8 +24,9 @@ namespace Pulumi.Databricks.Inputs
         /// (string) - Resource name of the MCP service.
         /// Format: `mcp-services/{catalog}.{schema}.{mcp_service}`.
         /// Each `{...}` component is capped at 255 characters individually.
-        /// Server-derived on Create from `Parent` +
-        /// `McpServiceId`; required and immutable on Update/Get/Delete
+        /// The server derives the name on Create from
+        /// `Parent` and `McpServiceId`; it is required and immutable on Update,
+        /// Get, and Delete
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -34,10 +35,11 @@ namespace Pulumi.Databricks.Inputs
         private InputMap<string>? _options;
 
         /// <summary>
-        /// (object) - Options needed to build the U2M authorize request, returned as a flat map. When set, it
-        /// includes: `AuthorizationEndpoint` (OAuth authorize URL), `TokenEndpoint` (token-exchange
-        /// URL), `OauthScope` (space-separated scopes to request), `ClientId` (OAuth client id), and
-        /// `OauthProvider` (the OAuth provider)
+        /// (object) - Read-only, non-secret connection options returned as a flat map. May include
+        /// `AuthorizationEndpoint` (OAuth authorize URL), `TokenEndpoint` (token-exchange
+        /// URL), `OauthScope` (space-separated scopes), `ClientId` (OAuth client ID), and
+        /// `OauthProvider` (the OAuth provider) for the U2M authorize request.
+        /// Enterprise-managed authorization (EMA) also uses these keys:
         /// </summary>
         public InputMap<string> Options
         {

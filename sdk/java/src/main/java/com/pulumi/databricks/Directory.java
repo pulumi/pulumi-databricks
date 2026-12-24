@@ -22,7 +22,7 @@ import javax.annotation.Nullable;
  * 
  * This resource allows you to manage directories in [Databricks Workpace](https://docs.databricks.com/workspace/workspace-objects.html).
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  * ## Example Usage
  * 

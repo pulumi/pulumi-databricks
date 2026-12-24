@@ -105,7 +105,7 @@ def get_agent_kit_sessions(filter: Optional[_builtins.str] = None,
     [API Documentation](https://docs.databricks.com/api/workspace/agentkit)
 
 
-    :param _builtins.str filter: Filter expression. Supported fields include `actor_id` and `metadata`; for example,
+    :param _builtins.str filter: Filter expression. The only supported expression is `actor_id` equality; for example,
            `actor_id = "support-customer-123"`
     :param _builtins.str order_by: Sort order. Defaults to `last_activity_time desc`. Page-token continuation is exactly-once when
            ordering by `create_time` (immutable); ordering by `last_activity_time` is best-effort, because
@@ -144,7 +144,7 @@ def get_agent_kit_sessions_output(filter: pulumi.Input[Optional[_builtins.str]] 
     [API Documentation](https://docs.databricks.com/api/workspace/agentkit)
 
 
-    :param _builtins.str filter: Filter expression. Supported fields include `actor_id` and `metadata`; for example,
+    :param _builtins.str filter: Filter expression. The only supported expression is `actor_id` equality; for example,
            `actor_id = "support-customer-123"`
     :param _builtins.str order_by: Sort order. Defaults to `last_activity_time desc`. Page-token continuation is exactly-once when
            ordering by `create_time` (immutable); ordering by `last_activity_time` is best-effort, because

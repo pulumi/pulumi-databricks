@@ -24,20 +24,17 @@ namespace Pulumi.Databricks
         /// using System.Threading.Tasks;
         /// using Pulumi;
         /// using Databricks = Pulumi.Databricks;
+        /// using Std = Pulumi.Std;
         /// 
         /// return await Deployment.RunAsync(async() =&gt; 
         /// {
         ///     var all = await Databricks.GetDashboards.InvokeAsync();
         /// 
         ///     var dashboardsPermissions = new List&lt;Databricks.Permissions&gt;();
-        ///     foreach (var range in all.Dashboards.Select(__item =&gt; __item.DashboardId).ToList().Select((v, k) =&gt; new { Key = k, Value = v }))
+        ///     foreach (var range in )
         ///     {
         ///         dashboardsPermissions.Add(new Databricks.Permissions($"dashboards_permissions-{range.Key}", new()
         ///         {
-        ///             Depends = new[]
-        ///             {
-        ///                 all,
-        ///             },
         ///             DashboardId = range.Value,
         ///             AccessControls = new[]
         ///             {
@@ -68,20 +65,17 @@ namespace Pulumi.Databricks
         /// using System.Threading.Tasks;
         /// using Pulumi;
         /// using Databricks = Pulumi.Databricks;
+        /// using Std = Pulumi.Std;
         /// 
         /// return await Deployment.RunAsync(async() =&gt; 
         /// {
         ///     var all = await Databricks.GetDashboards.InvokeAsync();
         /// 
         ///     var dashboardsPermissions = new List&lt;Databricks.Permissions&gt;();
-        ///     foreach (var range in all.Dashboards.Select(__item =&gt; __item.DashboardId).ToList().Select((v, k) =&gt; new { Key = k, Value = v }))
+        ///     foreach (var range in )
         ///     {
         ///         dashboardsPermissions.Add(new Databricks.Permissions($"dashboards_permissions-{range.Key}", new()
         ///         {
-        ///             Depends = new[]
-        ///             {
-        ///                 all,
-        ///             },
         ///             DashboardId = range.Value,
         ///             AccessControls = new[]
         ///             {
@@ -112,20 +106,17 @@ namespace Pulumi.Databricks
         /// using System.Threading.Tasks;
         /// using Pulumi;
         /// using Databricks = Pulumi.Databricks;
+        /// using Std = Pulumi.Std;
         /// 
         /// return await Deployment.RunAsync(async() =&gt; 
         /// {
         ///     var all = await Databricks.GetDashboards.InvokeAsync();
         /// 
         ///     var dashboardsPermissions = new List&lt;Databricks.Permissions&gt;();
-        ///     foreach (var range in all.Dashboards.Select(__item =&gt; __item.DashboardId).ToList().Select((v, k) =&gt; new { Key = k, Value = v }))
+        ///     foreach (var range in )
         ///     {
         ///         dashboardsPermissions.Add(new Databricks.Permissions($"dashboards_permissions-{range.Key}", new()
         ///         {
-        ///             Depends = new[]
-        ///             {
-        ///                 all,
-        ///             },
         ///             DashboardId = range.Value,
         ///             AccessControls = new[]
         ///             {

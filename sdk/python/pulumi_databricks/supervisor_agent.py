@@ -28,9 +28,11 @@ class SupervisorAgentArgs:
         """
         The set of arguments for constructing a SupervisorAgent resource.
 
-        :param pulumi.Input[_builtins.str] display_name: The display name of the Supervisor Agent, unique at workspace level
-        :param pulumi.Input[_builtins.str] description: Description of what this agent can do (user-facing)
-        :param pulumi.Input[_builtins.str] instructions: Optional natural-language instructions for the supervisor agent
+        :param pulumi.Input[_builtins.str] display_name: The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+               Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
+        :param pulumi.Input[_builtins.str] description: A summary of what the agent does. It is shown to users of the agent
+        :param pulumi.Input[_builtins.str] instructions: Natural-language guidelines for how the supervisor should respond and how it should delegate
+               requests to its tools and subagents
         :param pulumi.Input['SupervisorAgentProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
         """
         pulumi.set(__self__, "display_name", display_name)
@@ -45,7 +47,8 @@ class SupervisorAgentArgs:
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The display name of the Supervisor Agent, unique at workspace level
+        The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+        Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
         """
         return pulumi.get(self, "display_name")
 
@@ -57,7 +60,7 @@ class SupervisorAgentArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Description of what this agent can do (user-facing)
+        A summary of what the agent does. It is shown to users of the agent
         """
         return pulumi.get(self, "description")
 
@@ -69,7 +72,8 @@ class SupervisorAgentArgs:
     @pulumi.getter
     def instructions(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional natural-language instructions for the supervisor agent
+        Natural-language guidelines for how the supervisor should respond and how it should delegate
+        requests to its tools and subagents
         """
         return pulumi.get(self, "instructions")
 
@@ -106,17 +110,21 @@ class _SupervisorAgentState:
         """
         Input properties used for looking up and filtering SupervisorAgent resources.
 
-        :param pulumi.Input[_builtins.str] create_time: (string) - Creation timestamp
-        :param pulumi.Input[_builtins.str] creator: (string) - The creator of the Supervisor Agent
-        :param pulumi.Input[_builtins.str] description: Description of what this agent can do (user-facing)
-        :param pulumi.Input[_builtins.str] display_name: The display name of the Supervisor Agent, unique at workspace level
-        :param pulumi.Input[_builtins.str] endpoint_name: (string) - The name of the supervisor agent's serving endpoint
-        :param pulumi.Input[_builtins.str] experiment_id: (string) - The MLflow experiment ID
-        :param pulumi.Input[_builtins.str] instructions: Optional natural-language instructions for the supervisor agent
-        :param pulumi.Input[_builtins.str] name: (string) - The resource name of the SupervisorAgent.
+        :param pulumi.Input[_builtins.str] create_time: (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
+        :param pulumi.Input[_builtins.str] creator: (string) - The email address of the user who created the Supervisor Agent
+        :param pulumi.Input[_builtins.str] description: A summary of what the agent does. It is shown to users of the agent
+        :param pulumi.Input[_builtins.str] display_name: The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+               Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
+        :param pulumi.Input[_builtins.str] endpoint_name: (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+               chat with the agent
+        :param pulumi.Input[_builtins.str] experiment_id: (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
+        :param pulumi.Input[_builtins.str] instructions: Natural-language guidelines for how the supervisor should respond and how it should delegate
+               requests to its tools and subagents
+        :param pulumi.Input[_builtins.str] name: (string) - The resource name of the Supervisor Agent.
                Format: supervisor-agents/{supervisor_agent_id}
+               The server assigns the name when the agent is created
         :param pulumi.Input['SupervisorAgentProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
-        :param pulumi.Input[_builtins.str] supervisor_agent_id: (string) - The universally unique identifier (UUID) of the Supervisor Agent
+        :param pulumi.Input[_builtins.str] supervisor_agent_id: (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -143,7 +151,7 @@ class _SupervisorAgentState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - Creation timestamp
+        (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
         """
         return pulumi.get(self, "create_time")
 
@@ -155,7 +163,7 @@ class _SupervisorAgentState:
     @pulumi.getter
     def creator(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - The creator of the Supervisor Agent
+        (string) - The email address of the user who created the Supervisor Agent
         """
         return pulumi.get(self, "creator")
 
@@ -167,7 +175,7 @@ class _SupervisorAgentState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Description of what this agent can do (user-facing)
+        A summary of what the agent does. It is shown to users of the agent
         """
         return pulumi.get(self, "description")
 
@@ -179,7 +187,8 @@ class _SupervisorAgentState:
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The display name of the Supervisor Agent, unique at workspace level
+        The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+        Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
         """
         return pulumi.get(self, "display_name")
 
@@ -191,7 +200,8 @@ class _SupervisorAgentState:
     @pulumi.getter(name="endpointName")
     def endpoint_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - The name of the supervisor agent's serving endpoint
+        (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+        chat with the agent
         """
         return pulumi.get(self, "endpoint_name")
 
@@ -203,7 +213,7 @@ class _SupervisorAgentState:
     @pulumi.getter(name="experimentId")
     def experiment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - The MLflow experiment ID
+        (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
         """
         return pulumi.get(self, "experiment_id")
 
@@ -215,7 +225,8 @@ class _SupervisorAgentState:
     @pulumi.getter
     def instructions(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional natural-language instructions for the supervisor agent
+        Natural-language guidelines for how the supervisor should respond and how it should delegate
+        requests to its tools and subagents
         """
         return pulumi.get(self, "instructions")
 
@@ -227,8 +238,9 @@ class _SupervisorAgentState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - The resource name of the SupervisorAgent.
+        (string) - The resource name of the Supervisor Agent.
         Format: supervisor-agents/{supervisor_agent_id}
+        The server assigns the name when the agent is created
         """
         return pulumi.get(self, "name")
 
@@ -252,7 +264,7 @@ class _SupervisorAgentState:
     @pulumi.getter(name="supervisorAgentId")
     def supervisor_agent_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - The universally unique identifier (UUID) of the Supervisor Agent
+        (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
         """
         return pulumi.get(self, "supervisor_agent_id")
 
@@ -280,9 +292,11 @@ class SupervisorAgent(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: Description of what this agent can do (user-facing)
-        :param pulumi.Input[_builtins.str] display_name: The display name of the Supervisor Agent, unique at workspace level
-        :param pulumi.Input[_builtins.str] instructions: Optional natural-language instructions for the supervisor agent
+        :param pulumi.Input[_builtins.str] description: A summary of what the agent does. It is shown to users of the agent
+        :param pulumi.Input[_builtins.str] display_name: The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+               Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
+        :param pulumi.Input[_builtins.str] instructions: Natural-language guidelines for how the supervisor should respond and how it should delegate
+               requests to its tools and subagents
         :param pulumi.Input[Union['SupervisorAgentProviderConfigArgs', 'SupervisorAgentProviderConfigArgsDict', 'outputs.SupervisorAgentProviderConfig']] provider_config: Configure the provider for management through account provider.
         """
         ...
@@ -364,17 +378,21 @@ class SupervisorAgent(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: (string) - Creation timestamp
-        :param pulumi.Input[_builtins.str] creator: (string) - The creator of the Supervisor Agent
-        :param pulumi.Input[_builtins.str] description: Description of what this agent can do (user-facing)
-        :param pulumi.Input[_builtins.str] display_name: The display name of the Supervisor Agent, unique at workspace level
-        :param pulumi.Input[_builtins.str] endpoint_name: (string) - The name of the supervisor agent's serving endpoint
-        :param pulumi.Input[_builtins.str] experiment_id: (string) - The MLflow experiment ID
-        :param pulumi.Input[_builtins.str] instructions: Optional natural-language instructions for the supervisor agent
-        :param pulumi.Input[_builtins.str] name: (string) - The resource name of the SupervisorAgent.
+        :param pulumi.Input[_builtins.str] create_time: (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
+        :param pulumi.Input[_builtins.str] creator: (string) - The email address of the user who created the Supervisor Agent
+        :param pulumi.Input[_builtins.str] description: A summary of what the agent does. It is shown to users of the agent
+        :param pulumi.Input[_builtins.str] display_name: The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+               Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
+        :param pulumi.Input[_builtins.str] endpoint_name: (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+               chat with the agent
+        :param pulumi.Input[_builtins.str] experiment_id: (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
+        :param pulumi.Input[_builtins.str] instructions: Natural-language guidelines for how the supervisor should respond and how it should delegate
+               requests to its tools and subagents
+        :param pulumi.Input[_builtins.str] name: (string) - The resource name of the Supervisor Agent.
                Format: supervisor-agents/{supervisor_agent_id}
+               The server assigns the name when the agent is created
         :param pulumi.Input[Union['SupervisorAgentProviderConfigArgs', 'SupervisorAgentProviderConfigArgsDict', 'outputs.SupervisorAgentProviderConfig']] provider_config: Configure the provider for management through account provider.
-        :param pulumi.Input[_builtins.str] supervisor_agent_id: (string) - The universally unique identifier (UUID) of the Supervisor Agent
+        :param pulumi.Input[_builtins.str] supervisor_agent_id: (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -422,7 +440,7 @@ class SupervisorAgent(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - Creation timestamp
+        (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
         """
         return pulumi.get(self, "create_time")
 
@@ -430,7 +448,7 @@ class SupervisorAgent(pulumi.CustomResource):
     @pulumi.getter
     def creator(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - The creator of the Supervisor Agent
+        (string) - The email address of the user who created the Supervisor Agent
         """
         return pulumi.get(self, "creator")
 
@@ -438,7 +456,7 @@ class SupervisorAgent(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Description of what this agent can do (user-facing)
+        A summary of what the agent does. It is shown to users of the agent
         """
         return pulumi.get(self, "description")
 
@@ -446,7 +464,8 @@ class SupervisorAgent(pulumi.CustomResource):
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The display name of the Supervisor Agent, unique at workspace level
+        The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+        Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
         """
         return pulumi.get(self, "display_name")
 
@@ -454,7 +473,8 @@ class SupervisorAgent(pulumi.CustomResource):
     @pulumi.getter(name="endpointName")
     def endpoint_name(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - The name of the supervisor agent's serving endpoint
+        (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+        chat with the agent
         """
         return pulumi.get(self, "endpoint_name")
 
@@ -462,7 +482,7 @@ class SupervisorAgent(pulumi.CustomResource):
     @pulumi.getter(name="experimentId")
     def experiment_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - The MLflow experiment ID
+        (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
         """
         return pulumi.get(self, "experiment_id")
 
@@ -470,7 +490,8 @@ class SupervisorAgent(pulumi.CustomResource):
     @pulumi.getter
     def instructions(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Optional natural-language instructions for the supervisor agent
+        Natural-language guidelines for how the supervisor should respond and how it should delegate
+        requests to its tools and subagents
         """
         return pulumi.get(self, "instructions")
 
@@ -478,8 +499,9 @@ class SupervisorAgent(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - The resource name of the SupervisorAgent.
+        (string) - The resource name of the Supervisor Agent.
         Format: supervisor-agents/{supervisor_agent_id}
+        The server assigns the name when the agent is created
         """
         return pulumi.get(self, "name")
 
@@ -495,7 +517,7 @@ class SupervisorAgent(pulumi.CustomResource):
     @pulumi.getter(name="supervisorAgentId")
     def supervisor_agent_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - The universally unique identifier (UUID) of the Supervisor Agent
+        (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
         """
         return pulumi.get(self, "supervisor_agent_id")
 

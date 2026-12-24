@@ -12,12 +12,14 @@ import java.util.Objects;
 public final class GetAppSpaceResourceServingEndpoint {
     /**
      * @return The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     private String name;
     /**
-     * @return (string) - Possible values are: `EXECUTE`, `MODIFY`, `READ_VOLUME`, `SELECT`, `USE_CONNECTION`, `WRITE_VOLUME`
+     * @return (string) - Privilege to grant the app on the securable. The privilege must be valid for the securable
+     * type, such as READ_VOLUME for a volume or SELECT for a table. Possible values are: `EXECUTE`, `MODIFY`, `READ_VOLUME`, `SELECT`, `USE_CONNECTION`, `WRITE_VOLUME`
      * 
      */
     private String permission;
@@ -25,14 +27,16 @@ public final class GetAppSpaceResourceServingEndpoint {
     private GetAppSpaceResourceServingEndpoint() {}
     /**
      * @return The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return (string) - Possible values are: `EXECUTE`, `MODIFY`, `READ_VOLUME`, `SELECT`, `USE_CONNECTION`, `WRITE_VOLUME`
+     * @return (string) - Privilege to grant the app on the securable. The privilege must be valid for the securable
+     * type, such as READ_VOLUME for a volume or SELECT for a table. Possible values are: `EXECUTE`, `MODIFY`, `READ_VOLUME`, `SELECT`, `USE_CONNECTION`, `WRITE_VOLUME`
      * 
      */
     public String permission() {

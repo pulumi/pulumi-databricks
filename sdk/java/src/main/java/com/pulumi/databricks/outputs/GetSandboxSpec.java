@@ -6,6 +6,9 @@ package com.pulumi.databricks.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.databricks.outputs.GetSandboxSpecCompute;
 import com.pulumi.databricks.outputs.GetSandboxSpecEnvironment;
+import com.pulumi.databricks.outputs.GetSandboxSpecIdentity;
+import com.pulumi.databricks.outputs.GetSandboxSpecNetwork;
+import com.pulumi.databricks.outputs.GetSandboxSpecStorage;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -13,30 +16,72 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetSandboxSpec {
     /**
-     * @return (ComputeSpec) - Compute configuration (size, inactivity timeout) requested for the sandbox
+     * @return (ComputeSpec) - Compute settings requested for the sandbox, such as the inactivity timeout
      * 
      */
     private @Nullable GetSandboxSpecCompute compute;
     /**
-     * @return (EnvironmentSpec) - The execution environment to use for the sandbox
+     * @return (EnvironmentSpec) - Software environment for the sandbox, such as the container image it runs
      * 
      */
     private @Nullable GetSandboxSpecEnvironment environment;
+    /**
+     * @return (IdentitySpec) - The sandbox&#39;s Databricks credentials. Omit this field to give the sandbox a workspace access
+     * token with your permissions. List `apiScopes` to limit that token to specific APIs. Set it
+     * with no `apiScopes` for a sandbox with no Databricks credentials.
+     * This setting is fixed when the sandbox is created
+     * 
+     */
+    private @Nullable GetSandboxSpecIdentity identity;
+    /**
+     * @return (NetworkSpec) - Network configuration requested for the sandbox
+     * 
+     */
+    private @Nullable GetSandboxSpecNetwork network;
+    /**
+     * @return (StorageSpec) - Persistence configuration requested for the sandbox at creation time
+     * 
+     */
+    private @Nullable GetSandboxSpecStorage storage;
 
     private GetSandboxSpec() {}
     /**
-     * @return (ComputeSpec) - Compute configuration (size, inactivity timeout) requested for the sandbox
+     * @return (ComputeSpec) - Compute settings requested for the sandbox, such as the inactivity timeout
      * 
      */
     public Optional<GetSandboxSpecCompute> compute() {
         return Optional.ofNullable(this.compute);
     }
     /**
-     * @return (EnvironmentSpec) - The execution environment to use for the sandbox
+     * @return (EnvironmentSpec) - Software environment for the sandbox, such as the container image it runs
      * 
      */
     public Optional<GetSandboxSpecEnvironment> environment() {
         return Optional.ofNullable(this.environment);
+    }
+    /**
+     * @return (IdentitySpec) - The sandbox&#39;s Databricks credentials. Omit this field to give the sandbox a workspace access
+     * token with your permissions. List `apiScopes` to limit that token to specific APIs. Set it
+     * with no `apiScopes` for a sandbox with no Databricks credentials.
+     * This setting is fixed when the sandbox is created
+     * 
+     */
+    public Optional<GetSandboxSpecIdentity> identity() {
+        return Optional.ofNullable(this.identity);
+    }
+    /**
+     * @return (NetworkSpec) - Network configuration requested for the sandbox
+     * 
+     */
+    public Optional<GetSandboxSpecNetwork> network() {
+        return Optional.ofNullable(this.network);
+    }
+    /**
+     * @return (StorageSpec) - Persistence configuration requested for the sandbox at creation time
+     * 
+     */
+    public Optional<GetSandboxSpecStorage> storage() {
+        return Optional.ofNullable(this.storage);
     }
 
     public static Builder builder() {
@@ -50,11 +95,17 @@ public final class GetSandboxSpec {
     public static final class Builder {
         private @Nullable GetSandboxSpecCompute compute;
         private @Nullable GetSandboxSpecEnvironment environment;
+        private @Nullable GetSandboxSpecIdentity identity;
+        private @Nullable GetSandboxSpecNetwork network;
+        private @Nullable GetSandboxSpecStorage storage;
         public Builder() {}
         public Builder(GetSandboxSpec defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.compute = defaults.compute;
     	      this.environment = defaults.environment;
+    	      this.identity = defaults.identity;
+    	      this.network = defaults.network;
+    	      this.storage = defaults.storage;
         }
 
         @CustomType.Setter
@@ -69,10 +120,31 @@ public final class GetSandboxSpec {
             this.environment = environment;
             return this;
         }
+        @CustomType.Setter
+        public Builder identity(@Nullable GetSandboxSpecIdentity identity) {
+
+            this.identity = identity;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder network(@Nullable GetSandboxSpecNetwork network) {
+
+            this.network = network;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder storage(@Nullable GetSandboxSpecStorage storage) {
+
+            this.storage = storage;
+            return this;
+        }
         public GetSandboxSpec build() {
             final var _resultValue = new GetSandboxSpec();
             _resultValue.compute = compute;
             _resultValue.environment = environment;
+            _resultValue.identity = identity;
+            _resultValue.network = network;
+            _resultValue.storage = storage;
             return _resultValue;
         }
     }

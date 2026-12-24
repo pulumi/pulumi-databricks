@@ -14,7 +14,7 @@ namespace Pulumi.Databricks
     /// 
     /// This resource allows you to generically manage [access control](https://docs.databricks.com/security/access-control/index.html) in Databricks workspaces. It ensures that only _admins_, _authenticated principal_ and those declared within `AccessControl` blocks would have specified access. It is not possible to remove management rights from _admins_ group.
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// 
     /// &gt; This resource is _authoritative_ for permissions on objects. Configuring this resource for an object will **OVERWRITE** any existing permissions of the same type unless imported, and changes made outside of Pulumi will be reset.
     /// 
@@ -1496,6 +1496,92 @@ namespace Pulumi.Databricks
     /// });
     /// ```
     /// 
+    /// ## Serverless compute usage
+    /// 
+    /// [Serverless compute](https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute) access controls decide who can run serverless workloads. Serverless computes and compute policies have two possible permissions: `CAN_USE` and `CAN_MANAGE`.
+    /// 
+    /// Every workspace has a Default Interactive Compute, for notebooks and Databricks Connect, and a Default Automated Compute, for jobs and pipelines. Interactive computes use the `serverless-compute` permissions object. Automated computes are managed as compute policies and use the `compute-policy` permissions object. Use `DefaultServerlessCompute` and `DefaultComputePolicy` to manage the two defaults by type, so that the same configuration works in every workspace without looking up their IDs:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Databricks = Pulumi.Databricks;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var ds = new Databricks.Group("ds", new()
+    ///     {
+    ///         DisplayName = "Data Science",
+    ///     });
+    /// 
+    ///     // Only Data Science can run serverless notebooks.
+    ///     var serverlessInteractive = new Databricks.Permissions("serverless_interactive", new()
+    ///     {
+    ///         DefaultServerlessCompute = "INTERACTIVE",
+    ///         AccessControls = new[]
+    ///         {
+    ///             new Databricks.Inputs.PermissionsAccessControlArgs
+    ///             {
+    ///                 GroupName = ds.DisplayName,
+    ///                 PermissionLevel = "CAN_USE",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     // Every workspace user can run serverless jobs and pipelines.
+    ///     var serverlessAutomated = new Databricks.Permissions("serverless_automated", new()
+    ///     {
+    ///         DefaultComputePolicy = "AUTOMATED",
+    ///         AccessControls = new[]
+    ///         {
+    ///             new Databricks.Inputs.PermissionsAccessControlArgs
+    ///             {
+    ///                 GroupName = "users",
+    ///                 PermissionLevel = "CAN_USE",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// Use `ComputePolicyId` to manage a custom automated compute by its ID, or `ServerlessComputeId` to manage an interactive compute by its ID:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Databricks = Pulumi.Databricks;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var teamCompute = new Databricks.Permissions("team_compute", new()
+    ///     {
+    ///         ComputePolicyId = "00000000-0000-0000-0000-000000000000",
+    ///         AccessControls = new[]
+    ///         {
+    ///             new Databricks.Inputs.PermissionsAccessControlArgs
+    ///             {
+    ///                 GroupName = ds.DisplayName,
+    ///                 PermissionLevel = "CAN_USE",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// &gt; By default, the `Users` group has `CAN_USE` on both default computes. This resource replaces the whole access control list, so leave out `Users` to restrict access, or include it to keep serverless open to everyone. Workspace admins always keep `CAN_MANAGE`.
+    /// 
+    /// &gt; Destroying a `databricks.Permissions` resource for serverless compute leaves only workspace admins and the applying user with access, so other users can no longer run serverless workloads on that compute. To return a default compute to all-users access, apply `GroupName = "users"` with `CAN_USE` before removing the resource.
+    /// 
+    /// &gt; Manage each compute with only one `databricks.Permissions` resource. A compute's `serverless-compute` and `compute-policy` permissions are the same access control list, so two resources for the same compute overwrite each other on every apply. For example, don't set `ServerlessComputeId` in one resource and `ComputePolicyId` with the same ID in another, or manage the Default Automated Compute with both `DefaultComputePolicy` and its ID.
+    /// 
+    /// `DefaultServerlessCompute` and `DefaultComputePolicy` find the default computes through the serverless compute and compute policy list APIs. These APIs are in Private Preview and only work in workspaces enrolled in the serverless compute preview, so the lookups fail in other workspaces, while `ServerlessComputeId` and `ComputePolicyId` still work. The lists also only return computes the caller can use or manage, so a lookup can fail for a user who has no access to the default compute.
+    /// 
+    /// You don't need to import a default compute's permissions before managing them, because applying the resource replaces the existing access control list. If you do import, configure the resource with `ServerlessComputeId` or `ComputePolicyId` and import `/serverless-compute/&lt;id&gt;` or `/compute-policy/&lt;id&gt;`. Importing into a resource configured with `DefaultServerlessCompute` or `DefaultComputePolicy` makes Pulumi replace the resource on the next apply, which briefly removes access for everyone except admins.
+    /// 
     /// ## Instance Profiles
     /// 
     /// Instance Profiles are not managed by General Permissions API and therefore databricks.GroupInstanceProfile and databricks.UserInstanceProfile should be used to allow usage of specific AWS EC2 IAM roles to users or groups.
@@ -1541,6 +1627,9 @@ namespace Pulumi.Databricks
         [Output("clusterPolicyId")]
         public Output<string?> ClusterPolicyId { get; private set; } = null!;
 
+        [Output("computePolicyId")]
+        public Output<string?> ComputePolicyId { get; private set; } = null!;
+
         [Output("dashboardId")]
         public Output<string?> DashboardId { get; private set; } = null!;
 
@@ -1549,6 +1638,12 @@ namespace Pulumi.Databricks
 
         [Output("databaseProjectName")]
         public Output<string?> DatabaseProjectName { get; private set; } = null!;
+
+        [Output("defaultComputePolicy")]
+        public Output<string?> DefaultComputePolicy { get; private set; } = null!;
+
+        [Output("defaultServerlessCompute")]
+        public Output<string?> DefaultServerlessCompute { get; private set; } = null!;
 
         [Output("directoryId")]
         public Output<string?> DirectoryId { get; private set; } = null!;
@@ -1594,6 +1689,9 @@ namespace Pulumi.Databricks
 
         [Output("repoPath")]
         public Output<string?> RepoPath { get; private set; } = null!;
+
+        [Output("serverlessComputeId")]
+        public Output<string?> ServerlessComputeId { get; private set; } = null!;
 
         [Output("servingEndpointId")]
         public Output<string?> ServingEndpointId { get; private set; } = null!;
@@ -1691,6 +1789,9 @@ namespace Pulumi.Databricks
         [Input("clusterPolicyId")]
         public Input<string>? ClusterPolicyId { get; set; }
 
+        [Input("computePolicyId")]
+        public Input<string>? ComputePolicyId { get; set; }
+
         [Input("dashboardId")]
         public Input<string>? DashboardId { get; set; }
 
@@ -1699,6 +1800,12 @@ namespace Pulumi.Databricks
 
         [Input("databaseProjectName")]
         public Input<string>? DatabaseProjectName { get; set; }
+
+        [Input("defaultComputePolicy")]
+        public Input<string>? DefaultComputePolicy { get; set; }
+
+        [Input("defaultServerlessCompute")]
+        public Input<string>? DefaultServerlessCompute { get; set; }
 
         [Input("directoryId")]
         public Input<string>? DirectoryId { get; set; }
@@ -1744,6 +1851,9 @@ namespace Pulumi.Databricks
 
         [Input("repoPath")]
         public Input<string>? RepoPath { get; set; }
+
+        [Input("serverlessComputeId")]
+        public Input<string>? ServerlessComputeId { get; set; }
 
         [Input("servingEndpointId")]
         public Input<string>? ServingEndpointId { get; set; }
@@ -1803,6 +1913,9 @@ namespace Pulumi.Databricks
         [Input("clusterPolicyId")]
         public Input<string>? ClusterPolicyId { get; set; }
 
+        [Input("computePolicyId")]
+        public Input<string>? ComputePolicyId { get; set; }
+
         [Input("dashboardId")]
         public Input<string>? DashboardId { get; set; }
 
@@ -1811,6 +1924,12 @@ namespace Pulumi.Databricks
 
         [Input("databaseProjectName")]
         public Input<string>? DatabaseProjectName { get; set; }
+
+        [Input("defaultComputePolicy")]
+        public Input<string>? DefaultComputePolicy { get; set; }
+
+        [Input("defaultServerlessCompute")]
+        public Input<string>? DefaultServerlessCompute { get; set; }
 
         [Input("directoryId")]
         public Input<string>? DirectoryId { get; set; }
@@ -1856,6 +1975,9 @@ namespace Pulumi.Databricks
 
         [Input("repoPath")]
         public Input<string>? RepoPath { get; set; }
+
+        [Input("serverlessComputeId")]
+        public Input<string>? ServerlessComputeId { get; set; }
 
         [Input("servingEndpointId")]
         public Input<string>? ServingEndpointId { get; set; }

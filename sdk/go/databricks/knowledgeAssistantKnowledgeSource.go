@@ -27,11 +27,16 @@ type KnowledgeAssistantKnowledgeSource struct {
 	// Human-readable display name of the knowledge source.
 	// Required when creating a Knowledge Source.
 	// When updating a Knowledge Source, optional unless included in update_mask
-	DisplayName pulumi.StringOutput                                 `pulumi:"displayName"`
-	FileTable   KnowledgeAssistantKnowledgeSourceFileTablePtrOutput `pulumi:"fileTable"`
-	Files       KnowledgeAssistantKnowledgeSourceFilesPtrOutput     `pulumi:"files"`
-	Index       KnowledgeAssistantKnowledgeSourceIndexPtrOutput     `pulumi:"index"`
-	// (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+	DisplayName pulumi.StringOutput `pulumi:"displayName"`
+	// Specification for a Unity Catalog table that contains file content
+	FileTable KnowledgeAssistantKnowledgeSourceFileTablePtrOutput `pulumi:"fileTable"`
+	// Specification for a Unity Catalog volume path that contains files
+	Files KnowledgeAssistantKnowledgeSourceFilesPtrOutput `pulumi:"files"`
+	// Specification for a Vector Search index source
+	Index KnowledgeAssistantKnowledgeSourceIndexPtrOutput `pulumi:"index"`
+	// (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+	// been ingested. The server sets this field as ingestion progresses; it is not the time
+	// the source was created
 	KnowledgeCutoffTime pulumi.StringOutput `pulumi:"knowledgeCutoffTime"`
 	// (string) - Full resource name:
 	// knowledge-assistants/{knowledge_assistant_id}/knowledge-sources/{knowledge_source_id}
@@ -42,10 +47,12 @@ type KnowledgeAssistantKnowledgeSource struct {
 	// Configure the provider for management through account provider.
 	ProviderConfig KnowledgeAssistantKnowledgeSourceProviderConfigOutput `pulumi:"providerConfig"`
 	// The type of the source: "index", "files", or "fileTable".
+	// It must match the spec field that is set in the same request.
 	// Required when creating a Knowledge Source.
 	// When updating a Knowledge Source, this field is ignored
 	SourceType pulumi.StringOutput `pulumi:"sourceType"`
-	// (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+	// (string) - The ingestion state of the knowledge source.
+	// The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
 	State pulumi.StringOutput `pulumi:"state"`
 }
 
@@ -100,11 +107,16 @@ type knowledgeAssistantKnowledgeSourceState struct {
 	// Human-readable display name of the knowledge source.
 	// Required when creating a Knowledge Source.
 	// When updating a Knowledge Source, optional unless included in update_mask
-	DisplayName *string                                     `pulumi:"displayName"`
-	FileTable   *KnowledgeAssistantKnowledgeSourceFileTable `pulumi:"fileTable"`
-	Files       *KnowledgeAssistantKnowledgeSourceFiles     `pulumi:"files"`
-	Index       *KnowledgeAssistantKnowledgeSourceIndex     `pulumi:"index"`
-	// (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+	DisplayName *string `pulumi:"displayName"`
+	// Specification for a Unity Catalog table that contains file content
+	FileTable *KnowledgeAssistantKnowledgeSourceFileTable `pulumi:"fileTable"`
+	// Specification for a Unity Catalog volume path that contains files
+	Files *KnowledgeAssistantKnowledgeSourceFiles `pulumi:"files"`
+	// Specification for a Vector Search index source
+	Index *KnowledgeAssistantKnowledgeSourceIndex `pulumi:"index"`
+	// (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+	// been ingested. The server sets this field as ingestion progresses; it is not the time
+	// the source was created
 	KnowledgeCutoffTime *string `pulumi:"knowledgeCutoffTime"`
 	// (string) - Full resource name:
 	// knowledge-assistants/{knowledge_assistant_id}/knowledge-sources/{knowledge_source_id}
@@ -115,10 +127,12 @@ type knowledgeAssistantKnowledgeSourceState struct {
 	// Configure the provider for management through account provider.
 	ProviderConfig *KnowledgeAssistantKnowledgeSourceProviderConfig `pulumi:"providerConfig"`
 	// The type of the source: "index", "files", or "fileTable".
+	// It must match the spec field that is set in the same request.
 	// Required when creating a Knowledge Source.
 	// When updating a Knowledge Source, this field is ignored
 	SourceType *string `pulumi:"sourceType"`
-	// (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+	// (string) - The ingestion state of the knowledge source.
+	// The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
 	State *string `pulumi:"state"`
 }
 
@@ -133,10 +147,15 @@ type KnowledgeAssistantKnowledgeSourceState struct {
 	// Required when creating a Knowledge Source.
 	// When updating a Knowledge Source, optional unless included in update_mask
 	DisplayName pulumi.StringPtrInput
-	FileTable   KnowledgeAssistantKnowledgeSourceFileTablePtrInput
-	Files       KnowledgeAssistantKnowledgeSourceFilesPtrInput
-	Index       KnowledgeAssistantKnowledgeSourceIndexPtrInput
-	// (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+	// Specification for a Unity Catalog table that contains file content
+	FileTable KnowledgeAssistantKnowledgeSourceFileTablePtrInput
+	// Specification for a Unity Catalog volume path that contains files
+	Files KnowledgeAssistantKnowledgeSourceFilesPtrInput
+	// Specification for a Vector Search index source
+	Index KnowledgeAssistantKnowledgeSourceIndexPtrInput
+	// (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+	// been ingested. The server sets this field as ingestion progresses; it is not the time
+	// the source was created
 	KnowledgeCutoffTime pulumi.StringPtrInput
 	// (string) - Full resource name:
 	// knowledge-assistants/{knowledge_assistant_id}/knowledge-sources/{knowledge_source_id}
@@ -147,10 +166,12 @@ type KnowledgeAssistantKnowledgeSourceState struct {
 	// Configure the provider for management through account provider.
 	ProviderConfig KnowledgeAssistantKnowledgeSourceProviderConfigPtrInput
 	// The type of the source: "index", "files", or "fileTable".
+	// It must match the spec field that is set in the same request.
 	// Required when creating a Knowledge Source.
 	// When updating a Knowledge Source, this field is ignored
 	SourceType pulumi.StringPtrInput
-	// (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+	// (string) - The ingestion state of the knowledge source.
+	// The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
 	State pulumi.StringPtrInput
 }
 
@@ -172,16 +193,20 @@ type knowledgeAssistantKnowledgeSourceArgs struct {
 	// Human-readable display name of the knowledge source.
 	// Required when creating a Knowledge Source.
 	// When updating a Knowledge Source, optional unless included in update_mask
-	DisplayName string                                      `pulumi:"displayName"`
-	FileTable   *KnowledgeAssistantKnowledgeSourceFileTable `pulumi:"fileTable"`
-	Files       *KnowledgeAssistantKnowledgeSourceFiles     `pulumi:"files"`
-	Index       *KnowledgeAssistantKnowledgeSourceIndex     `pulumi:"index"`
+	DisplayName string `pulumi:"displayName"`
+	// Specification for a Unity Catalog table that contains file content
+	FileTable *KnowledgeAssistantKnowledgeSourceFileTable `pulumi:"fileTable"`
+	// Specification for a Unity Catalog volume path that contains files
+	Files *KnowledgeAssistantKnowledgeSourceFiles `pulumi:"files"`
+	// Specification for a Vector Search index source
+	Index *KnowledgeAssistantKnowledgeSourceIndex `pulumi:"index"`
 	// Parent resource where this source will be created.
 	// Format: knowledge-assistants/{knowledge_assistant_id}
 	Parent string `pulumi:"parent"`
 	// Configure the provider for management through account provider.
 	ProviderConfig *KnowledgeAssistantKnowledgeSourceProviderConfig `pulumi:"providerConfig"`
 	// The type of the source: "index", "files", or "fileTable".
+	// It must match the spec field that is set in the same request.
 	// Required when creating a Knowledge Source.
 	// When updating a Knowledge Source, this field is ignored
 	SourceType string `pulumi:"sourceType"`
@@ -197,15 +222,19 @@ type KnowledgeAssistantKnowledgeSourceArgs struct {
 	// Required when creating a Knowledge Source.
 	// When updating a Knowledge Source, optional unless included in update_mask
 	DisplayName pulumi.StringInput
-	FileTable   KnowledgeAssistantKnowledgeSourceFileTablePtrInput
-	Files       KnowledgeAssistantKnowledgeSourceFilesPtrInput
-	Index       KnowledgeAssistantKnowledgeSourceIndexPtrInput
+	// Specification for a Unity Catalog table that contains file content
+	FileTable KnowledgeAssistantKnowledgeSourceFileTablePtrInput
+	// Specification for a Unity Catalog volume path that contains files
+	Files KnowledgeAssistantKnowledgeSourceFilesPtrInput
+	// Specification for a Vector Search index source
+	Index KnowledgeAssistantKnowledgeSourceIndexPtrInput
 	// Parent resource where this source will be created.
 	// Format: knowledge-assistants/{knowledge_assistant_id}
 	Parent pulumi.StringInput
 	// Configure the provider for management through account provider.
 	ProviderConfig KnowledgeAssistantKnowledgeSourceProviderConfigPtrInput
 	// The type of the source: "index", "files", or "fileTable".
+	// It must match the spec field that is set in the same request.
 	// Required when creating a Knowledge Source.
 	// When updating a Knowledge Source, this field is ignored
 	SourceType pulumi.StringInput
@@ -317,25 +346,30 @@ func (o KnowledgeAssistantKnowledgeSourceOutput) DisplayName() pulumi.StringOutp
 	return o.ApplyT(func(v *KnowledgeAssistantKnowledgeSource) pulumi.StringOutput { return v.DisplayName }).(pulumi.StringOutput)
 }
 
+// Specification for a Unity Catalog table that contains file content
 func (o KnowledgeAssistantKnowledgeSourceOutput) FileTable() KnowledgeAssistantKnowledgeSourceFileTablePtrOutput {
 	return o.ApplyT(func(v *KnowledgeAssistantKnowledgeSource) KnowledgeAssistantKnowledgeSourceFileTablePtrOutput {
 		return v.FileTable
 	}).(KnowledgeAssistantKnowledgeSourceFileTablePtrOutput)
 }
 
+// Specification for a Unity Catalog volume path that contains files
 func (o KnowledgeAssistantKnowledgeSourceOutput) Files() KnowledgeAssistantKnowledgeSourceFilesPtrOutput {
 	return o.ApplyT(func(v *KnowledgeAssistantKnowledgeSource) KnowledgeAssistantKnowledgeSourceFilesPtrOutput {
 		return v.Files
 	}).(KnowledgeAssistantKnowledgeSourceFilesPtrOutput)
 }
 
+// Specification for a Vector Search index source
 func (o KnowledgeAssistantKnowledgeSourceOutput) Index() KnowledgeAssistantKnowledgeSourceIndexPtrOutput {
 	return o.ApplyT(func(v *KnowledgeAssistantKnowledgeSource) KnowledgeAssistantKnowledgeSourceIndexPtrOutput {
 		return v.Index
 	}).(KnowledgeAssistantKnowledgeSourceIndexPtrOutput)
 }
 
-// (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+// (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+// been ingested. The server sets this field as ingestion progresses; it is not the time
+// the source was created
 func (o KnowledgeAssistantKnowledgeSourceOutput) KnowledgeCutoffTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *KnowledgeAssistantKnowledgeSource) pulumi.StringOutput { return v.KnowledgeCutoffTime }).(pulumi.StringOutput)
 }
@@ -360,13 +394,15 @@ func (o KnowledgeAssistantKnowledgeSourceOutput) ProviderConfig() KnowledgeAssis
 }
 
 // The type of the source: "index", "files", or "fileTable".
+// It must match the spec field that is set in the same request.
 // Required when creating a Knowledge Source.
 // When updating a Knowledge Source, this field is ignored
 func (o KnowledgeAssistantKnowledgeSourceOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *KnowledgeAssistantKnowledgeSource) pulumi.StringOutput { return v.SourceType }).(pulumi.StringOutput)
 }
 
-// (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+// (string) - The ingestion state of the knowledge source.
+// The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
 func (o KnowledgeAssistantKnowledgeSourceOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v *KnowledgeAssistantKnowledgeSource) pulumi.StringOutput { return v.State }).(pulumi.StringOutput)
 }

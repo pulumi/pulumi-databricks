@@ -12,7 +12,7 @@ namespace Pulumi.Databricks
     /// <summary>
     /// [API Documentation](https://docs.databricks.com/api/workspace/recipients)
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// 
     /// In Delta Sharing, a recipient is an entity that receives shares from a provider. In Unity Catalog, a share is a securable object that represents an organization and associates it with a credential or secure sharing identifier that allows that organization to access one or more shares.
     /// 
@@ -104,6 +104,45 @@ namespace Pulumi.Databricks
     /// });
     /// ```
     /// 
+    /// ### Sharing by email
+    /// 
+    /// Setting `AuthenticationType` to `EMAIL` invites a recipient by email address. When you grant the recipient
+    /// access to a share, Databricks emails the invitee an activation link. The invitee chooses how to accept, from the
+    /// methods listed in `AllowedAcceptanceTypes`: `TOKEN` downloads a credential file, and `DATABRICKS` makes the
+    /// share available in one of the invitee's own Unity Catalog metastores.
+    /// 
+    /// If the account hasn't enabled the OpenSharing By Email preview, creating an `EMAIL` recipient fails with
+    /// `Email recipients are not enabled`.
+    /// 
+    /// Changing `Email`, `AllowedAcceptanceTypes` or `AllowedDataRecipientGlobalMetastoreIds` replaces the
+    /// recipient. Databricks deletes the old recipient with its share grants and accepted invitations, and emails the
+    /// invitee again when you grant the new recipient a share. When you import a recipient created in the Databricks UI,
+    /// copy its `AllowedAcceptanceTypes` into the configuration: an empty set and a set of both types are different
+    /// values to Pulumi.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Databricks = Pulumi.Databricks;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var partner = new Databricks.Recipient("partner", new()
+    ///     {
+    ///         Name = "partner-recipient",
+    ///         Comment = "Made by Pulumi",
+    ///         AuthenticationType = "EMAIL",
+    ///         Email = "data-team@partner.example.com",
+    ///         AllowedAcceptanceTypes = new[]
+    ///         {
+    ///             "DATABRICKS",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Related Resources
     /// 
     /// The following resources are often used in the same context:
@@ -125,7 +164,19 @@ namespace Pulumi.Databricks
         public Output<string> ActivationUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+        /// Only valid when `AuthenticationType` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+        /// </summary>
+        [Output("allowedAcceptanceTypes")]
+        public Output<ImmutableArray<string>> AllowedAcceptanceTypes { get; private set; } = null!;
+
+        /// <summary>
+        /// Only valid when `AuthenticationType` is `EMAIL`. The set of global metastore IDs, in the format `&lt;cloud&gt;:&lt;region&gt;:&lt;guid&gt;` with a lower-case `&lt;guid&gt;`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+        /// </summary>
+        [Output("allowedDataRecipientGlobalMetastoreIds")]
+        public Output<ImmutableArray<string>> AllowedDataRecipientGlobalMetastoreIds { get; private set; } = null!;
+
+        /// <summary>
+        /// The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
         /// </summary>
         [Output("authenticationType")]
         public Output<string> AuthenticationType { get; private set; } = null!;
@@ -155,10 +206,16 @@ namespace Pulumi.Databricks
         public Output<string> CreatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Required when `AuthenticationType` is `DATABRICKS`.
+        /// Required when `AuthenticationType` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `AllowedDataRecipientGlobalMetastoreIds` instead.
         /// </summary>
         [Output("dataRecipientGlobalMetastoreId")]
         public Output<string?> DataRecipientGlobalMetastoreId { get; private set; } = null!;
+
+        /// <summary>
+        /// Required when `AuthenticationType` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+        /// </summary>
+        [Output("email")]
+        public Output<string?> Email { get; private set; } = null!;
 
         /// <summary>
         /// Expiration timestamp of the token in epoch milliseconds.
@@ -213,6 +270,9 @@ namespace Pulumi.Databricks
         /// </summary>
         [Output("region")]
         public Output<string> Region { get; private set; } = null!;
+
+        [Output("secureConnectEnablement")]
+        public Output<string?> SecureConnectEnablement { get; private set; } = null!;
 
         /// <summary>
         /// The one-time sharing code provided by the data recipient.
@@ -288,8 +348,32 @@ namespace Pulumi.Databricks
 
     public sealed class RecipientArgs : global::Pulumi.ResourceArgs
     {
+        [Input("allowedAcceptanceTypes")]
+        private InputList<string>? _allowedAcceptanceTypes;
+
         /// <summary>
-        /// The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+        /// Only valid when `AuthenticationType` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+        /// </summary>
+        public InputList<string> AllowedAcceptanceTypes
+        {
+            get => _allowedAcceptanceTypes ?? (_allowedAcceptanceTypes = new InputList<string>());
+            set => _allowedAcceptanceTypes = value;
+        }
+
+        [Input("allowedDataRecipientGlobalMetastoreIds")]
+        private InputList<string>? _allowedDataRecipientGlobalMetastoreIds;
+
+        /// <summary>
+        /// Only valid when `AuthenticationType` is `EMAIL`. The set of global metastore IDs, in the format `&lt;cloud&gt;:&lt;region&gt;:&lt;guid&gt;` with a lower-case `&lt;guid&gt;`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+        /// </summary>
+        public InputList<string> AllowedDataRecipientGlobalMetastoreIds
+        {
+            get => _allowedDataRecipientGlobalMetastoreIds ?? (_allowedDataRecipientGlobalMetastoreIds = new InputList<string>());
+            set => _allowedDataRecipientGlobalMetastoreIds = value;
+        }
+
+        /// <summary>
+        /// The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
         /// </summary>
         [Input("authenticationType", required: true)]
         public Input<string> AuthenticationType { get; set; } = null!;
@@ -301,10 +385,16 @@ namespace Pulumi.Databricks
         public Input<string>? Comment { get; set; }
 
         /// <summary>
-        /// Required when `AuthenticationType` is `DATABRICKS`.
+        /// Required when `AuthenticationType` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `AllowedDataRecipientGlobalMetastoreIds` instead.
         /// </summary>
         [Input("dataRecipientGlobalMetastoreId")]
         public Input<string>? DataRecipientGlobalMetastoreId { get; set; }
+
+        /// <summary>
+        /// Required when `AuthenticationType` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+        /// </summary>
+        [Input("email")]
+        public Input<string>? Email { get; set; }
 
         /// <summary>
         /// Expiration timestamp of the token in epoch milliseconds.
@@ -347,6 +437,9 @@ namespace Pulumi.Databricks
         /// </summary>
         [Input("recipientId")]
         public Input<string>? RecipientId { get; set; }
+
+        [Input("secureConnectEnablement")]
+        public Input<string>? SecureConnectEnablement { get; set; }
 
         [Input("sharingCode")]
         private Input<string>? _sharingCode;
@@ -393,8 +486,32 @@ namespace Pulumi.Databricks
         [Input("activationUrl")]
         public Input<string>? ActivationUrl { get; set; }
 
+        [Input("allowedAcceptanceTypes")]
+        private InputList<string>? _allowedAcceptanceTypes;
+
         /// <summary>
-        /// The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+        /// Only valid when `AuthenticationType` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+        /// </summary>
+        public InputList<string> AllowedAcceptanceTypes
+        {
+            get => _allowedAcceptanceTypes ?? (_allowedAcceptanceTypes = new InputList<string>());
+            set => _allowedAcceptanceTypes = value;
+        }
+
+        [Input("allowedDataRecipientGlobalMetastoreIds")]
+        private InputList<string>? _allowedDataRecipientGlobalMetastoreIds;
+
+        /// <summary>
+        /// Only valid when `AuthenticationType` is `EMAIL`. The set of global metastore IDs, in the format `&lt;cloud&gt;:&lt;region&gt;:&lt;guid&gt;` with a lower-case `&lt;guid&gt;`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+        /// </summary>
+        public InputList<string> AllowedDataRecipientGlobalMetastoreIds
+        {
+            get => _allowedDataRecipientGlobalMetastoreIds ?? (_allowedDataRecipientGlobalMetastoreIds = new InputList<string>());
+            set => _allowedDataRecipientGlobalMetastoreIds = value;
+        }
+
+        /// <summary>
+        /// The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
         /// </summary>
         [Input("authenticationType")]
         public Input<string>? AuthenticationType { get; set; }
@@ -424,10 +541,16 @@ namespace Pulumi.Databricks
         public Input<string>? CreatedBy { get; set; }
 
         /// <summary>
-        /// Required when `AuthenticationType` is `DATABRICKS`.
+        /// Required when `AuthenticationType` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `AllowedDataRecipientGlobalMetastoreIds` instead.
         /// </summary>
         [Input("dataRecipientGlobalMetastoreId")]
         public Input<string>? DataRecipientGlobalMetastoreId { get; set; }
+
+        /// <summary>
+        /// Required when `AuthenticationType` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+        /// </summary>
+        [Input("email")]
+        public Input<string>? Email { get; set; }
 
         /// <summary>
         /// Expiration timestamp of the token in epoch milliseconds.
@@ -482,6 +605,9 @@ namespace Pulumi.Databricks
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }
+
+        [Input("secureConnectEnablement")]
+        public Input<string>? SecureConnectEnablement { get; set; }
 
         [Input("sharingCode")]
         private Input<string>? _sharingCode;

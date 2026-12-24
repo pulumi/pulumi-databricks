@@ -98,7 +98,7 @@ class GetKnowledgeAssistantKnowledgeSourceResult:
     @pulumi.getter(name="fileTable")
     def file_table(self) -> 'outputs.GetKnowledgeAssistantKnowledgeSourceFileTableResult':
         """
-        (FileTableSpec)
+        (FileTableSpec) - Specification for a Unity Catalog table that contains file content
         """
         return pulumi.get(self, "file_table")
 
@@ -106,7 +106,7 @@ class GetKnowledgeAssistantKnowledgeSourceResult:
     @pulumi.getter
     def files(self) -> 'outputs.GetKnowledgeAssistantKnowledgeSourceFilesResult':
         """
-        (FilesSpec)
+        (FilesSpec) - Specification for a Unity Catalog volume path that contains files
         """
         return pulumi.get(self, "files")
 
@@ -114,7 +114,7 @@ class GetKnowledgeAssistantKnowledgeSourceResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        (string)
+        (string) - The ID of the knowledge source. It is the last segment of `name`
         """
         return pulumi.get(self, "id")
 
@@ -122,7 +122,7 @@ class GetKnowledgeAssistantKnowledgeSourceResult:
     @pulumi.getter
     def index(self) -> 'outputs.GetKnowledgeAssistantKnowledgeSourceIndexResult':
         """
-        (IndexSpec)
+        (IndexSpec) - Specification for a Vector Search index source
         """
         return pulumi.get(self, "index")
 
@@ -130,7 +130,9 @@ class GetKnowledgeAssistantKnowledgeSourceResult:
     @pulumi.getter(name="knowledgeCutoffTime")
     def knowledge_cutoff_time(self) -> _builtins.str:
         """
-        (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+        (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+        been ingested. The server sets this field as ingestion progresses; it is not the time
+        the source was created
         """
         return pulumi.get(self, "knowledge_cutoff_time")
 
@@ -153,6 +155,7 @@ class GetKnowledgeAssistantKnowledgeSourceResult:
     def source_type(self) -> _builtins.str:
         """
         (string) - The type of the source: "index", "files", or "file_table".
+        It must match the spec field that is set in the same request.
         Required when creating a Knowledge Source.
         When updating a Knowledge Source, this field is ignored
         """
@@ -162,7 +165,8 @@ class GetKnowledgeAssistantKnowledgeSourceResult:
     @pulumi.getter
     def state(self) -> _builtins.str:
         """
-        (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+        (string) - The ingestion state of the knowledge source.
+        The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
         """
         return pulumi.get(self, "state")
 

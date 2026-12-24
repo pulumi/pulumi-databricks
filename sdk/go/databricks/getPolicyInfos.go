@@ -81,9 +81,14 @@ type GetPolicyInfosResult struct {
 	// (string) - Full name of the securable on which the policy is defined.
 	// Required on create
 	OnSecurableFullname string `pulumi:"onSecurableFullname"`
-	// (string) - Type of the securable on which the policy is defined.
-	// Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-	// Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+	// (string) - Type of the securable on which the policy is defined. Supported types depend on
+	// `policyType`:
+	// - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+	// - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+	//   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+	// - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+	//   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+	//   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
 	OnSecurableType string                        `pulumi:"onSecurableType"`
 	Policies        []GetPolicyInfosPolicy        `pulumi:"policies"`
 	ProviderConfig  *GetPolicyInfosProviderConfig `pulumi:"providerConfig"`
@@ -144,9 +149,14 @@ func (o GetPolicyInfosResultOutput) OnSecurableFullname() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyInfosResult) string { return v.OnSecurableFullname }).(pulumi.StringOutput)
 }
 
-// (string) - Type of the securable on which the policy is defined.
-// Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-// Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+// (string) - Type of the securable on which the policy is defined. Supported types depend on
+// `policyType`:
+//   - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+//   - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+//     `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+//   - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+//     `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+//     Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
 func (o GetPolicyInfosResultOutput) OnSecurableType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyInfosResult) string { return v.OnSecurableType }).(pulumi.StringOutput)
 }

@@ -24,7 +24,7 @@ import javax.annotation.Nullable;
  * 2. Disables Fallback Mode on any External Location access from the workspace.
  * 3. Disables Databricks Runtime versions prior to 13.3LTS.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  * &gt; It may take 5 minutes to take effect and requires a restart of clusters and SQL warehouses.
  * 

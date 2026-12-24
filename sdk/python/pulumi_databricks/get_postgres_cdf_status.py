@@ -69,7 +69,8 @@ class GetPostgresCdfStatusResult:
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        (string) - When replication for this table was first established
+        (string) - When replication for this table was first established. Omitted when no
+        Unity Catalog mapping is available to the caller
         """
         return pulumi.get(self, "create_time")
 
@@ -77,7 +78,8 @@ class GetPostgresCdfStatusResult:
     @pulumi.getter(name="lastSyncTime")
     def last_sync_time(self) -> _builtins.str:
         """
-        (string) - The last time changes for this table were written to Delta Lake
+        (string) - The last time changes for this table were written to Delta Lake. Omitted
+        until the table has a recorded write
         """
         return pulumi.get(self, "last_sync_time")
 
@@ -125,7 +127,8 @@ class GetPostgresCdfStatusResult:
     @pulumi.getter(name="ucTable")
     def uc_table(self) -> _builtins.str:
         """
-        (string) - The Unity Catalog table receiving replicated data
+        (string) - The Unity Catalog table receiving replicated data. Omitted when no Unity
+        Catalog mapping is available to the caller
         """
         return pulumi.get(self, "uc_table")
 

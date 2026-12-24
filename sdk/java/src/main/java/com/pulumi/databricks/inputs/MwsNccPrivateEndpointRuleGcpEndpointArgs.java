@@ -17,30 +17,62 @@ public final class MwsNccPrivateEndpointRuleGcpEndpointArgs extends com.pulumi.r
 
     public static final MwsNccPrivateEndpointRuleGcpEndpointArgs Empty = new MwsNccPrivateEndpointRuleGcpEndpointArgs();
 
+    /**
+     * Set to `true` to select all supported services.
+     * 
+     */
     @Import(name="allVpcScServices")
     private @Nullable Output<Boolean> allVpcScServices;
 
+    /**
+     * @return Set to `true` to select all supported services.
+     * 
+     */
     public Optional<Output<Boolean>> allVpcScServices() {
         return Optional.ofNullable(this.allVpcScServices);
     }
 
+    /**
+     * Block containing an `endpoints` list of Google API hostnames. The list is optional in the Pulumi schema. The API requires a valid target on apply.
+     * 
+     */
     @Import(name="googleApiEndpoints")
     private @Nullable Output<MwsNccPrivateEndpointRuleGcpEndpointGoogleApiEndpointsArgs> googleApiEndpoints;
 
+    /**
+     * @return Block containing an `endpoints` list of Google API hostnames. The list is optional in the Pulumi schema. The API requires a valid target on apply.
+     * 
+     */
     public Optional<Output<MwsNccPrivateEndpointRuleGcpEndpointGoogleApiEndpointsArgs>> googleApiEndpoints() {
         return Optional.ofNullable(this.googleApiEndpoints);
     }
 
+    /**
+     * (GCP, Plugin Framework only) URI of the Private Service Connect endpoint created by Databricks.
+     * 
+     */
     @Import(name="pscEndpointUri")
     private @Nullable Output<String> pscEndpointUri;
 
+    /**
+     * @return (GCP, Plugin Framework only) URI of the Private Service Connect endpoint created by Databricks.
+     * 
+     */
     public Optional<Output<String>> pscEndpointUri() {
         return Optional.ofNullable(this.pscEndpointUri);
     }
 
+    /**
+     * Nonempty service attachment URL, for example `projects/my-project/regions/us-east4/serviceAttachments/my-attachment`.
+     * 
+     */
     @Import(name="serviceAttachment")
     private @Nullable Output<String> serviceAttachment;
 
+    /**
+     * @return Nonempty service attachment URL, for example `projects/my-project/regions/us-east4/serviceAttachments/my-attachment`.
+     * 
+     */
     public Optional<Output<String>> serviceAttachment() {
         return Optional.ofNullable(this.serviceAttachment);
     }
@@ -72,38 +104,86 @@ public final class MwsNccPrivateEndpointRuleGcpEndpointArgs extends com.pulumi.r
             $ = new MwsNccPrivateEndpointRuleGcpEndpointArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param allVpcScServices Set to `true` to select all supported services.
+         * 
+         * @return builder
+         * 
+         */
         public Builder allVpcScServices(@Nullable Output<Boolean> allVpcScServices) {
             $.allVpcScServices = allVpcScServices;
             return this;
         }
 
+        /**
+         * @param allVpcScServices Set to `true` to select all supported services.
+         * 
+         * @return builder
+         * 
+         */
         public Builder allVpcScServices(Boolean allVpcScServices) {
             return allVpcScServices(Output.of(allVpcScServices));
         }
 
+        /**
+         * @param googleApiEndpoints Block containing an `endpoints` list of Google API hostnames. The list is optional in the Pulumi schema. The API requires a valid target on apply.
+         * 
+         * @return builder
+         * 
+         */
         public Builder googleApiEndpoints(@Nullable Output<MwsNccPrivateEndpointRuleGcpEndpointGoogleApiEndpointsArgs> googleApiEndpoints) {
             $.googleApiEndpoints = googleApiEndpoints;
             return this;
         }
 
+        /**
+         * @param googleApiEndpoints Block containing an `endpoints` list of Google API hostnames. The list is optional in the Pulumi schema. The API requires a valid target on apply.
+         * 
+         * @return builder
+         * 
+         */
         public Builder googleApiEndpoints(MwsNccPrivateEndpointRuleGcpEndpointGoogleApiEndpointsArgs googleApiEndpoints) {
             return googleApiEndpoints(Output.of(googleApiEndpoints));
         }
 
+        /**
+         * @param pscEndpointUri (GCP, Plugin Framework only) URI of the Private Service Connect endpoint created by Databricks.
+         * 
+         * @return builder
+         * 
+         */
         public Builder pscEndpointUri(@Nullable Output<String> pscEndpointUri) {
             $.pscEndpointUri = pscEndpointUri;
             return this;
         }
 
+        /**
+         * @param pscEndpointUri (GCP, Plugin Framework only) URI of the Private Service Connect endpoint created by Databricks.
+         * 
+         * @return builder
+         * 
+         */
         public Builder pscEndpointUri(String pscEndpointUri) {
             return pscEndpointUri(Output.of(pscEndpointUri));
         }
 
+        /**
+         * @param serviceAttachment Nonempty service attachment URL, for example `projects/my-project/regions/us-east4/serviceAttachments/my-attachment`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder serviceAttachment(@Nullable Output<String> serviceAttachment) {
             $.serviceAttachment = serviceAttachment;
             return this;
         }
 
+        /**
+         * @param serviceAttachment Nonempty service attachment URL, for example `projects/my-project/regions/us-east4/serviceAttachments/my-attachment`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder serviceAttachment(String serviceAttachment) {
             return serviceAttachment(Output.of(serviceAttachment));
         }

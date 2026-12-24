@@ -8,6 +8,7 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.databricks.inputs.RfaAccessRequestDestinationsDestinationArgs;
 import com.pulumi.databricks.inputs.RfaAccessRequestDestinationsProviderConfigArgs;
 import com.pulumi.databricks.inputs.RfaAccessRequestDestinationsSecurableArgs;
+import com.pulumi.databricks.inputs.RfaAccessRequestDestinationsUrlConfigurationArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.util.List;
 import java.util.Objects;
@@ -64,12 +65,44 @@ public final class RfaAccessRequestDestinationsArgs extends com.pulumi.resources
         return this.securable;
     }
 
+    /**
+     * The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+     * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+     * default owner email destination, and they take precedence over metastore destinations.
+     * 
+     * A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+     * Saving a **dynamic_url** while they are on requires a metastore admin.
+     * 
+     * Setting this field removes the metastore destinations in this workspace. The first save also removes the
+     * metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+     * 
+     */
+    @Import(name="urlConfiguration")
+    private @Nullable Output<RfaAccessRequestDestinationsUrlConfigurationArgs> urlConfiguration;
+
+    /**
+     * @return The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+     * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+     * default owner email destination, and they take precedence over metastore destinations.
+     * 
+     * A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+     * Saving a **dynamic_url** while they are on requires a metastore admin.
+     * 
+     * Setting this field removes the metastore destinations in this workspace. The first save also removes the
+     * metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+     * 
+     */
+    public Optional<Output<RfaAccessRequestDestinationsUrlConfigurationArgs>> urlConfiguration() {
+        return Optional.ofNullable(this.urlConfiguration);
+    }
+
     private RfaAccessRequestDestinationsArgs() {}
 
     private RfaAccessRequestDestinationsArgs(RfaAccessRequestDestinationsArgs $) {
         this.destinations = $.destinations;
         this.providerConfig = $.providerConfig;
         this.securable = $.securable;
+        this.urlConfiguration = $.urlConfiguration;
     }
 
     public static Builder builder() {
@@ -161,6 +194,43 @@ public final class RfaAccessRequestDestinationsArgs extends com.pulumi.resources
          */
         public Builder securable(RfaAccessRequestDestinationsSecurableArgs securable) {
             return securable(Output.of(securable));
+        }
+
+        /**
+         * @param urlConfiguration The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+         * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+         * default owner email destination, and they take precedence over metastore destinations.
+         * 
+         * A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+         * Saving a **dynamic_url** while they are on requires a metastore admin.
+         * 
+         * Setting this field removes the metastore destinations in this workspace. The first save also removes the
+         * metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlConfiguration(@Nullable Output<RfaAccessRequestDestinationsUrlConfigurationArgs> urlConfiguration) {
+            $.urlConfiguration = urlConfiguration;
+            return this;
+        }
+
+        /**
+         * @param urlConfiguration The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+         * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+         * default owner email destination, and they take precedence over metastore destinations.
+         * 
+         * A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+         * Saving a **dynamic_url** while they are on requires a metastore admin.
+         * 
+         * Setting this field removes the metastore destinations in this workspace. The first save also removes the
+         * metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlConfiguration(RfaAccessRequestDestinationsUrlConfigurationArgs urlConfiguration) {
+            return urlConfiguration(Output.of(urlConfiguration));
         }
 
         public RfaAccessRequestDestinationsArgs build() {

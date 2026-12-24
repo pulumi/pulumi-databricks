@@ -83,15 +83,23 @@ import (
 type AccountSettingUserPreferenceV2 struct {
 	pulumi.CustomResourceState
 
+	// Holds the value that the user set for a boolean preference. Each preference uses either
+	// `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+	// the user has not set one
 	BooleanVal AccountSettingUserPreferenceV2BooleanValPtrOutput `pulumi:"booleanVal"`
-	// (BooleanMessage)
+	// (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+	// user-set value and the preference's policy, so it can differ from `booleanVal`. When the user
+	// has not set a value, it reflects the preference's default
 	EffectiveBooleanVal AccountSettingUserPreferenceV2EffectiveBooleanValOutput `pulumi:"effectiveBooleanVal"`
-	// (StringMessage)
+	// (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
 	EffectiveStringVal AccountSettingUserPreferenceV2EffectiveStringValOutput `pulumi:"effectiveStringVal"`
-	// Name of the setting
-	Name      pulumi.StringOutput                              `pulumi:"name"`
+	// Identifies the user preference. The "List user preferences and their metadata" method returns
+	// the valid names
+	Name pulumi.StringOutput `pulumi:"name"`
+	// Holds the value that the user set for a string preference
 	StringVal AccountSettingUserPreferenceV2StringValPtrOutput `pulumi:"stringVal"`
-	// User ID of the user
+	// Identifies the user that the preference belongs to. The value is the numeric account user ID
+	// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
 	UserId pulumi.StringPtrOutput `pulumi:"userId"`
 }
 
@@ -125,28 +133,44 @@ func GetAccountSettingUserPreferenceV2(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AccountSettingUserPreferenceV2 resources.
 type accountSettingUserPreferenceV2State struct {
+	// Holds the value that the user set for a boolean preference. Each preference uses either
+	// `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+	// the user has not set one
 	BooleanVal *AccountSettingUserPreferenceV2BooleanVal `pulumi:"booleanVal"`
-	// (BooleanMessage)
+	// (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+	// user-set value and the preference's policy, so it can differ from `booleanVal`. When the user
+	// has not set a value, it reflects the preference's default
 	EffectiveBooleanVal *AccountSettingUserPreferenceV2EffectiveBooleanVal `pulumi:"effectiveBooleanVal"`
-	// (StringMessage)
+	// (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
 	EffectiveStringVal *AccountSettingUserPreferenceV2EffectiveStringVal `pulumi:"effectiveStringVal"`
-	// Name of the setting
-	Name      *string                                  `pulumi:"name"`
+	// Identifies the user preference. The "List user preferences and their metadata" method returns
+	// the valid names
+	Name *string `pulumi:"name"`
+	// Holds the value that the user set for a string preference
 	StringVal *AccountSettingUserPreferenceV2StringVal `pulumi:"stringVal"`
-	// User ID of the user
+	// Identifies the user that the preference belongs to. The value is the numeric account user ID
+	// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
 	UserId *string `pulumi:"userId"`
 }
 
 type AccountSettingUserPreferenceV2State struct {
+	// Holds the value that the user set for a boolean preference. Each preference uses either
+	// `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+	// the user has not set one
 	BooleanVal AccountSettingUserPreferenceV2BooleanValPtrInput
-	// (BooleanMessage)
+	// (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+	// user-set value and the preference's policy, so it can differ from `booleanVal`. When the user
+	// has not set a value, it reflects the preference's default
 	EffectiveBooleanVal AccountSettingUserPreferenceV2EffectiveBooleanValPtrInput
-	// (StringMessage)
+	// (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
 	EffectiveStringVal AccountSettingUserPreferenceV2EffectiveStringValPtrInput
-	// Name of the setting
-	Name      pulumi.StringPtrInput
+	// Identifies the user preference. The "List user preferences and their metadata" method returns
+	// the valid names
+	Name pulumi.StringPtrInput
+	// Holds the value that the user set for a string preference
 	StringVal AccountSettingUserPreferenceV2StringValPtrInput
-	// User ID of the user
+	// Identifies the user that the preference belongs to. The value is the numeric account user ID
+	// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
 	UserId pulumi.StringPtrInput
 }
 
@@ -161,21 +185,33 @@ func AccountSettingUserPreferenceV2Exists(ctx *pulumi.Context,
 }
 
 type accountSettingUserPreferenceV2Args struct {
+	// Holds the value that the user set for a boolean preference. Each preference uses either
+	// `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+	// the user has not set one
 	BooleanVal *AccountSettingUserPreferenceV2BooleanVal `pulumi:"booleanVal"`
-	// Name of the setting
-	Name      *string                                  `pulumi:"name"`
+	// Identifies the user preference. The "List user preferences and their metadata" method returns
+	// the valid names
+	Name *string `pulumi:"name"`
+	// Holds the value that the user set for a string preference
 	StringVal *AccountSettingUserPreferenceV2StringVal `pulumi:"stringVal"`
-	// User ID of the user
+	// Identifies the user that the preference belongs to. The value is the numeric account user ID
+	// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
 	UserId *string `pulumi:"userId"`
 }
 
 // The set of arguments for constructing a AccountSettingUserPreferenceV2 resource.
 type AccountSettingUserPreferenceV2Args struct {
+	// Holds the value that the user set for a boolean preference. Each preference uses either
+	// `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+	// the user has not set one
 	BooleanVal AccountSettingUserPreferenceV2BooleanValPtrInput
-	// Name of the setting
-	Name      pulumi.StringPtrInput
+	// Identifies the user preference. The "List user preferences and their metadata" method returns
+	// the valid names
+	Name pulumi.StringPtrInput
+	// Holds the value that the user set for a string preference
 	StringVal AccountSettingUserPreferenceV2StringValPtrInput
-	// User ID of the user
+	// Identifies the user that the preference belongs to. The value is the numeric account user ID
+	// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
 	UserId pulumi.StringPtrInput
 }
 
@@ -266,38 +302,46 @@ func (o AccountSettingUserPreferenceV2Output) ToAccountSettingUserPreferenceV2Ou
 	return o
 }
 
+// Holds the value that the user set for a boolean preference. Each preference uses either
+// `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+// the user has not set one
 func (o AccountSettingUserPreferenceV2Output) BooleanVal() AccountSettingUserPreferenceV2BooleanValPtrOutput {
 	return o.ApplyT(func(v *AccountSettingUserPreferenceV2) AccountSettingUserPreferenceV2BooleanValPtrOutput {
 		return v.BooleanVal
 	}).(AccountSettingUserPreferenceV2BooleanValPtrOutput)
 }
 
-// (BooleanMessage)
+// (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+// user-set value and the preference's policy, so it can differ from `booleanVal`. When the user
+// has not set a value, it reflects the preference's default
 func (o AccountSettingUserPreferenceV2Output) EffectiveBooleanVal() AccountSettingUserPreferenceV2EffectiveBooleanValOutput {
 	return o.ApplyT(func(v *AccountSettingUserPreferenceV2) AccountSettingUserPreferenceV2EffectiveBooleanValOutput {
 		return v.EffectiveBooleanVal
 	}).(AccountSettingUserPreferenceV2EffectiveBooleanValOutput)
 }
 
-// (StringMessage)
+// (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
 func (o AccountSettingUserPreferenceV2Output) EffectiveStringVal() AccountSettingUserPreferenceV2EffectiveStringValOutput {
 	return o.ApplyT(func(v *AccountSettingUserPreferenceV2) AccountSettingUserPreferenceV2EffectiveStringValOutput {
 		return v.EffectiveStringVal
 	}).(AccountSettingUserPreferenceV2EffectiveStringValOutput)
 }
 
-// Name of the setting
+// Identifies the user preference. The "List user preferences and their metadata" method returns
+// the valid names
 func (o AccountSettingUserPreferenceV2Output) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccountSettingUserPreferenceV2) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
+// Holds the value that the user set for a string preference
 func (o AccountSettingUserPreferenceV2Output) StringVal() AccountSettingUserPreferenceV2StringValPtrOutput {
 	return o.ApplyT(func(v *AccountSettingUserPreferenceV2) AccountSettingUserPreferenceV2StringValPtrOutput {
 		return v.StringVal
 	}).(AccountSettingUserPreferenceV2StringValPtrOutput)
 }
 
-// User ID of the user
+// Identifies the user that the preference belongs to. The value is the numeric account user ID
+// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
 func (o AccountSettingUserPreferenceV2Output) UserId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccountSettingUserPreferenceV2) pulumi.StringPtrOutput { return v.UserId }).(pulumi.StringPtrOutput)
 }

@@ -14,7 +14,7 @@ namespace Pulumi.Databricks
     /// 
     /// This resource allows you to manage [Databricks Git folders](https://docs.databricks.com/en/repos/index.html) (formerly known as Databricks Repos).
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// 
     /// &gt; To create a Git folder from a private repository you need to configure Git token as described in the [documentation](https://docs.databricks.com/en/repos/index.html#configure-your-git-integration-with-databricks).  To set this token you can use databricks.GitCredential resource.
     /// 
@@ -65,7 +65,7 @@ namespace Pulumi.Databricks
         public Output<string> Branch { get; private set; } = null!;
 
         /// <summary>
-        /// Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+        /// Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `Branch` or `Tag` again rather than that commit.
         /// </summary>
         [Output("commitHash")]
         public Output<string> CommitHash { get; private set; } = null!;
@@ -165,7 +165,7 @@ namespace Pulumi.Databricks
         public Input<string>? Branch { get; set; }
 
         /// <summary>
-        /// Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+        /// Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `Branch` or `Tag` again rather than that commit.
         /// </summary>
         [Input("commitHash")]
         public Input<string>? CommitHash { get; set; }
@@ -221,7 +221,7 @@ namespace Pulumi.Databricks
         public Input<string>? Branch { get; set; }
 
         /// <summary>
-        /// Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+        /// Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `Branch` or `Tag` again rather than that commit.
         /// </summary>
         [Input("commitHash")]
         public Input<string>? CommitHash { get; set; }

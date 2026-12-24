@@ -47,17 +47,27 @@ class CredentialArgs:
         The set of arguments for constructing a Credential resource.
 
         :param pulumi.Input[_builtins.str] purpose: Indicates the purpose of the credential. Can be `SERVICE` or `STORAGE`.
+        :param pulumi.Input['CredentialAwsIamRoleArgs'] aws_iam_role: exposes two additional attributes:
+        :param pulumi.Input['CredentialAzureManagedIdentityArgs'] azure_managed_identity: exposes one additional attribute:
+        :param pulumi.Input[_builtins.int] created_at: Time at which this credential was created, in epoch milliseconds.
+        :param pulumi.Input[_builtins.str] created_by: Username of the credential creator.
         :param pulumi.Input[_builtins.str] databricks_credential_id: ID of this credential - same as the `name`.
+        :param pulumi.Input['CredentialDatabricksGcpServiceAccountArgs'] databricks_gcp_service_account: exposes these attributes:
         :param pulumi.Input[_builtins.bool] force_destroy: Delete credential regardless of its dependencies.
         :param pulumi.Input[_builtins.bool] force_update: Update credential regardless of its dependents.
+        :param pulumi.Input[_builtins.str] full_name: The full name of the credential.
         :param pulumi.Input[_builtins.str] isolation_mode: Whether the credential is accessible from all workspaces or a specific set of workspaces. Can be `ISOLATION_MODE_ISOLATED` or `ISOLATION_MODE_OPEN`. Setting the credential to `ISOLATION_MODE_ISOLATED` will automatically restrict access to only from the current workspace.
                
                `aws_iam_role` optional configuration block for credential details for AWS:
-        :param pulumi.Input[_builtins.str] name: Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+        :param pulumi.Input[_builtins.str] metastore_id: Unique identifier of the parent metastore.
+        :param pulumi.Input[_builtins.str] name: Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
         :param pulumi.Input[_builtins.str] owner: Username/groupname/sp application_id of the credential owner.
         :param pulumi.Input['CredentialProviderConfigArgs'] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
         :param pulumi.Input[_builtins.bool] read_only: Indicates whether the credential is only usable for read operations. Only applicable when purpose is `STORAGE`.
         :param pulumi.Input[_builtins.bool] skip_validation: Suppress validation errors if any & force save the credential.
+        :param pulumi.Input[_builtins.int] updated_at: Time at which this credential was last modified, in epoch milliseconds.
+        :param pulumi.Input[_builtins.str] updated_by: Username of the user who last modified the credential.
+        :param pulumi.Input[_builtins.bool] used_for_managed_storage: Whether this credential is the current metastore's root storage credential. Only applicable when purpose is `STORAGE`.
         """
         pulumi.set(__self__, "purpose", purpose)
         if aws_iam_role is not None:
@@ -118,6 +128,9 @@ class CredentialArgs:
     @_builtins.property
     @pulumi.getter(name="awsIamRole")
     def aws_iam_role(self) -> pulumi.Input[Optional['CredentialAwsIamRoleArgs']]:
+        """
+        exposes two additional attributes:
+        """
         return pulumi.get(self, "aws_iam_role")
 
     @aws_iam_role.setter
@@ -127,6 +140,9 @@ class CredentialArgs:
     @_builtins.property
     @pulumi.getter(name="azureManagedIdentity")
     def azure_managed_identity(self) -> pulumi.Input[Optional['CredentialAzureManagedIdentityArgs']]:
+        """
+        exposes one additional attribute:
+        """
         return pulumi.get(self, "azure_managed_identity")
 
     @azure_managed_identity.setter
@@ -154,6 +170,9 @@ class CredentialArgs:
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Time at which this credential was created, in epoch milliseconds.
+        """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
@@ -163,6 +182,9 @@ class CredentialArgs:
     @_builtins.property
     @pulumi.getter(name="createdBy")
     def created_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Username of the credential creator.
+        """
         return pulumi.get(self, "created_by")
 
     @created_by.setter
@@ -184,6 +206,9 @@ class CredentialArgs:
     @_builtins.property
     @pulumi.getter(name="databricksGcpServiceAccount")
     def databricks_gcp_service_account(self) -> pulumi.Input[Optional['CredentialDatabricksGcpServiceAccountArgs']]:
+        """
+        exposes these attributes:
+        """
         return pulumi.get(self, "databricks_gcp_service_account")
 
     @databricks_gcp_service_account.setter
@@ -217,6 +242,9 @@ class CredentialArgs:
     @_builtins.property
     @pulumi.getter(name="fullName")
     def full_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The full name of the credential.
+        """
         return pulumi.get(self, "full_name")
 
     @full_name.setter
@@ -240,6 +268,9 @@ class CredentialArgs:
     @_builtins.property
     @pulumi.getter(name="metastoreId")
     def metastore_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Unique identifier of the parent metastore.
+        """
         return pulumi.get(self, "metastore_id")
 
     @metastore_id.setter
@@ -250,7 +281,7 @@ class CredentialArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+        Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
         """
         return pulumi.get(self, "name")
 
@@ -309,6 +340,9 @@ class CredentialArgs:
     @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Time at which this credential was last modified, in epoch milliseconds.
+        """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
@@ -318,6 +352,9 @@ class CredentialArgs:
     @_builtins.property
     @pulumi.getter(name="updatedBy")
     def updated_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Username of the user who last modified the credential.
+        """
         return pulumi.get(self, "updated_by")
 
     @updated_by.setter
@@ -327,6 +364,9 @@ class CredentialArgs:
     @_builtins.property
     @pulumi.getter(name="usedForManagedStorage")
     def used_for_managed_storage(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this credential is the current metastore's root storage credential. Only applicable when purpose is `STORAGE`.
+        """
         return pulumi.get(self, "used_for_managed_storage")
 
     @used_for_managed_storage.setter
@@ -363,19 +403,29 @@ class _CredentialState:
         """
         Input properties used for looking up and filtering Credential resources.
 
-        :param pulumi.Input[_builtins.str] credential_id: Unique ID of the credential.
+        :param pulumi.Input['CredentialAwsIamRoleArgs'] aws_iam_role: exposes two additional attributes:
+        :param pulumi.Input['CredentialAzureManagedIdentityArgs'] azure_managed_identity: exposes one additional attribute:
+        :param pulumi.Input[_builtins.int] created_at: Time at which this credential was created, in epoch milliseconds.
+        :param pulumi.Input[_builtins.str] created_by: Username of the credential creator.
+        :param pulumi.Input[_builtins.str] credential_id: The Databricks internal ID that represents this service account.
         :param pulumi.Input[_builtins.str] databricks_credential_id: ID of this credential - same as the `name`.
+        :param pulumi.Input['CredentialDatabricksGcpServiceAccountArgs'] databricks_gcp_service_account: exposes these attributes:
         :param pulumi.Input[_builtins.bool] force_destroy: Delete credential regardless of its dependencies.
         :param pulumi.Input[_builtins.bool] force_update: Update credential regardless of its dependents.
+        :param pulumi.Input[_builtins.str] full_name: The full name of the credential.
         :param pulumi.Input[_builtins.str] isolation_mode: Whether the credential is accessible from all workspaces or a specific set of workspaces. Can be `ISOLATION_MODE_ISOLATED` or `ISOLATION_MODE_OPEN`. Setting the credential to `ISOLATION_MODE_ISOLATED` will automatically restrict access to only from the current workspace.
                
                `aws_iam_role` optional configuration block for credential details for AWS:
-        :param pulumi.Input[_builtins.str] name: Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+        :param pulumi.Input[_builtins.str] metastore_id: Unique identifier of the parent metastore.
+        :param pulumi.Input[_builtins.str] name: Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
         :param pulumi.Input[_builtins.str] owner: Username/groupname/sp application_id of the credential owner.
         :param pulumi.Input['CredentialProviderConfigArgs'] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
         :param pulumi.Input[_builtins.str] purpose: Indicates the purpose of the credential. Can be `SERVICE` or `STORAGE`.
         :param pulumi.Input[_builtins.bool] read_only: Indicates whether the credential is only usable for read operations. Only applicable when purpose is `STORAGE`.
         :param pulumi.Input[_builtins.bool] skip_validation: Suppress validation errors if any & force save the credential.
+        :param pulumi.Input[_builtins.int] updated_at: Time at which this credential was last modified, in epoch milliseconds.
+        :param pulumi.Input[_builtins.str] updated_by: Username of the user who last modified the credential.
+        :param pulumi.Input[_builtins.bool] used_for_managed_storage: Whether this credential is the current metastore's root storage credential. Only applicable when purpose is `STORAGE`.
         """
         if aws_iam_role is not None:
             pulumi.set(__self__, "aws_iam_role", aws_iam_role)
@@ -427,6 +477,9 @@ class _CredentialState:
     @_builtins.property
     @pulumi.getter(name="awsIamRole")
     def aws_iam_role(self) -> pulumi.Input[Optional['CredentialAwsIamRoleArgs']]:
+        """
+        exposes two additional attributes:
+        """
         return pulumi.get(self, "aws_iam_role")
 
     @aws_iam_role.setter
@@ -436,6 +489,9 @@ class _CredentialState:
     @_builtins.property
     @pulumi.getter(name="azureManagedIdentity")
     def azure_managed_identity(self) -> pulumi.Input[Optional['CredentialAzureManagedIdentityArgs']]:
+        """
+        exposes one additional attribute:
+        """
         return pulumi.get(self, "azure_managed_identity")
 
     @azure_managed_identity.setter
@@ -463,6 +519,9 @@ class _CredentialState:
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Time at which this credential was created, in epoch milliseconds.
+        """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
@@ -472,6 +531,9 @@ class _CredentialState:
     @_builtins.property
     @pulumi.getter(name="createdBy")
     def created_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Username of the credential creator.
+        """
         return pulumi.get(self, "created_by")
 
     @created_by.setter
@@ -482,7 +544,7 @@ class _CredentialState:
     @pulumi.getter(name="credentialId")
     def credential_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Unique ID of the credential.
+        The Databricks internal ID that represents this service account.
         """
         return pulumi.get(self, "credential_id")
 
@@ -505,6 +567,9 @@ class _CredentialState:
     @_builtins.property
     @pulumi.getter(name="databricksGcpServiceAccount")
     def databricks_gcp_service_account(self) -> pulumi.Input[Optional['CredentialDatabricksGcpServiceAccountArgs']]:
+        """
+        exposes these attributes:
+        """
         return pulumi.get(self, "databricks_gcp_service_account")
 
     @databricks_gcp_service_account.setter
@@ -538,6 +603,9 @@ class _CredentialState:
     @_builtins.property
     @pulumi.getter(name="fullName")
     def full_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The full name of the credential.
+        """
         return pulumi.get(self, "full_name")
 
     @full_name.setter
@@ -561,6 +629,9 @@ class _CredentialState:
     @_builtins.property
     @pulumi.getter(name="metastoreId")
     def metastore_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Unique identifier of the parent metastore.
+        """
         return pulumi.get(self, "metastore_id")
 
     @metastore_id.setter
@@ -571,7 +642,7 @@ class _CredentialState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+        Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
         """
         return pulumi.get(self, "name")
 
@@ -642,6 +713,9 @@ class _CredentialState:
     @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Time at which this credential was last modified, in epoch milliseconds.
+        """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
@@ -651,6 +725,9 @@ class _CredentialState:
     @_builtins.property
     @pulumi.getter(name="updatedBy")
     def updated_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Username of the user who last modified the credential.
+        """
         return pulumi.get(self, "updated_by")
 
     @updated_by.setter
@@ -660,6 +737,9 @@ class _CredentialState:
     @_builtins.property
     @pulumi.getter(name="usedForManagedStorage")
     def used_for_managed_storage(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this credential is the current metastore's root storage credential. Only applicable when purpose is `STORAGE`.
+        """
         return pulumi.get(self, "used_for_managed_storage")
 
     @used_for_managed_storage.setter
@@ -701,9 +781,13 @@ class Credential(pulumi.CustomResource):
 
         A credential represents an authentication and authorization mechanism for accessing services on your cloud tenant. Each credential is subject to Unity Catalog access-control policies that control which users and groups can access the credential.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
-        The type of credential to be created is determined by the `purpose` field, which should be either `SERVICE` or `STORAGE`.
+        The type of credential to be created is determined by the `purpose` field, which should be either `SERVICE` or `STORAGE`:
+
+        - `purpose = "SERVICE"` creates a service credential, which gives access to external cloud services.
+        - `purpose = "STORAGE"` creates a storage credential, which gives access to cloud storage, for example through a databricks_external_location. The StorageCredential resource also manages storage credentials, but not service credentials.
+
         The caller must be a metastore admin or have the metastore privilege `CREATE_STORAGE_CREDENTIAL` for storage credentials, or `CREATE_SERVICE_CREDENTIAL` for service credentials. The user who creates the credential can delegate ownership to another user or group to manage permissions on it
 
         On AWS, the IAM role for a credential requires a trust policy. See [documentation](https://docs.databricks.com/en/connect/unity-catalog/cloud-services/service-credentials.html#step-1-create-an-iam-role) for more details. The data source get_aws_unity_catalog_assume_role_policy can be used to create the necessary AWS Unity Catalog assume role policy.
@@ -729,6 +813,30 @@ class Credential(pulumi.CustomResource):
                 "principal": "Data Engineers",
                 "privileges": ["ACCESS"],
             }])
+        ```
+
+        For AWS, to build the IAM role's trust policy from the credential's computed `external_id` and `unity_catalog_iam_arn`, create the credential with `skip_validation` first and the IAM role after it:
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+        import pulumi_databricks as databricks
+
+        role_name = "example-service-credential"
+        this_credential = databricks.Credential("this",
+            name=role_name,
+            purpose="SERVICE",
+            skip_validation=True,
+            aws_iam_role={
+                "role_arn": f"arn:aws:iam::{aws_account_id}:role/{role_name}",
+            })
+        this = databricks.get_aws_unity_catalog_assume_role_policy_output(aws_account_id=aws_account_id,
+            role_name=role_name,
+            external_id=this_credential.aws_iam_role.external_id,
+            unity_catalog_iam_arn=this_credential.aws_iam_role.unity_catalog_iam_arn)
+        this_iam_role = aws.IamRole("this",
+            name=role_name,
+            assume_role_policy=this.json)
         ```
 
         For Azure
@@ -774,18 +882,28 @@ class Credential(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['CredentialAwsIamRoleArgs', 'CredentialAwsIamRoleArgsDict', 'outputs.CredentialAwsIamRole']] aws_iam_role: exposes two additional attributes:
+        :param pulumi.Input[Union['CredentialAzureManagedIdentityArgs', 'CredentialAzureManagedIdentityArgsDict', 'outputs.CredentialAzureManagedIdentity']] azure_managed_identity: exposes one additional attribute:
+        :param pulumi.Input[_builtins.int] created_at: Time at which this credential was created, in epoch milliseconds.
+        :param pulumi.Input[_builtins.str] created_by: Username of the credential creator.
         :param pulumi.Input[_builtins.str] databricks_credential_id: ID of this credential - same as the `name`.
+        :param pulumi.Input[Union['CredentialDatabricksGcpServiceAccountArgs', 'CredentialDatabricksGcpServiceAccountArgsDict', 'outputs.CredentialDatabricksGcpServiceAccount']] databricks_gcp_service_account: exposes these attributes:
         :param pulumi.Input[_builtins.bool] force_destroy: Delete credential regardless of its dependencies.
         :param pulumi.Input[_builtins.bool] force_update: Update credential regardless of its dependents.
+        :param pulumi.Input[_builtins.str] full_name: The full name of the credential.
         :param pulumi.Input[_builtins.str] isolation_mode: Whether the credential is accessible from all workspaces or a specific set of workspaces. Can be `ISOLATION_MODE_ISOLATED` or `ISOLATION_MODE_OPEN`. Setting the credential to `ISOLATION_MODE_ISOLATED` will automatically restrict access to only from the current workspace.
                
                `aws_iam_role` optional configuration block for credential details for AWS:
-        :param pulumi.Input[_builtins.str] name: Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+        :param pulumi.Input[_builtins.str] metastore_id: Unique identifier of the parent metastore.
+        :param pulumi.Input[_builtins.str] name: Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
         :param pulumi.Input[_builtins.str] owner: Username/groupname/sp application_id of the credential owner.
         :param pulumi.Input[Union['CredentialProviderConfigArgs', 'CredentialProviderConfigArgsDict', 'outputs.CredentialProviderConfig']] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
         :param pulumi.Input[_builtins.str] purpose: Indicates the purpose of the credential. Can be `SERVICE` or `STORAGE`.
         :param pulumi.Input[_builtins.bool] read_only: Indicates whether the credential is only usable for read operations. Only applicable when purpose is `STORAGE`.
         :param pulumi.Input[_builtins.bool] skip_validation: Suppress validation errors if any & force save the credential.
+        :param pulumi.Input[_builtins.int] updated_at: Time at which this credential was last modified, in epoch milliseconds.
+        :param pulumi.Input[_builtins.str] updated_by: Username of the user who last modified the credential.
+        :param pulumi.Input[_builtins.bool] used_for_managed_storage: Whether this credential is the current metastore's root storage credential. Only applicable when purpose is `STORAGE`.
         """
         ...
     @overload
@@ -798,9 +916,13 @@ class Credential(pulumi.CustomResource):
 
         A credential represents an authentication and authorization mechanism for accessing services on your cloud tenant. Each credential is subject to Unity Catalog access-control policies that control which users and groups can access the credential.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
-        The type of credential to be created is determined by the `purpose` field, which should be either `SERVICE` or `STORAGE`.
+        The type of credential to be created is determined by the `purpose` field, which should be either `SERVICE` or `STORAGE`:
+
+        - `purpose = "SERVICE"` creates a service credential, which gives access to external cloud services.
+        - `purpose = "STORAGE"` creates a storage credential, which gives access to cloud storage, for example through a databricks_external_location. The StorageCredential resource also manages storage credentials, but not service credentials.
+
         The caller must be a metastore admin or have the metastore privilege `CREATE_STORAGE_CREDENTIAL` for storage credentials, or `CREATE_SERVICE_CREDENTIAL` for service credentials. The user who creates the credential can delegate ownership to another user or group to manage permissions on it
 
         On AWS, the IAM role for a credential requires a trust policy. See [documentation](https://docs.databricks.com/en/connect/unity-catalog/cloud-services/service-credentials.html#step-1-create-an-iam-role) for more details. The data source get_aws_unity_catalog_assume_role_policy can be used to create the necessary AWS Unity Catalog assume role policy.
@@ -826,6 +948,30 @@ class Credential(pulumi.CustomResource):
                 "principal": "Data Engineers",
                 "privileges": ["ACCESS"],
             }])
+        ```
+
+        For AWS, to build the IAM role's trust policy from the credential's computed `external_id` and `unity_catalog_iam_arn`, create the credential with `skip_validation` first and the IAM role after it:
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+        import pulumi_databricks as databricks
+
+        role_name = "example-service-credential"
+        this_credential = databricks.Credential("this",
+            name=role_name,
+            purpose="SERVICE",
+            skip_validation=True,
+            aws_iam_role={
+                "role_arn": f"arn:aws:iam::{aws_account_id}:role/{role_name}",
+            })
+        this = databricks.get_aws_unity_catalog_assume_role_policy_output(aws_account_id=aws_account_id,
+            role_name=role_name,
+            external_id=this_credential.aws_iam_role.external_id,
+            unity_catalog_iam_arn=this_credential.aws_iam_role.unity_catalog_iam_arn)
+        this_iam_role = aws.IamRole("this",
+            name=role_name,
+            assume_role_policy=this.json)
         ```
 
         For Azure
@@ -980,19 +1126,29 @@ class Credential(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] credential_id: Unique ID of the credential.
+        :param pulumi.Input[Union['CredentialAwsIamRoleArgs', 'CredentialAwsIamRoleArgsDict', 'outputs.CredentialAwsIamRole']] aws_iam_role: exposes two additional attributes:
+        :param pulumi.Input[Union['CredentialAzureManagedIdentityArgs', 'CredentialAzureManagedIdentityArgsDict', 'outputs.CredentialAzureManagedIdentity']] azure_managed_identity: exposes one additional attribute:
+        :param pulumi.Input[_builtins.int] created_at: Time at which this credential was created, in epoch milliseconds.
+        :param pulumi.Input[_builtins.str] created_by: Username of the credential creator.
+        :param pulumi.Input[_builtins.str] credential_id: The Databricks internal ID that represents this service account.
         :param pulumi.Input[_builtins.str] databricks_credential_id: ID of this credential - same as the `name`.
+        :param pulumi.Input[Union['CredentialDatabricksGcpServiceAccountArgs', 'CredentialDatabricksGcpServiceAccountArgsDict', 'outputs.CredentialDatabricksGcpServiceAccount']] databricks_gcp_service_account: exposes these attributes:
         :param pulumi.Input[_builtins.bool] force_destroy: Delete credential regardless of its dependencies.
         :param pulumi.Input[_builtins.bool] force_update: Update credential regardless of its dependents.
+        :param pulumi.Input[_builtins.str] full_name: The full name of the credential.
         :param pulumi.Input[_builtins.str] isolation_mode: Whether the credential is accessible from all workspaces or a specific set of workspaces. Can be `ISOLATION_MODE_ISOLATED` or `ISOLATION_MODE_OPEN`. Setting the credential to `ISOLATION_MODE_ISOLATED` will automatically restrict access to only from the current workspace.
                
                `aws_iam_role` optional configuration block for credential details for AWS:
-        :param pulumi.Input[_builtins.str] name: Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+        :param pulumi.Input[_builtins.str] metastore_id: Unique identifier of the parent metastore.
+        :param pulumi.Input[_builtins.str] name: Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
         :param pulumi.Input[_builtins.str] owner: Username/groupname/sp application_id of the credential owner.
         :param pulumi.Input[Union['CredentialProviderConfigArgs', 'CredentialProviderConfigArgsDict', 'outputs.CredentialProviderConfig']] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
         :param pulumi.Input[_builtins.str] purpose: Indicates the purpose of the credential. Can be `SERVICE` or `STORAGE`.
         :param pulumi.Input[_builtins.bool] read_only: Indicates whether the credential is only usable for read operations. Only applicable when purpose is `STORAGE`.
         :param pulumi.Input[_builtins.bool] skip_validation: Suppress validation errors if any & force save the credential.
+        :param pulumi.Input[_builtins.int] updated_at: Time at which this credential was last modified, in epoch milliseconds.
+        :param pulumi.Input[_builtins.str] updated_by: Username of the user who last modified the credential.
+        :param pulumi.Input[_builtins.bool] used_for_managed_storage: Whether this credential is the current metastore's root storage credential. Only applicable when purpose is `STORAGE`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1078,11 +1234,17 @@ class Credential(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="awsIamRole")
     def aws_iam_role(self) -> pulumi.Output[Optional['outputs.CredentialAwsIamRole']]:
+        """
+        exposes two additional attributes:
+        """
         return pulumi.get(self, "aws_iam_role")
 
     @_builtins.property
     @pulumi.getter(name="azureManagedIdentity")
     def azure_managed_identity(self) -> pulumi.Output[Optional['outputs.CredentialAzureManagedIdentity']]:
+        """
+        exposes one additional attribute:
+        """
         return pulumi.get(self, "azure_managed_identity")
 
     @_builtins.property
@@ -1098,18 +1260,24 @@ class Credential(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Output[_builtins.int]:
+        """
+        Time at which this credential was created, in epoch milliseconds.
+        """
         return pulumi.get(self, "created_at")
 
     @_builtins.property
     @pulumi.getter(name="createdBy")
     def created_by(self) -> pulumi.Output[_builtins.str]:
+        """
+        Username of the credential creator.
+        """
         return pulumi.get(self, "created_by")
 
     @_builtins.property
     @pulumi.getter(name="credentialId")
     def credential_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Unique ID of the credential.
+        The Databricks internal ID that represents this service account.
         """
         return pulumi.get(self, "credential_id")
 
@@ -1124,6 +1292,9 @@ class Credential(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="databricksGcpServiceAccount")
     def databricks_gcp_service_account(self) -> pulumi.Output['outputs.CredentialDatabricksGcpServiceAccount']:
+        """
+        exposes these attributes:
+        """
         return pulumi.get(self, "databricks_gcp_service_account")
 
     @_builtins.property
@@ -1145,6 +1316,9 @@ class Credential(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="fullName")
     def full_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        The full name of the credential.
+        """
         return pulumi.get(self, "full_name")
 
     @_builtins.property
@@ -1160,13 +1334,16 @@ class Credential(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="metastoreId")
     def metastore_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        Unique identifier of the parent metastore.
+        """
         return pulumi.get(self, "metastore_id")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+        Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
         """
         return pulumi.get(self, "name")
 
@@ -1213,15 +1390,24 @@ class Credential(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Output[_builtins.int]:
+        """
+        Time at which this credential was last modified, in epoch milliseconds.
+        """
         return pulumi.get(self, "updated_at")
 
     @_builtins.property
     @pulumi.getter(name="updatedBy")
     def updated_by(self) -> pulumi.Output[_builtins.str]:
+        """
+        Username of the user who last modified the credential.
+        """
         return pulumi.get(self, "updated_by")
 
     @_builtins.property
     @pulumi.getter(name="usedForManagedStorage")
     def used_for_managed_storage(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether this credential is the current metastore's root storage credential. Only applicable when purpose is `STORAGE`.
+        """
         return pulumi.get(self, "used_for_managed_storage")
 

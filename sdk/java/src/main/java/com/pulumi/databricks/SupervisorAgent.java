@@ -24,114 +24,122 @@ import javax.annotation.Nullable;
 @ResourceType(type="databricks:index/supervisorAgent:SupervisorAgent")
 public class SupervisorAgent extends com.pulumi.resources.CustomResource {
     /**
-     * (string) - Creation timestamp
+     * (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (string) - Creation timestamp
+     * @return (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * (string) - The creator of the Supervisor Agent
+     * (string) - The email address of the user who created the Supervisor Agent
      * 
      */
     @Export(name="creator", refs={String.class}, tree="[0]")
     private Output<String> creator;
 
     /**
-     * @return (string) - The creator of the Supervisor Agent
+     * @return (string) - The email address of the user who created the Supervisor Agent
      * 
      */
     public Output<String> creator() {
         return this.creator;
     }
     /**
-     * Description of what this agent can do (user-facing)
+     * A summary of what the agent does. It is shown to users of the agent
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return Description of what this agent can do (user-facing)
+     * @return A summary of what the agent does. It is shown to users of the agent
      * 
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
     }
     /**
-     * The display name of the Supervisor Agent, unique at workspace level
+     * The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+     * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
      * 
      */
     @Export(name="displayName", refs={String.class}, tree="[0]")
     private Output<String> displayName;
 
     /**
-     * @return The display name of the Supervisor Agent, unique at workspace level
+     * @return The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+     * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
      * 
      */
     public Output<String> displayName() {
         return this.displayName;
     }
     /**
-     * (string) - The name of the supervisor agent&#39;s serving endpoint
+     * (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+     * chat with the agent
      * 
      */
     @Export(name="endpointName", refs={String.class}, tree="[0]")
     private Output<String> endpointName;
 
     /**
-     * @return (string) - The name of the supervisor agent&#39;s serving endpoint
+     * @return (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+     * chat with the agent
      * 
      */
     public Output<String> endpointName() {
         return this.endpointName;
     }
     /**
-     * (string) - The MLflow experiment ID
+     * (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
      * 
      */
     @Export(name="experimentId", refs={String.class}, tree="[0]")
     private Output<String> experimentId;
 
     /**
-     * @return (string) - The MLflow experiment ID
+     * @return (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
      * 
      */
     public Output<String> experimentId() {
         return this.experimentId;
     }
     /**
-     * Optional natural-language instructions for the supervisor agent
+     * Natural-language guidelines for how the supervisor should respond and how it should delegate
+     * requests to its tools and subagents
      * 
      */
     @Export(name="instructions", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> instructions;
 
     /**
-     * @return Optional natural-language instructions for the supervisor agent
+     * @return Natural-language guidelines for how the supervisor should respond and how it should delegate
+     * requests to its tools and subagents
      * 
      */
     public Output<Optional<String>> instructions() {
         return Codegen.optional(this.instructions);
     }
     /**
-     * (string) - The resource name of the SupervisorAgent.
+     * (string) - The resource name of the Supervisor Agent.
      * Format: supervisor-agents/{supervisor_agent_id}
+     * The server assigns the name when the agent is created
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return (string) - The resource name of the SupervisorAgent.
+     * @return (string) - The resource name of the Supervisor Agent.
      * Format: supervisor-agents/{supervisor_agent_id}
+     * The server assigns the name when the agent is created
      * 
      */
     public Output<String> name() {
@@ -152,14 +160,14 @@ public class SupervisorAgent extends com.pulumi.resources.CustomResource {
         return this.providerConfig;
     }
     /**
-     * (string) - The universally unique identifier (UUID) of the Supervisor Agent
+     * (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
      * 
      */
     @Export(name="supervisorAgentId", refs={String.class}, tree="[0]")
     private Output<String> supervisorAgentId;
 
     /**
-     * @return (string) - The universally unique identifier (UUID) of the Supervisor Agent
+     * @return (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
      * 
      */
     public Output<String> supervisorAgentId() {

@@ -14,40 +14,44 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetSupervisorAgentsSupervisorAgentResult
     {
         /// <summary>
-        /// (string) - Creation timestamp
+        /// (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// (string) - The creator of the Supervisor Agent
+        /// (string) - The email address of the user who created the Supervisor Agent
         /// </summary>
         public readonly string Creator;
         /// <summary>
-        /// (string) - Description of what this agent can do (user-facing)
+        /// (string) - A summary of what the agent does. It is shown to users of the agent
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// (string) - The display name of the Supervisor Agent, unique at workspace level
+        /// (string) - The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+        /// Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
         /// </summary>
         public readonly string DisplayName;
         /// <summary>
-        /// (string) - The name of the supervisor agent's serving endpoint
+        /// (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+        /// chat with the agent
         /// </summary>
         public readonly string EndpointName;
         /// <summary>
-        /// (string) - The MLflow experiment ID
+        /// (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
         /// </summary>
         public readonly string ExperimentId;
         /// <summary>
-        /// (string, deprecated) - Deprecated: Use SupervisorAgentId instead
+        /// (string, deprecated) - Deprecated: Use SupervisorAgentId instead. This field is no longer populated
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (string) - Optional natural-language instructions for the supervisor agent
+        /// (string) - Natural-language guidelines for how the supervisor should respond and how it should delegate
+        /// requests to its tools and subagents
         /// </summary>
         public readonly string Instructions;
         /// <summary>
-        /// (string) - The resource name of the SupervisorAgent.
+        /// (string) - The resource name of the Supervisor Agent.
         /// Format: supervisor-agents/{supervisor_agent_id}
+        /// The server assigns the name when the agent is created
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -55,7 +59,7 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly Outputs.GetSupervisorAgentsSupervisorAgentProviderConfigResult? ProviderConfig;
         /// <summary>
-        /// (string) - The universally unique identifier (UUID) of the Supervisor Agent
+        /// (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `Name`
         /// </summary>
         public readonly string SupervisorAgentId;
 

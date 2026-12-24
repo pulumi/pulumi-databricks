@@ -37,9 +37,10 @@ class SupervisorAgentToolArgs:
 
         :param pulumi.Input[_builtins.str] parent: Parent resource where this tool will be created.
                Format: supervisor-agents/{supervisor_agent_id}
-        :param pulumi.Input[_builtins.str] tool_id: User specified id of the Tool
-        :param pulumi.Input[_builtins.str] tool_type: Tool type. Must be one of: "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "uc_mcp", "app", "volume", "dashboard", "serving_endpoint", "table", "vector_search_index", "catalog", "schema", "supervisor_agent", "databricks_web_search", "skill". The legacy values "lakeview_dashboard", "uc_table", and "web_search" are also accepted and remain equivalent to "dashboard", "table", and "databricks_web_search" respectively. The "databricks_web_search" tool_type maps to the `web_search` spec field
-        :param pulumi.Input[_builtins.str] description: Description of what this tool does (user-facing)
+        :param pulumi.Input[_builtins.str] tool_id: The ID of the tool. It is the last segment of `name`
+        :param pulumi.Input[_builtins.str] tool_type: The type of tool to attach. It must match the spec field that is set in the same request:
+               "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "app", or "volume"
+        :param pulumi.Input[_builtins.str] description: A description of what the tool does. It is shown to users of the Supervisor Agent
         :param pulumi.Input['SupervisorAgentToolProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
         """
         pulumi.set(__self__, "parent", parent)
@@ -79,7 +80,7 @@ class SupervisorAgentToolArgs:
     @pulumi.getter(name="toolId")
     def tool_id(self) -> pulumi.Input[_builtins.str]:
         """
-        User specified id of the Tool
+        The ID of the tool. It is the last segment of `name`
         """
         return pulumi.get(self, "tool_id")
 
@@ -91,7 +92,8 @@ class SupervisorAgentToolArgs:
     @pulumi.getter(name="toolType")
     def tool_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Tool type. Must be one of: "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "uc_mcp", "app", "volume", "dashboard", "serving_endpoint", "table", "vector_search_index", "catalog", "schema", "supervisor_agent", "databricks_web_search", "skill". The legacy values "lakeview_dashboard", "uc_table", and "web_search" are also accepted and remain equivalent to "dashboard", "table", and "databricks_web_search" respectively. The "databricks_web_search" tool_type maps to the `web_search` spec field
+        The type of tool to attach. It must match the spec field that is set in the same request:
+        "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "app", or "volume"
         """
         return pulumi.get(self, "tool_type")
 
@@ -112,7 +114,7 @@ class SupervisorAgentToolArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Description of what this tool does (user-facing)
+        A description of what the tool does. It is shown to users of the Supervisor Agent
         """
         return pulumi.get(self, "description")
 
@@ -196,14 +198,16 @@ class _SupervisorAgentToolState:
         """
         Input properties used for looking up and filtering SupervisorAgentTool resources.
 
-        :param pulumi.Input[_builtins.str] description: Description of what this tool does (user-facing)
-        :param pulumi.Input[_builtins.str] name: (string) - Full resource name:
-               supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+        :param pulumi.Input[_builtins.str] description: A description of what the tool does. It is shown to users of the Supervisor Agent
+        :param pulumi.Input[_builtins.str] name: (string) - The resource name of the Tool.
+               Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+               The server builds the name from the parent agent and the tool ID
         :param pulumi.Input[_builtins.str] parent: Parent resource where this tool will be created.
                Format: supervisor-agents/{supervisor_agent_id}
         :param pulumi.Input['SupervisorAgentToolProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
-        :param pulumi.Input[_builtins.str] tool_id: User specified id of the Tool
-        :param pulumi.Input[_builtins.str] tool_type: Tool type. Must be one of: "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "uc_mcp", "app", "volume", "dashboard", "serving_endpoint", "table", "vector_search_index", "catalog", "schema", "supervisor_agent", "databricks_web_search", "skill". The legacy values "lakeview_dashboard", "uc_table", and "web_search" are also accepted and remain equivalent to "dashboard", "table", and "databricks_web_search" respectively. The "databricks_web_search" tool_type maps to the `web_search` spec field
+        :param pulumi.Input[_builtins.str] tool_id: The ID of the tool. It is the last segment of `name`
+        :param pulumi.Input[_builtins.str] tool_type: The type of tool to attach. It must match the spec field that is set in the same request:
+               "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "app", or "volume"
         """
         if app is not None:
             pulumi.set(__self__, "app", app)
@@ -243,7 +247,7 @@ class _SupervisorAgentToolState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Description of what this tool does (user-facing)
+        A description of what the tool does. It is shown to users of the Supervisor Agent
         """
         return pulumi.get(self, "description")
 
@@ -273,8 +277,9 @@ class _SupervisorAgentToolState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - Full resource name:
-        supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+        (string) - The resource name of the Tool.
+        Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+        The server builds the name from the parent agent and the tool ID
         """
         return pulumi.get(self, "name")
 
@@ -311,7 +316,7 @@ class _SupervisorAgentToolState:
     @pulumi.getter(name="toolId")
     def tool_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        User specified id of the Tool
+        The ID of the tool. It is the last segment of `name`
         """
         return pulumi.get(self, "tool_id")
 
@@ -323,7 +328,8 @@ class _SupervisorAgentToolState:
     @pulumi.getter(name="toolType")
     def tool_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Tool type. Must be one of: "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "uc_mcp", "app", "volume", "dashboard", "serving_endpoint", "table", "vector_search_index", "catalog", "schema", "supervisor_agent", "databricks_web_search", "skill". The legacy values "lakeview_dashboard", "uc_table", and "web_search" are also accepted and remain equivalent to "dashboard", "table", and "databricks_web_search" respectively. The "databricks_web_search" tool_type maps to the `web_search` spec field
+        The type of tool to attach. It must match the spec field that is set in the same request:
+        "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "app", or "volume"
         """
         return pulumi.get(self, "tool_type")
 
@@ -385,12 +391,13 @@ class SupervisorAgentTool(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: Description of what this tool does (user-facing)
+        :param pulumi.Input[_builtins.str] description: A description of what the tool does. It is shown to users of the Supervisor Agent
         :param pulumi.Input[_builtins.str] parent: Parent resource where this tool will be created.
                Format: supervisor-agents/{supervisor_agent_id}
         :param pulumi.Input[Union['SupervisorAgentToolProviderConfigArgs', 'SupervisorAgentToolProviderConfigArgsDict', 'outputs.SupervisorAgentToolProviderConfig']] provider_config: Configure the provider for management through account provider.
-        :param pulumi.Input[_builtins.str] tool_id: User specified id of the Tool
-        :param pulumi.Input[_builtins.str] tool_type: Tool type. Must be one of: "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "uc_mcp", "app", "volume", "dashboard", "serving_endpoint", "table", "vector_search_index", "catalog", "schema", "supervisor_agent", "databricks_web_search", "skill". The legacy values "lakeview_dashboard", "uc_table", and "web_search" are also accepted and remain equivalent to "dashboard", "table", and "databricks_web_search" respectively. The "databricks_web_search" tool_type maps to the `web_search` spec field
+        :param pulumi.Input[_builtins.str] tool_id: The ID of the tool. It is the last segment of `name`
+        :param pulumi.Input[_builtins.str] tool_type: The type of tool to attach. It must match the spec field that is set in the same request:
+               "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "app", or "volume"
         """
         ...
     @overload
@@ -486,14 +493,16 @@ class SupervisorAgentTool(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: Description of what this tool does (user-facing)
-        :param pulumi.Input[_builtins.str] name: (string) - Full resource name:
-               supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+        :param pulumi.Input[_builtins.str] description: A description of what the tool does. It is shown to users of the Supervisor Agent
+        :param pulumi.Input[_builtins.str] name: (string) - The resource name of the Tool.
+               Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+               The server builds the name from the parent agent and the tool ID
         :param pulumi.Input[_builtins.str] parent: Parent resource where this tool will be created.
                Format: supervisor-agents/{supervisor_agent_id}
         :param pulumi.Input[Union['SupervisorAgentToolProviderConfigArgs', 'SupervisorAgentToolProviderConfigArgsDict', 'outputs.SupervisorAgentToolProviderConfig']] provider_config: Configure the provider for management through account provider.
-        :param pulumi.Input[_builtins.str] tool_id: User specified id of the Tool
-        :param pulumi.Input[_builtins.str] tool_type: Tool type. Must be one of: "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "uc_mcp", "app", "volume", "dashboard", "serving_endpoint", "table", "vector_search_index", "catalog", "schema", "supervisor_agent", "databricks_web_search", "skill". The legacy values "lakeview_dashboard", "uc_table", and "web_search" are also accepted and remain equivalent to "dashboard", "table", and "databricks_web_search" respectively. The "databricks_web_search" tool_type maps to the `web_search` spec field
+        :param pulumi.Input[_builtins.str] tool_id: The ID of the tool. It is the last segment of `name`
+        :param pulumi.Input[_builtins.str] tool_type: The type of tool to attach. It must match the spec field that is set in the same request:
+               "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "app", or "volume"
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -552,7 +561,7 @@ class SupervisorAgentTool(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Description of what this tool does (user-facing)
+        A description of what the tool does. It is shown to users of the Supervisor Agent
         """
         return pulumi.get(self, "description")
 
@@ -570,8 +579,9 @@ class SupervisorAgentTool(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - Full resource name:
-        supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+        (string) - The resource name of the Tool.
+        Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+        The server builds the name from the parent agent and the tool ID
         """
         return pulumi.get(self, "name")
 
@@ -596,7 +606,7 @@ class SupervisorAgentTool(pulumi.CustomResource):
     @pulumi.getter(name="toolId")
     def tool_id(self) -> pulumi.Output[_builtins.str]:
         """
-        User specified id of the Tool
+        The ID of the tool. It is the last segment of `name`
         """
         return pulumi.get(self, "tool_id")
 
@@ -604,7 +614,8 @@ class SupervisorAgentTool(pulumi.CustomResource):
     @pulumi.getter(name="toolType")
     def tool_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Tool type. Must be one of: "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "uc_mcp", "app", "volume", "dashboard", "serving_endpoint", "table", "vector_search_index", "catalog", "schema", "supervisor_agent", "databricks_web_search", "skill". The legacy values "lakeview_dashboard", "uc_table", and "web_search" are also accepted and remain equivalent to "dashboard", "table", and "databricks_web_search" respectively. The "databricks_web_search" tool_type maps to the `web_search` spec field
+        The type of tool to attach. It must match the spec field that is set in the same request:
+        "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "app", or "volume"
         """
         return pulumi.get(self, "tool_type")
 

@@ -107,7 +107,7 @@ export class AppSpace extends pulumi.CustomResource {
      */
     declare public readonly assumeGroupId: pulumi.Output<string | undefined>;
     /**
-     * (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+     * (string) - The creation time of the app space. Formatted timestamp in ISO 8601
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -128,7 +128,8 @@ export class AppSpace extends pulumi.CustomResource {
     declare public /*out*/ readonly effectiveUserApiScopes: pulumi.Output<string[]>;
     /**
      * The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can't start or end with a hyphen, and it can't be changed after the space is created
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -140,23 +141,28 @@ export class AppSpace extends pulumi.CustomResource {
      */
     declare public readonly resources: pulumi.Output<outputs.AppSpaceResource[] | undefined>;
     /**
-     * (string) - The service principal client ID for the app space
+     * (string) - OAuth client ID of the app space's service principal
      */
     declare public /*out*/ readonly servicePrincipalClientId: pulumi.Output<string>;
     /**
-     * (integer) - The service principal ID for the app space
+     * (integer) - Numeric ID of the app space's service principal
      */
     declare public /*out*/ readonly servicePrincipalId: pulumi.Output<number>;
     /**
-     * (string) - The service principal name for the app space
+     * (string) - Display name of the app space's service principal
      */
     declare public /*out*/ readonly servicePrincipalName: pulumi.Output<string>;
+    /**
+     * (string) - The kind of app space. A default space is available to every workspace user and can't be
+     * updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+     */
+    declare public /*out*/ readonly spaceType: pulumi.Output<string>;
     /**
      * (SpaceStatus) - The status of the app space
      */
     declare public /*out*/ readonly status: pulumi.Output<outputs.AppSpaceStatus>;
     /**
-     * (string) - The update time of the app space. Formatted timestamp in ISO 6801
+     * (string) - The update time of the app space. Formatted timestamp in ISO 8601
      */
     declare public /*out*/ readonly updateTime: pulumi.Output<string>;
     /**
@@ -168,7 +174,8 @@ export class AppSpace extends pulumi.CustomResource {
      */
     declare public readonly usagePolicyId: pulumi.Output<string | undefined>;
     /**
-     * OAuth scopes for apps in the space
+     * API scopes that apps in the space can request for user authorization. See
+     * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
      */
     declare public readonly userApiScopes: pulumi.Output<string[] | undefined>;
 
@@ -197,6 +204,7 @@ export class AppSpace extends pulumi.CustomResource {
             resourceInputs["servicePrincipalClientId"] = state?.servicePrincipalClientId;
             resourceInputs["servicePrincipalId"] = state?.servicePrincipalId;
             resourceInputs["servicePrincipalName"] = state?.servicePrincipalName;
+            resourceInputs["spaceType"] = state?.spaceType;
             resourceInputs["status"] = state?.status;
             resourceInputs["updateTime"] = state?.updateTime;
             resourceInputs["updater"] = state?.updater;
@@ -218,6 +226,7 @@ export class AppSpace extends pulumi.CustomResource {
             resourceInputs["servicePrincipalClientId"] = undefined /*out*/;
             resourceInputs["servicePrincipalId"] = undefined /*out*/;
             resourceInputs["servicePrincipalName"] = undefined /*out*/;
+            resourceInputs["spaceType"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["updateTime"] = undefined /*out*/;
             resourceInputs["updater"] = undefined /*out*/;
@@ -238,7 +247,7 @@ export interface AppSpaceState {
      */
     assumeGroupId?: pulumi.Input<string | undefined>;
     /**
-     * (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+     * (string) - The creation time of the app space. Formatted timestamp in ISO 8601
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -259,7 +268,8 @@ export interface AppSpaceState {
     effectiveUserApiScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can't start or end with a hyphen, and it can't be changed after the space is created
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -271,23 +281,28 @@ export interface AppSpaceState {
      */
     resources?: pulumi.Input<pulumi.Input<inputs.AppSpaceResource>[] | undefined>;
     /**
-     * (string) - The service principal client ID for the app space
+     * (string) - OAuth client ID of the app space's service principal
      */
     servicePrincipalClientId?: pulumi.Input<string | undefined>;
     /**
-     * (integer) - The service principal ID for the app space
+     * (integer) - Numeric ID of the app space's service principal
      */
     servicePrincipalId?: pulumi.Input<number | undefined>;
     /**
-     * (string) - The service principal name for the app space
+     * (string) - Display name of the app space's service principal
      */
     servicePrincipalName?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - The kind of app space. A default space is available to every workspace user and can't be
+     * updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+     */
+    spaceType?: pulumi.Input<string | undefined>;
     /**
      * (SpaceStatus) - The status of the app space
      */
     status?: pulumi.Input<inputs.AppSpaceStatus | undefined>;
     /**
-     * (string) - The update time of the app space. Formatted timestamp in ISO 6801
+     * (string) - The update time of the app space. Formatted timestamp in ISO 8601
      */
     updateTime?: pulumi.Input<string | undefined>;
     /**
@@ -299,7 +314,8 @@ export interface AppSpaceState {
      */
     usagePolicyId?: pulumi.Input<string | undefined>;
     /**
-     * OAuth scopes for apps in the space
+     * API scopes that apps in the space can request for user authorization. See
+     * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
      */
     userApiScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
@@ -320,7 +336,8 @@ export interface AppSpaceArgs {
     description?: pulumi.Input<string | undefined>;
     /**
      * The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can't start or end with a hyphen, and it can't be changed after the space is created
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -336,7 +353,8 @@ export interface AppSpaceArgs {
      */
     usagePolicyId?: pulumi.Input<string | undefined>;
     /**
-     * OAuth scopes for apps in the space
+     * API scopes that apps in the space can request for user authorization. See
+     * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
      */
     userApiScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }

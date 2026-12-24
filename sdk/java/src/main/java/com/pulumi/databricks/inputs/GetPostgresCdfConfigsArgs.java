@@ -19,14 +19,16 @@ public final class GetPostgresCdfConfigsArgs extends com.pulumi.resources.Invoke
     public static final GetPostgresCdfConfigsArgs Empty = new GetPostgresCdfConfigsArgs();
 
     /**
-     * Maximum number of CdfConfigs to return
+     * Maximum number of CdfConfigs to return. Defaults to 50 when unset or zero,
+     * and larger values are capped at 50. Negative values are rejected
      * 
      */
     @Import(name="pageSize")
     private @Nullable Output<Integer> pageSize;
 
     /**
-     * @return Maximum number of CdfConfigs to return
+     * @return Maximum number of CdfConfigs to return. Defaults to 50 when unset or zero,
+     * and larger values are capped at 50. Negative values are rejected
      * 
      */
     public Optional<Output<Integer>> pageSize() {
@@ -92,7 +94,8 @@ public final class GetPostgresCdfConfigsArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param pageSize Maximum number of CdfConfigs to return
+         * @param pageSize Maximum number of CdfConfigs to return. Defaults to 50 when unset or zero,
+         * and larger values are capped at 50. Negative values are rejected
          * 
          * @return builder
          * 
@@ -103,7 +106,8 @@ public final class GetPostgresCdfConfigsArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param pageSize Maximum number of CdfConfigs to return
+         * @param pageSize Maximum number of CdfConfigs to return. Defaults to 50 when unset or zero,
+         * and larger values are capped at 50. Negative values are rejected
          * 
          * @return builder
          * 

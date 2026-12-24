@@ -6,8 +6,8 @@ package com.pulumi.databricks.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.databricks.outputs.GenieAgentDefinitionBenchmarks;
 import com.pulumi.databricks.outputs.GenieAgentDefinitionConfig;
-import com.pulumi.databricks.outputs.GenieAgentDefinitionDataSources;
 import com.pulumi.databricks.outputs.GenieAgentDefinitionInstructions;
+import com.pulumi.databricks.outputs.GenieAgentDefinitionResources;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -25,15 +25,15 @@ public final class GenieAgentDefinition {
      */
     private @Nullable GenieAgentDefinitionConfig config;
     /**
-     * @return The data the Genie Agent can access
-     * 
-     */
-    private @Nullable GenieAgentDefinitionDataSources dataSources;
-    /**
      * @return Instructions and SQL that guide how the Genie Agent answers questions
      * 
      */
     private @Nullable GenieAgentDefinitionInstructions instructions;
+    /**
+     * @return The resources the Genie Agent can use: data, SQL functions, connections, and sub-agents
+     * 
+     */
+    private @Nullable GenieAgentDefinitionResources resources;
 
     private GenieAgentDefinition() {}
     /**
@@ -51,18 +51,18 @@ public final class GenieAgentDefinition {
         return Optional.ofNullable(this.config);
     }
     /**
-     * @return The data the Genie Agent can access
-     * 
-     */
-    public Optional<GenieAgentDefinitionDataSources> dataSources() {
-        return Optional.ofNullable(this.dataSources);
-    }
-    /**
      * @return Instructions and SQL that guide how the Genie Agent answers questions
      * 
      */
     public Optional<GenieAgentDefinitionInstructions> instructions() {
         return Optional.ofNullable(this.instructions);
+    }
+    /**
+     * @return The resources the Genie Agent can use: data, SQL functions, connections, and sub-agents
+     * 
+     */
+    public Optional<GenieAgentDefinitionResources> resources() {
+        return Optional.ofNullable(this.resources);
     }
 
     public static Builder builder() {
@@ -76,15 +76,15 @@ public final class GenieAgentDefinition {
     public static final class Builder {
         private @Nullable GenieAgentDefinitionBenchmarks benchmarks;
         private @Nullable GenieAgentDefinitionConfig config;
-        private @Nullable GenieAgentDefinitionDataSources dataSources;
         private @Nullable GenieAgentDefinitionInstructions instructions;
+        private @Nullable GenieAgentDefinitionResources resources;
         public Builder() {}
         public Builder(GenieAgentDefinition defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.benchmarks = defaults.benchmarks;
     	      this.config = defaults.config;
-    	      this.dataSources = defaults.dataSources;
     	      this.instructions = defaults.instructions;
+    	      this.resources = defaults.resources;
         }
 
         @CustomType.Setter
@@ -100,23 +100,23 @@ public final class GenieAgentDefinition {
             return this;
         }
         @CustomType.Setter
-        public Builder dataSources(@Nullable GenieAgentDefinitionDataSources dataSources) {
-
-            this.dataSources = dataSources;
-            return this;
-        }
-        @CustomType.Setter
         public Builder instructions(@Nullable GenieAgentDefinitionInstructions instructions) {
 
             this.instructions = instructions;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder resources(@Nullable GenieAgentDefinitionResources resources) {
+
+            this.resources = resources;
             return this;
         }
         public GenieAgentDefinition build() {
             final var _resultValue = new GenieAgentDefinition();
             _resultValue.benchmarks = benchmarks;
             _resultValue.config = config;
-            _resultValue.dataSources = dataSources;
             _resultValue.instructions = instructions;
+            _resultValue.resources = resources;
             return _resultValue;
         }
     }

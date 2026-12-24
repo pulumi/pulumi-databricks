@@ -22,7 +22,7 @@ import javax.annotation.Nullable;
  * 
  * With this resource you can insert a secret under the provided scope with the given name. If a secret already exists with the same name, this command overwrites the existing secret&#39;s value. The server encrypts the secret using the secret scope&#39;s encryption settings before storing it. You must have WRITE or MANAGE permission on the secret scope. The secret key must consist of alphanumeric characters, dashes, underscores, and periods, and cannot exceed 128 characters. The maximum allowed secret value size is 128 KB. The maximum number of secrets in a given scope is 1000. You can read a secret value only from within a command on a cluster (for example, through a notebook); there is no API to read a secret value outside of a cluster. The permission applied is based on who is invoking the command and you must have at least READ permission. Please consult [Secrets User Guide](https://docs.databricks.com/security/secrets/index.html#secrets-user-guide) for more details.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  * &gt; **Note** Write-Only argument stringValueWo is available to use in place of string_value. Write-Only argumentss are supported in HashiCorp Pulumi 1.11.0 and later. Learn more.
  * 

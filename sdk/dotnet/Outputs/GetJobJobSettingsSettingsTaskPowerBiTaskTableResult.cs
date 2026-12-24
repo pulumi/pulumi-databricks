@@ -14,6 +14,8 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetJobJobSettingsSettingsTaskPowerBiTaskTableResult
     {
         public readonly string? Catalog;
+        public readonly string? DetectDataChangesColumn;
+        public readonly string? IncrementalRefreshDatetimeColumn;
         /// <summary>
         /// the job name of databricks.Job if the resource was matched by id.
         /// </summary>
@@ -25,6 +27,10 @@ namespace Pulumi.Databricks.Outputs
         private GetJobJobSettingsSettingsTaskPowerBiTaskTableResult(
             string? catalog,
 
+            string? detectDataChangesColumn,
+
+            string? incrementalRefreshDatetimeColumn,
+
             string? name,
 
             string? schema,
@@ -32,6 +38,8 @@ namespace Pulumi.Databricks.Outputs
             string? storageMode)
         {
             Catalog = catalog;
+            DetectDataChangesColumn = detectDataChangesColumn;
+            IncrementalRefreshDatetimeColumn = incrementalRefreshDatetimeColumn;
             Name = name;
             Schema = schema;
             StorageMode = storageMode;

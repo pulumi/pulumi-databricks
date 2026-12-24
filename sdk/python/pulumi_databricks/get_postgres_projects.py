@@ -80,7 +80,7 @@ def get_postgres_projects(page_size: Optional[_builtins.int] = None,
                           show_deleted: Optional[_builtins.bool] = None,
                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetPostgresProjectsResult:
     """
-    [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+    [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
 
     [API Documentation](https://docs.databricks.com/api/workspace/postgres)
 
@@ -99,7 +99,11 @@ def get_postgres_projects(page_size: Optional[_builtins.int] = None,
     ```
 
 
-    :param _builtins.int page_size: Upper bound for items returned. Cannot be negative. The maximum value is 100
+    :param _builtins.int page_size: The requested number of projects in one page. Cannot be negative. If not set or 0, the default
+           is 10. A value above 100 is lowered to 100 without an error. A page can contain fewer projects,
+           or none, while `next_page_token` is set; keep reading pages until `next_page_token` is empty. A
+           page can contain more projects than this number when several projects were created at the same
+           time
     :param Union['GetPostgresProjectsProviderConfigArgs', 'GetPostgresProjectsProviderConfigArgsDict', 'outputs.GetPostgresProjectsProviderConfigResult'] provider_config: Configure the provider for management through account provider.
     :param _builtins.bool show_deleted: Whether to include soft-deleted projects in the response.
            When true, soft-deleted projects are included alongside active projects.
@@ -122,7 +126,7 @@ def get_postgres_projects_output(page_size: pulumi.Input[Optional[_builtins.int]
                                  show_deleted: pulumi.Input[Optional[_builtins.bool]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPostgresProjectsResult]:
     """
-    [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+    [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
 
     [API Documentation](https://docs.databricks.com/api/workspace/postgres)
 
@@ -141,7 +145,11 @@ def get_postgres_projects_output(page_size: pulumi.Input[Optional[_builtins.int]
     ```
 
 
-    :param _builtins.int page_size: Upper bound for items returned. Cannot be negative. The maximum value is 100
+    :param _builtins.int page_size: The requested number of projects in one page. Cannot be negative. If not set or 0, the default
+           is 10. A value above 100 is lowered to 100 without an error. A page can contain fewer projects,
+           or none, while `next_page_token` is set; keep reading pages until `next_page_token` is empty. A
+           page can contain more projects than this number when several projects were created at the same
+           time
     :param Union['GetPostgresProjectsProviderConfigArgs', 'GetPostgresProjectsProviderConfigArgsDict', 'outputs.GetPostgresProjectsProviderConfigResult'] provider_config: Configure the provider for management through account provider.
     :param _builtins.bool show_deleted: Whether to include soft-deleted projects in the response.
            When true, soft-deleted projects are included alongside active projects.

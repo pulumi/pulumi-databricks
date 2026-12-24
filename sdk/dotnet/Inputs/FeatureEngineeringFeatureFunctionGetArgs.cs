@@ -44,6 +44,18 @@ namespace Pulumi.Databricks.Inputs
         [Input("functionType")]
         public Input<string>? FunctionType { get; set; }
 
+        /// <summary>
+        /// Looks up an upstream Feature using entity values from other Features or the request
+        /// </summary>
+        [Input("lookup")]
+        public Input<Inputs.FeatureEngineeringFeatureFunctionLookupGetArgs>? Lookup { get; set; }
+
+        /// <summary>
+        /// Selects the secondary key values an upstream Feature has stored for the request's entity
+        /// </summary>
+        [Input("secondaryKeys")]
+        public Input<Inputs.FeatureEngineeringFeatureFunctionSecondaryKeysGetArgs>? SecondaryKeys { get; set; }
+
         public FeatureEngineeringFeatureFunctionGetArgs()
         {
         }

@@ -18,11 +18,14 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// (GenieAgentDefinition) - The definition of the Genie Agent: its sample questions, data sources, instructions, and
-        /// benchmarks. Must set at least one field. Returned on get and on list with
-        /// `GENIE_AGENT_VIEW_FULL`. Create and update return a submitted definition unchanged; one the
-        /// service would store differently, or with a column config the workspace can't keep (unknown
-        /// column, or a display name while those are disabled), is rejected with INVALID_PARAMETER_VALUE
+        /// (GenieAgentDefinition) - The definition of the Genie Agent: its sample questions, resources, instructions,
+        /// benchmarks, and skills. Create requires at least one table, volume, MCP connection, or sub-agent in
+        /// `Resources`. Returned on get and on list with `GENIE_AGENT_VIEW_FULL`. Update preserves
+        /// stored skills when `Skills` is omitted and keeps attached sub-agents when their list
+        /// is empty or omitted. Empty `Skills` clears the list and is omitted from the response.
+        /// Values the service cannot store as submitted are rejected with INVALID_PARAMETER_VALUE,
+        /// for example a column config for a column that doesn't exist or a column display name
+        /// when display names are disabled for the workspace
         /// </summary>
         public readonly Outputs.GetGenieAgentsGenieAgentDefinitionResult Definition;
         /// <summary>
@@ -49,7 +52,8 @@ namespace Pulumi.Databricks.Outputs
         /// <summary>
         /// (string) - The workspace folder to create the Genie Agent in. If omitted, the caller's home folder is
         /// used. Returned exactly as submitted; see `EffectiveParentPath` for the current folder. On
-        /// update, setting it moves the Genie Agent and clearing it does not. At most 4,096 characters
+        /// update, setting it moves the Genie Agent and clearing it does not. The maximum length is 4,096
+        /// characters
         /// </summary>
         public readonly string ParentPath;
         /// <summary>
@@ -61,7 +65,7 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string UpdateTime;
         /// <summary>
-        /// (string) - Warehouse associated with the Genie Agent
+        /// (string) - The ID of the SQL warehouse the Genie Agent uses to run queries
         /// </summary>
         public readonly string WarehouseId;
 

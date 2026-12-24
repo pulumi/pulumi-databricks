@@ -67,7 +67,9 @@ export interface GetEntityTagAssignmentArgs {
      */
     entityName: string;
     /**
-     * The type of the entity to which the tag is assigned
+     * The type of the entity to which the tag is assigned. Canonical values are
+     * plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+     * "volumes", "model-versions", "model-services", "mcp-services"
      */
     entityType: string;
     /**
@@ -89,7 +91,9 @@ export interface GetEntityTagAssignmentResult {
      */
     readonly entityName: string;
     /**
-     * (string) - The type of the entity to which the tag is assigned
+     * (string) - The type of the entity to which the tag is assigned. Canonical values are
+     * plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+     * "volumes", "model-versions", "model-services", "mcp-services"
      */
     readonly entityType: string;
     readonly providerConfig?: outputs.GetEntityTagAssignmentProviderConfig;
@@ -175,7 +179,9 @@ export interface GetEntityTagAssignmentOutputArgs {
      */
     entityName: pulumi.Input<string>;
     /**
-     * The type of the entity to which the tag is assigned
+     * The type of the entity to which the tag is assigned. Canonical values are
+     * plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+     * "volumes", "model-versions", "model-services", "mcp-services"
      */
     entityType: pulumi.Input<string>;
     /**

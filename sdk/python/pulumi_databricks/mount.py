@@ -504,7 +504,7 @@ class Mount(pulumi.CustomResource):
         * `container_name` - (Required) (String) ADLS gen2 container name. (Could be omitted if `resource_id` is provided)
         * `storage_account_name` - (Required) (String) The name of the storage resource in which the data is. (Could be omitted if `resource_id` is provided)
         * `directory` - (Computed) (String) This is optional if you don't want to add an additional directory that you wish to mount. This must start with a "/".
-        * `initialize_file_system` - (Required) (Bool) either or not initialize FS for the first use
+        * `initialize_file_system` - (Required) (Bool) If `true`, the container is created when it doesn't exist: the provider sets `fs.azure.createRemoteFileSystemDuringInitialization` to `true` for the mount, and the identity in `client_id` needs permission to create containers in the storage account. Set it to `false` if the mount should never create a container.
 
         ### Creating mount for ADLS Gen2 using abfs block
 
@@ -548,13 +548,6 @@ class Mount(pulumi.CustomResource):
                 "initialize_file_system": True,
             })
         ```
-
-        ## gs block
-
-        This block allows specifying parameters for mounting of the Google Cloud Storage. The following arguments are required inside the `gs` block:
-
-        * `service_account` - (Optional) (String) email of registered [Google Service Account](https://docs.gcp.databricks.com/data/data-sources/google/gcs.html#step-1-set-up-google-cloud-service-account-using-google-cloud-console) for data access.  If it's not specified, then the `cluster_id` should be provided, and the cluster should have a Google service account attached to it.
-        * `bucket_name` - (Required) (String) GCS bucket name to be mounted.
 
         ### Example mounting Google Cloud Storage
 
@@ -832,7 +825,7 @@ class Mount(pulumi.CustomResource):
         * `container_name` - (Required) (String) ADLS gen2 container name. (Could be omitted if `resource_id` is provided)
         * `storage_account_name` - (Required) (String) The name of the storage resource in which the data is. (Could be omitted if `resource_id` is provided)
         * `directory` - (Computed) (String) This is optional if you don't want to add an additional directory that you wish to mount. This must start with a "/".
-        * `initialize_file_system` - (Required) (Bool) either or not initialize FS for the first use
+        * `initialize_file_system` - (Required) (Bool) If `true`, the container is created when it doesn't exist: the provider sets `fs.azure.createRemoteFileSystemDuringInitialization` to `true` for the mount, and the identity in `client_id` needs permission to create containers in the storage account. Set it to `false` if the mount should never create a container.
 
         ### Creating mount for ADLS Gen2 using abfs block
 
@@ -876,13 +869,6 @@ class Mount(pulumi.CustomResource):
                 "initialize_file_system": True,
             })
         ```
-
-        ## gs block
-
-        This block allows specifying parameters for mounting of the Google Cloud Storage. The following arguments are required inside the `gs` block:
-
-        * `service_account` - (Optional) (String) email of registered [Google Service Account](https://docs.gcp.databricks.com/data/data-sources/google/gcs.html#step-1-set-up-google-cloud-service-account-using-google-cloud-console) for data access.  If it's not specified, then the `cluster_id` should be provided, and the cluster should have a Google service account attached to it.
-        * `bucket_name` - (Required) (String) GCS bucket name to be mounted.
 
         ### Example mounting Google Cloud Storage
 

@@ -17,10 +17,6 @@ public final class AccountNetworkPolicyIngressCrossWorkspaceAccessAllowRuleOrigi
      * 
      */
     private @Nullable Boolean allSourceWorkspaces;
-    /**
-     * @return Specific source workspace IDs to match
-     * 
-     */
     private @Nullable AccountNetworkPolicyIngressCrossWorkspaceAccessAllowRuleOriginSelectedWorkspaces selectedWorkspaces;
 
     private AccountNetworkPolicyIngressCrossWorkspaceAccessAllowRuleOrigin() {}
@@ -31,10 +27,6 @@ public final class AccountNetworkPolicyIngressCrossWorkspaceAccessAllowRuleOrigi
     public Optional<Boolean> allSourceWorkspaces() {
         return Optional.ofNullable(this.allSourceWorkspaces);
     }
-    /**
-     * @return Specific source workspace IDs to match
-     * 
-     */
     public Optional<AccountNetworkPolicyIngressCrossWorkspaceAccessAllowRuleOriginSelectedWorkspaces> selectedWorkspaces() {
         return Optional.ofNullable(this.selectedWorkspaces);
     }

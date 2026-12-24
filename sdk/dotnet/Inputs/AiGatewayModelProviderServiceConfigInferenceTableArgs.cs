@@ -13,6 +13,14 @@ namespace Pulumi.Databricks.Inputs
     public sealed class AiGatewayModelProviderServiceConfigInferenceTableArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Whether payload logging is disabled. Logging is enabled by default. Set
+        /// this to `True` to pause logging without deleting the inference table or its
+        /// configuration. `Parent` remains required when logging is disabled
+        /// </summary>
+        [Input("disabled")]
+        public Input<bool>? Disabled { get; set; }
+
+        /// <summary>
         /// (boolean) - Whether the referenced inference table has been deleted. The configuration
         /// remains visible so you can identify the broken dependency. Payload logging
         /// cannot continue until the table is restored or the configuration is updated
@@ -29,7 +37,7 @@ namespace Pulumi.Databricks.Inputs
         public Input<string> Parent { get; set; } = null!;
 
         /// <summary>
-        /// (string) - Resolved UC table for payload logs.
+        /// (string) - Resource name of the Unity Catalog table that receives the payload logs.
         /// Format: `tables/{catalog}.{schema}.{table}`
         /// </summary>
         [Input("table")]

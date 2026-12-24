@@ -51,36 +51,40 @@ export class SupervisorAgent extends pulumi.CustomResource {
     }
 
     /**
-     * (string) - Creation timestamp
+     * (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * (string) - The creator of the Supervisor Agent
+     * (string) - The email address of the user who created the Supervisor Agent
      */
     declare public /*out*/ readonly creator: pulumi.Output<string>;
     /**
-     * Description of what this agent can do (user-facing)
+     * A summary of what the agent does. It is shown to users of the agent
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The display name of the Supervisor Agent, unique at workspace level
+     * The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+     * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
      */
     declare public readonly displayName: pulumi.Output<string>;
     /**
-     * (string) - The name of the supervisor agent's serving endpoint
+     * (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+     * chat with the agent
      */
     declare public /*out*/ readonly endpointName: pulumi.Output<string>;
     /**
-     * (string) - The MLflow experiment ID
+     * (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
      */
     declare public /*out*/ readonly experimentId: pulumi.Output<string>;
     /**
-     * Optional natural-language instructions for the supervisor agent
+     * Natural-language guidelines for how the supervisor should respond and how it should delegate
+     * requests to its tools and subagents
      */
     declare public readonly instructions: pulumi.Output<string | undefined>;
     /**
-     * (string) - The resource name of the SupervisorAgent.
+     * (string) - The resource name of the Supervisor Agent.
      * Format: supervisor-agents/{supervisor_agent_id}
+     * The server assigns the name when the agent is created
      */
     declare public /*out*/ readonly name: pulumi.Output<string>;
     /**
@@ -88,7 +92,7 @@ export class SupervisorAgent extends pulumi.CustomResource {
      */
     declare public readonly providerConfig: pulumi.Output<outputs.SupervisorAgentProviderConfig>;
     /**
-     * (string) - The universally unique identifier (UUID) of the Supervisor Agent
+     * (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
      */
     declare public /*out*/ readonly supervisorAgentId: pulumi.Output<string>;
 
@@ -141,36 +145,40 @@ export class SupervisorAgent extends pulumi.CustomResource {
  */
 export interface SupervisorAgentState {
     /**
-     * (string) - Creation timestamp
+     * (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * (string) - The creator of the Supervisor Agent
+     * (string) - The email address of the user who created the Supervisor Agent
      */
     creator?: pulumi.Input<string | undefined>;
     /**
-     * Description of what this agent can do (user-facing)
+     * A summary of what the agent does. It is shown to users of the agent
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The display name of the Supervisor Agent, unique at workspace level
+     * The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+     * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
      */
     displayName?: pulumi.Input<string | undefined>;
     /**
-     * (string) - The name of the supervisor agent's serving endpoint
+     * (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+     * chat with the agent
      */
     endpointName?: pulumi.Input<string | undefined>;
     /**
-     * (string) - The MLflow experiment ID
+     * (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
      */
     experimentId?: pulumi.Input<string | undefined>;
     /**
-     * Optional natural-language instructions for the supervisor agent
+     * Natural-language guidelines for how the supervisor should respond and how it should delegate
+     * requests to its tools and subagents
      */
     instructions?: pulumi.Input<string | undefined>;
     /**
-     * (string) - The resource name of the SupervisorAgent.
+     * (string) - The resource name of the Supervisor Agent.
      * Format: supervisor-agents/{supervisor_agent_id}
+     * The server assigns the name when the agent is created
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -178,7 +186,7 @@ export interface SupervisorAgentState {
      */
     providerConfig?: pulumi.Input<inputs.SupervisorAgentProviderConfig | undefined>;
     /**
-     * (string) - The universally unique identifier (UUID) of the Supervisor Agent
+     * (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
      */
     supervisorAgentId?: pulumi.Input<string | undefined>;
 }
@@ -188,15 +196,17 @@ export interface SupervisorAgentState {
  */
 export interface SupervisorAgentArgs {
     /**
-     * Description of what this agent can do (user-facing)
+     * A summary of what the agent does. It is shown to users of the agent
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The display name of the Supervisor Agent, unique at workspace level
+     * The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+     * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
      */
     displayName: pulumi.Input<string>;
     /**
-     * Optional natural-language instructions for the supervisor agent
+     * Natural-language guidelines for how the supervisor should respond and how it should delegate
+     * requests to its tools and subagents
      */
     instructions?: pulumi.Input<string | undefined>;
     /**

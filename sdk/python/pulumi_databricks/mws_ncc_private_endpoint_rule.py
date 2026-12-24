@@ -35,8 +35,9 @@ class MwsNccPrivateEndpointRuleArgs:
         :param pulumi.Input[_builtins.str] network_connectivity_config_id: Canonical unique identifier of Network Connectivity Config in Databricks Account. Change forces creation of a new resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: * On Azure: List of domain names of target private link service. Only used by private endpoints to customer-managed private endpoint services. Conflicts with `group_id`.
                * On AWS: List of target resource FQDNs accessible via the VPC endpoint service. Only used by private endpoints towards a VPC endpoint service behind a customer-managed VPC endpoint service. Conflicts with `resource_names`.
-        :param pulumi.Input[_builtins.bool] enabled: Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+        :param pulumi.Input[_builtins.bool] enabled: Activation status for AWS S3 endpoints and GCP Google API targets (`google_api_endpoints` or `all_vpc_sc_services = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
         :param pulumi.Input[_builtins.str] endpoint_service: Example `com.amazonaws.vpce.us-east-1.vpce-svc-123abcc1298abc123`. The full target AWS endpoint service name that connects to the destination resources of the private endpoint. Change forces creation of a new resource.
+        :param pulumi.Input['MwsNccPrivateEndpointRuleGcpEndpointArgs'] gcp_endpoint: Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `service_attachment` forces a new resource.
         :param pulumi.Input[_builtins.str] group_id: Not used by customer-managed private endpoint services. The sub-resource type (group ID) of the target resource. Must be one of supported resource types (i.e., `blob`, `dfs`, `sqlServer` , etc. Consult the [Azure documentation](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview#private-link-resource) for full list of supported resources). Note that to connect to workspace root storage (root DBFS), you need two endpoints, one for `blob` and one for `dfs`. Change forces creation of a new resource. Conflicts with `domain_names`.
         :param pulumi.Input[_builtins.str] resource_id: The Azure resource ID of the target resource. Change forces creation of a new resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_names: Only used by private endpoints towards AWS S3 service. List of globally unique S3 bucket names that will be accessed via the VPC endpoint. The bucket names must be in the same region as the NCC/endpoint service. Conflict with `domain_names`.
@@ -86,7 +87,7 @@ class MwsNccPrivateEndpointRuleArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+        Activation status for AWS S3 endpoints and GCP Google API targets (`google_api_endpoints` or `all_vpc_sc_services = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
         """
         return pulumi.get(self, "enabled")
 
@@ -109,6 +110,9 @@ class MwsNccPrivateEndpointRuleArgs:
     @_builtins.property
     @pulumi.getter(name="gcpEndpoint")
     def gcp_endpoint(self) -> pulumi.Input[Optional['MwsNccPrivateEndpointRuleGcpEndpointArgs']]:
+        """
+        Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `service_attachment` forces a new resource.
+        """
         return pulumi.get(self, "gcp_endpoint")
 
     @gcp_endpoint.setter
@@ -191,10 +195,11 @@ class _MwsNccPrivateEndpointRuleState:
         :param pulumi.Input[_builtins.int] deactivated_at: Time in epoch milliseconds when this object was deactivated.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: * On Azure: List of domain names of target private link service. Only used by private endpoints to customer-managed private endpoint services. Conflicts with `group_id`.
                * On AWS: List of target resource FQDNs accessible via the VPC endpoint service. Only used by private endpoints towards a VPC endpoint service behind a customer-managed VPC endpoint service. Conflicts with `resource_names`.
-        :param pulumi.Input[_builtins.bool] enabled: Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+        :param pulumi.Input[_builtins.bool] enabled: Activation status for AWS S3 endpoints and GCP Google API targets (`google_api_endpoints` or `all_vpc_sc_services = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
         :param pulumi.Input[_builtins.str] endpoint_name: The name of the Azure private endpoint resource, e.g. "databricks-088781b3-77fa-4132-b429-1af0d91bc593-pe-3cb31234"
         :param pulumi.Input[_builtins.str] endpoint_service: Example `com.amazonaws.vpce.us-east-1.vpce-svc-123abcc1298abc123`. The full target AWS endpoint service name that connects to the destination resources of the private endpoint. Change forces creation of a new resource.
         :param pulumi.Input[_builtins.str] error_message: Error message describing why the rule is in a `CREATE_FAILED` or otherwise failed state, if any.
+        :param pulumi.Input['MwsNccPrivateEndpointRuleGcpEndpointArgs'] gcp_endpoint: Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `service_attachment` forces a new resource.
         :param pulumi.Input[_builtins.str] group_id: Not used by customer-managed private endpoint services. The sub-resource type (group ID) of the target resource. Must be one of supported resource types (i.e., `blob`, `dfs`, `sqlServer` , etc. Consult the [Azure documentation](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview#private-link-resource) for full list of supported resources). Note that to connect to workspace root storage (root DBFS), you need two endpoints, one for `blob` and one for `dfs`. Change forces creation of a new resource. Conflicts with `domain_names`.
         :param pulumi.Input[_builtins.str] network_connectivity_config_id: Canonical unique identifier of Network Connectivity Config in Databricks Account. Change forces creation of a new resource.
         :param pulumi.Input[_builtins.str] resource_id: The Azure resource ID of the target resource. Change forces creation of a new resource.
@@ -325,7 +330,7 @@ class _MwsNccPrivateEndpointRuleState:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+        Activation status for AWS S3 endpoints and GCP Google API targets (`google_api_endpoints` or `all_vpc_sc_services = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
         """
         return pulumi.get(self, "enabled")
 
@@ -372,6 +377,9 @@ class _MwsNccPrivateEndpointRuleState:
     @_builtins.property
     @pulumi.getter(name="gcpEndpoint")
     def gcp_endpoint(self) -> pulumi.Input[Optional['MwsNccPrivateEndpointRuleGcpEndpointArgs']]:
+        """
+        Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `service_attachment` forces a new resource.
+        """
         return pulumi.get(self, "gcp_endpoint")
 
     @gcp_endpoint.setter
@@ -485,11 +493,21 @@ class MwsNccPrivateEndpointRule(pulumi.CustomResource):
 
         > This resource can only be used with an account-level provider!
 
-        > This feature is available on Azure, and in Public Preview on AWS.
+        > This feature is available on Azure, and in Public Preview on AWS. GCP support described below requires the Plugin Framework implementation and access to the corresponding GCP feature.
 
         ## Plugin Framework Opt-In
 
         A Plugin Framework implementation of this resource is available. The default remains the SDK V2 implementation; to opt in, set the environment variable `export DATABRICKS_TF_ENABLED_PF_RESOURCES="MwsNccPrivateEndpointRule"`. Once opted in, `pulumi up` waits for the rule to leave `CREATING` before returning: `PENDING` and `ESTABLISHED` succeed, while a `CREATE_FAILED`, `REJECTED`, `DISCONNECTED`, or `EXPIRED` connection state surfaces as an apply-time error instead of on the next plan.
+
+        GCP support is provided only through Plugin Framework. The default SDKv2 implementation is unchanged and does not support updating GCP targets. Set the opt-in variable in every environment running Pulumi, including CI:
+
+        ```sh
+        export DATABRICKS_TF_ENABLED_PF_RESOURCES=databricks_mws_ncc_private_endpoint_rule
+        ```
+
+        This selects Plugin Framework for every `MwsNccPrivateEndpointRule` resource in the run, not for individual resource blocks. AWS and Azure remain supported.
+
+        To opt an existing SDKv2-managed GCP rule into Plugin Framework, keep its Pulumi configuration and state, enable the opt-in, and run `pulumi preview` to review the result before applying. SDKv2 stored `all_vpc_sc_services = false` and `service_attachment = ""` for selectors left out of the configuration, while Plugin Framework leaves them unset, so the first plan may show a one-time in-place update of those values to `null`. Applying it changes only Pulumi state: it sends no API request and never replaces the rule. Selectors set explicitly, including `all_vpc_sc_services = false` or `service_attachment = ""`, are kept as written. No manual state editing or re-import is needed. Target validation is performed by the API when applying, not during planning.
 
         ## Example Usage
 
@@ -537,6 +555,24 @@ class MwsNccPrivateEndpointRule(pulumi.CustomResource):
             domain_names=["subdomain.internal.net"])
         ```
 
+        Create a GCP Private Service Connect rule for selected Google APIs after enabling Plugin Framework as shown above.
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        google_apis = databricks.MwsNccPrivateEndpointRule("google_apis",
+            network_connectivity_config_id=ncc["networkConnectivityConfigId"],
+            gcp_endpoint={
+                "google_api_endpoints": {
+                    "endpoints": [
+                        "storage.googleapis.com",
+                        "bigquery.googleapis.com",
+                    ],
+                },
+            })
+        ```
+
         ## Related Resources
 
         The following resources are used in the context:
@@ -549,8 +585,9 @@ class MwsNccPrivateEndpointRule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: * On Azure: List of domain names of target private link service. Only used by private endpoints to customer-managed private endpoint services. Conflicts with `group_id`.
                * On AWS: List of target resource FQDNs accessible via the VPC endpoint service. Only used by private endpoints towards a VPC endpoint service behind a customer-managed VPC endpoint service. Conflicts with `resource_names`.
-        :param pulumi.Input[_builtins.bool] enabled: Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+        :param pulumi.Input[_builtins.bool] enabled: Activation status for AWS S3 endpoints and GCP Google API targets (`google_api_endpoints` or `all_vpc_sc_services = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
         :param pulumi.Input[_builtins.str] endpoint_service: Example `com.amazonaws.vpce.us-east-1.vpce-svc-123abcc1298abc123`. The full target AWS endpoint service name that connects to the destination resources of the private endpoint. Change forces creation of a new resource.
+        :param pulumi.Input[Union['MwsNccPrivateEndpointRuleGcpEndpointArgs', 'MwsNccPrivateEndpointRuleGcpEndpointArgsDict', 'outputs.MwsNccPrivateEndpointRuleGcpEndpoint']] gcp_endpoint: Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `service_attachment` forces a new resource.
         :param pulumi.Input[_builtins.str] group_id: Not used by customer-managed private endpoint services. The sub-resource type (group ID) of the target resource. Must be one of supported resource types (i.e., `blob`, `dfs`, `sqlServer` , etc. Consult the [Azure documentation](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview#private-link-resource) for full list of supported resources). Note that to connect to workspace root storage (root DBFS), you need two endpoints, one for `blob` and one for `dfs`. Change forces creation of a new resource. Conflicts with `domain_names`.
         :param pulumi.Input[_builtins.str] network_connectivity_config_id: Canonical unique identifier of Network Connectivity Config in Databricks Account. Change forces creation of a new resource.
         :param pulumi.Input[_builtins.str] resource_id: The Azure resource ID of the target resource. Change forces creation of a new resource.
@@ -569,11 +606,21 @@ class MwsNccPrivateEndpointRule(pulumi.CustomResource):
 
         > This resource can only be used with an account-level provider!
 
-        > This feature is available on Azure, and in Public Preview on AWS.
+        > This feature is available on Azure, and in Public Preview on AWS. GCP support described below requires the Plugin Framework implementation and access to the corresponding GCP feature.
 
         ## Plugin Framework Opt-In
 
         A Plugin Framework implementation of this resource is available. The default remains the SDK V2 implementation; to opt in, set the environment variable `export DATABRICKS_TF_ENABLED_PF_RESOURCES="MwsNccPrivateEndpointRule"`. Once opted in, `pulumi up` waits for the rule to leave `CREATING` before returning: `PENDING` and `ESTABLISHED` succeed, while a `CREATE_FAILED`, `REJECTED`, `DISCONNECTED`, or `EXPIRED` connection state surfaces as an apply-time error instead of on the next plan.
+
+        GCP support is provided only through Plugin Framework. The default SDKv2 implementation is unchanged and does not support updating GCP targets. Set the opt-in variable in every environment running Pulumi, including CI:
+
+        ```sh
+        export DATABRICKS_TF_ENABLED_PF_RESOURCES=databricks_mws_ncc_private_endpoint_rule
+        ```
+
+        This selects Plugin Framework for every `MwsNccPrivateEndpointRule` resource in the run, not for individual resource blocks. AWS and Azure remain supported.
+
+        To opt an existing SDKv2-managed GCP rule into Plugin Framework, keep its Pulumi configuration and state, enable the opt-in, and run `pulumi preview` to review the result before applying. SDKv2 stored `all_vpc_sc_services = false` and `service_attachment = ""` for selectors left out of the configuration, while Plugin Framework leaves them unset, so the first plan may show a one-time in-place update of those values to `null`. Applying it changes only Pulumi state: it sends no API request and never replaces the rule. Selectors set explicitly, including `all_vpc_sc_services = false` or `service_attachment = ""`, are kept as written. No manual state editing or re-import is needed. Target validation is performed by the API when applying, not during planning.
 
         ## Example Usage
 
@@ -619,6 +666,24 @@ class MwsNccPrivateEndpointRule(pulumi.CustomResource):
             network_connectivity_config_id=ncc.network_connectivity_config_id,
             endpoint_service="com.amazonaws.vpce.us-west-2.vpce-svc-xyz",
             domain_names=["subdomain.internal.net"])
+        ```
+
+        Create a GCP Private Service Connect rule for selected Google APIs after enabling Plugin Framework as shown above.
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        google_apis = databricks.MwsNccPrivateEndpointRule("google_apis",
+            network_connectivity_config_id=ncc["networkConnectivityConfigId"],
+            gcp_endpoint={
+                "google_api_endpoints": {
+                    "endpoints": [
+                        "storage.googleapis.com",
+                        "bigquery.googleapis.com",
+                    ],
+                },
+            })
         ```
 
         ## Related Resources
@@ -731,10 +796,11 @@ class MwsNccPrivateEndpointRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] deactivated_at: Time in epoch milliseconds when this object was deactivated.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domain_names: * On Azure: List of domain names of target private link service. Only used by private endpoints to customer-managed private endpoint services. Conflicts with `group_id`.
                * On AWS: List of target resource FQDNs accessible via the VPC endpoint service. Only used by private endpoints towards a VPC endpoint service behind a customer-managed VPC endpoint service. Conflicts with `resource_names`.
-        :param pulumi.Input[_builtins.bool] enabled: Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+        :param pulumi.Input[_builtins.bool] enabled: Activation status for AWS S3 endpoints and GCP Google API targets (`google_api_endpoints` or `all_vpc_sc_services = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
         :param pulumi.Input[_builtins.str] endpoint_name: The name of the Azure private endpoint resource, e.g. "databricks-088781b3-77fa-4132-b429-1af0d91bc593-pe-3cb31234"
         :param pulumi.Input[_builtins.str] endpoint_service: Example `com.amazonaws.vpce.us-east-1.vpce-svc-123abcc1298abc123`. The full target AWS endpoint service name that connects to the destination resources of the private endpoint. Change forces creation of a new resource.
         :param pulumi.Input[_builtins.str] error_message: Error message describing why the rule is in a `CREATE_FAILED` or otherwise failed state, if any.
+        :param pulumi.Input[Union['MwsNccPrivateEndpointRuleGcpEndpointArgs', 'MwsNccPrivateEndpointRuleGcpEndpointArgsDict', 'outputs.MwsNccPrivateEndpointRuleGcpEndpoint']] gcp_endpoint: Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `service_attachment` forces a new resource.
         :param pulumi.Input[_builtins.str] group_id: Not used by customer-managed private endpoint services. The sub-resource type (group ID) of the target resource. Must be one of supported resource types (i.e., `blob`, `dfs`, `sqlServer` , etc. Consult the [Azure documentation](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview#private-link-resource) for full list of supported resources). Note that to connect to workspace root storage (root DBFS), you need two endpoints, one for `blob` and one for `dfs`. Change forces creation of a new resource. Conflicts with `domain_names`.
         :param pulumi.Input[_builtins.str] network_connectivity_config_id: Canonical unique identifier of Network Connectivity Config in Databricks Account. Change forces creation of a new resource.
         :param pulumi.Input[_builtins.str] resource_id: The Azure resource ID of the target resource. Change forces creation of a new resource.
@@ -870,7 +936,7 @@ class MwsNccPrivateEndpointRule(pulumi.CustomResource):
     @pulumi.getter
     def enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+        Activation status for AWS S3 endpoints and GCP Google API targets (`google_api_endpoints` or `all_vpc_sc_services = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
         """
         return pulumi.get(self, "enabled")
 
@@ -901,6 +967,9 @@ class MwsNccPrivateEndpointRule(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="gcpEndpoint")
     def gcp_endpoint(self) -> pulumi.Output[Optional['outputs.MwsNccPrivateEndpointRuleGcpEndpoint']]:
+        """
+        Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `service_attachment` forces a new resource.
+        """
         return pulumi.get(self, "gcp_endpoint")
 
     @_builtins.property

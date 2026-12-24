@@ -471,7 +471,7 @@ namespace Pulumi.Databricks
         public Output<string> Etag { get; private set; } = null!;
 
         /// <summary>
-        /// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+        /// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `GrantRules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
         /// 
         /// &gt; Name uniquely identifies a rule set resource. Ensure all the GrantRules blocks for a rule set name are present in one `databricks.AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
         /// </summary>
@@ -548,7 +548,7 @@ namespace Pulumi.Databricks
         private InputList<Inputs.AccessControlRuleSetGrantRuleArgs>? _grantRules;
 
         /// <summary>
-        /// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+        /// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `GrantRules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
         /// 
         /// &gt; Name uniquely identifies a rule set resource. Ensure all the GrantRules blocks for a rule set name are present in one `databricks.AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
         /// </summary>
@@ -593,7 +593,7 @@ namespace Pulumi.Databricks
         private InputList<Inputs.AccessControlRuleSetGrantRuleGetArgs>? _grantRules;
 
         /// <summary>
-        /// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+        /// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `GrantRules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
         /// 
         /// &gt; Name uniquely identifies a rule set resource. Ensure all the GrantRules blocks for a rule set name are present in one `databricks.AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
         /// </summary>

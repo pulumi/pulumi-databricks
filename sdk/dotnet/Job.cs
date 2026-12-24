@@ -102,6 +102,63 @@ namespace Pulumi.Databricks
     /// });
     /// ```
     /// 
+    /// ### Per-trigger job parameters
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Databricks = Pulumi.Databricks;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var @this = new Databricks.Job("this", new()
+    ///     {
+    ///         Name = "Regional ingestion",
+    ///         Parameters = new[]
+    ///         {
+    ///             new Databricks.Inputs.JobParameterArgs
+    ///             {
+    ///                 Name = "region",
+    ///                 Default = "global",
+    ///             },
+    ///         },
+    ///         Tasks = new[]
+    ///         {
+    ///             new Databricks.Inputs.JobTaskArgs
+    ///             {
+    ///                 TaskKey = "ingest",
+    ///                 ExistingClusterId = "1234-567890-abcd123",
+    ///                 NotebookTask = new Databricks.Inputs.JobTaskNotebookTaskArgs
+    ///                 {
+    ///                     NotebookPath = "/Shared/ingest",
+    ///                 },
+    ///             },
+    ///         },
+    ///         Triggers = new[]
+    ///         {
+    ///             new Databricks.Inputs.JobTriggerArgs
+    ///             {
+    ///                 PauseStatus = "UNPAUSED",
+    ///                 Periodic = new Databricks.Inputs.JobTriggerPeriodicArgs
+    ///                 {
+    ///                     Interval = 1,
+    ///                     Unit = "DAYS",
+    ///                 },
+    ///                 Overrides = new Databricks.Inputs.JobTriggerOverridesArgs
+    ///                 {
+    ///                     JobParameters = 
+    ///                     {
+    ///                         { "region", "eu" },
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Access Control
     /// 
     /// By default, all users can create and modify jobs unless an administrator [enables jobs access control](https://docs.databricks.com/administration-guide/access-control/jobs-acl.html). With jobs access control, individual permissions determine a user's abilities.
@@ -214,7 +271,7 @@ namespace Pulumi.Databricks
         public Output<int?> MaxRetries { get; private set; } = null!;
 
         /// <summary>
-        /// (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+        /// (Integer) Use `MinRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `Task` blocks ignores it.
         /// </summary>
         [Output("minRetryIntervalMillis")]
         [Obsolete(@"should be used inside a task block and not inside a job block")]
@@ -332,6 +389,9 @@ namespace Pulumi.Databricks
         [Output("trigger")]
         public Output<Outputs.JobTrigger?> Trigger { get; private set; } = null!;
 
+        /// <summary>
+        /// Set per-trigger job parameter overrides on a job that uses `Task` blocks.
+        /// </summary>
         [Output("triggers")]
         public Output<ImmutableArray<Outputs.JobTrigger>> Triggers { get; private set; } = null!;
 
@@ -520,7 +580,7 @@ namespace Pulumi.Databricks
         public Input<int>? MaxRetries { get; set; }
 
         /// <summary>
-        /// (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+        /// (Integer) Use `MinRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `Task` blocks ignores it.
         /// </summary>
         [Input("minRetryIntervalMillis")]
         [Obsolete(@"should be used inside a task block and not inside a job block")]
@@ -658,6 +718,10 @@ namespace Pulumi.Databricks
 
         [Input("triggers")]
         private InputList<Inputs.JobTriggerArgs>? _triggers;
+
+        /// <summary>
+        /// Set per-trigger job parameter overrides on a job that uses `Task` blocks.
+        /// </summary>
         public InputList<Inputs.JobTriggerArgs> Triggers
         {
             get => _triggers ?? (_triggers = new InputList<Inputs.JobTriggerArgs>());
@@ -805,7 +869,7 @@ namespace Pulumi.Databricks
         public Input<int>? MaxRetries { get; set; }
 
         /// <summary>
-        /// (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+        /// (Integer) Use `MinRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `Task` blocks ignores it.
         /// </summary>
         [Input("minRetryIntervalMillis")]
         [Obsolete(@"should be used inside a task block and not inside a job block")]
@@ -943,6 +1007,10 @@ namespace Pulumi.Databricks
 
         [Input("triggers")]
         private InputList<Inputs.JobTriggerGetArgs>? _triggers;
+
+        /// <summary>
+        /// Set per-trigger job parameter overrides on a job that uses `Task` blocks.
+        /// </summary>
         public InputList<Inputs.JobTriggerGetArgs> Triggers
         {
             get => _triggers ?? (_triggers = new InputList<Inputs.JobTriggerGetArgs>());

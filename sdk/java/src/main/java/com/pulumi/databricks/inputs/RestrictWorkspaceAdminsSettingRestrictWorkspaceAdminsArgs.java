@@ -17,6 +17,13 @@ public final class RestrictWorkspaceAdminsSettingRestrictWorkspaceAdminsArgs ext
 
     public static final RestrictWorkspaceAdminsSettingRestrictWorkspaceAdminsArgs Empty = new RestrictWorkspaceAdminsSettingRestrictWorkspaceAdminsArgs();
 
+    @Import(name="disableDomainCreation")
+    private @Nullable Output<Boolean> disableDomainCreation;
+
+    public Optional<Output<Boolean>> disableDomainCreation() {
+        return Optional.ofNullable(this.disableDomainCreation);
+    }
+
     @Import(name="disableGovTagCreation")
     private @Nullable Output<Boolean> disableGovTagCreation;
 
@@ -42,6 +49,7 @@ public final class RestrictWorkspaceAdminsSettingRestrictWorkspaceAdminsArgs ext
     private RestrictWorkspaceAdminsSettingRestrictWorkspaceAdminsArgs() {}
 
     private RestrictWorkspaceAdminsSettingRestrictWorkspaceAdminsArgs(RestrictWorkspaceAdminsSettingRestrictWorkspaceAdminsArgs $) {
+        this.disableDomainCreation = $.disableDomainCreation;
         this.disableGovTagCreation = $.disableGovTagCreation;
         this.status = $.status;
     }
@@ -62,6 +70,15 @@ public final class RestrictWorkspaceAdminsSettingRestrictWorkspaceAdminsArgs ext
 
         public Builder(RestrictWorkspaceAdminsSettingRestrictWorkspaceAdminsArgs defaults) {
             $ = new RestrictWorkspaceAdminsSettingRestrictWorkspaceAdminsArgs(Objects.requireNonNull(defaults));
+        }
+
+        public Builder disableDomainCreation(@Nullable Output<Boolean> disableDomainCreation) {
+            $.disableDomainCreation = disableDomainCreation;
+            return this;
+        }
+
+        public Builder disableDomainCreation(Boolean disableDomainCreation) {
+            return disableDomainCreation(Output.of(disableDomainCreation));
         }
 
         public Builder disableGovTagCreation(@Nullable Output<Boolean> disableGovTagCreation) {

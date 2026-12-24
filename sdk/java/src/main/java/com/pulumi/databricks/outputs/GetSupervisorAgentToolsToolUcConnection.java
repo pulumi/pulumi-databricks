@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetSupervisorAgentToolsToolUcConnection {
     /**
-     * @return (string) - Full uc volume name
+     * @return (string) - The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
      * 
      */
     private String name;
 
     private GetSupervisorAgentToolsToolUcConnection() {}
     /**
-     * @return (string) - Full uc volume name
+     * @return (string) - The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
      * 
      */
     public String name() {

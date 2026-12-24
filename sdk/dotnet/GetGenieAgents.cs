@@ -12,9 +12,11 @@ namespace Pulumi.Databricks
     public static class GetGenieAgents
     {
         /// <summary>
-        /// [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+        /// [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
         /// 
-        /// Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection.
+        /// [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
+        /// 
+        /// Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection. Genie Agents created from an integration (for example, from a dashboard) are not listed.
         /// 
         /// ## Example Usage
         /// 
@@ -37,9 +39,11 @@ namespace Pulumi.Databricks
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetGenieAgentsResult>("databricks:index/getGenieAgents:getGenieAgents", args ?? new GetGenieAgentsArgs(), options.WithDefaults());
 
         /// <summary>
-        /// [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+        /// [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
         /// 
-        /// Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection.
+        /// [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
+        /// 
+        /// Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection. Genie Agents created from an integration (for example, from a dashboard) are not listed.
         /// 
         /// ## Example Usage
         /// 
@@ -62,9 +66,11 @@ namespace Pulumi.Databricks
             => global::Pulumi.Deployment.Instance.Invoke<GetGenieAgentsResult>("databricks:index/getGenieAgents:getGenieAgents", args ?? new GetGenieAgentsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+        /// [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
         /// 
-        /// Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection.
+        /// [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
+        /// 
+        /// Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection. Genie Agents created from an integration (for example, from a dashboard) are not listed.
         /// 
         /// ## Example Usage
         /// 
@@ -106,7 +112,8 @@ namespace Pulumi.Databricks
 
         /// <summary>
         /// The fields to return for each Genie Agent. Defaults to `GENIE_AGENT_VIEW_BASIC`. Use
-        /// `GENIE_AGENT_VIEW_FULL` only when the agent bodies are needed, since it returns smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
+        /// `GENIE_AGENT_VIEW_FULL` only when the Genie Agent definitions are needed, since it returns
+        /// smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
         /// </summary>
         [Input("view")]
         public string? View { get; set; }
@@ -135,7 +142,8 @@ namespace Pulumi.Databricks
 
         /// <summary>
         /// The fields to return for each Genie Agent. Defaults to `GENIE_AGENT_VIEW_BASIC`. Use
-        /// `GENIE_AGENT_VIEW_FULL` only when the agent bodies are needed, since it returns smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
+        /// `GENIE_AGENT_VIEW_FULL` only when the Genie Agent definitions are needed, since it returns
+        /// smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
         /// </summary>
         [Input("view")]
         public Input<string>? View { get; set; }

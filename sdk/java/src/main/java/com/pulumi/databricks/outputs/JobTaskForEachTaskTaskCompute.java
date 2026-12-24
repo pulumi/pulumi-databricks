@@ -11,6 +11,7 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class JobTaskForEachTaskTaskCompute {
+    private @Nullable String acceleratorPoolId;
     /**
      * @return Hardware accelerator configuration for Serverless GPU workloads. Supported values are:
      * * `GPU_1xA10`: GPU_1xA10: Single A10 GPU configuration.
@@ -20,6 +21,9 @@ public final class JobTaskForEachTaskTaskCompute {
     private @Nullable String hardwareAccelerator;
 
     private JobTaskForEachTaskTaskCompute() {}
+    public Optional<String> acceleratorPoolId() {
+        return Optional.ofNullable(this.acceleratorPoolId);
+    }
     /**
      * @return Hardware accelerator configuration for Serverless GPU workloads. Supported values are:
      * * `GPU_1xA10`: GPU_1xA10: Single A10 GPU configuration.
@@ -39,13 +43,21 @@ public final class JobTaskForEachTaskTaskCompute {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable String acceleratorPoolId;
         private @Nullable String hardwareAccelerator;
         public Builder() {}
         public Builder(JobTaskForEachTaskTaskCompute defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.acceleratorPoolId = defaults.acceleratorPoolId;
     	      this.hardwareAccelerator = defaults.hardwareAccelerator;
         }
 
+        @CustomType.Setter
+        public Builder acceleratorPoolId(@Nullable String acceleratorPoolId) {
+
+            this.acceleratorPoolId = acceleratorPoolId;
+            return this;
+        }
         @CustomType.Setter
         public Builder hardwareAccelerator(@Nullable String hardwareAccelerator) {
 
@@ -54,6 +66,7 @@ public final class JobTaskForEachTaskTaskCompute {
         }
         public JobTaskForEachTaskTaskCompute build() {
             final var _resultValue = new JobTaskForEachTaskTaskCompute();
+            _resultValue.acceleratorPoolId = acceleratorPoolId;
             _resultValue.hardwareAccelerator = hardwareAccelerator;
             return _resultValue;
         }

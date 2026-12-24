@@ -19,7 +19,7 @@ public final class GetAgentKitSessionsArgs extends com.pulumi.resources.InvokeAr
     public static final GetAgentKitSessionsArgs Empty = new GetAgentKitSessionsArgs();
 
     /**
-     * Filter expression. Supported fields include `actorId` and `metadata`; for example,
+     * Filter expression. The only supported expression is `actorId` equality; for example,
      * `actorId = &#34;support-customer-123&#34;`
      * 
      */
@@ -27,7 +27,7 @@ public final class GetAgentKitSessionsArgs extends com.pulumi.resources.InvokeAr
     private @Nullable Output<String> filter;
 
     /**
-     * @return Filter expression. Supported fields include `actorId` and `metadata`; for example,
+     * @return Filter expression. The only supported expression is `actorId` equality; for example,
      * `actorId = &#34;support-customer-123&#34;`
      * 
      */
@@ -132,7 +132,7 @@ public final class GetAgentKitSessionsArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param filter Filter expression. Supported fields include `actorId` and `metadata`; for example,
+         * @param filter Filter expression. The only supported expression is `actorId` equality; for example,
          * `actorId = &#34;support-customer-123&#34;`
          * 
          * @return builder
@@ -144,7 +144,7 @@ public final class GetAgentKitSessionsArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param filter Filter expression. Supported fields include `actorId` and `metadata`; for example,
+         * @param filter Filter expression. The only supported expression is `actorId` equality; for example,
          * `actorId = &#34;support-customer-123&#34;`
          * 
          * @return builder

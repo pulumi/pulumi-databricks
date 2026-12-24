@@ -19,15 +19,30 @@ namespace Pulumi.Databricks.Outputs
         public readonly string? Password;
         public readonly bool? PasswordSet;
         /// <summary>
-        /// The Generic Webhook URL.
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only password for basic authentication, not stored in the Pulumi state. Conflicts with `Password`. Requires `ConfigWoVersion`. The API accepts a username and a password only together.
+        /// </summary>
+        public readonly string? PasswordWo;
+        /// <summary>
+        /// The Generic Webhook URL. Exactly one of `Url` or `UrlWo` must be set.
         /// </summary>
         public readonly string? Url;
         public readonly bool? UrlSet;
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only Generic Webhook URL, not stored in the Pulumi state. Use it when the URL contains a token. Requires `ConfigWoVersion`.
+        /// </summary>
+        public readonly string? UrlWo;
         /// <summary>
         /// The username for basic authentication.
         /// </summary>
         public readonly string? Username;
         public readonly bool? UsernameSet;
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only username for basic authentication, not stored in the Pulumi state. Conflicts with `Username`. Requires `ConfigWoVersion`.
+        /// </summary>
+        public readonly string? UsernameWo;
 
         [OutputConstructor]
         private NotificationDestinationConfigGenericWebhook(
@@ -35,20 +50,29 @@ namespace Pulumi.Databricks.Outputs
 
             bool? passwordSet,
 
+            string? passwordWo,
+
             string? url,
 
             bool? urlSet,
 
+            string? urlWo,
+
             string? username,
 
-            bool? usernameSet)
+            bool? usernameSet,
+
+            string? usernameWo)
         {
             Password = password;
             PasswordSet = passwordSet;
+            PasswordWo = passwordWo;
             Url = url;
             UrlSet = urlSet;
+            UrlWo = urlWo;
             Username = username;
             UsernameSet = usernameSet;
+            UsernameWo = usernameWo;
         }
     }
 }

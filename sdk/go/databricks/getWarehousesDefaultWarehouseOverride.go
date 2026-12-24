@@ -69,6 +69,7 @@ func LookupWarehousesDefaultWarehouseOverride(ctx *pulumi.Context, args *LookupW
 type LookupWarehousesDefaultWarehouseOverrideArgs struct {
 	// The resource name of the default warehouse override.
 	// Format: default-warehouse-overrides/{default_warehouse_override_id}
+	// Responses always contain the numeric user ID, even when the request used `me`
 	Name string `pulumi:"name"`
 	// Configure the provider for management through account provider.
 	ProviderConfig *GetWarehousesDefaultWarehouseOverrideProviderConfig `pulumi:"providerConfig"`
@@ -76,16 +77,17 @@ type LookupWarehousesDefaultWarehouseOverrideArgs struct {
 
 // A collection of values returned by getWarehousesDefaultWarehouseOverride.
 type LookupWarehousesDefaultWarehouseOverrideResult struct {
-	// (string) - The ID component of the resource name (user ID)
+	// (string) - The numeric ID of the user that the override applies to. It is the last component of `name`
 	DefaultWarehouseOverrideId string `pulumi:"defaultWarehouseOverrideId"`
 	// (string) - The resource name of the default warehouse override.
 	// Format: default-warehouse-overrides/{default_warehouse_override_id}
+	// Responses always contain the numeric user ID, even when the request used `me`
 	Name           string                                               `pulumi:"name"`
 	ProviderConfig *GetWarehousesDefaultWarehouseOverrideProviderConfig `pulumi:"providerConfig"`
 	// (string) - The type of override behavior. Possible values are: `CUSTOM`, `LAST_SELECTED`
 	Type string `pulumi:"type"`
-	// (string) - The specific warehouse ID when type is CUSTOM.
-	// Not set for LAST_SELECTED type
+	// (string) - The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+	// and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
 	WarehouseId string `pulumi:"warehouseId"`
 }
 
@@ -98,6 +100,7 @@ func LookupWarehousesDefaultWarehouseOverrideOutput(ctx *pulumi.Context, args Lo
 type LookupWarehousesDefaultWarehouseOverrideOutputArgs struct {
 	// The resource name of the default warehouse override.
 	// Format: default-warehouse-overrides/{default_warehouse_override_id}
+	// Responses always contain the numeric user ID, even when the request used `me`
 	Name pulumi.StringInput `pulumi:"name"`
 	// Configure the provider for management through account provider.
 	ProviderConfig GetWarehousesDefaultWarehouseOverrideProviderConfigPtrInput `pulumi:"providerConfig"`
@@ -122,13 +125,14 @@ func (o LookupWarehousesDefaultWarehouseOverrideResultOutput) ToLookupWarehouses
 	return o
 }
 
-// (string) - The ID component of the resource name (user ID)
+// (string) - The numeric ID of the user that the override applies to. It is the last component of `name`
 func (o LookupWarehousesDefaultWarehouseOverrideResultOutput) DefaultWarehouseOverrideId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWarehousesDefaultWarehouseOverrideResult) string { return v.DefaultWarehouseOverrideId }).(pulumi.StringOutput)
 }
 
 // (string) - The resource name of the default warehouse override.
 // Format: default-warehouse-overrides/{default_warehouse_override_id}
+// Responses always contain the numeric user ID, even when the request used `me`
 func (o LookupWarehousesDefaultWarehouseOverrideResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWarehousesDefaultWarehouseOverrideResult) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -144,8 +148,8 @@ func (o LookupWarehousesDefaultWarehouseOverrideResultOutput) Type() pulumi.Stri
 	return o.ApplyT(func(v LookupWarehousesDefaultWarehouseOverrideResult) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// (string) - The specific warehouse ID when type is CUSTOM.
-// Not set for LAST_SELECTED type
+// (string) - The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+// and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
 func (o LookupWarehousesDefaultWarehouseOverrideResultOutput) WarehouseId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWarehousesDefaultWarehouseOverrideResult) string { return v.WarehouseId }).(pulumi.StringOutput)
 }

@@ -55,23 +55,25 @@ export interface GetKnowledgeAssistantKnowledgeSourceResult {
      */
     readonly displayName: string;
     /**
-     * (FileTableSpec)
+     * (FileTableSpec) - Specification for a Unity Catalog table that contains file content
      */
     readonly fileTable: outputs.GetKnowledgeAssistantKnowledgeSourceFileTable;
     /**
-     * (FilesSpec)
+     * (FilesSpec) - Specification for a Unity Catalog volume path that contains files
      */
     readonly files: outputs.GetKnowledgeAssistantKnowledgeSourceFiles;
     /**
-     * (string)
+     * (string) - The ID of the knowledge source. It is the last segment of `name`
      */
     readonly id: string;
     /**
-     * (IndexSpec)
+     * (IndexSpec) - Specification for a Vector Search index source
      */
     readonly index: outputs.GetKnowledgeAssistantKnowledgeSourceIndex;
     /**
-     * (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+     * (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+     * been ingested. The server sets this field as ingestion progresses; it is not the time
+     * the source was created
      */
     readonly knowledgeCutoffTime: string;
     /**
@@ -82,12 +84,14 @@ export interface GetKnowledgeAssistantKnowledgeSourceResult {
     readonly providerConfig?: outputs.GetKnowledgeAssistantKnowledgeSourceProviderConfig;
     /**
      * (string) - The type of the source: "index", "files", or "fileTable".
+     * It must match the spec field that is set in the same request.
      * Required when creating a Knowledge Source.
      * When updating a Knowledge Source, this field is ignored
      */
     readonly sourceType: string;
     /**
-     * (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+     * (string) - The ingestion state of the knowledge source.
+     * The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
      */
     readonly state: string;
 }

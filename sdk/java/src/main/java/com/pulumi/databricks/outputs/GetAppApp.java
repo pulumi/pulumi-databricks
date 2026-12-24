@@ -8,6 +8,7 @@ import com.pulumi.databricks.outputs.GetAppAppActiveDeployment;
 import com.pulumi.databricks.outputs.GetAppAppAppStatus;
 import com.pulumi.databricks.outputs.GetAppAppComputeStatus;
 import com.pulumi.databricks.outputs.GetAppAppDefaultGitSource;
+import com.pulumi.databricks.outputs.GetAppAppEffectiveResource;
 import com.pulumi.databricks.outputs.GetAppAppGitRepository;
 import com.pulumi.databricks.outputs.GetAppAppGitSource;
 import com.pulumi.databricks.outputs.GetAppAppPendingDeployment;
@@ -51,6 +52,7 @@ public final class GetAppApp {
      * 
      */
     private GetAppAppComputeStatus computeStatus;
+    private @Nullable String computeType;
     /**
      * @return The creation time of the deployment.
      * 
@@ -77,6 +79,8 @@ public final class GetAppApp {
      * 
      */
     private String effectiveBudgetPolicyId;
+    private String effectiveComputeType;
+    private List<GetAppAppEffectiveResource> effectiveResources;
     /**
      * @return The effective usage policy ID.
      * 
@@ -227,6 +231,9 @@ public final class GetAppApp {
     public GetAppAppComputeStatus computeStatus() {
         return this.computeStatus;
     }
+    public Optional<String> computeType() {
+        return Optional.ofNullable(this.computeType);
+    }
     /**
      * @return The creation time of the deployment.
      * 
@@ -264,6 +271,12 @@ public final class GetAppApp {
      */
     public String effectiveBudgetPolicyId() {
         return this.effectiveBudgetPolicyId;
+    }
+    public String effectiveComputeType() {
+        return this.effectiveComputeType;
+    }
+    public List<GetAppAppEffectiveResource> effectiveResources() {
+        return this.effectiveResources;
     }
     /**
      * @return The effective usage policy ID.
@@ -435,12 +448,15 @@ public final class GetAppApp {
         private @Nullable Integer computeMinInstances;
         private @Nullable String computeSize;
         private GetAppAppComputeStatus computeStatus;
+        private @Nullable String computeType;
         private String createTime;
         private String creator;
         private GetAppAppDefaultGitSource defaultGitSource;
         private String defaultSourceCodePath;
         private @Nullable String description;
         private String effectiveBudgetPolicyId;
+        private String effectiveComputeType;
+        private List<GetAppAppEffectiveResource> effectiveResources;
         private String effectiveUsagePolicyId;
         private List<String> effectiveUserApiScopes;
         private @Nullable Boolean forwardUserAccessToken;
@@ -474,12 +490,15 @@ public final class GetAppApp {
     	      this.computeMinInstances = defaults.computeMinInstances;
     	      this.computeSize = defaults.computeSize;
     	      this.computeStatus = defaults.computeStatus;
+    	      this.computeType = defaults.computeType;
     	      this.createTime = defaults.createTime;
     	      this.creator = defaults.creator;
     	      this.defaultGitSource = defaults.defaultGitSource;
     	      this.defaultSourceCodePath = defaults.defaultSourceCodePath;
     	      this.description = defaults.description;
     	      this.effectiveBudgetPolicyId = defaults.effectiveBudgetPolicyId;
+    	      this.effectiveComputeType = defaults.effectiveComputeType;
+    	      this.effectiveResources = defaults.effectiveResources;
     	      this.effectiveUsagePolicyId = defaults.effectiveUsagePolicyId;
     	      this.effectiveUserApiScopes = defaults.effectiveUserApiScopes;
     	      this.forwardUserAccessToken = defaults.forwardUserAccessToken;
@@ -554,6 +573,12 @@ public final class GetAppApp {
             return this;
         }
         @CustomType.Setter
+        public Builder computeType(@Nullable String computeType) {
+
+            this.computeType = computeType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder createTime(String createTime) {
             if (createTime == null) {
               throw new MissingRequiredPropertyException("GetAppApp", "createTime");
@@ -598,6 +623,25 @@ public final class GetAppApp {
             }
             this.effectiveBudgetPolicyId = effectiveBudgetPolicyId;
             return this;
+        }
+        @CustomType.Setter
+        public Builder effectiveComputeType(String effectiveComputeType) {
+            if (effectiveComputeType == null) {
+              throw new MissingRequiredPropertyException("GetAppApp", "effectiveComputeType");
+            }
+            this.effectiveComputeType = effectiveComputeType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder effectiveResources(List<GetAppAppEffectiveResource> effectiveResources) {
+            if (effectiveResources == null) {
+              throw new MissingRequiredPropertyException("GetAppApp", "effectiveResources");
+            }
+            this.effectiveResources = effectiveResources;
+            return this;
+        }
+        public Builder effectiveResources(GetAppAppEffectiveResource... effectiveResources) {
+            return effectiveResources(List.of(effectiveResources));
         }
         @CustomType.Setter
         public Builder effectiveUsagePolicyId(String effectiveUsagePolicyId) {
@@ -790,12 +834,15 @@ public final class GetAppApp {
             _resultValue.computeMinInstances = computeMinInstances;
             _resultValue.computeSize = computeSize;
             _resultValue.computeStatus = computeStatus;
+            _resultValue.computeType = computeType;
             _resultValue.createTime = createTime;
             _resultValue.creator = creator;
             _resultValue.defaultGitSource = defaultGitSource;
             _resultValue.defaultSourceCodePath = defaultSourceCodePath;
             _resultValue.description = description;
             _resultValue.effectiveBudgetPolicyId = effectiveBudgetPolicyId;
+            _resultValue.effectiveComputeType = effectiveComputeType;
+            _resultValue.effectiveResources = effectiveResources;
             _resultValue.effectiveUsagePolicyId = effectiveUsagePolicyId;
             _resultValue.effectiveUserApiScopes = effectiveUserApiScopes;
             _resultValue.forwardUserAccessToken = forwardUserAccessToken;

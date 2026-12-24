@@ -11,9 +11,11 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+// [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
 //
-// Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection.
+// [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
+//
+// Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection. Genie Agents created from an integration (for example, from a dashboard) are not listed.
 //
 // ## Example Usage
 //
@@ -59,7 +61,8 @@ type GetGenieAgentsArgs struct {
 	// Configure the provider for management through account provider.
 	ProviderConfig *GetGenieAgentsProviderConfig `pulumi:"providerConfig"`
 	// The fields to return for each Genie Agent. Defaults to `GENIE_AGENT_VIEW_BASIC`. Use
-	// `GENIE_AGENT_VIEW_FULL` only when the agent bodies are needed, since it returns smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
+	// `GENIE_AGENT_VIEW_FULL` only when the Genie Agent definitions are needed, since it returns
+	// smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
 	View *string `pulumi:"view"`
 }
 
@@ -85,7 +88,8 @@ type GetGenieAgentsOutputArgs struct {
 	// Configure the provider for management through account provider.
 	ProviderConfig GetGenieAgentsProviderConfigPtrInput `pulumi:"providerConfig"`
 	// The fields to return for each Genie Agent. Defaults to `GENIE_AGENT_VIEW_BASIC`. Use
-	// `GENIE_AGENT_VIEW_FULL` only when the agent bodies are needed, since it returns smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
+	// `GENIE_AGENT_VIEW_FULL` only when the Genie Agent definitions are needed, since it returns
+	// smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
 	View pulumi.StringPtrInput `pulumi:"view"`
 }
 

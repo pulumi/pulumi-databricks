@@ -49,7 +49,7 @@ class StorageCredentialArgs:
         :param pulumi.Input[_builtins.bool] force_update: Update storage credential regardless of its dependents.
         :param pulumi.Input[_builtins.str] isolation_mode: Whether the storage credential is accessible from all workspaces or a specific set of workspaces. Can be `ISOLATION_MODE_ISOLATED` or `ISOLATION_MODE_OPEN`. Setting the credential to `ISOLATION_MODE_ISOLATED` will automatically allow access from the current workspace.
         :param pulumi.Input[_builtins.str] metastore_id: Unique identifier of the parent Metastore. If set for workspace-level, it must match the ID of the metastore assigned to the worspace. When changing the metastore assigned to a workspace, this field becomes required.
-        :param pulumi.Input[_builtins.str] name: Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+        :param pulumi.Input[_builtins.str] name: Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
         :param pulumi.Input[_builtins.str] owner: Username/groupname/sp application_id of the storage credential owner.
         :param pulumi.Input['StorageCredentialProviderConfigArgs'] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
         :param pulumi.Input[_builtins.bool] read_only: Indicates whether the storage credential is only usable for read operations.
@@ -222,7 +222,7 @@ class StorageCredentialArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+        Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
         """
         return pulumi.get(self, "name")
 
@@ -311,7 +311,7 @@ class _StorageCredentialState:
         :param pulumi.Input[_builtins.bool] force_update: Update storage credential regardless of its dependents.
         :param pulumi.Input[_builtins.str] isolation_mode: Whether the storage credential is accessible from all workspaces or a specific set of workspaces. Can be `ISOLATION_MODE_ISOLATED` or `ISOLATION_MODE_OPEN`. Setting the credential to `ISOLATION_MODE_ISOLATED` will automatically allow access from the current workspace.
         :param pulumi.Input[_builtins.str] metastore_id: Unique identifier of the parent Metastore. If set for workspace-level, it must match the ID of the metastore assigned to the worspace. When changing the metastore assigned to a workspace, this field becomes required.
-        :param pulumi.Input[_builtins.str] name: Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+        :param pulumi.Input[_builtins.str] name: Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
         :param pulumi.Input[_builtins.str] owner: Username/groupname/sp application_id of the storage credential owner.
         :param pulumi.Input['StorageCredentialProviderConfigArgs'] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
         :param pulumi.Input[_builtins.bool] read_only: Indicates whether the storage credential is only usable for read operations.
@@ -487,7 +487,7 @@ class _StorageCredentialState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+        Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
         """
         return pulumi.get(self, "name")
 
@@ -586,9 +586,11 @@ class StorageCredential(pulumi.CustomResource):
         To work with external tables, Unity Catalog introduces two new objects to access and work with external cloud storage:
 
         - `StorageCredential` represents authentication methods to access cloud storage (e.g. an IAM role for Amazon S3 or a service principal/managed identity for Azure Storage). Storage credentials are access-controlled to determine which users can use the credential.
-        - ExternalLocation are objects that combine a cloud storage path with a Storage Credential that can be used to access the location.
+        - ExternalLocation are objects that combine a cloud storage path with a storage credential that can be used to access the location.
 
         > This resource can be used with an account or workspace-level provider.
+
+        > This resource manages only storage credentials. The Credential resource manages both storage credentials (`purpose = "STORAGE"`) and service credentials (`purpose = "SERVICE"`), which give access to external cloud services. Use `Credential` to manage service credentials.
 
         On AWS, the IAM role for a storage credential requires a trust policy. See [documentation](https://docs.databricks.com/en/connect/unity-catalog/cloud-storage/storage-credentials.html#step-1-create-an-iam-role) for more details. The data source get_aws_unity_catalog_assume_role_policy can be used to create the necessary AWS Unity Catalog assume role policy.
 
@@ -662,7 +664,7 @@ class StorageCredential(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] force_update: Update storage credential regardless of its dependents.
         :param pulumi.Input[_builtins.str] isolation_mode: Whether the storage credential is accessible from all workspaces or a specific set of workspaces. Can be `ISOLATION_MODE_ISOLATED` or `ISOLATION_MODE_OPEN`. Setting the credential to `ISOLATION_MODE_ISOLATED` will automatically allow access from the current workspace.
         :param pulumi.Input[_builtins.str] metastore_id: Unique identifier of the parent Metastore. If set for workspace-level, it must match the ID of the metastore assigned to the worspace. When changing the metastore assigned to a workspace, this field becomes required.
-        :param pulumi.Input[_builtins.str] name: Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+        :param pulumi.Input[_builtins.str] name: Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
         :param pulumi.Input[_builtins.str] owner: Username/groupname/sp application_id of the storage credential owner.
         :param pulumi.Input[Union['StorageCredentialProviderConfigArgs', 'StorageCredentialProviderConfigArgsDict', 'outputs.StorageCredentialProviderConfig']] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
         :param pulumi.Input[_builtins.bool] read_only: Indicates whether the storage credential is only usable for read operations.
@@ -680,9 +682,11 @@ class StorageCredential(pulumi.CustomResource):
         To work with external tables, Unity Catalog introduces two new objects to access and work with external cloud storage:
 
         - `StorageCredential` represents authentication methods to access cloud storage (e.g. an IAM role for Amazon S3 or a service principal/managed identity for Azure Storage). Storage credentials are access-controlled to determine which users can use the credential.
-        - ExternalLocation are objects that combine a cloud storage path with a Storage Credential that can be used to access the location.
+        - ExternalLocation are objects that combine a cloud storage path with a storage credential that can be used to access the location.
 
         > This resource can be used with an account or workspace-level provider.
+
+        > This resource manages only storage credentials. The Credential resource manages both storage credentials (`purpose = "STORAGE"`) and service credentials (`purpose = "SERVICE"`), which give access to external cloud services. Use `Credential` to manage service credentials.
 
         On AWS, the IAM role for a storage credential requires a trust policy. See [documentation](https://docs.databricks.com/en/connect/unity-catalog/cloud-storage/storage-credentials.html#step-1-create-an-iam-role) for more details. The data source get_aws_unity_catalog_assume_role_policy can be used to create the necessary AWS Unity Catalog assume role policy.
 
@@ -848,7 +852,7 @@ class StorageCredential(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] force_update: Update storage credential regardless of its dependents.
         :param pulumi.Input[_builtins.str] isolation_mode: Whether the storage credential is accessible from all workspaces or a specific set of workspaces. Can be `ISOLATION_MODE_ISOLATED` or `ISOLATION_MODE_OPEN`. Setting the credential to `ISOLATION_MODE_ISOLATED` will automatically allow access from the current workspace.
         :param pulumi.Input[_builtins.str] metastore_id: Unique identifier of the parent Metastore. If set for workspace-level, it must match the ID of the metastore assigned to the worspace. When changing the metastore assigned to a workspace, this field becomes required.
-        :param pulumi.Input[_builtins.str] name: Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+        :param pulumi.Input[_builtins.str] name: Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
         :param pulumi.Input[_builtins.str] owner: Username/groupname/sp application_id of the storage credential owner.
         :param pulumi.Input[Union['StorageCredentialProviderConfigArgs', 'StorageCredentialProviderConfigArgsDict', 'outputs.StorageCredentialProviderConfig']] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
         :param pulumi.Input[_builtins.bool] read_only: Indicates whether the storage credential is only usable for read operations.
@@ -1005,7 +1009,7 @@ class StorageCredential(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+        Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
         """
         return pulumi.get(self, "name")
 

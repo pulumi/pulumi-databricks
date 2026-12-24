@@ -103,9 +103,17 @@ public final class ExternalLocationState extends com.pulumi.resources.ResourceAr
         return Optional.ofNullable(this.credentialName);
     }
 
+    /**
+     * Whether file events are actually enabled, including when the workspace enabled them by default.
+     * 
+     */
     @Import(name="effectiveEnableFileEvents")
     private @Nullable Output<Boolean> effectiveEnableFileEvents;
 
+    /**
+     * @return Whether file events are actually enabled, including when the workspace enabled them by default.
+     * 
+     */
     public Optional<Output<Boolean>> effectiveEnableFileEvents() {
         return Optional.ofNullable(this.effectiveEnableFileEvents);
     }
@@ -118,14 +126,14 @@ public final class ExternalLocationState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+     * Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
      * 
      */
     @Import(name="enableFileEvents")
     private @Nullable Output<Boolean> enableFileEvents;
 
     /**
-     * @return indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+     * @return Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
      * 
      */
     public Optional<Output<Boolean>> enableFileEvents() {
@@ -486,11 +494,23 @@ public final class ExternalLocationState extends com.pulumi.resources.ResourceAr
             return credentialName(Output.of(credentialName));
         }
 
+        /**
+         * @param effectiveEnableFileEvents Whether file events are actually enabled, including when the workspace enabled them by default.
+         * 
+         * @return builder
+         * 
+         */
         public Builder effectiveEnableFileEvents(@Nullable Output<Boolean> effectiveEnableFileEvents) {
             $.effectiveEnableFileEvents = effectiveEnableFileEvents;
             return this;
         }
 
+        /**
+         * @param effectiveEnableFileEvents Whether file events are actually enabled, including when the workspace enabled them by default.
+         * 
+         * @return builder
+         * 
+         */
         public Builder effectiveEnableFileEvents(Boolean effectiveEnableFileEvents) {
             return effectiveEnableFileEvents(Output.of(effectiveEnableFileEvents));
         }
@@ -505,7 +525,7 @@ public final class ExternalLocationState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param enableFileEvents indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+         * @param enableFileEvents Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
          * 
          * @return builder
          * 
@@ -516,7 +536,7 @@ public final class ExternalLocationState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param enableFileEvents indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+         * @param enableFileEvents Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
          * 
          * @return builder
          * 

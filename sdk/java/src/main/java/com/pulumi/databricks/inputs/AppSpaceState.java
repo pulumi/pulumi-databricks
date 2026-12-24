@@ -40,14 +40,14 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+     * (string) - The creation time of the app space. Formatted timestamp in ISO 8601
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+     * @return (string) - The creation time of the app space. Formatted timestamp in ISO 8601
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -116,7 +116,8 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     @Import(name="name")
@@ -124,7 +125,8 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     public Optional<Output<String>> name() {
@@ -162,14 +164,14 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (string) - The service principal client ID for the app space
+     * (string) - OAuth client ID of the app space&#39;s service principal
      * 
      */
     @Import(name="servicePrincipalClientId")
     private @Nullable Output<String> servicePrincipalClientId;
 
     /**
-     * @return (string) - The service principal client ID for the app space
+     * @return (string) - OAuth client ID of the app space&#39;s service principal
      * 
      */
     public Optional<Output<String>> servicePrincipalClientId() {
@@ -177,14 +179,14 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (integer) - The service principal ID for the app space
+     * (integer) - Numeric ID of the app space&#39;s service principal
      * 
      */
     @Import(name="servicePrincipalId")
     private @Nullable Output<Integer> servicePrincipalId;
 
     /**
-     * @return (integer) - The service principal ID for the app space
+     * @return (integer) - Numeric ID of the app space&#39;s service principal
      * 
      */
     public Optional<Output<Integer>> servicePrincipalId() {
@@ -192,18 +194,35 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (string) - The service principal name for the app space
+     * (string) - Display name of the app space&#39;s service principal
      * 
      */
     @Import(name="servicePrincipalName")
     private @Nullable Output<String> servicePrincipalName;
 
     /**
-     * @return (string) - The service principal name for the app space
+     * @return (string) - Display name of the app space&#39;s service principal
      * 
      */
     public Optional<Output<String>> servicePrincipalName() {
         return Optional.ofNullable(this.servicePrincipalName);
+    }
+
+    /**
+     * (string) - The kind of app space. A default space is available to every workspace user and can&#39;t be
+     * updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+     * 
+     */
+    @Import(name="spaceType")
+    private @Nullable Output<String> spaceType;
+
+    /**
+     * @return (string) - The kind of app space. A default space is available to every workspace user and can&#39;t be
+     * updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+     * 
+     */
+    public Optional<Output<String>> spaceType() {
+        return Optional.ofNullable(this.spaceType);
     }
 
     /**
@@ -222,14 +241,14 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (string) - The update time of the app space. Formatted timestamp in ISO 6801
+     * (string) - The update time of the app space. Formatted timestamp in ISO 8601
      * 
      */
     @Import(name="updateTime")
     private @Nullable Output<String> updateTime;
 
     /**
-     * @return (string) - The update time of the app space. Formatted timestamp in ISO 6801
+     * @return (string) - The update time of the app space. Formatted timestamp in ISO 8601
      * 
      */
     public Optional<Output<String>> updateTime() {
@@ -267,14 +286,16 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * OAuth scopes for apps in the space
+     * API scopes that apps in the space can request for user authorization. See
+     * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
      * 
      */
     @Import(name="userApiScopes")
     private @Nullable Output<List<String>> userApiScopes;
 
     /**
-     * @return OAuth scopes for apps in the space
+     * @return API scopes that apps in the space can request for user authorization. See
+     * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
      * 
      */
     public Optional<Output<List<String>>> userApiScopes() {
@@ -296,6 +317,7 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
         this.servicePrincipalClientId = $.servicePrincipalClientId;
         this.servicePrincipalId = $.servicePrincipalId;
         this.servicePrincipalName = $.servicePrincipalName;
+        this.spaceType = $.spaceType;
         this.status = $.status;
         this.updateTime = $.updateTime;
         this.updater = $.updater;
@@ -347,7 +369,7 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+         * @param createTime (string) - The creation time of the app space. Formatted timestamp in ISO 8601
          * 
          * @return builder
          * 
@@ -358,7 +380,7 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+         * @param createTime (string) - The creation time of the app space. Formatted timestamp in ISO 8601
          * 
          * @return builder
          * 
@@ -463,7 +485,8 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param name The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-         * It must be unique within the workspace
+         * It must be unique within the workspace.
+         * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
          * 
          * @return builder
          * 
@@ -475,7 +498,8 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param name The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-         * It must be unique within the workspace
+         * It must be unique within the workspace.
+         * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
          * 
          * @return builder
          * 
@@ -537,7 +561,7 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param servicePrincipalClientId (string) - The service principal client ID for the app space
+         * @param servicePrincipalClientId (string) - OAuth client ID of the app space&#39;s service principal
          * 
          * @return builder
          * 
@@ -548,7 +572,7 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param servicePrincipalClientId (string) - The service principal client ID for the app space
+         * @param servicePrincipalClientId (string) - OAuth client ID of the app space&#39;s service principal
          * 
          * @return builder
          * 
@@ -558,7 +582,7 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param servicePrincipalId (integer) - The service principal ID for the app space
+         * @param servicePrincipalId (integer) - Numeric ID of the app space&#39;s service principal
          * 
          * @return builder
          * 
@@ -569,7 +593,7 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param servicePrincipalId (integer) - The service principal ID for the app space
+         * @param servicePrincipalId (integer) - Numeric ID of the app space&#39;s service principal
          * 
          * @return builder
          * 
@@ -579,7 +603,7 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param servicePrincipalName (string) - The service principal name for the app space
+         * @param servicePrincipalName (string) - Display name of the app space&#39;s service principal
          * 
          * @return builder
          * 
@@ -590,13 +614,36 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param servicePrincipalName (string) - The service principal name for the app space
+         * @param servicePrincipalName (string) - Display name of the app space&#39;s service principal
          * 
          * @return builder
          * 
          */
         public Builder servicePrincipalName(String servicePrincipalName) {
             return servicePrincipalName(Output.of(servicePrincipalName));
+        }
+
+        /**
+         * @param spaceType (string) - The kind of app space. A default space is available to every workspace user and can&#39;t be
+         * updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder spaceType(@Nullable Output<String> spaceType) {
+            $.spaceType = spaceType;
+            return this;
+        }
+
+        /**
+         * @param spaceType (string) - The kind of app space. A default space is available to every workspace user and can&#39;t be
+         * updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder spaceType(String spaceType) {
+            return spaceType(Output.of(spaceType));
         }
 
         /**
@@ -621,7 +668,7 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTime (string) - The update time of the app space. Formatted timestamp in ISO 6801
+         * @param updateTime (string) - The update time of the app space. Formatted timestamp in ISO 8601
          * 
          * @return builder
          * 
@@ -632,7 +679,7 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTime (string) - The update time of the app space. Formatted timestamp in ISO 6801
+         * @param updateTime (string) - The update time of the app space. Formatted timestamp in ISO 8601
          * 
          * @return builder
          * 
@@ -684,7 +731,8 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userApiScopes OAuth scopes for apps in the space
+         * @param userApiScopes API scopes that apps in the space can request for user authorization. See
+         * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
          * 
          * @return builder
          * 
@@ -695,7 +743,8 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userApiScopes OAuth scopes for apps in the space
+         * @param userApiScopes API scopes that apps in the space can request for user authorization. See
+         * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
          * 
          * @return builder
          * 
@@ -705,7 +754,8 @@ public final class AppSpaceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userApiScopes OAuth scopes for apps in the space
+         * @param userApiScopes API scopes that apps in the space can request for user authorization. See
+         * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
          * 
          * @return builder
          * 

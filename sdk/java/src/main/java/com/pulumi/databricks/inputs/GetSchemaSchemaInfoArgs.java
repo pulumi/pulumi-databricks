@@ -6,6 +6,7 @@ package com.pulumi.databricks.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.databricks.inputs.GetSchemaSchemaInfoEffectivePredictiveOptimizationFlagArgs;
+import com.pulumi.databricks.inputs.GetSchemaSchemaInfoSecretStorageArgs;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
@@ -236,6 +237,13 @@ public final class GetSchemaSchemaInfoArgs extends com.pulumi.resources.Resource
         return Optional.ofNullable(this.schemaId);
     }
 
+    @Import(name="secretStorage")
+    private @Nullable Output<GetSchemaSchemaInfoSecretStorageArgs> secretStorage;
+
+    public Optional<Output<GetSchemaSchemaInfoSecretStorageArgs>> secretStorage() {
+        return Optional.ofNullable(this.secretStorage);
+    }
+
     /**
      * the storage location on the cloud.
      * 
@@ -314,6 +322,7 @@ public final class GetSchemaSchemaInfoArgs extends com.pulumi.resources.Resource
         this.owner = $.owner;
         this.properties = $.properties;
         this.schemaId = $.schemaId;
+        this.secretStorage = $.secretStorage;
         this.storageLocation = $.storageLocation;
         this.storageRoot = $.storageRoot;
         this.updatedAt = $.updatedAt;
@@ -639,6 +648,15 @@ public final class GetSchemaSchemaInfoArgs extends com.pulumi.resources.Resource
          */
         public Builder schemaId(String schemaId) {
             return schemaId(Output.of(schemaId));
+        }
+
+        public Builder secretStorage(@Nullable Output<GetSchemaSchemaInfoSecretStorageArgs> secretStorage) {
+            $.secretStorage = secretStorage;
+            return this;
+        }
+
+        public Builder secretStorage(GetSchemaSchemaInfoSecretStorageArgs secretStorage) {
+            return secretStorage(Output.of(secretStorage));
         }
 
         /**

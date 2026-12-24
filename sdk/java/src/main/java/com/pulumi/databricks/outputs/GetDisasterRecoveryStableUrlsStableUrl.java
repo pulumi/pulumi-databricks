@@ -37,7 +37,9 @@ public final class GetDisasterRecoveryStableUrlsStableUrl {
     private String initialWorkspaceId;
     /**
      * @return (string) - Fully qualified resource name.
-     * Format: accounts/{account_id}/stable-urls/{stable_url_id}
+     * Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+     * The server builds the name from `stableUrlId` on create and ignores any
+     * value set in the create request
      * 
      */
     private String name;
@@ -92,7 +94,9 @@ public final class GetDisasterRecoveryStableUrlsStableUrl {
     }
     /**
      * @return (string) - Fully qualified resource name.
-     * Format: accounts/{account_id}/stable-urls/{stable_url_id}
+     * Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+     * The server builds the name from `stableUrlId` on create and ignores any
+     * value set in the create request
      * 
      */
     public String name() {

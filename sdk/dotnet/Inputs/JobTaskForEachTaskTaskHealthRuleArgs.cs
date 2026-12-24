@@ -26,6 +26,42 @@ namespace Pulumi.Databricks.Inputs
 
         /// <summary>
         /// integer value used to compare to the given metric.
+        /// 
+        /// The following example notifies the given address when a run takes longer than one hour:
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Databricks = Pulumi.Databricks;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var @this = new Databricks.Job("this", new()
+        ///     {
+        ///         Health = new Databricks.Inputs.JobHealthArgs
+        ///         {
+        ///             Rules = new[]
+        ///             {
+        ///                 new Databricks.Inputs.JobHealthRuleArgs
+        ///                 {
+        ///                     Metric = "RUN_DURATION_SECONDS",
+        ///                     Op = "GREATER_THAN",
+        ///                     Value = 3600,
+        ///                 },
+        ///             },
+        ///         },
+        ///         EmailNotifications = new Databricks.Inputs.JobEmailNotificationsArgs
+        ///         {
+        ///             OnDurationWarningThresholdExceededs = new[]
+        ///             {
+        ///                 "user@example.com",
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// </summary>
         [Input("value", required: true)]
         public Input<int> Value { get; set; } = null!;

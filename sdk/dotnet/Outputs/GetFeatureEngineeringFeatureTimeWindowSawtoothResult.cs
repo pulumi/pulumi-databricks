@@ -20,6 +20,27 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string? Delay;
         /// <summary>
+        /// (string) - The step in use, resolved when the feature was created. Always populated on read. Features
+        /// created before this field existed report their step_duration, or 24 hours when that is unset
+        /// </summary>
+        public readonly string EffectiveStepDuration;
+        /// <summary>
+        /// (string) - When serving switches to a step's batch value, relative to the start of that step; before then
+        /// it serves the previous step's. Resolved from EffectiveStepDuration on every read: 18 hours
+        /// for a 24-hour step. Training sets use it to match serving
+        /// </summary>
+        public readonly string RefreshCutoffOffset;
+        /// <summary>
+        /// (string) - How often the batch-computed part of the window refreshes. The served window covers between
+        /// WindowDuration - StepDuration and WindowDuration of data. Must be one of 1h, 2h, 3h, 4h,
+        /// 6h, 8h, 12h or 24h, and WindowDuration must be more than twice the step. Defaults to 24h
+        /// </summary>
+        public readonly string? StepDuration;
+        /// <summary>
+        /// (string) - How the step is chosen. The value is returned exactly as it was sent at creation. Possible values are: `AUTO`
+        /// </summary>
+        public readonly string? StepPolicy;
+        /// <summary>
         /// (string) - The duration of each tumbling window (non-overlapping, fixed-duration windows)
         /// </summary>
         public readonly string? WindowDuration;
@@ -28,9 +49,21 @@ namespace Pulumi.Databricks.Outputs
         private GetFeatureEngineeringFeatureTimeWindowSawtoothResult(
             string? delay,
 
+            string effectiveStepDuration,
+
+            string refreshCutoffOffset,
+
+            string? stepDuration,
+
+            string? stepPolicy,
+
             string? windowDuration)
         {
             Delay = delay;
+            EffectiveStepDuration = effectiveStepDuration;
+            RefreshCutoffOffset = refreshCutoffOffset;
+            StepDuration = stepDuration;
+            StepPolicy = stepPolicy;
             WindowDuration = windowDuration;
         }
     }

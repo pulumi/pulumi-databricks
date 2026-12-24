@@ -15,6 +15,34 @@ namespace Pulumi.Databricks.Outputs
     {
         /// <summary>
         /// Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+        /// 
+        /// Omitting `SecretStorage` on create or removing a previously configured block selects the Databricks-managed default. Removing an external storage block disconnects the schema from its external secret manager. Imported secrets become unavailable through the schema. Their values remain in the external secret manager.
+        /// 
+        /// A schema must contain no secrets before switching from managed to external storage. If a connection is renamed, Pulumi plans to restore the configured name. Update the configuration to follow the rename. If another connection takes the old name, applying the plan can bind the schema to that connection.
+        /// 
+        /// For example, to import secrets through an existing secret-manager connection:
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Databricks = Pulumi.Databricks;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var secrets = new Databricks.Schema("secrets", new()
+        ///     {
+        ///         CatalogName = sandbox.Name,
+        ///         Name = "application_secrets",
+        ///         SecretStorage = new Databricks.Inputs.SchemaSecretStorageArgs
+        ///         {
+        ///             StorageType = "STORAGE_TYPE_EXTERNAL",
+        ///             ConnectionName = secretManager.Name,
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// </summary>
         public readonly string? WorkspaceId;
 

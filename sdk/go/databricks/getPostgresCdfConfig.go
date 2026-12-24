@@ -84,6 +84,14 @@ type LookupPostgresCdfConfigResult struct {
 	// (string) - The Unity Catalog schema that replicated tables are written into.
 	// Set at creation; the CdfConfig is immutable
 	Schema string `pulumi:"schema"`
+	// (string) - The service principal (application id) whose identity authorizes this
+	// change data feed's ongoing writes to Unity Catalog. When unset, writes are
+	// authorized as the creating identity. Changing it requires a new CdfConfig,
+	// which writes to new Delta tables. Create rejects this field unless run-as
+	// is enabled for Lakebase CDF in the workspace, and rejects the caller's own
+	// identity. The caller also needs the Service Principal User role on the
+	// service principal
+	ServicePrincipal string `pulumi:"servicePrincipal"`
 }
 
 func LookupPostgresCdfConfigOutput(ctx *pulumi.Context, args LookupPostgresCdfConfigOutputArgs, opts ...pulumi.InvokeOption) LookupPostgresCdfConfigResultOutput {
@@ -156,6 +164,17 @@ func (o LookupPostgresCdfConfigResultOutput) ProviderConfig() GetPostgresCdfConf
 // Set at creation; the CdfConfig is immutable
 func (o LookupPostgresCdfConfigResultOutput) Schema() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPostgresCdfConfigResult) string { return v.Schema }).(pulumi.StringOutput)
+}
+
+// (string) - The service principal (application id) whose identity authorizes this
+// change data feed's ongoing writes to Unity Catalog. When unset, writes are
+// authorized as the creating identity. Changing it requires a new CdfConfig,
+// which writes to new Delta tables. Create rejects this field unless run-as
+// is enabled for Lakebase CDF in the workspace, and rejects the caller's own
+// identity. The caller also needs the Service Principal User role on the
+// service principal
+func (o LookupPostgresCdfConfigResultOutput) ServicePrincipal() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupPostgresCdfConfigResult) string { return v.ServicePrincipal }).(pulumi.StringOutput)
 }
 
 func init() {

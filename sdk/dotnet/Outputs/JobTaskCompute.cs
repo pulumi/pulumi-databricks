@@ -13,6 +13,7 @@ namespace Pulumi.Databricks.Outputs
     [OutputType]
     public sealed class JobTaskCompute
     {
+        public readonly string? AcceleratorPoolId;
         /// <summary>
         /// Hardware accelerator configuration for Serverless GPU workloads. Supported values are:
         /// * `GPU_1xA10`: GPU_1xA10: Single A10 GPU configuration.
@@ -21,8 +22,12 @@ namespace Pulumi.Databricks.Outputs
         public readonly string? HardwareAccelerator;
 
         [OutputConstructor]
-        private JobTaskCompute(string? hardwareAccelerator)
+        private JobTaskCompute(
+            string? acceleratorPoolId,
+
+            string? hardwareAccelerator)
         {
+            AcceleratorPoolId = acceleratorPoolId;
             HardwareAccelerator = hardwareAccelerator;
         }
     }

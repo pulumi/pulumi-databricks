@@ -30,6 +30,12 @@ namespace Pulumi.Databricks.Inputs
         [Input("model")]
         public Input<Inputs.JobTriggerModelArgs>? Model { get; set; }
 
+        /// <summary>
+        /// Settings for runs started by this trigger.
+        /// </summary>
+        [Input("overrides")]
+        public Input<Inputs.JobTriggerOverridesArgs>? Overrides { get; set; }
+
         [Input("pauseStatus")]
         public Input<string>? PauseStatus { get; set; }
 

@@ -16,7 +16,8 @@ public final class AppSpaceResourceGenieSpaceArgs extends com.pulumi.resources.R
 
     /**
      * The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     @Import(name="name", required=true)
@@ -24,7 +25,8 @@ public final class AppSpaceResourceGenieSpaceArgs extends com.pulumi.resources.R
 
     /**
      * @return The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     public Output<String> name() {
@@ -38,9 +40,17 @@ public final class AppSpaceResourceGenieSpaceArgs extends com.pulumi.resources.R
         return this.permission;
     }
 
+    /**
+     * ID of the Genie space
+     * 
+     */
     @Import(name="spaceId", required=true)
     private Output<String> spaceId;
 
+    /**
+     * @return ID of the Genie space
+     * 
+     */
     public Output<String> spaceId() {
         return this.spaceId;
     }
@@ -73,7 +83,8 @@ public final class AppSpaceResourceGenieSpaceArgs extends com.pulumi.resources.R
 
         /**
          * @param name The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-         * It must be unique within the workspace
+         * It must be unique within the workspace.
+         * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
          * 
          * @return builder
          * 
@@ -85,7 +96,8 @@ public final class AppSpaceResourceGenieSpaceArgs extends com.pulumi.resources.R
 
         /**
          * @param name The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-         * It must be unique within the workspace
+         * It must be unique within the workspace.
+         * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
          * 
          * @return builder
          * 
@@ -103,11 +115,23 @@ public final class AppSpaceResourceGenieSpaceArgs extends com.pulumi.resources.R
             return permission(Output.of(permission));
         }
 
+        /**
+         * @param spaceId ID of the Genie space
+         * 
+         * @return builder
+         * 
+         */
         public Builder spaceId(Output<String> spaceId) {
             $.spaceId = spaceId;
             return this;
         }
 
+        /**
+         * @param spaceId ID of the Genie space
+         * 
+         * @return builder
+         * 
+         */
         public Builder spaceId(String spaceId) {
             return spaceId(Output.of(spaceId));
         }

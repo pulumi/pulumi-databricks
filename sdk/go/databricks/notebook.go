@@ -16,7 +16,7 @@ import (
 //
 // This resource allows you to manage [Databricks Notebooks](https://docs.databricks.com/notebooks/index.html). You can also work with Notebook and getNotebookPaths data sources.
 //
-// > This resource can only be used with a workspace-level provider!
+// > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
 type Notebook struct {
 	pulumi.CustomResourceState
 

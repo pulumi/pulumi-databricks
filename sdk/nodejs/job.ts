@@ -73,6 +73,40 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * ### Per-trigger job parameters
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as databricks from "@pulumi/databricks";
+ *
+ * const _this = new databricks.Job("this", {
+ *     name: "Regional ingestion",
+ *     parameters: [{
+ *         name: "region",
+ *         "default": "global",
+ *     }],
+ *     tasks: [{
+ *         taskKey: "ingest",
+ *         existingClusterId: "1234-567890-abcd123",
+ *         notebookTask: {
+ *             notebookPath: "/Shared/ingest",
+ *         },
+ *     }],
+ *     triggers: [{
+ *         pauseStatus: "UNPAUSED",
+ *         periodic: {
+ *             interval: 1,
+ *             unit: "DAYS",
+ *         },
+ *         overrides: {
+ *             jobParameters: {
+ *                 region: "eu",
+ *             },
+ *         },
+ *     }],
+ * });
+ * ```
+ *
  * ## Access Control
  *
  * By default, all users can create and modify jobs unless an administrator [enables jobs access control](https://docs.databricks.com/administration-guide/access-control/jobs-acl.html). With jobs access control, individual permissions determine a user's abilities.
@@ -186,7 +220,7 @@ export class Job extends pulumi.CustomResource {
      */
     declare public readonly maxRetries: pulumi.Output<number | undefined>;
     /**
-     * (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+     * (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
      *
      * @deprecated should be used inside a task block and not inside a job block
      */
@@ -275,6 +309,9 @@ export class Job extends pulumi.CustomResource {
      * The conditions that triggers the job to start. See trigger Configuration Block below.
      */
     declare public readonly trigger: pulumi.Output<outputs.JobTrigger | undefined>;
+    /**
+     * Set per-trigger job parameter overrides on a job that uses `task` blocks.
+     */
     declare public readonly triggers: pulumi.Output<outputs.JobTrigger[] | undefined>;
     /**
      * URL of the job on the given workspace
@@ -472,7 +509,7 @@ export interface JobState {
      */
     maxRetries?: pulumi.Input<number | undefined>;
     /**
-     * (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+     * (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
      *
      * @deprecated should be used inside a task block and not inside a job block
      */
@@ -561,6 +598,9 @@ export interface JobState {
      * The conditions that triggers the job to start. See trigger Configuration Block below.
      */
     trigger?: pulumi.Input<inputs.JobTrigger | undefined>;
+    /**
+     * Set per-trigger job parameter overrides on a job that uses `task` blocks.
+     */
     triggers?: pulumi.Input<pulumi.Input<inputs.JobTrigger>[] | undefined>;
     /**
      * URL of the job on the given workspace
@@ -644,7 +684,7 @@ export interface JobArgs {
      */
     maxRetries?: pulumi.Input<number | undefined>;
     /**
-     * (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+     * (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
      *
      * @deprecated should be used inside a task block and not inside a job block
      */
@@ -733,6 +773,9 @@ export interface JobArgs {
      * The conditions that triggers the job to start. See trigger Configuration Block below.
      */
     trigger?: pulumi.Input<inputs.JobTrigger | undefined>;
+    /**
+     * Set per-trigger job parameter overrides on a job that uses `task` blocks.
+     */
     triggers?: pulumi.Input<pulumi.Input<inputs.JobTrigger>[] | undefined>;
     usagePolicyId?: pulumi.Input<string | undefined>;
     /**

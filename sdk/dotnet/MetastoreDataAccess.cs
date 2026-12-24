@@ -16,6 +16,8 @@ namespace Pulumi.Databricks
     /// 
     /// Optionally, each databricks.Metastore can have a default databricks.StorageCredential defined as `databricks.MetastoreDataAccess`. This will be used by Unity Catalog to access data in the root storage location if defined.
     /// 
+    /// &gt; A default data access configuration (`IsDefault = true`) is the metastore's root credential, and Databricks refuses to delete it unless the delete is forced. Set `ForceDestroy = true` when you create it if you plan to destroy it with Pulumi. The resource can't be updated in place, so changing `ForceDestroy` on an existing resource replaces it, and the delete in that replacement still uses the old value and fails.
+    /// 
     /// ## Example Usage
     /// 
     /// For AWS
@@ -120,6 +122,9 @@ namespace Pulumi.Databricks
         [Output("databricksGcpServiceAccount")]
         public Output<Outputs.MetastoreDataAccessDatabricksGcpServiceAccount> DatabricksGcpServiceAccount { get; private set; } = null!;
 
+        /// <summary>
+        /// Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`IsDefault = true`). Change forces creation of a new resource.
+        /// </summary>
         [Output("forceDestroy")]
         public Output<bool?> ForceDestroy { get; private set; } = null!;
 
@@ -229,6 +234,9 @@ namespace Pulumi.Databricks
         [Input("databricksGcpServiceAccount")]
         public Input<Inputs.MetastoreDataAccessDatabricksGcpServiceAccountArgs>? DatabricksGcpServiceAccount { get; set; }
 
+        /// <summary>
+        /// Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`IsDefault = true`). Change forces creation of a new resource.
+        /// </summary>
         [Input("forceDestroy")]
         public Input<bool>? ForceDestroy { get; set; }
 
@@ -300,6 +308,9 @@ namespace Pulumi.Databricks
         [Input("databricksGcpServiceAccount")]
         public Input<Inputs.MetastoreDataAccessDatabricksGcpServiceAccountGetArgs>? DatabricksGcpServiceAccount { get; set; }
 
+        /// <summary>
+        /// Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`IsDefault = true`). Change forces creation of a new resource.
+        /// </summary>
         [Input("forceDestroy")]
         public Input<bool>? ForceDestroy { get; set; }
 

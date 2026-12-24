@@ -4,6 +4,7 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.databricks.outputs.GetFeatureEngineeringFeaturesFeatureSourceSdpSourceDatePartition;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.List;
@@ -21,6 +22,12 @@ public final class GetFeatureEngineeringFeaturesFeatureSourceSdpSource {
      */
     private @Nullable String dataframeSchema;
     /**
+     * @return (DatePartition) - Optional date or ingestion-time pruning configuration. Exact event-time filters still apply.
+     * Partition/event-time skew must be within the source&#39;s settling delay
+     * 
+     */
+    private @Nullable GetFeatureEngineeringFeaturesFeatureSourceSdpSourceDatePartition datePartition;
+    /**
      * @return (string) - The filter condition applied to the source data before aggregation
      * 
      */
@@ -29,7 +36,7 @@ public final class GetFeatureEngineeringFeaturesFeatureSourceSdpSource {
      * @return (list of string) - The full three-part names of the tables the pipeline reads from. Required to materialize this
      * feature with a TableTrigger, which starts a run when these tables update. Each table must exist
      * when the feature is created. Feature Store doesn&#39;t confirm that the pipeline reads from these
-     * tables. At most 100 tables
+     * tables. At most 25 tables
      * 
      */
     private @Nullable List<String> inputTables;
@@ -72,6 +79,14 @@ public final class GetFeatureEngineeringFeaturesFeatureSourceSdpSource {
         return Optional.ofNullable(this.dataframeSchema);
     }
     /**
+     * @return (DatePartition) - Optional date or ingestion-time pruning configuration. Exact event-time filters still apply.
+     * Partition/event-time skew must be within the source&#39;s settling delay
+     * 
+     */
+    public Optional<GetFeatureEngineeringFeaturesFeatureSourceSdpSourceDatePartition> datePartition() {
+        return Optional.ofNullable(this.datePartition);
+    }
+    /**
      * @return (string) - The filter condition applied to the source data before aggregation
      * 
      */
@@ -82,7 +97,7 @@ public final class GetFeatureEngineeringFeaturesFeatureSourceSdpSource {
      * @return (list of string) - The full three-part names of the tables the pipeline reads from. Required to materialize this
      * feature with a TableTrigger, which starts a run when these tables update. Each table must exist
      * when the feature is created. Feature Store doesn&#39;t confirm that the pipeline reads from these
-     * tables. At most 100 tables
+     * tables. At most 25 tables
      * 
      */
     public List<String> inputTables() {
@@ -134,6 +149,7 @@ public final class GetFeatureEngineeringFeaturesFeatureSourceSdpSource {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String dataframeSchema;
+        private @Nullable GetFeatureEngineeringFeaturesFeatureSourceSdpSourceDatePartition datePartition;
         private @Nullable String filterCondition;
         private @Nullable List<String> inputTables;
         private @Nullable String outputTable;
@@ -144,6 +160,7 @@ public final class GetFeatureEngineeringFeaturesFeatureSourceSdpSource {
         public Builder(GetFeatureEngineeringFeaturesFeatureSourceSdpSource defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.dataframeSchema = defaults.dataframeSchema;
+    	      this.datePartition = defaults.datePartition;
     	      this.filterCondition = defaults.filterCondition;
     	      this.inputTables = defaults.inputTables;
     	      this.outputTable = defaults.outputTable;
@@ -156,6 +173,12 @@ public final class GetFeatureEngineeringFeaturesFeatureSourceSdpSource {
         public Builder dataframeSchema(@Nullable String dataframeSchema) {
 
             this.dataframeSchema = dataframeSchema;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder datePartition(@Nullable GetFeatureEngineeringFeaturesFeatureSourceSdpSourceDatePartition datePartition) {
+
+            this.datePartition = datePartition;
             return this;
         }
         @CustomType.Setter
@@ -202,6 +225,7 @@ public final class GetFeatureEngineeringFeaturesFeatureSourceSdpSource {
         public GetFeatureEngineeringFeaturesFeatureSourceSdpSource build() {
             final var _resultValue = new GetFeatureEngineeringFeaturesFeatureSourceSdpSource();
             _resultValue.dataframeSchema = dataframeSchema;
+            _resultValue.datePartition = datePartition;
             _resultValue.filterCondition = filterCondition;
             _resultValue.inputTables = inputTables;
             _resultValue.outputTable = outputTable;

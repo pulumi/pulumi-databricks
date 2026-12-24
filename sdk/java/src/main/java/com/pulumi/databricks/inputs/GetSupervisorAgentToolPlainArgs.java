@@ -17,16 +17,18 @@ public final class GetSupervisorAgentToolPlainArgs extends com.pulumi.resources.
     public static final GetSupervisorAgentToolPlainArgs Empty = new GetSupervisorAgentToolPlainArgs();
 
     /**
-     * Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      * 
      */
     @Import(name="name", required=true)
     private String name;
 
     /**
-     * @return Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * @return The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      * 
      */
     public String name() {
@@ -74,8 +76,9 @@ public final class GetSupervisorAgentToolPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param name Full resource name:
-         * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+         * @param name The resource name of the Tool.
+         * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+         * The server builds the name from the parent agent and the tool ID
          * 
          * @return builder
          * 

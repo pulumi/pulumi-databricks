@@ -23,16 +23,32 @@ public final class CredentialArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final CredentialArgs Empty = new CredentialArgs();
 
+    /**
+     * exposes two additional attributes:
+     * 
+     */
     @Import(name="awsIamRole")
     private @Nullable Output<CredentialAwsIamRoleArgs> awsIamRole;
 
+    /**
+     * @return exposes two additional attributes:
+     * 
+     */
     public Optional<Output<CredentialAwsIamRoleArgs>> awsIamRole() {
         return Optional.ofNullable(this.awsIamRole);
     }
 
+    /**
+     * exposes one additional attribute:
+     * 
+     */
     @Import(name="azureManagedIdentity")
     private @Nullable Output<CredentialAzureManagedIdentityArgs> azureManagedIdentity;
 
+    /**
+     * @return exposes one additional attribute:
+     * 
+     */
     public Optional<Output<CredentialAzureManagedIdentityArgs>> azureManagedIdentity() {
         return Optional.ofNullable(this.azureManagedIdentity);
     }
@@ -51,16 +67,32 @@ public final class CredentialArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.comment);
     }
 
+    /**
+     * Time at which this credential was created, in epoch milliseconds.
+     * 
+     */
     @Import(name="createdAt")
     private @Nullable Output<Integer> createdAt;
 
+    /**
+     * @return Time at which this credential was created, in epoch milliseconds.
+     * 
+     */
     public Optional<Output<Integer>> createdAt() {
         return Optional.ofNullable(this.createdAt);
     }
 
+    /**
+     * Username of the credential creator.
+     * 
+     */
     @Import(name="createdBy")
     private @Nullable Output<String> createdBy;
 
+    /**
+     * @return Username of the credential creator.
+     * 
+     */
     public Optional<Output<String>> createdBy() {
         return Optional.ofNullable(this.createdBy);
     }
@@ -80,9 +112,17 @@ public final class CredentialArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.databricksCredentialId);
     }
 
+    /**
+     * exposes these attributes:
+     * 
+     */
     @Import(name="databricksGcpServiceAccount")
     private @Nullable Output<CredentialDatabricksGcpServiceAccountArgs> databricksGcpServiceAccount;
 
+    /**
+     * @return exposes these attributes:
+     * 
+     */
     public Optional<Output<CredentialDatabricksGcpServiceAccountArgs>> databricksGcpServiceAccount() {
         return Optional.ofNullable(this.databricksGcpServiceAccount);
     }
@@ -117,9 +157,17 @@ public final class CredentialArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.forceUpdate);
     }
 
+    /**
+     * The full name of the credential.
+     * 
+     */
     @Import(name="fullName")
     private @Nullable Output<String> fullName;
 
+    /**
+     * @return The full name of the credential.
+     * 
+     */
     public Optional<Output<String>> fullName() {
         return Optional.ofNullable(this.fullName);
     }
@@ -143,22 +191,30 @@ public final class CredentialArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.isolationMode);
     }
 
+    /**
+     * Unique identifier of the parent metastore.
+     * 
+     */
     @Import(name="metastoreId")
     private @Nullable Output<String> metastoreId;
 
+    /**
+     * @return Unique identifier of the parent metastore.
+     * 
+     */
     public Optional<Output<String>> metastoreId() {
         return Optional.ofNullable(this.metastoreId);
     }
 
     /**
-     * Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+     * Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+     * @return Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
      * 
      */
     public Optional<Output<String>> name() {
@@ -240,23 +296,47 @@ public final class CredentialArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.skipValidation);
     }
 
+    /**
+     * Time at which this credential was last modified, in epoch milliseconds.
+     * 
+     */
     @Import(name="updatedAt")
     private @Nullable Output<Integer> updatedAt;
 
+    /**
+     * @return Time at which this credential was last modified, in epoch milliseconds.
+     * 
+     */
     public Optional<Output<Integer>> updatedAt() {
         return Optional.ofNullable(this.updatedAt);
     }
 
+    /**
+     * Username of the user who last modified the credential.
+     * 
+     */
     @Import(name="updatedBy")
     private @Nullable Output<String> updatedBy;
 
+    /**
+     * @return Username of the user who last modified the credential.
+     * 
+     */
     public Optional<Output<String>> updatedBy() {
         return Optional.ofNullable(this.updatedBy);
     }
 
+    /**
+     * Whether this credential is the current metastore&#39;s root storage credential. Only applicable when purpose is `STORAGE`.
+     * 
+     */
     @Import(name="usedForManagedStorage")
     private @Nullable Output<Boolean> usedForManagedStorage;
 
+    /**
+     * @return Whether this credential is the current metastore&#39;s root storage credential. Only applicable when purpose is `STORAGE`.
+     * 
+     */
     public Optional<Output<Boolean>> usedForManagedStorage() {
         return Optional.ofNullable(this.usedForManagedStorage);
     }
@@ -306,20 +386,44 @@ public final class CredentialArgs extends com.pulumi.resources.ResourceArgs {
             $ = new CredentialArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param awsIamRole exposes two additional attributes:
+         * 
+         * @return builder
+         * 
+         */
         public Builder awsIamRole(@Nullable Output<CredentialAwsIamRoleArgs> awsIamRole) {
             $.awsIamRole = awsIamRole;
             return this;
         }
 
+        /**
+         * @param awsIamRole exposes two additional attributes:
+         * 
+         * @return builder
+         * 
+         */
         public Builder awsIamRole(CredentialAwsIamRoleArgs awsIamRole) {
             return awsIamRole(Output.of(awsIamRole));
         }
 
+        /**
+         * @param azureManagedIdentity exposes one additional attribute:
+         * 
+         * @return builder
+         * 
+         */
         public Builder azureManagedIdentity(@Nullable Output<CredentialAzureManagedIdentityArgs> azureManagedIdentity) {
             $.azureManagedIdentity = azureManagedIdentity;
             return this;
         }
 
+        /**
+         * @param azureManagedIdentity exposes one additional attribute:
+         * 
+         * @return builder
+         * 
+         */
         public Builder azureManagedIdentity(CredentialAzureManagedIdentityArgs azureManagedIdentity) {
             return azureManagedIdentity(Output.of(azureManagedIdentity));
         }
@@ -342,20 +446,44 @@ public final class CredentialArgs extends com.pulumi.resources.ResourceArgs {
             return comment(Output.of(comment));
         }
 
+        /**
+         * @param createdAt Time at which this credential was created, in epoch milliseconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder createdAt(@Nullable Output<Integer> createdAt) {
             $.createdAt = createdAt;
             return this;
         }
 
+        /**
+         * @param createdAt Time at which this credential was created, in epoch milliseconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder createdAt(Integer createdAt) {
             return createdAt(Output.of(createdAt));
         }
 
+        /**
+         * @param createdBy Username of the credential creator.
+         * 
+         * @return builder
+         * 
+         */
         public Builder createdBy(@Nullable Output<String> createdBy) {
             $.createdBy = createdBy;
             return this;
         }
 
+        /**
+         * @param createdBy Username of the credential creator.
+         * 
+         * @return builder
+         * 
+         */
         public Builder createdBy(String createdBy) {
             return createdBy(Output.of(createdBy));
         }
@@ -381,11 +509,23 @@ public final class CredentialArgs extends com.pulumi.resources.ResourceArgs {
             return databricksCredentialId(Output.of(databricksCredentialId));
         }
 
+        /**
+         * @param databricksGcpServiceAccount exposes these attributes:
+         * 
+         * @return builder
+         * 
+         */
         public Builder databricksGcpServiceAccount(@Nullable Output<CredentialDatabricksGcpServiceAccountArgs> databricksGcpServiceAccount) {
             $.databricksGcpServiceAccount = databricksGcpServiceAccount;
             return this;
         }
 
+        /**
+         * @param databricksGcpServiceAccount exposes these attributes:
+         * 
+         * @return builder
+         * 
+         */
         public Builder databricksGcpServiceAccount(CredentialDatabricksGcpServiceAccountArgs databricksGcpServiceAccount) {
             return databricksGcpServiceAccount(Output.of(databricksGcpServiceAccount));
         }
@@ -432,11 +572,23 @@ public final class CredentialArgs extends com.pulumi.resources.ResourceArgs {
             return forceUpdate(Output.of(forceUpdate));
         }
 
+        /**
+         * @param fullName The full name of the credential.
+         * 
+         * @return builder
+         * 
+         */
         public Builder fullName(@Nullable Output<String> fullName) {
             $.fullName = fullName;
             return this;
         }
 
+        /**
+         * @param fullName The full name of the credential.
+         * 
+         * @return builder
+         * 
+         */
         public Builder fullName(String fullName) {
             return fullName(Output.of(fullName));
         }
@@ -466,17 +618,29 @@ public final class CredentialArgs extends com.pulumi.resources.ResourceArgs {
             return isolationMode(Output.of(isolationMode));
         }
 
+        /**
+         * @param metastoreId Unique identifier of the parent metastore.
+         * 
+         * @return builder
+         * 
+         */
         public Builder metastoreId(@Nullable Output<String> metastoreId) {
             $.metastoreId = metastoreId;
             return this;
         }
 
+        /**
+         * @param metastoreId Unique identifier of the parent metastore.
+         * 
+         * @return builder
+         * 
+         */
         public Builder metastoreId(String metastoreId) {
             return metastoreId(Output.of(metastoreId));
         }
 
         /**
-         * @param name Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+         * @param name Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
          * 
          * @return builder
          * 
@@ -487,7 +651,7 @@ public final class CredentialArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+         * @param name Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
          * 
          * @return builder
          * 
@@ -601,29 +765,65 @@ public final class CredentialArgs extends com.pulumi.resources.ResourceArgs {
             return skipValidation(Output.of(skipValidation));
         }
 
+        /**
+         * @param updatedAt Time at which this credential was last modified, in epoch milliseconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder updatedAt(@Nullable Output<Integer> updatedAt) {
             $.updatedAt = updatedAt;
             return this;
         }
 
+        /**
+         * @param updatedAt Time at which this credential was last modified, in epoch milliseconds.
+         * 
+         * @return builder
+         * 
+         */
         public Builder updatedAt(Integer updatedAt) {
             return updatedAt(Output.of(updatedAt));
         }
 
+        /**
+         * @param updatedBy Username of the user who last modified the credential.
+         * 
+         * @return builder
+         * 
+         */
         public Builder updatedBy(@Nullable Output<String> updatedBy) {
             $.updatedBy = updatedBy;
             return this;
         }
 
+        /**
+         * @param updatedBy Username of the user who last modified the credential.
+         * 
+         * @return builder
+         * 
+         */
         public Builder updatedBy(String updatedBy) {
             return updatedBy(Output.of(updatedBy));
         }
 
+        /**
+         * @param usedForManagedStorage Whether this credential is the current metastore&#39;s root storage credential. Only applicable when purpose is `STORAGE`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder usedForManagedStorage(@Nullable Output<Boolean> usedForManagedStorage) {
             $.usedForManagedStorage = usedForManagedStorage;
             return this;
         }
 
+        /**
+         * @param usedForManagedStorage Whether this credential is the current metastore&#39;s root storage credential. Only applicable when purpose is `STORAGE`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder usedForManagedStorage(Boolean usedForManagedStorage) {
             return usedForManagedStorage(Output.of(usedForManagedStorage));
         }

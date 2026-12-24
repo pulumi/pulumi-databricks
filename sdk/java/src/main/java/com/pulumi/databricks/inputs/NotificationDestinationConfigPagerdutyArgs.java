@@ -17,14 +17,14 @@ public final class NotificationDestinationConfigPagerdutyArgs extends com.pulumi
     public static final NotificationDestinationConfigPagerdutyArgs Empty = new NotificationDestinationConfigPagerdutyArgs();
 
     /**
-     * The PagerDuty integration key.
+     * The PagerDuty integration key. Exactly one of `integrationKey` or `integrationKeyWo` must be set.
      * 
      */
     @Import(name="integrationKey")
     private @Nullable Output<String> integrationKey;
 
     /**
-     * @return The PagerDuty integration key.
+     * @return The PagerDuty integration key. Exactly one of `integrationKey` or `integrationKeyWo` must be set.
      * 
      */
     public Optional<Output<String>> integrationKey() {
@@ -38,11 +38,29 @@ public final class NotificationDestinationConfigPagerdutyArgs extends com.pulumi
         return Optional.ofNullable(this.integrationKeySet);
     }
 
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only PagerDuty integration key, not stored in the Pulumi state. Requires `configWoVersion`.
+     * 
+     */
+    @Import(name="integrationKeyWo")
+    private @Nullable Output<String> integrationKeyWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only PagerDuty integration key, not stored in the Pulumi state. Requires `configWoVersion`.
+     * 
+     */
+    public Optional<Output<String>> integrationKeyWo() {
+        return Optional.ofNullable(this.integrationKeyWo);
+    }
+
     private NotificationDestinationConfigPagerdutyArgs() {}
 
     private NotificationDestinationConfigPagerdutyArgs(NotificationDestinationConfigPagerdutyArgs $) {
         this.integrationKey = $.integrationKey;
         this.integrationKeySet = $.integrationKeySet;
+        this.integrationKeyWo = $.integrationKeyWo;
     }
 
     public static Builder builder() {
@@ -64,7 +82,7 @@ public final class NotificationDestinationConfigPagerdutyArgs extends com.pulumi
         }
 
         /**
-         * @param integrationKey The PagerDuty integration key.
+         * @param integrationKey The PagerDuty integration key. Exactly one of `integrationKey` or `integrationKeyWo` must be set.
          * 
          * @return builder
          * 
@@ -75,7 +93,7 @@ public final class NotificationDestinationConfigPagerdutyArgs extends com.pulumi
         }
 
         /**
-         * @param integrationKey The PagerDuty integration key.
+         * @param integrationKey The PagerDuty integration key. Exactly one of `integrationKey` or `integrationKeyWo` must be set.
          * 
          * @return builder
          * 
@@ -91,6 +109,29 @@ public final class NotificationDestinationConfigPagerdutyArgs extends com.pulumi
 
         public Builder integrationKeySet(Boolean integrationKeySet) {
             return integrationKeySet(Output.of(integrationKeySet));
+        }
+
+        /**
+         * @param integrationKeyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only PagerDuty integration key, not stored in the Pulumi state. Requires `configWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder integrationKeyWo(@Nullable Output<String> integrationKeyWo) {
+            $.integrationKeyWo = integrationKeyWo;
+            return this;
+        }
+
+        /**
+         * @param integrationKeyWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only PagerDuty integration key, not stored in the Pulumi state. Requires `configWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder integrationKeyWo(String integrationKeyWo) {
+            return integrationKeyWo(Output.of(integrationKeyWo));
         }
 
         public NotificationDestinationConfigPagerdutyArgs build() {

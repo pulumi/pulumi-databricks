@@ -17,10 +17,6 @@ public final class AccountNetworkPolicyIngressDryRunCrossWorkspaceAccessAllowRul
      * 
      */
     private @Nullable Boolean allSourceWorkspaces;
-    /**
-     * @return Specific source workspace IDs to match
-     * 
-     */
     private @Nullable AccountNetworkPolicyIngressDryRunCrossWorkspaceAccessAllowRuleOriginSelectedWorkspaces selectedWorkspaces;
 
     private AccountNetworkPolicyIngressDryRunCrossWorkspaceAccessAllowRuleOrigin() {}
@@ -31,10 +27,6 @@ public final class AccountNetworkPolicyIngressDryRunCrossWorkspaceAccessAllowRul
     public Optional<Boolean> allSourceWorkspaces() {
         return Optional.ofNullable(this.allSourceWorkspaces);
     }
-    /**
-     * @return Specific source workspace IDs to match
-     * 
-     */
     public Optional<AccountNetworkPolicyIngressDryRunCrossWorkspaceAccessAllowRuleOriginSelectedWorkspaces> selectedWorkspaces() {
         return Optional.ofNullable(this.selectedWorkspaces);
     }

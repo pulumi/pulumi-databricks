@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
  * 
  * Manages system tables enablement. System tables are a Databricks-hosted analytical store of your account&#39;s operational data. System tables can be used for historical observability across your account. System tables must be enabled by an account admin.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  * &gt; Certain system schemas (such as `billing`) may be auto-enabled once GA and should not be manually declared in Pulumi configurations.  Certain schemas can&#39;t also be disabled completely.
  * 

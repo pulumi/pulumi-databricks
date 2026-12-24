@@ -14,7 +14,7 @@ namespace Pulumi.Databricks
     /// 
     /// This resource allows uploading and downloading files in databricks_volume.
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// 
     /// &gt; Currently the limit is 5GiB in octet-stream.
     /// 

@@ -80,9 +80,17 @@ public final class MetastoreDataAccessArgs extends com.pulumi.resources.Resource
         return Optional.ofNullable(this.databricksGcpServiceAccount);
     }
 
+    /**
+     * Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`isDefault = true`). Change forces creation of a new resource.
+     * 
+     */
     @Import(name="forceDestroy")
     private @Nullable Output<Boolean> forceDestroy;
 
+    /**
+     * @return Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`isDefault = true`). Change forces creation of a new resource.
+     * 
+     */
     public Optional<Output<Boolean>> forceDestroy() {
         return Optional.ofNullable(this.forceDestroy);
     }
@@ -289,11 +297,23 @@ public final class MetastoreDataAccessArgs extends com.pulumi.resources.Resource
             return databricksGcpServiceAccount(Output.of(databricksGcpServiceAccount));
         }
 
+        /**
+         * @param forceDestroy Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`isDefault = true`). Change forces creation of a new resource.
+         * 
+         * @return builder
+         * 
+         */
         public Builder forceDestroy(@Nullable Output<Boolean> forceDestroy) {
             $.forceDestroy = forceDestroy;
             return this;
         }
 
+        /**
+         * @param forceDestroy Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`isDefault = true`). Change forces creation of a new resource.
+         * 
+         * @return builder
+         * 
+         */
         public Builder forceDestroy(Boolean forceDestroy) {
             return forceDestroy(Output.of(forceDestroy));
         }

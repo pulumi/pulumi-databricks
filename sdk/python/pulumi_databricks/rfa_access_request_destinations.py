@@ -23,19 +23,31 @@ class RfaAccessRequestDestinationsArgs:
     def __init__(__self__, *,
                  securable: pulumi.Input['RfaAccessRequestDestinationsSecurableArgs'],
                  destinations: pulumi.Input[Optional[Sequence[pulumi.Input['RfaAccessRequestDestinationsDestinationArgs']]]] = None,
-                 provider_config: pulumi.Input[Optional['RfaAccessRequestDestinationsProviderConfigArgs']] = None):
+                 provider_config: pulumi.Input[Optional['RfaAccessRequestDestinationsProviderConfigArgs']] = None,
+                 url_configuration: pulumi.Input[Optional['RfaAccessRequestDestinationsUrlConfigurationArgs']] = None):
         """
         The set of arguments for constructing a RfaAccessRequestDestinations resource.
 
         :param pulumi.Input['RfaAccessRequestDestinationsSecurableArgs'] securable: The securable for which the access request destinations are being modified or read
         :param pulumi.Input[Sequence[pulumi.Input['RfaAccessRequestDestinationsDestinationArgs']]] destinations: The access request destinations for the securable
         :param pulumi.Input['RfaAccessRequestDestinationsProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
+        :param pulumi.Input['RfaAccessRequestDestinationsUrlConfigurationArgs'] url_configuration: The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+               These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+               default owner email destination, and they take precedence over metastore destinations.
+               
+               A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+               Saving a **dynamic_url** while they are on requires a metastore admin.
+               
+               Setting this field removes the metastore destinations in this workspace. The first save also removes the
+               metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
         """
         pulumi.set(__self__, "securable", securable)
         if destinations is not None:
             pulumi.set(__self__, "destinations", destinations)
         if provider_config is not None:
             pulumi.set(__self__, "provider_config", provider_config)
+        if url_configuration is not None:
+            pulumi.set(__self__, "url_configuration", url_configuration)
 
     @_builtins.property
     @pulumi.getter
@@ -73,6 +85,26 @@ class RfaAccessRequestDestinationsArgs:
     def provider_config(self, value: pulumi.Input[Optional['RfaAccessRequestDestinationsProviderConfigArgs']]):
         pulumi.set(self, "provider_config", value)
 
+    @_builtins.property
+    @pulumi.getter(name="urlConfiguration")
+    def url_configuration(self) -> pulumi.Input[Optional['RfaAccessRequestDestinationsUrlConfigurationArgs']]:
+        """
+        The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+        These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+        default owner email destination, and they take precedence over metastore destinations.
+
+        A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+        Saving a **dynamic_url** while they are on requires a metastore admin.
+
+        Setting this field removes the metastore destinations in this workspace. The first save also removes the
+        metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+        """
+        return pulumi.get(self, "url_configuration")
+
+    @url_configuration.setter
+    def url_configuration(self, value: pulumi.Input[Optional['RfaAccessRequestDestinationsUrlConfigurationArgs']]):
+        pulumi.set(self, "url_configuration", value)
+
 
 @pulumi.input_type
 class _RfaAccessRequestDestinationsState:
@@ -83,7 +115,8 @@ class _RfaAccessRequestDestinationsState:
                  full_name: pulumi.Input[Optional[_builtins.str]] = None,
                  provider_config: pulumi.Input[Optional['RfaAccessRequestDestinationsProviderConfigArgs']] = None,
                  securable: pulumi.Input[Optional['RfaAccessRequestDestinationsSecurableArgs']] = None,
-                 securable_type: pulumi.Input[Optional[_builtins.str]] = None):
+                 securable_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 url_configuration: pulumi.Input[Optional['RfaAccessRequestDestinationsUrlConfigurationArgs']] = None):
         """
         Input properties used for looking up and filtering RfaAccessRequestDestinations resources.
 
@@ -92,10 +125,19 @@ class _RfaAccessRequestDestinationsState:
         :param pulumi.Input['RfaAccessRequestDestinationsDestinationSourceSecurableArgs'] destination_source_securable: (Securable) - The source securable from which the destinations are inherited. Either the same value as securable (if destination
                is set directly on the securable) or the nearest parent securable with destinations set
         :param pulumi.Input[Sequence[pulumi.Input['RfaAccessRequestDestinationsDestinationArgs']]] destinations: The access request destinations for the securable
-        :param pulumi.Input[_builtins.str] full_name: (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+        :param pulumi.Input[_builtins.str] full_name: (string) - The full name of the securable, repeated from **securable**
         :param pulumi.Input['RfaAccessRequestDestinationsProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input['RfaAccessRequestDestinationsSecurableArgs'] securable: The securable for which the access request destinations are being modified or read
-        :param pulumi.Input[_builtins.str] securable_type: (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+        :param pulumi.Input[_builtins.str] securable_type: (string) - The type of the securable, repeated from **securable** as a plain string
+        :param pulumi.Input['RfaAccessRequestDestinationsUrlConfigurationArgs'] url_configuration: The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+               These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+               default owner email destination, and they take precedence over metastore destinations.
+               
+               A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+               Saving a **dynamic_url** while they are on requires a metastore admin.
+               
+               Setting this field removes the metastore destinations in this workspace. The first save also removes the
+               metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
         """
         if are_any_destinations_hidden is not None:
             pulumi.set(__self__, "are_any_destinations_hidden", are_any_destinations_hidden)
@@ -111,6 +153,8 @@ class _RfaAccessRequestDestinationsState:
             pulumi.set(__self__, "securable", securable)
         if securable_type is not None:
             pulumi.set(__self__, "securable_type", securable_type)
+        if url_configuration is not None:
+            pulumi.set(__self__, "url_configuration", url_configuration)
 
     @_builtins.property
     @pulumi.getter(name="areAnyDestinationsHidden")
@@ -154,7 +198,7 @@ class _RfaAccessRequestDestinationsState:
     @pulumi.getter(name="fullName")
     def full_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+        (string) - The full name of the securable, repeated from **securable**
         """
         return pulumi.get(self, "full_name")
 
@@ -190,13 +234,33 @@ class _RfaAccessRequestDestinationsState:
     @pulumi.getter(name="securableType")
     def securable_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+        (string) - The type of the securable, repeated from **securable** as a plain string
         """
         return pulumi.get(self, "securable_type")
 
     @securable_type.setter
     def securable_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "securable_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="urlConfiguration")
+    def url_configuration(self) -> pulumi.Input[Optional['RfaAccessRequestDestinationsUrlConfigurationArgs']]:
+        """
+        The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+        These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+        default owner email destination, and they take precedence over metastore destinations.
+
+        A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+        Saving a **dynamic_url** while they are on requires a metastore admin.
+
+        Setting this field removes the metastore destinations in this workspace. The first save also removes the
+        metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+        """
+        return pulumi.get(self, "url_configuration")
+
+    @url_configuration.setter
+    def url_configuration(self, value: pulumi.Input[Optional['RfaAccessRequestDestinationsUrlConfigurationArgs']]):
+        pulumi.set(self, "url_configuration", value)
 
 
 @pulumi.type_token("databricks:index/rfaAccessRequestDestinations:RfaAccessRequestDestinations")
@@ -208,6 +272,7 @@ class RfaAccessRequestDestinations(pulumi.CustomResource):
                  destinations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RfaAccessRequestDestinationsDestinationArgs', 'RfaAccessRequestDestinationsDestinationArgsDict', 'outputs.RfaAccessRequestDestinationsDestination']]]]] = None,
                  provider_config: pulumi.Input[Optional[Union['RfaAccessRequestDestinationsProviderConfigArgs', 'RfaAccessRequestDestinationsProviderConfigArgsDict', 'outputs.RfaAccessRequestDestinationsProviderConfig']]] = None,
                  securable: pulumi.Input[Optional[Union['RfaAccessRequestDestinationsSecurableArgs', 'RfaAccessRequestDestinationsSecurableArgsDict', 'outputs.RfaAccessRequestDestinationsSecurable']]] = None,
+                 url_configuration: pulumi.Input[Optional[Union['RfaAccessRequestDestinationsUrlConfigurationArgs', 'RfaAccessRequestDestinationsUrlConfigurationArgsDict', 'outputs.RfaAccessRequestDestinationsUrlConfiguration']]] = None,
                  __props__=None):
         """
         [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
@@ -260,6 +325,15 @@ class RfaAccessRequestDestinations(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['RfaAccessRequestDestinationsDestinationArgs', 'RfaAccessRequestDestinationsDestinationArgsDict', 'outputs.RfaAccessRequestDestinationsDestination']]]] destinations: The access request destinations for the securable
         :param pulumi.Input[Union['RfaAccessRequestDestinationsProviderConfigArgs', 'RfaAccessRequestDestinationsProviderConfigArgsDict', 'outputs.RfaAccessRequestDestinationsProviderConfig']] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[Union['RfaAccessRequestDestinationsSecurableArgs', 'RfaAccessRequestDestinationsSecurableArgsDict', 'outputs.RfaAccessRequestDestinationsSecurable']] securable: The securable for which the access request destinations are being modified or read
+        :param pulumi.Input[Union['RfaAccessRequestDestinationsUrlConfigurationArgs', 'RfaAccessRequestDestinationsUrlConfigurationArgsDict', 'outputs.RfaAccessRequestDestinationsUrlConfiguration']] url_configuration: The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+               These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+               default owner email destination, and they take precedence over metastore destinations.
+               
+               A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+               Saving a **dynamic_url** while they are on requires a metastore admin.
+               
+               Setting this field removes the metastore destinations in this workspace. The first save also removes the
+               metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
         """
         ...
     @overload
@@ -331,6 +405,7 @@ class RfaAccessRequestDestinations(pulumi.CustomResource):
                  destinations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RfaAccessRequestDestinationsDestinationArgs', 'RfaAccessRequestDestinationsDestinationArgsDict', 'outputs.RfaAccessRequestDestinationsDestination']]]]] = None,
                  provider_config: pulumi.Input[Optional[Union['RfaAccessRequestDestinationsProviderConfigArgs', 'RfaAccessRequestDestinationsProviderConfigArgsDict', 'outputs.RfaAccessRequestDestinationsProviderConfig']]] = None,
                  securable: pulumi.Input[Optional[Union['RfaAccessRequestDestinationsSecurableArgs', 'RfaAccessRequestDestinationsSecurableArgsDict', 'outputs.RfaAccessRequestDestinationsSecurable']]] = None,
+                 url_configuration: pulumi.Input[Optional[Union['RfaAccessRequestDestinationsUrlConfigurationArgs', 'RfaAccessRequestDestinationsUrlConfigurationArgsDict', 'outputs.RfaAccessRequestDestinationsUrlConfiguration']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -345,6 +420,7 @@ class RfaAccessRequestDestinations(pulumi.CustomResource):
             if securable is None and not opts.urn:
                 raise TypeError("Missing required property 'securable'")
             __props__.__dict__["securable"] = securable
+            __props__.__dict__["url_configuration"] = url_configuration
             __props__.__dict__["are_any_destinations_hidden"] = None
             __props__.__dict__["destination_source_securable"] = None
             __props__.__dict__["full_name"] = None
@@ -365,7 +441,8 @@ class RfaAccessRequestDestinations(pulumi.CustomResource):
             full_name: pulumi.Input[Optional[_builtins.str]] = None,
             provider_config: pulumi.Input[Optional[Union['RfaAccessRequestDestinationsProviderConfigArgs', 'RfaAccessRequestDestinationsProviderConfigArgsDict', 'outputs.RfaAccessRequestDestinationsProviderConfig']]] = None,
             securable: pulumi.Input[Optional[Union['RfaAccessRequestDestinationsSecurableArgs', 'RfaAccessRequestDestinationsSecurableArgsDict', 'outputs.RfaAccessRequestDestinationsSecurable']]] = None,
-            securable_type: pulumi.Input[Optional[_builtins.str]] = None) -> 'RfaAccessRequestDestinations':
+            securable_type: pulumi.Input[Optional[_builtins.str]] = None,
+            url_configuration: pulumi.Input[Optional[Union['RfaAccessRequestDestinationsUrlConfigurationArgs', 'RfaAccessRequestDestinationsUrlConfigurationArgsDict', 'outputs.RfaAccessRequestDestinationsUrlConfiguration']]] = None) -> 'RfaAccessRequestDestinations':
         """
         Get an existing RfaAccessRequestDestinations resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -378,10 +455,19 @@ class RfaAccessRequestDestinations(pulumi.CustomResource):
         :param pulumi.Input[Union['RfaAccessRequestDestinationsDestinationSourceSecurableArgs', 'RfaAccessRequestDestinationsDestinationSourceSecurableArgsDict', 'outputs.RfaAccessRequestDestinationsDestinationSourceSecurable']] destination_source_securable: (Securable) - The source securable from which the destinations are inherited. Either the same value as securable (if destination
                is set directly on the securable) or the nearest parent securable with destinations set
         :param pulumi.Input[Sequence[pulumi.Input[Union['RfaAccessRequestDestinationsDestinationArgs', 'RfaAccessRequestDestinationsDestinationArgsDict', 'outputs.RfaAccessRequestDestinationsDestination']]]] destinations: The access request destinations for the securable
-        :param pulumi.Input[_builtins.str] full_name: (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+        :param pulumi.Input[_builtins.str] full_name: (string) - The full name of the securable, repeated from **securable**
         :param pulumi.Input[Union['RfaAccessRequestDestinationsProviderConfigArgs', 'RfaAccessRequestDestinationsProviderConfigArgsDict', 'outputs.RfaAccessRequestDestinationsProviderConfig']] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[Union['RfaAccessRequestDestinationsSecurableArgs', 'RfaAccessRequestDestinationsSecurableArgsDict', 'outputs.RfaAccessRequestDestinationsSecurable']] securable: The securable for which the access request destinations are being modified or read
-        :param pulumi.Input[_builtins.str] securable_type: (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+        :param pulumi.Input[_builtins.str] securable_type: (string) - The type of the securable, repeated from **securable** as a plain string
+        :param pulumi.Input[Union['RfaAccessRequestDestinationsUrlConfigurationArgs', 'RfaAccessRequestDestinationsUrlConfigurationArgsDict', 'outputs.RfaAccessRequestDestinationsUrlConfiguration']] url_configuration: The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+               These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+               default owner email destination, and they take precedence over metastore destinations.
+               
+               A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+               Saving a **dynamic_url** while they are on requires a metastore admin.
+               
+               Setting this field removes the metastore destinations in this workspace. The first save also removes the
+               metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -394,6 +480,7 @@ class RfaAccessRequestDestinations(pulumi.CustomResource):
         __props__.__dict__["provider_config"] = provider_config
         __props__.__dict__["securable"] = securable
         __props__.__dict__["securable_type"] = securable_type
+        __props__.__dict__["url_configuration"] = url_configuration
         return RfaAccessRequestDestinations(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -405,7 +492,8 @@ class RfaAccessRequestDestinations(pulumi.CustomResource):
             full_name: pulumi.Input[Optional[_builtins.str]] = None,
             provider_config: pulumi.Input[Optional[Union['RfaAccessRequestDestinationsProviderConfigArgs', 'RfaAccessRequestDestinationsProviderConfigArgsDict', 'outputs.RfaAccessRequestDestinationsProviderConfig']]] = None,
             securable: pulumi.Input[Optional[Union['RfaAccessRequestDestinationsSecurableArgs', 'RfaAccessRequestDestinationsSecurableArgsDict', 'outputs.RfaAccessRequestDestinationsSecurable']]] = None,
-            securable_type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            securable_type: pulumi.Input[Optional[_builtins.str]] = None,
+            url_configuration: pulumi.Input[Optional[Union['RfaAccessRequestDestinationsUrlConfigurationArgs', 'RfaAccessRequestDestinationsUrlConfigurationArgsDict', 'outputs.RfaAccessRequestDestinationsUrlConfiguration']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["areAnyDestinationsHidden"] = are_any_destinations_hidden
         __props__["destinationSourceSecurable"] = destination_source_securable
@@ -414,6 +502,7 @@ class RfaAccessRequestDestinations(pulumi.CustomResource):
         __props__["providerConfig"] = provider_config
         __props__["securable"] = securable
         __props__["securableType"] = securable_type
+        __props__["urlConfiguration"] = url_configuration
         return pulumi.runtime.exists_resource(None, 'databricks:index/rfaAccessRequestDestinations:RfaAccessRequestDestinations', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -446,7 +535,7 @@ class RfaAccessRequestDestinations(pulumi.CustomResource):
     @pulumi.getter(name="fullName")
     def full_name(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+        (string) - The full name of the securable, repeated from **securable**
         """
         return pulumi.get(self, "full_name")
 
@@ -470,7 +559,23 @@ class RfaAccessRequestDestinations(pulumi.CustomResource):
     @pulumi.getter(name="securableType")
     def securable_type(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+        (string) - The type of the securable, repeated from **securable** as a plain string
         """
         return pulumi.get(self, "securable_type")
+
+    @_builtins.property
+    @pulumi.getter(name="urlConfiguration")
+    def url_configuration(self) -> pulumi.Output[Optional['outputs.RfaAccessRequestDestinationsUrlConfiguration']]:
+        """
+        The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+        These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+        default owner email destination, and they take precedence over metastore destinations.
+
+        A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+        Saving a **dynamic_url** while they are on requires a metastore admin.
+
+        Setting this field removes the metastore destinations in this workspace. The first save also removes the
+        metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+        """
+        return pulumi.get(self, "url_configuration")
 

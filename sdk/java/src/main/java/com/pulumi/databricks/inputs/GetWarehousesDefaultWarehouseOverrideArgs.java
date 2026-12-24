@@ -20,6 +20,7 @@ public final class GetWarehousesDefaultWarehouseOverrideArgs extends com.pulumi.
     /**
      * The resource name of the default warehouse override.
      * Format: default-warehouse-overrides/{default_warehouse_override_id}
+     * Responses always contain the numeric user ID, even when the request used `me`
      * 
      */
     @Import(name="name", required=true)
@@ -28,6 +29,7 @@ public final class GetWarehousesDefaultWarehouseOverrideArgs extends com.pulumi.
     /**
      * @return The resource name of the default warehouse override.
      * Format: default-warehouse-overrides/{default_warehouse_override_id}
+     * Responses always contain the numeric user ID, even when the request used `me`
      * 
      */
     public Output<String> name() {
@@ -77,6 +79,7 @@ public final class GetWarehousesDefaultWarehouseOverrideArgs extends com.pulumi.
         /**
          * @param name The resource name of the default warehouse override.
          * Format: default-warehouse-overrides/{default_warehouse_override_id}
+         * Responses always contain the numeric user ID, even when the request used `me`
          * 
          * @return builder
          * 
@@ -89,6 +92,7 @@ public final class GetWarehousesDefaultWarehouseOverrideArgs extends com.pulumi.
         /**
          * @param name The resource name of the default warehouse override.
          * Format: default-warehouse-overrides/{default_warehouse_override_id}
+         * Responses always contain the numeric user ID, even when the request used `me`
          * 
          * @return builder
          * 

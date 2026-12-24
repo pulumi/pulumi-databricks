@@ -11,6 +11,7 @@ import com.pulumi.databricks.outputs.GetPolicyInfoGrant;
 import com.pulumi.databricks.outputs.GetPolicyInfoMatchColumn;
 import com.pulumi.databricks.outputs.GetPolicyInfoProviderConfig;
 import com.pulumi.databricks.outputs.GetPolicyInfoRowFilter;
+import com.pulumi.databricks.outputs.GetPolicyInfoService;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
@@ -98,14 +99,19 @@ public final class GetPolicyInfoResult {
      */
     private String onSecurableFullname;
     /**
-     * @return (string) - Type of the securable on which the policy is defined.
-     * Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-     * Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+     * @return (string) - Type of the securable on which the policy is defined. Supported types depend on
+     * `policyType`:
+     * - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+     * - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+     *   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+     * - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+     *   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+     *   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
      * 
      */
     private String onSecurableType;
     /**
-     * @return (string) - Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+     * @return (string) - Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
      * 
      */
     private String policyType;
@@ -117,6 +123,13 @@ public final class GetPolicyInfoResult {
      * 
      */
     private GetPolicyInfoRowFilter rowFilter;
+    /**
+     * @return (ServiceOptions) - Options for service policies. Valid only if `policyType` is `POLICY_TYPE_SERVICE`.
+     * Required on create and optional on update. When specified on update,
+     * the new options will replace the existing options as a whole
+     * 
+     */
+    private GetPolicyInfoService service;
     /**
      * @return (list of string) - List of user or group names that the policy applies to.
      * Required on create and optional on update
@@ -243,16 +256,21 @@ public final class GetPolicyInfoResult {
         return this.onSecurableFullname;
     }
     /**
-     * @return (string) - Type of the securable on which the policy is defined.
-     * Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-     * Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+     * @return (string) - Type of the securable on which the policy is defined. Supported types depend on
+     * `policyType`:
+     * - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+     * - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+     *   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+     * - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+     *   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+     *   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
      * 
      */
     public String onSecurableType() {
         return this.onSecurableType;
     }
     /**
-     * @return (string) - Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+     * @return (string) - Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
      * 
      */
     public String policyType() {
@@ -269,6 +287,15 @@ public final class GetPolicyInfoResult {
      */
     public GetPolicyInfoRowFilter rowFilter() {
         return this.rowFilter;
+    }
+    /**
+     * @return (ServiceOptions) - Options for service policies. Valid only if `policyType` is `POLICY_TYPE_SERVICE`.
+     * Required on create and optional on update. When specified on update,
+     * the new options will replace the existing options as a whole
+     * 
+     */
+    public GetPolicyInfoService service() {
+        return this.service;
     }
     /**
      * @return (list of string) - List of user or group names that the policy applies to.
@@ -326,6 +353,7 @@ public final class GetPolicyInfoResult {
         private String policyType;
         private @Nullable GetPolicyInfoProviderConfig providerConfig;
         private GetPolicyInfoRowFilter rowFilter;
+        private GetPolicyInfoService service;
         private List<String> toPrincipals;
         private Integer updatedAt;
         private String updatedBy;
@@ -350,6 +378,7 @@ public final class GetPolicyInfoResult {
     	      this.policyType = defaults.policyType;
     	      this.providerConfig = defaults.providerConfig;
     	      this.rowFilter = defaults.rowFilter;
+    	      this.service = defaults.service;
     	      this.toPrincipals = defaults.toPrincipals;
     	      this.updatedAt = defaults.updatedAt;
     	      this.updatedBy = defaults.updatedBy;
@@ -500,6 +529,14 @@ public final class GetPolicyInfoResult {
             return this;
         }
         @CustomType.Setter
+        public Builder service(GetPolicyInfoService service) {
+            if (service == null) {
+              throw new MissingRequiredPropertyException("GetPolicyInfoResult", "service");
+            }
+            this.service = service;
+            return this;
+        }
+        @CustomType.Setter
         public Builder toPrincipals(List<String> toPrincipals) {
             if (toPrincipals == null) {
               throw new MissingRequiredPropertyException("GetPolicyInfoResult", "toPrincipals");
@@ -553,6 +590,7 @@ public final class GetPolicyInfoResult {
             _resultValue.policyType = policyType;
             _resultValue.providerConfig = providerConfig;
             _resultValue.rowFilter = rowFilter;
+            _resultValue.service = service;
             _resultValue.toPrincipals = toPrincipals;
             _resultValue.updatedAt = updatedAt;
             _resultValue.updatedBy = updatedBy;

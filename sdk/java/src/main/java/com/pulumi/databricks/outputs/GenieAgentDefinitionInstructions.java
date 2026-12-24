@@ -6,7 +6,6 @@ package com.pulumi.databricks.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.databricks.outputs.GenieAgentDefinitionInstructionsExampleQuestionSql;
 import com.pulumi.databricks.outputs.GenieAgentDefinitionInstructionsJoinSpec;
-import com.pulumi.databricks.outputs.GenieAgentDefinitionInstructionsSqlFunction;
 import com.pulumi.databricks.outputs.GenieAgentDefinitionInstructionsSqlSnippets;
 import com.pulumi.databricks.outputs.GenieAgentDefinitionInstructionsTextInstruction;
 import java.util.List;
@@ -27,20 +26,15 @@ public final class GenieAgentDefinitionInstructions {
      */
     private @Nullable List<GenieAgentDefinitionInstructionsJoinSpec> joinSpecs;
     /**
-     * @return Unity Catalog SQL functions the generated SQL may call
-     * 
-     */
-    private @Nullable List<GenieAgentDefinitionInstructionsSqlFunction> sqlFunctions;
-    /**
      * @return Reusable SQL filters, expressions, and measures
      * 
      */
     private @Nullable GenieAgentDefinitionInstructionsSqlSnippets sqlSnippets;
     /**
-     * @return General text instructions. At most one text instruction is supported
+     * @return The general text instruction
      * 
      */
-    private @Nullable List<GenieAgentDefinitionInstructionsTextInstruction> textInstructions;
+    private @Nullable GenieAgentDefinitionInstructionsTextInstruction textInstruction;
 
     private GenieAgentDefinitionInstructions() {}
     /**
@@ -58,13 +52,6 @@ public final class GenieAgentDefinitionInstructions {
         return this.joinSpecs == null ? List.of() : this.joinSpecs;
     }
     /**
-     * @return Unity Catalog SQL functions the generated SQL may call
-     * 
-     */
-    public List<GenieAgentDefinitionInstructionsSqlFunction> sqlFunctions() {
-        return this.sqlFunctions == null ? List.of() : this.sqlFunctions;
-    }
-    /**
      * @return Reusable SQL filters, expressions, and measures
      * 
      */
@@ -72,11 +59,11 @@ public final class GenieAgentDefinitionInstructions {
         return Optional.ofNullable(this.sqlSnippets);
     }
     /**
-     * @return General text instructions. At most one text instruction is supported
+     * @return The general text instruction
      * 
      */
-    public List<GenieAgentDefinitionInstructionsTextInstruction> textInstructions() {
-        return this.textInstructions == null ? List.of() : this.textInstructions;
+    public Optional<GenieAgentDefinitionInstructionsTextInstruction> textInstruction() {
+        return Optional.ofNullable(this.textInstruction);
     }
 
     public static Builder builder() {
@@ -90,17 +77,15 @@ public final class GenieAgentDefinitionInstructions {
     public static final class Builder {
         private @Nullable List<GenieAgentDefinitionInstructionsExampleQuestionSql> exampleQuestionSqls;
         private @Nullable List<GenieAgentDefinitionInstructionsJoinSpec> joinSpecs;
-        private @Nullable List<GenieAgentDefinitionInstructionsSqlFunction> sqlFunctions;
         private @Nullable GenieAgentDefinitionInstructionsSqlSnippets sqlSnippets;
-        private @Nullable List<GenieAgentDefinitionInstructionsTextInstruction> textInstructions;
+        private @Nullable GenieAgentDefinitionInstructionsTextInstruction textInstruction;
         public Builder() {}
         public Builder(GenieAgentDefinitionInstructions defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.exampleQuestionSqls = defaults.exampleQuestionSqls;
     	      this.joinSpecs = defaults.joinSpecs;
-    	      this.sqlFunctions = defaults.sqlFunctions;
     	      this.sqlSnippets = defaults.sqlSnippets;
-    	      this.textInstructions = defaults.textInstructions;
+    	      this.textInstruction = defaults.textInstruction;
         }
 
         @CustomType.Setter
@@ -122,36 +107,23 @@ public final class GenieAgentDefinitionInstructions {
             return joinSpecs(List.of(joinSpecs));
         }
         @CustomType.Setter
-        public Builder sqlFunctions(@Nullable List<GenieAgentDefinitionInstructionsSqlFunction> sqlFunctions) {
-
-            this.sqlFunctions = sqlFunctions;
-            return this;
-        }
-        public Builder sqlFunctions(GenieAgentDefinitionInstructionsSqlFunction... sqlFunctions) {
-            return sqlFunctions(List.of(sqlFunctions));
-        }
-        @CustomType.Setter
         public Builder sqlSnippets(@Nullable GenieAgentDefinitionInstructionsSqlSnippets sqlSnippets) {
 
             this.sqlSnippets = sqlSnippets;
             return this;
         }
         @CustomType.Setter
-        public Builder textInstructions(@Nullable List<GenieAgentDefinitionInstructionsTextInstruction> textInstructions) {
+        public Builder textInstruction(@Nullable GenieAgentDefinitionInstructionsTextInstruction textInstruction) {
 
-            this.textInstructions = textInstructions;
+            this.textInstruction = textInstruction;
             return this;
-        }
-        public Builder textInstructions(GenieAgentDefinitionInstructionsTextInstruction... textInstructions) {
-            return textInstructions(List.of(textInstructions));
         }
         public GenieAgentDefinitionInstructions build() {
             final var _resultValue = new GenieAgentDefinitionInstructions();
             _resultValue.exampleQuestionSqls = exampleQuestionSqls;
             _resultValue.joinSpecs = joinSpecs;
-            _resultValue.sqlFunctions = sqlFunctions;
             _resultValue.sqlSnippets = sqlSnippets;
-            _resultValue.textInstructions = textInstructions;
+            _resultValue.textInstruction = textInstruction;
             return _resultValue;
         }
     }

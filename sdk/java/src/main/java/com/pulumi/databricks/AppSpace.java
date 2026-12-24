@@ -142,14 +142,14 @@ public class AppSpace extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.assumeGroupId);
     }
     /**
-     * (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+     * (string) - The creation time of the app space. Formatted timestamp in ISO 8601
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+     * @return (string) - The creation time of the app space. Formatted timestamp in ISO 8601
      * 
      */
     public Output<String> createTime() {
@@ -213,7 +213,8 @@ public class AppSpace extends com.pulumi.resources.CustomResource {
     }
     /**
      * The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
@@ -221,7 +222,8 @@ public class AppSpace extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     public Output<String> name() {
@@ -256,46 +258,62 @@ public class AppSpace extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.resources);
     }
     /**
-     * (string) - The service principal client ID for the app space
+     * (string) - OAuth client ID of the app space&#39;s service principal
      * 
      */
     @Export(name="servicePrincipalClientId", refs={String.class}, tree="[0]")
     private Output<String> servicePrincipalClientId;
 
     /**
-     * @return (string) - The service principal client ID for the app space
+     * @return (string) - OAuth client ID of the app space&#39;s service principal
      * 
      */
     public Output<String> servicePrincipalClientId() {
         return this.servicePrincipalClientId;
     }
     /**
-     * (integer) - The service principal ID for the app space
+     * (integer) - Numeric ID of the app space&#39;s service principal
      * 
      */
     @Export(name="servicePrincipalId", refs={Integer.class}, tree="[0]")
     private Output<Integer> servicePrincipalId;
 
     /**
-     * @return (integer) - The service principal ID for the app space
+     * @return (integer) - Numeric ID of the app space&#39;s service principal
      * 
      */
     public Output<Integer> servicePrincipalId() {
         return this.servicePrincipalId;
     }
     /**
-     * (string) - The service principal name for the app space
+     * (string) - Display name of the app space&#39;s service principal
      * 
      */
     @Export(name="servicePrincipalName", refs={String.class}, tree="[0]")
     private Output<String> servicePrincipalName;
 
     /**
-     * @return (string) - The service principal name for the app space
+     * @return (string) - Display name of the app space&#39;s service principal
      * 
      */
     public Output<String> servicePrincipalName() {
         return this.servicePrincipalName;
+    }
+    /**
+     * (string) - The kind of app space. A default space is available to every workspace user and can&#39;t be
+     * updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+     * 
+     */
+    @Export(name="spaceType", refs={String.class}, tree="[0]")
+    private Output<String> spaceType;
+
+    /**
+     * @return (string) - The kind of app space. A default space is available to every workspace user and can&#39;t be
+     * updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+     * 
+     */
+    public Output<String> spaceType() {
+        return this.spaceType;
     }
     /**
      * (SpaceStatus) - The status of the app space
@@ -312,14 +330,14 @@ public class AppSpace extends com.pulumi.resources.CustomResource {
         return this.status;
     }
     /**
-     * (string) - The update time of the app space. Formatted timestamp in ISO 6801
+     * (string) - The update time of the app space. Formatted timestamp in ISO 8601
      * 
      */
     @Export(name="updateTime", refs={String.class}, tree="[0]")
     private Output<String> updateTime;
 
     /**
-     * @return (string) - The update time of the app space. Formatted timestamp in ISO 6801
+     * @return (string) - The update time of the app space. Formatted timestamp in ISO 8601
      * 
      */
     public Output<String> updateTime() {
@@ -354,14 +372,16 @@ public class AppSpace extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.usagePolicyId);
     }
     /**
-     * OAuth scopes for apps in the space
+     * API scopes that apps in the space can request for user authorization. See
+     * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
      * 
      */
     @Export(name="userApiScopes", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> userApiScopes;
 
     /**
-     * @return OAuth scopes for apps in the space
+     * @return API scopes that apps in the space can request for user authorization. See
+     * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
      * 
      */
     public Output<Optional<List<String>>> userApiScopes() {

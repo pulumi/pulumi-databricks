@@ -12,9 +12,6 @@ namespace Pulumi.Databricks.Inputs
 
     public sealed class FeatureEngineeringFeatureSourceFeatureViewSourceFeatureReferenceGetArgs : global::Pulumi.ResourceArgs
     {
-        /// <summary>
-        /// The three-part full name of the upstream Feature
-        /// </summary>
         [Input("feature", required: true)]
         public Input<string> Feature { get; set; } = null!;
 

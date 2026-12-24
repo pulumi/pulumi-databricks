@@ -19,6 +19,7 @@ public final class GetWarehousesDefaultWarehouseOverridePlainArgs extends com.pu
     /**
      * The resource name of the default warehouse override.
      * Format: default-warehouse-overrides/{default_warehouse_override_id}
+     * Responses always contain the numeric user ID, even when the request used `me`
      * 
      */
     @Import(name="name", required=true)
@@ -27,6 +28,7 @@ public final class GetWarehousesDefaultWarehouseOverridePlainArgs extends com.pu
     /**
      * @return The resource name of the default warehouse override.
      * Format: default-warehouse-overrides/{default_warehouse_override_id}
+     * Responses always contain the numeric user ID, even when the request used `me`
      * 
      */
     public String name() {
@@ -76,6 +78,7 @@ public final class GetWarehousesDefaultWarehouseOverridePlainArgs extends com.pu
         /**
          * @param name The resource name of the default warehouse override.
          * Format: default-warehouse-overrides/{default_warehouse_override_id}
+         * Responses always contain the numeric user ID, even when the request used `me`
          * 
          * @return builder
          * 

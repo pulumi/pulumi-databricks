@@ -28,9 +28,11 @@ import javax.annotation.Nullable;
  * To work with external tables, Unity Catalog introduces two new objects to access and work with external cloud storage:
  * 
  * - `databricks.StorageCredential` represents authentication methods to access cloud storage (e.g. an IAM role for Amazon S3 or a service principal/managed identity for Azure Storage). Storage credentials are access-controlled to determine which users can use the credential.
- * - databricks.ExternalLocation are objects that combine a cloud storage path with a Storage Credential that can be used to access the location.
+ * - databricks.ExternalLocation are objects that combine a cloud storage path with a storage credential that can be used to access the location.
  * 
  * &gt; This resource can be used with an account or workspace-level provider.
+ * 
+ * &gt; This resource manages only storage credentials. The databricks.Credential resource manages both storage credentials (`purpose = &#34;STORAGE&#34;`) and service credentials (`purpose = &#34;SERVICE&#34;`), which give access to external cloud services. Use `databricks.Credential` to manage service credentials.
  * 
  * On AWS, the IAM role for a storage credential requires a trust policy. See [documentation](https://docs.databricks.com/en/connect/unity-catalog/cloud-storage/storage-credentials.html#step-1-create-an-iam-role) for more details. The data source databricks.getAwsUnityCatalogAssumeRolePolicy can be used to create the necessary AWS Unity Catalog assume role policy.
  * 
@@ -309,14 +311,14 @@ public class StorageCredential extends com.pulumi.resources.CustomResource {
         return this.metastoreId;
     }
     /**
-     * Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+     * Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+     * @return Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
      * 
      */
     public Output<String> name() {

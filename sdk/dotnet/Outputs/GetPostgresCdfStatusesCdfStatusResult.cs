@@ -18,11 +18,13 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string CommittedLsn;
         /// <summary>
-        /// (string) - When replication for this table was first established
+        /// (string) - When replication for this table was first established. Omitted when no
+        /// Unity Catalog mapping is available to the caller
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// (string) - The last time changes for this table were written to Delta Lake
+        /// (string) - The last time changes for this table were written to Delta Lake. Omitted
+        /// until the table has a recorded write
         /// </summary>
         public readonly string LastSyncTime;
         /// <summary>
@@ -49,7 +51,8 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string StatusDetail;
         /// <summary>
-        /// (string) - The Unity Catalog table receiving replicated data
+        /// (string) - The Unity Catalog table receiving replicated data. Omitted when no Unity
+        /// Catalog mapping is available to the caller
         /// </summary>
         public readonly string UcTable;
 

@@ -7,6 +7,9 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.databricks.inputs.SandboxSpecComputeArgs;
 import com.pulumi.databricks.inputs.SandboxSpecEnvironmentArgs;
+import com.pulumi.databricks.inputs.SandboxSpecIdentityArgs;
+import com.pulumi.databricks.inputs.SandboxSpecNetworkArgs;
+import com.pulumi.databricks.inputs.SandboxSpecStorageArgs;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -17,14 +20,14 @@ public final class SandboxSpecArgs extends com.pulumi.resources.ResourceArgs {
     public static final SandboxSpecArgs Empty = new SandboxSpecArgs();
 
     /**
-     * Compute configuration (size, inactivity timeout) requested for the sandbox
+     * Compute settings requested for the sandbox, such as the inactivity timeout
      * 
      */
     @Import(name="compute")
     private @Nullable Output<SandboxSpecComputeArgs> compute;
 
     /**
-     * @return Compute configuration (size, inactivity timeout) requested for the sandbox
+     * @return Compute settings requested for the sandbox, such as the inactivity timeout
      * 
      */
     public Optional<Output<SandboxSpecComputeArgs>> compute() {
@@ -32,18 +35,69 @@ public final class SandboxSpecArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The execution environment to use for the sandbox
+     * Software environment for the sandbox, such as the container image it runs
      * 
      */
     @Import(name="environment")
     private @Nullable Output<SandboxSpecEnvironmentArgs> environment;
 
     /**
-     * @return The execution environment to use for the sandbox
+     * @return Software environment for the sandbox, such as the container image it runs
      * 
      */
     public Optional<Output<SandboxSpecEnvironmentArgs>> environment() {
         return Optional.ofNullable(this.environment);
+    }
+
+    /**
+     * The sandbox&#39;s Databricks credentials. Omit this field to give the sandbox a workspace access
+     * token with your permissions. List `apiScopes` to limit that token to specific APIs. Set it
+     * with no `apiScopes` for a sandbox with no Databricks credentials.
+     * This setting is fixed when the sandbox is created
+     * 
+     */
+    @Import(name="identity")
+    private @Nullable Output<SandboxSpecIdentityArgs> identity;
+
+    /**
+     * @return The sandbox&#39;s Databricks credentials. Omit this field to give the sandbox a workspace access
+     * token with your permissions. List `apiScopes` to limit that token to specific APIs. Set it
+     * with no `apiScopes` for a sandbox with no Databricks credentials.
+     * This setting is fixed when the sandbox is created
+     * 
+     */
+    public Optional<Output<SandboxSpecIdentityArgs>> identity() {
+        return Optional.ofNullable(this.identity);
+    }
+
+    /**
+     * Network configuration requested for the sandbox
+     * 
+     */
+    @Import(name="network")
+    private @Nullable Output<SandboxSpecNetworkArgs> network;
+
+    /**
+     * @return Network configuration requested for the sandbox
+     * 
+     */
+    public Optional<Output<SandboxSpecNetworkArgs>> network() {
+        return Optional.ofNullable(this.network);
+    }
+
+    /**
+     * Persistence configuration requested for the sandbox at creation time
+     * 
+     */
+    @Import(name="storage")
+    private @Nullable Output<SandboxSpecStorageArgs> storage;
+
+    /**
+     * @return Persistence configuration requested for the sandbox at creation time
+     * 
+     */
+    public Optional<Output<SandboxSpecStorageArgs>> storage() {
+        return Optional.ofNullable(this.storage);
     }
 
     private SandboxSpecArgs() {}
@@ -51,6 +105,9 @@ public final class SandboxSpecArgs extends com.pulumi.resources.ResourceArgs {
     private SandboxSpecArgs(SandboxSpecArgs $) {
         this.compute = $.compute;
         this.environment = $.environment;
+        this.identity = $.identity;
+        this.network = $.network;
+        this.storage = $.storage;
     }
 
     public static Builder builder() {
@@ -72,7 +129,7 @@ public final class SandboxSpecArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param compute Compute configuration (size, inactivity timeout) requested for the sandbox
+         * @param compute Compute settings requested for the sandbox, such as the inactivity timeout
          * 
          * @return builder
          * 
@@ -83,7 +140,7 @@ public final class SandboxSpecArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param compute Compute configuration (size, inactivity timeout) requested for the sandbox
+         * @param compute Compute settings requested for the sandbox, such as the inactivity timeout
          * 
          * @return builder
          * 
@@ -93,7 +150,7 @@ public final class SandboxSpecArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param environment The execution environment to use for the sandbox
+         * @param environment Software environment for the sandbox, such as the container image it runs
          * 
          * @return builder
          * 
@@ -104,13 +161,82 @@ public final class SandboxSpecArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param environment The execution environment to use for the sandbox
+         * @param environment Software environment for the sandbox, such as the container image it runs
          * 
          * @return builder
          * 
          */
         public Builder environment(SandboxSpecEnvironmentArgs environment) {
             return environment(Output.of(environment));
+        }
+
+        /**
+         * @param identity The sandbox&#39;s Databricks credentials. Omit this field to give the sandbox a workspace access
+         * token with your permissions. List `apiScopes` to limit that token to specific APIs. Set it
+         * with no `apiScopes` for a sandbox with no Databricks credentials.
+         * This setting is fixed when the sandbox is created
+         * 
+         * @return builder
+         * 
+         */
+        public Builder identity(@Nullable Output<SandboxSpecIdentityArgs> identity) {
+            $.identity = identity;
+            return this;
+        }
+
+        /**
+         * @param identity The sandbox&#39;s Databricks credentials. Omit this field to give the sandbox a workspace access
+         * token with your permissions. List `apiScopes` to limit that token to specific APIs. Set it
+         * with no `apiScopes` for a sandbox with no Databricks credentials.
+         * This setting is fixed when the sandbox is created
+         * 
+         * @return builder
+         * 
+         */
+        public Builder identity(SandboxSpecIdentityArgs identity) {
+            return identity(Output.of(identity));
+        }
+
+        /**
+         * @param network Network configuration requested for the sandbox
+         * 
+         * @return builder
+         * 
+         */
+        public Builder network(@Nullable Output<SandboxSpecNetworkArgs> network) {
+            $.network = network;
+            return this;
+        }
+
+        /**
+         * @param network Network configuration requested for the sandbox
+         * 
+         * @return builder
+         * 
+         */
+        public Builder network(SandboxSpecNetworkArgs network) {
+            return network(Output.of(network));
+        }
+
+        /**
+         * @param storage Persistence configuration requested for the sandbox at creation time
+         * 
+         * @return builder
+         * 
+         */
+        public Builder storage(@Nullable Output<SandboxSpecStorageArgs> storage) {
+            $.storage = storage;
+            return this;
+        }
+
+        /**
+         * @param storage Persistence configuration requested for the sandbox at creation time
+         * 
+         * @return builder
+         * 
+         */
+        public Builder storage(SandboxSpecStorageArgs storage) {
+            return storage(Output.of(storage));
         }
 
         public SandboxSpecArgs build() {

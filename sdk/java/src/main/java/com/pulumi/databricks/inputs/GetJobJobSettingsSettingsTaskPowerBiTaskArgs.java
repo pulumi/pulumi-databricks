@@ -5,6 +5,7 @@ package com.pulumi.databricks.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.databricks.inputs.GetJobJobSettingsSettingsTaskPowerBiTaskIncrementalRefreshConfigArgs;
 import com.pulumi.databricks.inputs.GetJobJobSettingsSettingsTaskPowerBiTaskPowerBiModelArgs;
 import com.pulumi.databricks.inputs.GetJobJobSettingsSettingsTaskPowerBiTaskTableArgs;
 import java.lang.Boolean;
@@ -24,6 +25,13 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTaskArgs extends com.pulu
 
     public Optional<Output<String>> connectionResourceName() {
         return Optional.ofNullable(this.connectionResourceName);
+    }
+
+    @Import(name="incrementalRefreshConfig")
+    private @Nullable Output<GetJobJobSettingsSettingsTaskPowerBiTaskIncrementalRefreshConfigArgs> incrementalRefreshConfig;
+
+    public Optional<Output<GetJobJobSettingsSettingsTaskPowerBiTaskIncrementalRefreshConfigArgs>> incrementalRefreshConfig() {
+        return Optional.ofNullable(this.incrementalRefreshConfig);
     }
 
     @Import(name="powerBiModel")
@@ -58,6 +66,7 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTaskArgs extends com.pulu
 
     private GetJobJobSettingsSettingsTaskPowerBiTaskArgs(GetJobJobSettingsSettingsTaskPowerBiTaskArgs $) {
         this.connectionResourceName = $.connectionResourceName;
+        this.incrementalRefreshConfig = $.incrementalRefreshConfig;
         this.powerBiModel = $.powerBiModel;
         this.refreshAfterUpdate = $.refreshAfterUpdate;
         this.tables = $.tables;
@@ -89,6 +98,15 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTaskArgs extends com.pulu
 
         public Builder connectionResourceName(String connectionResourceName) {
             return connectionResourceName(Output.of(connectionResourceName));
+        }
+
+        public Builder incrementalRefreshConfig(@Nullable Output<GetJobJobSettingsSettingsTaskPowerBiTaskIncrementalRefreshConfigArgs> incrementalRefreshConfig) {
+            $.incrementalRefreshConfig = incrementalRefreshConfig;
+            return this;
+        }
+
+        public Builder incrementalRefreshConfig(GetJobJobSettingsSettingsTaskPowerBiTaskIncrementalRefreshConfigArgs incrementalRefreshConfig) {
+            return incrementalRefreshConfig(Output.of(incrementalRefreshConfig));
         }
 
         public Builder powerBiModel(@Nullable Output<GetJobJobSettingsSettingsTaskPowerBiTaskPowerBiModelArgs> powerBiModel) {

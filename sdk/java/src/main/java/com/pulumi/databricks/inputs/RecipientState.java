@@ -45,14 +45,44 @@ public final class RecipientState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+     * Only valid when `authenticationType` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+     * 
+     */
+    @Import(name="allowedAcceptanceTypes")
+    private @Nullable Output<List<String>> allowedAcceptanceTypes;
+
+    /**
+     * @return Only valid when `authenticationType` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+     * 
+     */
+    public Optional<Output<List<String>>> allowedAcceptanceTypes() {
+        return Optional.ofNullable(this.allowedAcceptanceTypes);
+    }
+
+    /**
+     * Only valid when `authenticationType` is `EMAIL`. The set of global metastore IDs, in the format `&lt;cloud&gt;:&lt;region&gt;:&lt;guid&gt;` with a lower-case `&lt;guid&gt;`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+     * 
+     */
+    @Import(name="allowedDataRecipientGlobalMetastoreIds")
+    private @Nullable Output<List<String>> allowedDataRecipientGlobalMetastoreIds;
+
+    /**
+     * @return Only valid when `authenticationType` is `EMAIL`. The set of global metastore IDs, in the format `&lt;cloud&gt;:&lt;region&gt;:&lt;guid&gt;` with a lower-case `&lt;guid&gt;`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+     * 
+     */
+    public Optional<Output<List<String>>> allowedDataRecipientGlobalMetastoreIds() {
+        return Optional.ofNullable(this.allowedDataRecipientGlobalMetastoreIds);
+    }
+
+    /**
+     * The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
      * 
      */
     @Import(name="authenticationType")
     private @Nullable Output<String> authenticationType;
 
     /**
-     * @return The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+     * @return The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
      * 
      */
     public Optional<Output<String>> authenticationType() {
@@ -120,18 +150,33 @@ public final class RecipientState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Required when `authenticationType` is `DATABRICKS`.
+     * Required when `authenticationType` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowedDataRecipientGlobalMetastoreIds` instead.
      * 
      */
     @Import(name="dataRecipientGlobalMetastoreId")
     private @Nullable Output<String> dataRecipientGlobalMetastoreId;
 
     /**
-     * @return Required when `authenticationType` is `DATABRICKS`.
+     * @return Required when `authenticationType` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowedDataRecipientGlobalMetastoreIds` instead.
      * 
      */
     public Optional<Output<String>> dataRecipientGlobalMetastoreId() {
         return Optional.ofNullable(this.dataRecipientGlobalMetastoreId);
+    }
+
+    /**
+     * Required when `authenticationType` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+     * 
+     */
+    @Import(name="email")
+    private @Nullable Output<String> email;
+
+    /**
+     * @return Required when `authenticationType` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+     * 
+     */
+    public Optional<Output<String>> email() {
+        return Optional.ofNullable(this.email);
     }
 
     /**
@@ -269,6 +314,13 @@ public final class RecipientState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.region);
     }
 
+    @Import(name="secureConnectEnablement")
+    private @Nullable Output<String> secureConnectEnablement;
+
+    public Optional<Output<String>> secureConnectEnablement() {
+        return Optional.ofNullable(this.secureConnectEnablement);
+    }
+
     /**
      * The one-time sharing code provided by the data recipient.
      * 
@@ -334,12 +386,15 @@ public final class RecipientState extends com.pulumi.resources.ResourceArgs {
     private RecipientState(RecipientState $) {
         this.activated = $.activated;
         this.activationUrl = $.activationUrl;
+        this.allowedAcceptanceTypes = $.allowedAcceptanceTypes;
+        this.allowedDataRecipientGlobalMetastoreIds = $.allowedDataRecipientGlobalMetastoreIds;
         this.authenticationType = $.authenticationType;
         this.cloud = $.cloud;
         this.comment = $.comment;
         this.createdAt = $.createdAt;
         this.createdBy = $.createdBy;
         this.dataRecipientGlobalMetastoreId = $.dataRecipientGlobalMetastoreId;
+        this.email = $.email;
         this.expirationTime = $.expirationTime;
         this.ipAccessList = $.ipAccessList;
         this.metastoreId = $.metastoreId;
@@ -349,6 +404,7 @@ public final class RecipientState extends com.pulumi.resources.ResourceArgs {
         this.providerConfig = $.providerConfig;
         this.recipientId = $.recipientId;
         this.region = $.region;
+        this.secureConnectEnablement = $.secureConnectEnablement;
         this.sharingCode = $.sharingCode;
         this.tokens = $.tokens;
         this.updatedAt = $.updatedAt;
@@ -404,7 +460,69 @@ public final class RecipientState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param authenticationType The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+         * @param allowedAcceptanceTypes Only valid when `authenticationType` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowedAcceptanceTypes(@Nullable Output<List<String>> allowedAcceptanceTypes) {
+            $.allowedAcceptanceTypes = allowedAcceptanceTypes;
+            return this;
+        }
+
+        /**
+         * @param allowedAcceptanceTypes Only valid when `authenticationType` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowedAcceptanceTypes(List<String> allowedAcceptanceTypes) {
+            return allowedAcceptanceTypes(Output.of(allowedAcceptanceTypes));
+        }
+
+        /**
+         * @param allowedAcceptanceTypes Only valid when `authenticationType` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowedAcceptanceTypes(String... allowedAcceptanceTypes) {
+            return allowedAcceptanceTypes(List.of(allowedAcceptanceTypes));
+        }
+
+        /**
+         * @param allowedDataRecipientGlobalMetastoreIds Only valid when `authenticationType` is `EMAIL`. The set of global metastore IDs, in the format `&lt;cloud&gt;:&lt;region&gt;:&lt;guid&gt;` with a lower-case `&lt;guid&gt;`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowedDataRecipientGlobalMetastoreIds(@Nullable Output<List<String>> allowedDataRecipientGlobalMetastoreIds) {
+            $.allowedDataRecipientGlobalMetastoreIds = allowedDataRecipientGlobalMetastoreIds;
+            return this;
+        }
+
+        /**
+         * @param allowedDataRecipientGlobalMetastoreIds Only valid when `authenticationType` is `EMAIL`. The set of global metastore IDs, in the format `&lt;cloud&gt;:&lt;region&gt;:&lt;guid&gt;` with a lower-case `&lt;guid&gt;`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowedDataRecipientGlobalMetastoreIds(List<String> allowedDataRecipientGlobalMetastoreIds) {
+            return allowedDataRecipientGlobalMetastoreIds(Output.of(allowedDataRecipientGlobalMetastoreIds));
+        }
+
+        /**
+         * @param allowedDataRecipientGlobalMetastoreIds Only valid when `authenticationType` is `EMAIL`. The set of global metastore IDs, in the format `&lt;cloud&gt;:&lt;region&gt;:&lt;guid&gt;` with a lower-case `&lt;guid&gt;`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowedDataRecipientGlobalMetastoreIds(String... allowedDataRecipientGlobalMetastoreIds) {
+            return allowedDataRecipientGlobalMetastoreIds(List.of(allowedDataRecipientGlobalMetastoreIds));
+        }
+
+        /**
+         * @param authenticationType The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
          * 
          * @return builder
          * 
@@ -415,7 +533,7 @@ public final class RecipientState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param authenticationType The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+         * @param authenticationType The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
          * 
          * @return builder
          * 
@@ -509,7 +627,7 @@ public final class RecipientState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataRecipientGlobalMetastoreId Required when `authenticationType` is `DATABRICKS`.
+         * @param dataRecipientGlobalMetastoreId Required when `authenticationType` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowedDataRecipientGlobalMetastoreIds` instead.
          * 
          * @return builder
          * 
@@ -520,13 +638,34 @@ public final class RecipientState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataRecipientGlobalMetastoreId Required when `authenticationType` is `DATABRICKS`.
+         * @param dataRecipientGlobalMetastoreId Required when `authenticationType` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowedDataRecipientGlobalMetastoreIds` instead.
          * 
          * @return builder
          * 
          */
         public Builder dataRecipientGlobalMetastoreId(String dataRecipientGlobalMetastoreId) {
             return dataRecipientGlobalMetastoreId(Output.of(dataRecipientGlobalMetastoreId));
+        }
+
+        /**
+         * @param email Required when `authenticationType` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder email(@Nullable Output<String> email) {
+            $.email = email;
+            return this;
+        }
+
+        /**
+         * @param email Required when `authenticationType` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder email(String email) {
+            return email(Output.of(email));
         }
 
         /**
@@ -716,6 +855,15 @@ public final class RecipientState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder region(String region) {
             return region(Output.of(region));
+        }
+
+        public Builder secureConnectEnablement(@Nullable Output<String> secureConnectEnablement) {
+            $.secureConnectEnablement = secureConnectEnablement;
+            return this;
+        }
+
+        public Builder secureConnectEnablement(String secureConnectEnablement) {
+            return secureConnectEnablement(Output.of(secureConnectEnablement));
         }
 
         /**

@@ -14,13 +14,16 @@ namespace Pulumi.Databricks.Outputs
     public sealed class CredentialDatabricksGcpServiceAccount
     {
         /// <summary>
-        /// Unique ID of the credential.
+        /// The Databricks internal ID that represents this service account.
         /// </summary>
         public readonly string? CredentialId;
         /// <summary>
         /// The email of the GCP service account created, to be granted access to relevant buckets.
         /// </summary>
         public readonly string? Email;
+        /// <summary>
+        /// The ID that represents the private key for this service account.
+        /// </summary>
         public readonly string? PrivateKeyId;
 
         [OutputConstructor]

@@ -50,6 +50,23 @@ namespace Pulumi.Databricks.Inputs
         [Input("authSecretSet")]
         public Input<bool>? AuthSecretSet { get; set; }
 
+        [Input("authSecretWo")]
+        private Input<string>? _authSecretWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only secret for Microsoft Teams App authentication, not stored in the Pulumi state. Conflicts with `AuthSecret`. Requires `ConfigWoVersion`. The API accepts a secret only together with `AppId`, `ChannelUrl` and `TenantId`.
+        /// </summary>
+        public Input<string>? AuthSecretWo
+        {
+            get => _authSecretWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _authSecretWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
         [Input("channelUrl")]
         private Input<string>? _channelUrl;
 
@@ -92,7 +109,7 @@ namespace Pulumi.Databricks.Inputs
         private Input<string>? _url;
 
         /// <summary>
-        /// The Microsoft Teams webhook URL.
+        /// The Microsoft Teams webhook URL. Exactly one of `Url` or `UrlWo` must be set.
         /// </summary>
         public Input<string>? Url
         {
@@ -106,6 +123,23 @@ namespace Pulumi.Databricks.Inputs
 
         [Input("urlSet")]
         public Input<bool>? UrlSet { get; set; }
+
+        [Input("urlWo")]
+        private Input<string>? _urlWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only Microsoft Teams webhook URL, not stored in the Pulumi state. Requires `ConfigWoVersion`.
+        /// </summary>
+        public Input<string>? UrlWo
+        {
+            get => _urlWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _urlWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         public NotificationDestinationConfigMicrosoftTeamsGetArgs()
         {

@@ -19,22 +19,38 @@ public final class AccountSettingUserPreferenceV2State extends com.pulumi.resour
 
     public static final AccountSettingUserPreferenceV2State Empty = new AccountSettingUserPreferenceV2State();
 
+    /**
+     * Holds the value that the user set for a boolean preference. Each preference uses either
+     * `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+     * the user has not set one
+     * 
+     */
     @Import(name="booleanVal")
     private @Nullable Output<AccountSettingUserPreferenceV2BooleanValArgs> booleanVal;
 
+    /**
+     * @return Holds the value that the user set for a boolean preference. Each preference uses either
+     * `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+     * the user has not set one
+     * 
+     */
     public Optional<Output<AccountSettingUserPreferenceV2BooleanValArgs>> booleanVal() {
         return Optional.ofNullable(this.booleanVal);
     }
 
     /**
-     * (BooleanMessage)
+     * (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+     * user-set value and the preference&#39;s policy, so it can differ from `booleanVal`. When the user
+     * has not set a value, it reflects the preference&#39;s default
      * 
      */
     @Import(name="effectiveBooleanVal")
     private @Nullable Output<AccountSettingUserPreferenceV2EffectiveBooleanValArgs> effectiveBooleanVal;
 
     /**
-     * @return (BooleanMessage)
+     * @return (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+     * user-set value and the preference&#39;s policy, so it can differ from `booleanVal`. When the user
+     * has not set a value, it reflects the preference&#39;s default
      * 
      */
     public Optional<Output<AccountSettingUserPreferenceV2EffectiveBooleanValArgs>> effectiveBooleanVal() {
@@ -42,14 +58,14 @@ public final class AccountSettingUserPreferenceV2State extends com.pulumi.resour
     }
 
     /**
-     * (StringMessage)
+     * (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
      * 
      */
     @Import(name="effectiveStringVal")
     private @Nullable Output<AccountSettingUserPreferenceV2EffectiveStringValArgs> effectiveStringVal;
 
     /**
-     * @return (StringMessage)
+     * @return (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
      * 
      */
     public Optional<Output<AccountSettingUserPreferenceV2EffectiveStringValArgs>> effectiveStringVal() {
@@ -57,36 +73,48 @@ public final class AccountSettingUserPreferenceV2State extends com.pulumi.resour
     }
 
     /**
-     * Name of the setting
+     * Identifies the user preference. The &#34;List user preferences and their metadata&#34; method returns
+     * the valid names
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of the setting
+     * @return Identifies the user preference. The &#34;List user preferences and their metadata&#34; method returns
+     * the valid names
      * 
      */
     public Optional<Output<String>> name() {
         return Optional.ofNullable(this.name);
     }
 
+    /**
+     * Holds the value that the user set for a string preference
+     * 
+     */
     @Import(name="stringVal")
     private @Nullable Output<AccountSettingUserPreferenceV2StringValArgs> stringVal;
 
+    /**
+     * @return Holds the value that the user set for a string preference
+     * 
+     */
     public Optional<Output<AccountSettingUserPreferenceV2StringValArgs>> stringVal() {
         return Optional.ofNullable(this.stringVal);
     }
 
     /**
-     * User ID of the user
+     * Identifies the user that the preference belongs to. The value is the numeric account user ID
+     * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
      * 
      */
     @Import(name="userId")
     private @Nullable Output<String> userId;
 
     /**
-     * @return User ID of the user
+     * @return Identifies the user that the preference belongs to. The value is the numeric account user ID
+     * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
      * 
      */
     public Optional<Output<String>> userId() {
@@ -122,17 +150,35 @@ public final class AccountSettingUserPreferenceV2State extends com.pulumi.resour
             $ = new AccountSettingUserPreferenceV2State(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param booleanVal Holds the value that the user set for a boolean preference. Each preference uses either
+         * `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+         * the user has not set one
+         * 
+         * @return builder
+         * 
+         */
         public Builder booleanVal(@Nullable Output<AccountSettingUserPreferenceV2BooleanValArgs> booleanVal) {
             $.booleanVal = booleanVal;
             return this;
         }
 
+        /**
+         * @param booleanVal Holds the value that the user set for a boolean preference. Each preference uses either
+         * `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+         * the user has not set one
+         * 
+         * @return builder
+         * 
+         */
         public Builder booleanVal(AccountSettingUserPreferenceV2BooleanValArgs booleanVal) {
             return booleanVal(Output.of(booleanVal));
         }
 
         /**
-         * @param effectiveBooleanVal (BooleanMessage)
+         * @param effectiveBooleanVal (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+         * user-set value and the preference&#39;s policy, so it can differ from `booleanVal`. When the user
+         * has not set a value, it reflects the preference&#39;s default
          * 
          * @return builder
          * 
@@ -143,7 +189,9 @@ public final class AccountSettingUserPreferenceV2State extends com.pulumi.resour
         }
 
         /**
-         * @param effectiveBooleanVal (BooleanMessage)
+         * @param effectiveBooleanVal (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+         * user-set value and the preference&#39;s policy, so it can differ from `booleanVal`. When the user
+         * has not set a value, it reflects the preference&#39;s default
          * 
          * @return builder
          * 
@@ -153,7 +201,7 @@ public final class AccountSettingUserPreferenceV2State extends com.pulumi.resour
         }
 
         /**
-         * @param effectiveStringVal (StringMessage)
+         * @param effectiveStringVal (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
          * 
          * @return builder
          * 
@@ -164,7 +212,7 @@ public final class AccountSettingUserPreferenceV2State extends com.pulumi.resour
         }
 
         /**
-         * @param effectiveStringVal (StringMessage)
+         * @param effectiveStringVal (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
          * 
          * @return builder
          * 
@@ -174,7 +222,8 @@ public final class AccountSettingUserPreferenceV2State extends com.pulumi.resour
         }
 
         /**
-         * @param name Name of the setting
+         * @param name Identifies the user preference. The &#34;List user preferences and their metadata&#34; method returns
+         * the valid names
          * 
          * @return builder
          * 
@@ -185,7 +234,8 @@ public final class AccountSettingUserPreferenceV2State extends com.pulumi.resour
         }
 
         /**
-         * @param name Name of the setting
+         * @param name Identifies the user preference. The &#34;List user preferences and their metadata&#34; method returns
+         * the valid names
          * 
          * @return builder
          * 
@@ -194,17 +244,30 @@ public final class AccountSettingUserPreferenceV2State extends com.pulumi.resour
             return name(Output.of(name));
         }
 
+        /**
+         * @param stringVal Holds the value that the user set for a string preference
+         * 
+         * @return builder
+         * 
+         */
         public Builder stringVal(@Nullable Output<AccountSettingUserPreferenceV2StringValArgs> stringVal) {
             $.stringVal = stringVal;
             return this;
         }
 
+        /**
+         * @param stringVal Holds the value that the user set for a string preference
+         * 
+         * @return builder
+         * 
+         */
         public Builder stringVal(AccountSettingUserPreferenceV2StringValArgs stringVal) {
             return stringVal(Output.of(stringVal));
         }
 
         /**
-         * @param userId User ID of the user
+         * @param userId Identifies the user that the preference belongs to. The value is the numeric account user ID
+         * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
          * 
          * @return builder
          * 
@@ -215,7 +278,8 @@ public final class AccountSettingUserPreferenceV2State extends com.pulumi.resour
         }
 
         /**
-         * @param userId User ID of the user
+         * @param userId Identifies the user that the preference belongs to. The value is the numeric account user ID
+         * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
          * 
          * @return builder
          * 

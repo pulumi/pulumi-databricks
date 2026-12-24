@@ -199,7 +199,7 @@ export class ServicePrincipal extends pulumi.CustomResource {
      */
     declare public readonly workspaceAccess: pulumi.Output<boolean | undefined>;
     /**
-     * This is a field to allow the service principal to have access to a Databricks Workspace as consumer, with limited access to workspace UI.  Couldn't be used with `workspaceAccess` or `databricksSqlAccess`.
+     * This is a field to allow the service principal to have access to a Databricks Workspace as consumer, with limited access to workspace UI.  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
      */
     declare public readonly workspaceConsume: pulumi.Output<boolean | undefined>;
 
@@ -330,7 +330,7 @@ export interface ServicePrincipalState {
      */
     workspaceAccess?: pulumi.Input<boolean | undefined>;
     /**
-     * This is a field to allow the service principal to have access to a Databricks Workspace as consumer, with limited access to workspace UI.  Couldn't be used with `workspaceAccess` or `databricksSqlAccess`.
+     * This is a field to allow the service principal to have access to a Databricks Workspace as consumer, with limited access to workspace UI.  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
      */
     workspaceConsume?: pulumi.Input<boolean | undefined>;
 }
@@ -405,7 +405,7 @@ export interface ServicePrincipalArgs {
      */
     workspaceAccess?: pulumi.Input<boolean | undefined>;
     /**
-     * This is a field to allow the service principal to have access to a Databricks Workspace as consumer, with limited access to workspace UI.  Couldn't be used with `workspaceAccess` or `databricksSqlAccess`.
+     * This is a field to allow the service principal to have access to a Databricks Workspace as consumer, with limited access to workspace UI.  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
      */
     workspaceConsume?: pulumi.Input<boolean | undefined>;
 }

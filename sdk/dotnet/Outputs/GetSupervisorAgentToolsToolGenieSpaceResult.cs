@@ -14,8 +14,7 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetSupervisorAgentToolsToolGenieSpaceResult
     {
         /// <summary>
-        /// (string, deprecated) - Deprecated: use SpaceId instead. Still REQUIRED for backward compatibility
-        /// until a future API version removes it
+        /// (string, deprecated) - Deprecated: The ID of the Genie space to attach
         /// </summary>
         public readonly string Id;
 

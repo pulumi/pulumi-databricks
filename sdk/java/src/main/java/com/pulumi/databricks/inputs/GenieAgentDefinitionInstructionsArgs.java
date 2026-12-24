@@ -7,7 +7,6 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.databricks.inputs.GenieAgentDefinitionInstructionsExampleQuestionSqlArgs;
 import com.pulumi.databricks.inputs.GenieAgentDefinitionInstructionsJoinSpecArgs;
-import com.pulumi.databricks.inputs.GenieAgentDefinitionInstructionsSqlFunctionArgs;
 import com.pulumi.databricks.inputs.GenieAgentDefinitionInstructionsSqlSnippetsArgs;
 import com.pulumi.databricks.inputs.GenieAgentDefinitionInstructionsTextInstructionArgs;
 import java.util.List;
@@ -51,21 +50,6 @@ public final class GenieAgentDefinitionInstructionsArgs extends com.pulumi.resou
     }
 
     /**
-     * Unity Catalog SQL functions the generated SQL may call
-     * 
-     */
-    @Import(name="sqlFunctions")
-    private @Nullable Output<List<GenieAgentDefinitionInstructionsSqlFunctionArgs>> sqlFunctions;
-
-    /**
-     * @return Unity Catalog SQL functions the generated SQL may call
-     * 
-     */
-    public Optional<Output<List<GenieAgentDefinitionInstructionsSqlFunctionArgs>>> sqlFunctions() {
-        return Optional.ofNullable(this.sqlFunctions);
-    }
-
-    /**
      * Reusable SQL filters, expressions, and measures
      * 
      */
@@ -81,18 +65,18 @@ public final class GenieAgentDefinitionInstructionsArgs extends com.pulumi.resou
     }
 
     /**
-     * General text instructions. At most one text instruction is supported
+     * The general text instruction
      * 
      */
-    @Import(name="textInstructions")
-    private @Nullable Output<List<GenieAgentDefinitionInstructionsTextInstructionArgs>> textInstructions;
+    @Import(name="textInstruction")
+    private @Nullable Output<GenieAgentDefinitionInstructionsTextInstructionArgs> textInstruction;
 
     /**
-     * @return General text instructions. At most one text instruction is supported
+     * @return The general text instruction
      * 
      */
-    public Optional<Output<List<GenieAgentDefinitionInstructionsTextInstructionArgs>>> textInstructions() {
-        return Optional.ofNullable(this.textInstructions);
+    public Optional<Output<GenieAgentDefinitionInstructionsTextInstructionArgs>> textInstruction() {
+        return Optional.ofNullable(this.textInstruction);
     }
 
     private GenieAgentDefinitionInstructionsArgs() {}
@@ -100,9 +84,8 @@ public final class GenieAgentDefinitionInstructionsArgs extends com.pulumi.resou
     private GenieAgentDefinitionInstructionsArgs(GenieAgentDefinitionInstructionsArgs $) {
         this.exampleQuestionSqls = $.exampleQuestionSqls;
         this.joinSpecs = $.joinSpecs;
-        this.sqlFunctions = $.sqlFunctions;
         this.sqlSnippets = $.sqlSnippets;
-        this.textInstructions = $.textInstructions;
+        this.textInstruction = $.textInstruction;
     }
 
     public static Builder builder() {
@@ -186,37 +169,6 @@ public final class GenieAgentDefinitionInstructionsArgs extends com.pulumi.resou
         }
 
         /**
-         * @param sqlFunctions Unity Catalog SQL functions the generated SQL may call
-         * 
-         * @return builder
-         * 
-         */
-        public Builder sqlFunctions(@Nullable Output<List<GenieAgentDefinitionInstructionsSqlFunctionArgs>> sqlFunctions) {
-            $.sqlFunctions = sqlFunctions;
-            return this;
-        }
-
-        /**
-         * @param sqlFunctions Unity Catalog SQL functions the generated SQL may call
-         * 
-         * @return builder
-         * 
-         */
-        public Builder sqlFunctions(List<GenieAgentDefinitionInstructionsSqlFunctionArgs> sqlFunctions) {
-            return sqlFunctions(Output.of(sqlFunctions));
-        }
-
-        /**
-         * @param sqlFunctions Unity Catalog SQL functions the generated SQL may call
-         * 
-         * @return builder
-         * 
-         */
-        public Builder sqlFunctions(GenieAgentDefinitionInstructionsSqlFunctionArgs... sqlFunctions) {
-            return sqlFunctions(List.of(sqlFunctions));
-        }
-
-        /**
          * @param sqlSnippets Reusable SQL filters, expressions, and measures
          * 
          * @return builder
@@ -238,34 +190,24 @@ public final class GenieAgentDefinitionInstructionsArgs extends com.pulumi.resou
         }
 
         /**
-         * @param textInstructions General text instructions. At most one text instruction is supported
+         * @param textInstruction The general text instruction
          * 
          * @return builder
          * 
          */
-        public Builder textInstructions(@Nullable Output<List<GenieAgentDefinitionInstructionsTextInstructionArgs>> textInstructions) {
-            $.textInstructions = textInstructions;
+        public Builder textInstruction(@Nullable Output<GenieAgentDefinitionInstructionsTextInstructionArgs> textInstruction) {
+            $.textInstruction = textInstruction;
             return this;
         }
 
         /**
-         * @param textInstructions General text instructions. At most one text instruction is supported
+         * @param textInstruction The general text instruction
          * 
          * @return builder
          * 
          */
-        public Builder textInstructions(List<GenieAgentDefinitionInstructionsTextInstructionArgs> textInstructions) {
-            return textInstructions(Output.of(textInstructions));
-        }
-
-        /**
-         * @param textInstructions General text instructions. At most one text instruction is supported
-         * 
-         * @return builder
-         * 
-         */
-        public Builder textInstructions(GenieAgentDefinitionInstructionsTextInstructionArgs... textInstructions) {
-            return textInstructions(List.of(textInstructions));
+        public Builder textInstruction(GenieAgentDefinitionInstructionsTextInstructionArgs textInstruction) {
+            return textInstruction(Output.of(textInstruction));
         }
 
         public GenieAgentDefinitionInstructionsArgs build() {

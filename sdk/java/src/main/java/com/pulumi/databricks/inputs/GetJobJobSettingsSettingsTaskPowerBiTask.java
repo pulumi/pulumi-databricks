@@ -4,6 +4,7 @@
 package com.pulumi.databricks.inputs;
 
 import com.pulumi.core.annotations.Import;
+import com.pulumi.databricks.inputs.GetJobJobSettingsSettingsTaskPowerBiTaskIncrementalRefreshConfig;
 import com.pulumi.databricks.inputs.GetJobJobSettingsSettingsTaskPowerBiTaskPowerBiModel;
 import com.pulumi.databricks.inputs.GetJobJobSettingsSettingsTaskPowerBiTaskTable;
 import java.lang.Boolean;
@@ -23,6 +24,13 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTask extends com.pulumi.r
 
     public Optional<String> connectionResourceName() {
         return Optional.ofNullable(this.connectionResourceName);
+    }
+
+    @Import(name="incrementalRefreshConfig")
+    private @Nullable GetJobJobSettingsSettingsTaskPowerBiTaskIncrementalRefreshConfig incrementalRefreshConfig;
+
+    public Optional<GetJobJobSettingsSettingsTaskPowerBiTaskIncrementalRefreshConfig> incrementalRefreshConfig() {
+        return Optional.ofNullable(this.incrementalRefreshConfig);
     }
 
     @Import(name="powerBiModel")
@@ -57,6 +65,7 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTask extends com.pulumi.r
 
     private GetJobJobSettingsSettingsTaskPowerBiTask(GetJobJobSettingsSettingsTaskPowerBiTask $) {
         this.connectionResourceName = $.connectionResourceName;
+        this.incrementalRefreshConfig = $.incrementalRefreshConfig;
         this.powerBiModel = $.powerBiModel;
         this.refreshAfterUpdate = $.refreshAfterUpdate;
         this.tables = $.tables;
@@ -83,6 +92,11 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTask extends com.pulumi.r
 
         public Builder connectionResourceName(@Nullable String connectionResourceName) {
             $.connectionResourceName = connectionResourceName;
+            return this;
+        }
+
+        public Builder incrementalRefreshConfig(@Nullable GetJobJobSettingsSettingsTaskPowerBiTaskIncrementalRefreshConfig incrementalRefreshConfig) {
+            $.incrementalRefreshConfig = incrementalRefreshConfig;
             return this;
         }
 

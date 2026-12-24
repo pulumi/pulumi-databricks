@@ -11,9 +11,21 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class AppProviderConfig {
+    /**
+     * @return Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with. To use the workspace of the provider (its `workspaceId` for an account-level provider), omit the whole `providerConfig`. When the workspace the app resolves to changes, including through the provider&#39;s `workspaceId` while `providerConfig` is omitted, Pulumi plans to replace the app.
+     * 
+     * &gt; Updates apply the whole configuration: an argument removed from the configuration is cleared or reset to its default, even if it was set outside Pulumi. Enabling or disabling horizontal scaling (`computeMinInstances`/`computeMaxInstances`) cannot be combined with a change to `computeSize` or `gitRepository` in the same apply.
+     * 
+     */
     private @Nullable String workspaceId;
 
     private AppProviderConfig() {}
+    /**
+     * @return Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with. To use the workspace of the provider (its `workspaceId` for an account-level provider), omit the whole `providerConfig`. When the workspace the app resolves to changes, including through the provider&#39;s `workspaceId` while `providerConfig` is omitted, Pulumi plans to replace the app.
+     * 
+     * &gt; Updates apply the whole configuration: an argument removed from the configuration is cleared or reset to its default, even if it was set outside Pulumi. Enabling or disabling horizontal scaling (`computeMinInstances`/`computeMaxInstances`) cannot be combined with a change to `computeSize` or `gitRepository` in the same apply.
+     * 
+     */
     public Optional<String> workspaceId() {
         return Optional.ofNullable(this.workspaceId);
     }

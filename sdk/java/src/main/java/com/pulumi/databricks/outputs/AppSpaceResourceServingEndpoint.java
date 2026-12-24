@@ -12,7 +12,8 @@ import java.util.Objects;
 public final class AppSpaceResourceServingEndpoint {
     /**
      * @return The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     private String name;
@@ -21,7 +22,8 @@ public final class AppSpaceResourceServingEndpoint {
     private AppSpaceResourceServingEndpoint() {}
     /**
      * @return The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     public String name() {

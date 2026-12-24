@@ -12,6 +12,9 @@ namespace Pulumi.Databricks.Inputs
 
     public sealed class PipelineIngestionDefinitionObjectTableConnectorOptionsGetArgs : global::Pulumi.ResourceArgs
     {
+        [Input("adobeAnalyticsOptions")]
+        public Input<Inputs.PipelineIngestionDefinitionObjectTableConnectorOptionsAdobeAnalyticsOptionsGetArgs>? AdobeAnalyticsOptions { get; set; }
+
         [Input("apiSourceConnectorOptions")]
         public Input<Inputs.PipelineIngestionDefinitionObjectTableConnectorOptionsApiSourceConnectorOptionsGetArgs>? ApiSourceConnectorOptions { get; set; }
 

@@ -14,7 +14,8 @@ namespace Pulumi.Databricks.Inputs
     {
         /// <summary>
         /// The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-        /// It must be unique within the workspace
+        /// It must be unique within the workspace.
+        /// It can't start or end with a hyphen, and it can't be changed after the space is created
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;

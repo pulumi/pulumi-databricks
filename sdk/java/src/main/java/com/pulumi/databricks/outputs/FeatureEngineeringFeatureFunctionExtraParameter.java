@@ -10,10 +10,6 @@ import java.util.Objects;
 
 @CustomType
 public final class FeatureEngineeringFeatureFunctionExtraParameter {
-    /**
-     * @return The name of the parameter
-     * 
-     */
     private String key;
     /**
      * @return The value of the parameter
@@ -22,10 +18,6 @@ public final class FeatureEngineeringFeatureFunctionExtraParameter {
     private String value;
 
     private FeatureEngineeringFeatureFunctionExtraParameter() {}
-    /**
-     * @return The name of the parameter
-     * 
-     */
     public String key() {
         return this.key;
     }

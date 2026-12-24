@@ -44,7 +44,7 @@ class ExternalLocationArgs:
         :param pulumi.Input[_builtins.str] credential_name: Name of the StorageCredential to use with this external location.
         :param pulumi.Input[_builtins.str] url: Path URL in cloud storage, of the form: `s3://[bucket-host]/[bucket-dir]` (AWS), `abfss://[user]@[host]/[path]` (Azure), `gs://[bucket-host]/[bucket-dir]` (GCP).   If the URL contains special characters, such as space, `&`, etc., they should be percent-encoded (space > `%20`, etc.).
         :param pulumi.Input[_builtins.str] comment: User-supplied free-form text.
-        :param pulumi.Input[_builtins.bool] enable_file_events: indicates if managed file events are enabled for this external location.  Requires `file_event_queue` block.
+        :param pulumi.Input[_builtins.bool] enable_file_events: Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `file_event_queue` block. When enabling file events, provide the required `file_event_queue` configuration. See `effective_enable_file_events` for the actual server-side status.
         :param pulumi.Input[_builtins.bool] fallback: Indicates whether fallback mode is enabled for this external location. When fallback mode is enabled (disabled by default), the access to the location falls back to cluster credentials if UC credentials are not sufficient.
         :param pulumi.Input[_builtins.bool] force_destroy: Destroy external location regardless of its dependents.
         :param pulumi.Input[_builtins.bool] force_update: Update external location regardless of its dependents.
@@ -136,7 +136,7 @@ class ExternalLocationArgs:
     @pulumi.getter(name="enableFileEvents")
     def enable_file_events(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        indicates if managed file events are enabled for this external location.  Requires `file_event_queue` block.
+        Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `file_event_queue` block. When enabling file events, provide the required `file_event_queue` configuration. See `effective_enable_file_events` for the actual server-side status.
         """
         return pulumi.get(self, "enable_file_events")
 
@@ -312,7 +312,8 @@ class _ExternalLocationState:
         :param pulumi.Input[_builtins.str] created_by: Username of external location creator.
         :param pulumi.Input[_builtins.str] credential_id: Unique ID of the location's storage credential.
         :param pulumi.Input[_builtins.str] credential_name: Name of the StorageCredential to use with this external location.
-        :param pulumi.Input[_builtins.bool] enable_file_events: indicates if managed file events are enabled for this external location.  Requires `file_event_queue` block.
+        :param pulumi.Input[_builtins.bool] effective_enable_file_events: Whether file events are actually enabled, including when the workspace enabled them by default.
+        :param pulumi.Input[_builtins.bool] enable_file_events: Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `file_event_queue` block. When enabling file events, provide the required `file_event_queue` configuration. See `effective_enable_file_events` for the actual server-side status.
         :param pulumi.Input[_builtins.bool] fallback: Indicates whether fallback mode is enabled for this external location. When fallback mode is enabled (disabled by default), the access to the location falls back to cluster credentials if UC credentials are not sufficient.
         :param pulumi.Input[_builtins.bool] force_destroy: Destroy external location regardless of its dependents.
         :param pulumi.Input[_builtins.bool] force_update: Update external location regardless of its dependents.
@@ -446,6 +447,9 @@ class _ExternalLocationState:
     @_builtins.property
     @pulumi.getter(name="effectiveEnableFileEvents")
     def effective_enable_file_events(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether file events are actually enabled, including when the workspace enabled them by default.
+        """
         return pulumi.get(self, "effective_enable_file_events")
 
     @effective_enable_file_events.setter
@@ -465,7 +469,7 @@ class _ExternalLocationState:
     @pulumi.getter(name="enableFileEvents")
     def enable_file_events(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        indicates if managed file events are enabled for this external location.  Requires `file_event_queue` block.
+        Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `file_event_queue` block. When enabling file events, provide the required `file_event_queue` configuration. See `effective_enable_file_events` for the actual server-side status.
         """
         return pulumi.get(self, "enable_file_events")
 
@@ -674,7 +678,7 @@ class ExternalLocation(pulumi.CustomResource):
         - StorageCredential represent authentication methods to access cloud storage (e.g. an IAM role for Amazon S3 or a service principal for Azure Storage). Storage credentials are access-controlled to determine which users can use the credential.
         - `ExternalLocation` are objects that combine a cloud storage path with a Storage Credential that can be used to access the location.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         ## Example Usage
 
@@ -775,7 +779,7 @@ class ExternalLocation(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] comment: User-supplied free-form text.
         :param pulumi.Input[_builtins.str] credential_name: Name of the StorageCredential to use with this external location.
-        :param pulumi.Input[_builtins.bool] enable_file_events: indicates if managed file events are enabled for this external location.  Requires `file_event_queue` block.
+        :param pulumi.Input[_builtins.bool] enable_file_events: Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `file_event_queue` block. When enabling file events, provide the required `file_event_queue` configuration. See `effective_enable_file_events` for the actual server-side status.
         :param pulumi.Input[_builtins.bool] fallback: Indicates whether fallback mode is enabled for this external location. When fallback mode is enabled (disabled by default), the access to the location falls back to cluster credentials if UC credentials are not sufficient.
         :param pulumi.Input[_builtins.bool] force_destroy: Destroy external location regardless of its dependents.
         :param pulumi.Input[_builtins.bool] force_update: Update external location regardless of its dependents.
@@ -800,7 +804,7 @@ class ExternalLocation(pulumi.CustomResource):
         - StorageCredential represent authentication methods to access cloud storage (e.g. an IAM role for Amazon S3 or a service principal for Azure Storage). Storage credentials are access-controlled to determine which users can use the credential.
         - `ExternalLocation` are objects that combine a cloud storage path with a Storage Credential that can be used to access the location.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         ## Example Usage
 
@@ -1012,7 +1016,8 @@ class ExternalLocation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_by: Username of external location creator.
         :param pulumi.Input[_builtins.str] credential_id: Unique ID of the location's storage credential.
         :param pulumi.Input[_builtins.str] credential_name: Name of the StorageCredential to use with this external location.
-        :param pulumi.Input[_builtins.bool] enable_file_events: indicates if managed file events are enabled for this external location.  Requires `file_event_queue` block.
+        :param pulumi.Input[_builtins.bool] effective_enable_file_events: Whether file events are actually enabled, including when the workspace enabled them by default.
+        :param pulumi.Input[_builtins.bool] enable_file_events: Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `file_event_queue` block. When enabling file events, provide the required `file_event_queue` configuration. See `effective_enable_file_events` for the actual server-side status.
         :param pulumi.Input[_builtins.bool] fallback: Indicates whether fallback mode is enabled for this external location. When fallback mode is enabled (disabled by default), the access to the location falls back to cluster credentials if UC credentials are not sufficient.
         :param pulumi.Input[_builtins.bool] force_destroy: Destroy external location regardless of its dependents.
         :param pulumi.Input[_builtins.bool] force_update: Update external location regardless of its dependents.
@@ -1157,6 +1162,9 @@ class ExternalLocation(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="effectiveEnableFileEvents")
     def effective_enable_file_events(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether file events are actually enabled, including when the workspace enabled them by default.
+        """
         return pulumi.get(self, "effective_enable_file_events")
 
     @_builtins.property
@@ -1168,7 +1176,7 @@ class ExternalLocation(pulumi.CustomResource):
     @pulumi.getter(name="enableFileEvents")
     def enable_file_events(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        indicates if managed file events are enabled for this external location.  Requires `file_event_queue` block.
+        Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `file_event_queue` block. When enabling file events, provide the required `file_event_queue` configuration. See `effective_enable_file_events` for the actual server-side status.
         """
         return pulumi.get(self, "enable_file_events")
 

@@ -52,14 +52,15 @@ export class SupervisorAgentTool extends pulumi.CustomResource {
 
     declare public readonly app: pulumi.Output<outputs.SupervisorAgentToolApp | undefined>;
     /**
-     * Description of what this tool does (user-facing)
+     * A description of what the tool does. It is shown to users of the Supervisor Agent
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     declare public readonly genieSpace: pulumi.Output<outputs.SupervisorAgentToolGenieSpace | undefined>;
     declare public readonly knowledgeAssistant: pulumi.Output<outputs.SupervisorAgentToolKnowledgeAssistant | undefined>;
     /**
-     * (string) - Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * (string) - The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      */
     declare public /*out*/ readonly name: pulumi.Output<string>;
     /**
@@ -72,11 +73,12 @@ export class SupervisorAgentTool extends pulumi.CustomResource {
      */
     declare public readonly providerConfig: pulumi.Output<outputs.SupervisorAgentToolProviderConfig>;
     /**
-     * User specified id of the Tool
+     * The ID of the tool. It is the last segment of `name`
      */
     declare public readonly toolId: pulumi.Output<string>;
     /**
-     * Tool type. Must be one of: "genieSpace", "knowledgeAssistant", "ucFunction", "ucConnection", "ucMcp", "app", "volume", "dashboard", "servingEndpoint", "table", "vectorSearchIndex", "catalog", "schema", "supervisorAgent", "databricksWebSearch", "skill". The legacy values "lakeviewDashboard", "ucTable", and "webSearch" are also accepted and remain equivalent to "dashboard", "table", and "databricksWebSearch" respectively. The "databricksWebSearch" toolType maps to the `webSearch` spec field
+     * The type of tool to attach. It must match the spec field that is set in the same request:
+     * "genieSpace", "knowledgeAssistant", "ucFunction", "ucConnection", "app", or "volume"
      */
     declare public readonly toolType: pulumi.Output<string>;
     declare public readonly ucConnection: pulumi.Output<outputs.SupervisorAgentToolUcConnection | undefined>;
@@ -143,14 +145,15 @@ export class SupervisorAgentTool extends pulumi.CustomResource {
 export interface SupervisorAgentToolState {
     app?: pulumi.Input<inputs.SupervisorAgentToolApp | undefined>;
     /**
-     * Description of what this tool does (user-facing)
+     * A description of what the tool does. It is shown to users of the Supervisor Agent
      */
     description?: pulumi.Input<string | undefined>;
     genieSpace?: pulumi.Input<inputs.SupervisorAgentToolGenieSpace | undefined>;
     knowledgeAssistant?: pulumi.Input<inputs.SupervisorAgentToolKnowledgeAssistant | undefined>;
     /**
-     * (string) - Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * (string) - The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -163,11 +166,12 @@ export interface SupervisorAgentToolState {
      */
     providerConfig?: pulumi.Input<inputs.SupervisorAgentToolProviderConfig | undefined>;
     /**
-     * User specified id of the Tool
+     * The ID of the tool. It is the last segment of `name`
      */
     toolId?: pulumi.Input<string | undefined>;
     /**
-     * Tool type. Must be one of: "genieSpace", "knowledgeAssistant", "ucFunction", "ucConnection", "ucMcp", "app", "volume", "dashboard", "servingEndpoint", "table", "vectorSearchIndex", "catalog", "schema", "supervisorAgent", "databricksWebSearch", "skill". The legacy values "lakeviewDashboard", "ucTable", and "webSearch" are also accepted and remain equivalent to "dashboard", "table", and "databricksWebSearch" respectively. The "databricksWebSearch" toolType maps to the `webSearch` spec field
+     * The type of tool to attach. It must match the spec field that is set in the same request:
+     * "genieSpace", "knowledgeAssistant", "ucFunction", "ucConnection", "app", or "volume"
      */
     toolType?: pulumi.Input<string | undefined>;
     ucConnection?: pulumi.Input<inputs.SupervisorAgentToolUcConnection | undefined>;
@@ -181,7 +185,7 @@ export interface SupervisorAgentToolState {
 export interface SupervisorAgentToolArgs {
     app?: pulumi.Input<inputs.SupervisorAgentToolApp | undefined>;
     /**
-     * Description of what this tool does (user-facing)
+     * A description of what the tool does. It is shown to users of the Supervisor Agent
      */
     description?: pulumi.Input<string | undefined>;
     genieSpace?: pulumi.Input<inputs.SupervisorAgentToolGenieSpace | undefined>;
@@ -196,11 +200,12 @@ export interface SupervisorAgentToolArgs {
      */
     providerConfig?: pulumi.Input<inputs.SupervisorAgentToolProviderConfig | undefined>;
     /**
-     * User specified id of the Tool
+     * The ID of the tool. It is the last segment of `name`
      */
     toolId: pulumi.Input<string>;
     /**
-     * Tool type. Must be one of: "genieSpace", "knowledgeAssistant", "ucFunction", "ucConnection", "ucMcp", "app", "volume", "dashboard", "servingEndpoint", "table", "vectorSearchIndex", "catalog", "schema", "supervisorAgent", "databricksWebSearch", "skill". The legacy values "lakeviewDashboard", "ucTable", and "webSearch" are also accepted and remain equivalent to "dashboard", "table", and "databricksWebSearch" respectively. The "databricksWebSearch" toolType maps to the `webSearch` spec field
+     * The type of tool to attach. It must match the spec field that is set in the same request:
+     * "genieSpace", "knowledgeAssistant", "ucFunction", "ucConnection", "app", or "volume"
      */
     toolType: pulumi.Input<string>;
     ucConnection?: pulumi.Input<inputs.SupervisorAgentToolUcConnection | undefined>;

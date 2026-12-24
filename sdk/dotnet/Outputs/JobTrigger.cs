@@ -23,6 +23,10 @@ namespace Pulumi.Databricks.Outputs
         public readonly Outputs.JobTriggerFileArrival? FileArrival;
         public readonly Outputs.JobTriggerJobCompletion? JobCompletion;
         public readonly Outputs.JobTriggerModel? Model;
+        /// <summary>
+        /// Settings for runs started by this trigger.
+        /// </summary>
+        public readonly Outputs.JobTriggerOverrides? Overrides;
         public readonly string? PauseStatus;
         /// <summary>
         /// configuration block to define a trigger for Periodic Triggers consisting of the following attributes:
@@ -48,6 +52,8 @@ namespace Pulumi.Databricks.Outputs
 
             Outputs.JobTriggerModel? model,
 
+            Outputs.JobTriggerOverrides? overrides,
+
             string? pauseStatus,
 
             Outputs.JobTriggerPeriodic? periodic,
@@ -62,6 +68,7 @@ namespace Pulumi.Databricks.Outputs
             FileArrival = fileArrival;
             JobCompletion = jobCompletion;
             Model = model;
+            Overrides = overrides;
             PauseStatus = pauseStatus;
             Periodic = periodic;
             Schedule = schedule;

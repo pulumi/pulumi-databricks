@@ -15,6 +15,9 @@ namespace Pulumi.Databricks.Inputs
         [Input("acceleratorCount", required: true)]
         public Input<int> AcceleratorCount { get; set; } = null!;
 
+        [Input("acceleratorPoolId")]
+        public Input<string>? AcceleratorPoolId { get; set; }
+
         [Input("acceleratorType", required: true)]
         public Input<string> AcceleratorType { get; set; } = null!;
 

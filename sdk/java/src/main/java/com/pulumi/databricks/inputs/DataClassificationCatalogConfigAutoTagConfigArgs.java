@@ -30,16 +30,20 @@ public final class DataClassificationCatalogConfigAutoTagConfigArgs extends com.
     }
 
     /**
-     * The Classification Tag. For built-in classes this is a system tag (e.g., &#34;class.name&#34;,
-     * &#34;class.location&#34;); for custom classes it is a user-defined governance tag key
+     * The tag key that auto-tagging applies. A built-in class uses its system tag (e.g.,
+     * &#34;class.name&#34;, &#34;class.location&#34;) unless its classifier sets another key; a custom class uses a
+     * governance tag key. The built-in tags are listed at
+     * https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-classification-tags
      * 
      */
     @Import(name="classificationTag", required=true)
     private Output<String> classificationTag;
 
     /**
-     * @return The Classification Tag. For built-in classes this is a system tag (e.g., &#34;class.name&#34;,
-     * &#34;class.location&#34;); for custom classes it is a user-defined governance tag key
+     * @return The tag key that auto-tagging applies. A built-in class uses its system tag (e.g.,
+     * &#34;class.name&#34;, &#34;class.location&#34;) unless its classifier sets another key; a custom class uses a
+     * governance tag key. The built-in tags are listed at
+     * https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-classification-tags
      * 
      */
     public Output<String> classificationTag() {
@@ -93,8 +97,10 @@ public final class DataClassificationCatalogConfigAutoTagConfigArgs extends com.
         }
 
         /**
-         * @param classificationTag The Classification Tag. For built-in classes this is a system tag (e.g., &#34;class.name&#34;,
-         * &#34;class.location&#34;); for custom classes it is a user-defined governance tag key
+         * @param classificationTag The tag key that auto-tagging applies. A built-in class uses its system tag (e.g.,
+         * &#34;class.name&#34;, &#34;class.location&#34;) unless its classifier sets another key; a custom class uses a
+         * governance tag key. The built-in tags are listed at
+         * https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-classification-tags
          * 
          * @return builder
          * 
@@ -105,8 +111,10 @@ public final class DataClassificationCatalogConfigAutoTagConfigArgs extends com.
         }
 
         /**
-         * @param classificationTag The Classification Tag. For built-in classes this is a system tag (e.g., &#34;class.name&#34;,
-         * &#34;class.location&#34;); for custom classes it is a user-defined governance tag key
+         * @param classificationTag The tag key that auto-tagging applies. A built-in class uses its system tag (e.g.,
+         * &#34;class.name&#34;, &#34;class.location&#34;) unless its classifier sets another key; a custom class uses a
+         * governance tag key. The built-in tags are listed at
+         * https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-classification-tags
          * 
          * @return builder
          * 

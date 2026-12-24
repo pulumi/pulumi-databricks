@@ -14,6 +14,7 @@ namespace Pulumi.Databricks.Outputs
     public sealed class FeatureEngineeringFeatureSourceDeltaTableSource
     {
         public readonly string? DataframeSchema;
+        public readonly Outputs.FeatureEngineeringFeatureSourceDeltaTableSourceDatePartition? DatePartition;
         public readonly ImmutableArray<string> EntityColumns;
         public readonly string? FilterCondition;
         /// <summary>
@@ -32,6 +33,8 @@ namespace Pulumi.Databricks.Outputs
         private FeatureEngineeringFeatureSourceDeltaTableSource(
             string? dataframeSchema,
 
+            Outputs.FeatureEngineeringFeatureSourceDeltaTableSourceDatePartition? datePartition,
+
             ImmutableArray<string> entityColumns,
 
             string? filterCondition,
@@ -43,6 +46,7 @@ namespace Pulumi.Databricks.Outputs
             string? transformationSql)
         {
             DataframeSchema = dataframeSchema;
+            DatePartition = datePartition;
             EntityColumns = entityColumns;
             FilterCondition = filterCondition;
             FullName = fullName;

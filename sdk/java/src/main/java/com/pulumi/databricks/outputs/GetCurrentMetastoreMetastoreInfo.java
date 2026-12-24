@@ -13,6 +13,7 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetCurrentMetastoreMetastoreInfo {
+    private @Nullable String cleanRoomSecureConnectEnablement;
     private @Nullable String cloud;
     /**
      * @return Timestamp (in milliseconds) when the current metastore was created.
@@ -44,6 +45,7 @@ public final class GetCurrentMetastoreMetastoreInfo {
      * 
      */
     private @Nullable String deltaSharingScope;
+    private @Nullable String deltaSharingSecureConnectEnablement;
     private @Nullable Boolean externalAccessEnabled;
     /**
      * @return Identifier in form of `&lt;cloud&gt;:&lt;region&gt;:&lt;metastore_id&gt;` for use in Databricks to Databricks Delta Sharing.
@@ -102,6 +104,9 @@ public final class GetCurrentMetastoreMetastoreInfo {
     private @Nullable String updatedBy;
 
     private GetCurrentMetastoreMetastoreInfo() {}
+    public Optional<String> cleanRoomSecureConnectEnablement() {
+        return Optional.ofNullable(this.cleanRoomSecureConnectEnablement);
+    }
     public Optional<String> cloud() {
         return Optional.ofNullable(this.cloud);
     }
@@ -146,6 +151,9 @@ public final class GetCurrentMetastoreMetastoreInfo {
      */
     public Optional<String> deltaSharingScope() {
         return Optional.ofNullable(this.deltaSharingScope);
+    }
+    public Optional<String> deltaSharingSecureConnectEnablement() {
+        return Optional.ofNullable(this.deltaSharingSecureConnectEnablement);
     }
     public Optional<Boolean> externalAccessEnabled() {
         return Optional.ofNullable(this.externalAccessEnabled);
@@ -237,6 +245,7 @@ public final class GetCurrentMetastoreMetastoreInfo {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable String cleanRoomSecureConnectEnablement;
         private @Nullable String cloud;
         private @Nullable Integer createdAt;
         private @Nullable String createdBy;
@@ -244,6 +253,7 @@ public final class GetCurrentMetastoreMetastoreInfo {
         private @Nullable String deltaSharingOrganizationName;
         private @Nullable Integer deltaSharingRecipientTokenLifetimeInSeconds;
         private @Nullable String deltaSharingScope;
+        private @Nullable String deltaSharingSecureConnectEnablement;
         private @Nullable Boolean externalAccessEnabled;
         private @Nullable String globalMetastoreId;
         private @Nullable String metastoreId;
@@ -259,6 +269,7 @@ public final class GetCurrentMetastoreMetastoreInfo {
         public Builder() {}
         public Builder(GetCurrentMetastoreMetastoreInfo defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.cleanRoomSecureConnectEnablement = defaults.cleanRoomSecureConnectEnablement;
     	      this.cloud = defaults.cloud;
     	      this.createdAt = defaults.createdAt;
     	      this.createdBy = defaults.createdBy;
@@ -266,6 +277,7 @@ public final class GetCurrentMetastoreMetastoreInfo {
     	      this.deltaSharingOrganizationName = defaults.deltaSharingOrganizationName;
     	      this.deltaSharingRecipientTokenLifetimeInSeconds = defaults.deltaSharingRecipientTokenLifetimeInSeconds;
     	      this.deltaSharingScope = defaults.deltaSharingScope;
+    	      this.deltaSharingSecureConnectEnablement = defaults.deltaSharingSecureConnectEnablement;
     	      this.externalAccessEnabled = defaults.externalAccessEnabled;
     	      this.globalMetastoreId = defaults.globalMetastoreId;
     	      this.metastoreId = defaults.metastoreId;
@@ -280,6 +292,12 @@ public final class GetCurrentMetastoreMetastoreInfo {
     	      this.updatedBy = defaults.updatedBy;
         }
 
+        @CustomType.Setter
+        public Builder cleanRoomSecureConnectEnablement(@Nullable String cleanRoomSecureConnectEnablement) {
+
+            this.cleanRoomSecureConnectEnablement = cleanRoomSecureConnectEnablement;
+            return this;
+        }
         @CustomType.Setter
         public Builder cloud(@Nullable String cloud) {
 
@@ -320,6 +338,12 @@ public final class GetCurrentMetastoreMetastoreInfo {
         public Builder deltaSharingScope(@Nullable String deltaSharingScope) {
 
             this.deltaSharingScope = deltaSharingScope;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder deltaSharingSecureConnectEnablement(@Nullable String deltaSharingSecureConnectEnablement) {
+
+            this.deltaSharingSecureConnectEnablement = deltaSharingSecureConnectEnablement;
             return this;
         }
         @CustomType.Setter
@@ -396,6 +420,7 @@ public final class GetCurrentMetastoreMetastoreInfo {
         }
         public GetCurrentMetastoreMetastoreInfo build() {
             final var _resultValue = new GetCurrentMetastoreMetastoreInfo();
+            _resultValue.cleanRoomSecureConnectEnablement = cleanRoomSecureConnectEnablement;
             _resultValue.cloud = cloud;
             _resultValue.createdAt = createdAt;
             _resultValue.createdBy = createdBy;
@@ -403,6 +428,7 @@ public final class GetCurrentMetastoreMetastoreInfo {
             _resultValue.deltaSharingOrganizationName = deltaSharingOrganizationName;
             _resultValue.deltaSharingRecipientTokenLifetimeInSeconds = deltaSharingRecipientTokenLifetimeInSeconds;
             _resultValue.deltaSharingScope = deltaSharingScope;
+            _resultValue.deltaSharingSecureConnectEnablement = deltaSharingSecureConnectEnablement;
             _resultValue.externalAccessEnabled = externalAccessEnabled;
             _resultValue.globalMetastoreId = globalMetastoreId;
             _resultValue.metastoreId = metastoreId;

@@ -78,7 +78,7 @@ class GetSupervisorAgentToolResult:
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        (string) - Description of what this tool does (user-facing)
+        (string) - A description of what the tool does. It is shown to users of the Supervisor Agent
         """
         return pulumi.get(self, "description")
 
@@ -94,8 +94,7 @@ class GetSupervisorAgentToolResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        (string, deprecated) - Deprecated: use space_id instead. Still REQUIRED for backward compatibility
-        until a future API version removes it
+        (string, deprecated) - Deprecated: The ID of the Genie space to attach
         """
         return pulumi.get(self, "id")
 
@@ -111,7 +110,7 @@ class GetSupervisorAgentToolResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        (string) - Full uc volume name
+        (string) - The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
         """
         return pulumi.get(self, "name")
 
@@ -124,7 +123,7 @@ class GetSupervisorAgentToolResult:
     @pulumi.getter(name="toolId")
     def tool_id(self) -> _builtins.str:
         """
-        (string) - User specified id of the Tool
+        (string) - The ID of the tool. It is the last segment of `name`
         """
         return pulumi.get(self, "tool_id")
 
@@ -132,7 +131,8 @@ class GetSupervisorAgentToolResult:
     @pulumi.getter(name="toolType")
     def tool_type(self) -> _builtins.str:
         """
-        (string) - Tool type. Must be one of: "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "uc_mcp", "app", "volume", "dashboard", "serving_endpoint", "table", "vector_search_index", "catalog", "schema", "supervisor_agent", "databricks_web_search", "skill". The legacy values "lakeview_dashboard", "uc_table", and "web_search" are also accepted and remain equivalent to "dashboard", "table", and "databricks_web_search" respectively. The "databricks_web_search" tool_type maps to the `web_search` spec field
+        (string) - The type of tool to attach. It must match the spec field that is set in the same request:
+        "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "app", or "volume"
         """
         return pulumi.get(self, "tool_type")
 
@@ -190,8 +190,9 @@ def get_supervisor_agent_tool(name: Optional[_builtins.str] = None,
     [API Documentation](https://docs.databricks.com/api/workspace/supervisoragents)
 
 
-    :param _builtins.str name: Full resource name:
-           supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+    :param _builtins.str name: The resource name of the Tool.
+           Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+           The server builds the name from the parent agent and the tool ID
     :param Union['GetSupervisorAgentToolProviderConfigArgs', 'GetSupervisorAgentToolProviderConfigArgsDict', 'outputs.GetSupervisorAgentToolProviderConfigResult'] provider_config: Configure the provider for management through account provider.
     """
     __args__ = dict()
@@ -222,8 +223,9 @@ def get_supervisor_agent_tool_output(name: pulumi.Input[Optional[_builtins.str]]
     [API Documentation](https://docs.databricks.com/api/workspace/supervisoragents)
 
 
-    :param _builtins.str name: Full resource name:
-           supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+    :param _builtins.str name: The resource name of the Tool.
+           Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+           The server builds the name from the parent agent and the tool ID
     :param Union['GetSupervisorAgentToolProviderConfigArgs', 'GetSupervisorAgentToolProviderConfigArgsDict', 'outputs.GetSupervisorAgentToolProviderConfigResult'] provider_config: Configure the provider for management through account provider.
     """
     __args__ = dict()

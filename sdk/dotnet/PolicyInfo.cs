@@ -204,15 +204,20 @@ namespace Pulumi.Databricks
         public Output<string?> OnSecurableFullname { get; private set; } = null!;
 
         /// <summary>
-        /// Type of the securable on which the policy is defined.
-        /// Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-        /// Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+        /// Type of the securable on which the policy is defined. Supported types depend on
+        /// `PolicyType`:
+        /// - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+        /// - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+        ///   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+        /// - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+        ///   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+        ///   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
         /// </summary>
         [Output("onSecurableType")]
         public Output<string?> OnSecurableType { get; private set; } = null!;
 
         /// <summary>
-        /// Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+        /// Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
         /// </summary>
         [Output("policyType")]
         public Output<string> PolicyType { get; private set; } = null!;
@@ -230,6 +235,14 @@ namespace Pulumi.Databricks
         /// </summary>
         [Output("rowFilter")]
         public Output<Outputs.PolicyInfoRowFilter?> RowFilter { get; private set; } = null!;
+
+        /// <summary>
+        /// Options for service policies. Valid only if `PolicyType` is `POLICY_TYPE_SERVICE`.
+        /// Required on create and optional on update. When specified on update,
+        /// the new options will replace the existing options as a whole
+        /// </summary>
+        [Output("service")]
+        public Output<Outputs.PolicyInfoService?> Service { get; private set; } = null!;
 
         /// <summary>
         /// List of user or group names that the policy applies to.
@@ -380,15 +393,20 @@ namespace Pulumi.Databricks
         public Input<string>? OnSecurableFullname { get; set; }
 
         /// <summary>
-        /// Type of the securable on which the policy is defined.
-        /// Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-        /// Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+        /// Type of the securable on which the policy is defined. Supported types depend on
+        /// `PolicyType`:
+        /// - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+        /// - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+        ///   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+        /// - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+        ///   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+        ///   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
         /// </summary>
         [Input("onSecurableType")]
         public Input<string>? OnSecurableType { get; set; }
 
         /// <summary>
-        /// Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+        /// Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
         /// </summary>
         [Input("policyType", required: true)]
         public Input<string> PolicyType { get; set; } = null!;
@@ -406,6 +424,14 @@ namespace Pulumi.Databricks
         /// </summary>
         [Input("rowFilter")]
         public Input<Inputs.PolicyInfoRowFilterArgs>? RowFilter { get; set; }
+
+        /// <summary>
+        /// Options for service policies. Valid only if `PolicyType` is `POLICY_TYPE_SERVICE`.
+        /// Required on create and optional on update. When specified on update,
+        /// the new options will replace the existing options as a whole
+        /// </summary>
+        [Input("service")]
+        public Input<Inputs.PolicyInfoServiceArgs>? Service { get; set; }
 
         [Input("toPrincipals", required: true)]
         private InputList<string>? _toPrincipals;
@@ -536,15 +562,20 @@ namespace Pulumi.Databricks
         public Input<string>? OnSecurableFullname { get; set; }
 
         /// <summary>
-        /// Type of the securable on which the policy is defined.
-        /// Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-        /// Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+        /// Type of the securable on which the policy is defined. Supported types depend on
+        /// `PolicyType`:
+        /// - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+        /// - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+        ///   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+        /// - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+        ///   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+        ///   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
         /// </summary>
         [Input("onSecurableType")]
         public Input<string>? OnSecurableType { get; set; }
 
         /// <summary>
-        /// Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+        /// Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
         /// </summary>
         [Input("policyType")]
         public Input<string>? PolicyType { get; set; }
@@ -562,6 +593,14 @@ namespace Pulumi.Databricks
         /// </summary>
         [Input("rowFilter")]
         public Input<Inputs.PolicyInfoRowFilterGetArgs>? RowFilter { get; set; }
+
+        /// <summary>
+        /// Options for service policies. Valid only if `PolicyType` is `POLICY_TYPE_SERVICE`.
+        /// Required on create and optional on update. When specified on update,
+        /// the new options will replace the existing options as a whole
+        /// </summary>
+        [Input("service")]
+        public Input<Inputs.PolicyInfoServiceGetArgs>? Service { get; set; }
 
         [Input("toPrincipals")]
         private InputList<string>? _toPrincipals;

@@ -15,9 +15,17 @@ public final class CredentialAwsIamRoleArgs extends com.pulumi.resources.Resourc
 
     public static final CredentialAwsIamRoleArgs Empty = new CredentialAwsIamRoleArgs();
 
+    /**
+     * The external ID used in role assumption to prevent the confused deputy problem. Reference it as `databricks_credential.this.aws_iam_role[0].external_id`.
+     * 
+     */
     @Import(name="externalId")
     private @Nullable Output<String> externalId;
 
+    /**
+     * @return The external ID used in role assumption to prevent the confused deputy problem. Reference it as `databricks_credential.this.aws_iam_role[0].external_id`.
+     * 
+     */
     public Optional<Output<String>> externalId() {
         return Optional.ofNullable(this.externalId);
     }
@@ -41,9 +49,17 @@ public final class CredentialAwsIamRoleArgs extends com.pulumi.resources.Resourc
         return Optional.ofNullable(this.roleArn);
     }
 
+    /**
+     * The Amazon Resource Name (ARN) of the AWS IAM user managed by Databricks. This is the identity that is going to assume the AWS IAM role.
+     * 
+     */
     @Import(name="unityCatalogIamArn")
     private @Nullable Output<String> unityCatalogIamArn;
 
+    /**
+     * @return The Amazon Resource Name (ARN) of the AWS IAM user managed by Databricks. This is the identity that is going to assume the AWS IAM role.
+     * 
+     */
     public Optional<Output<String>> unityCatalogIamArn() {
         return Optional.ofNullable(this.unityCatalogIamArn);
     }
@@ -74,11 +90,23 @@ public final class CredentialAwsIamRoleArgs extends com.pulumi.resources.Resourc
             $ = new CredentialAwsIamRoleArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param externalId The external ID used in role assumption to prevent the confused deputy problem. Reference it as `databricks_credential.this.aws_iam_role[0].external_id`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder externalId(@Nullable Output<String> externalId) {
             $.externalId = externalId;
             return this;
         }
 
+        /**
+         * @param externalId The external ID used in role assumption to prevent the confused deputy problem. Reference it as `databricks_credential.this.aws_iam_role[0].external_id`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder externalId(String externalId) {
             return externalId(Output.of(externalId));
         }
@@ -108,11 +136,23 @@ public final class CredentialAwsIamRoleArgs extends com.pulumi.resources.Resourc
             return roleArn(Output.of(roleArn));
         }
 
+        /**
+         * @param unityCatalogIamArn The Amazon Resource Name (ARN) of the AWS IAM user managed by Databricks. This is the identity that is going to assume the AWS IAM role.
+         * 
+         * @return builder
+         * 
+         */
         public Builder unityCatalogIamArn(@Nullable Output<String> unityCatalogIamArn) {
             $.unityCatalogIamArn = unityCatalogIamArn;
             return this;
         }
 
+        /**
+         * @param unityCatalogIamArn The Amazon Resource Name (ARN) of the AWS IAM user managed by Databricks. This is the identity that is going to assume the AWS IAM role.
+         * 
+         * @return builder
+         * 
+         */
         public Builder unityCatalogIamArn(String unityCatalogIamArn) {
             return unityCatalogIamArn(Output.of(unityCatalogIamArn));
         }

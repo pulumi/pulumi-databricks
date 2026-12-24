@@ -25,10 +25,11 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// (object) - Options needed to build the U2M authorize request, returned as a flat map. When set, it
-        /// includes: `AuthorizationEndpoint` (OAuth authorize URL), `TokenEndpoint` (token-exchange
-        /// URL), `OauthScope` (space-separated scopes to request), `ClientId` (OAuth client id), and
-        /// `OauthProvider` (the OAuth provider)
+        /// (object) - Read-only, non-secret connection options returned as a flat map. May include
+        /// `AuthorizationEndpoint` (OAuth authorize URL), `TokenEndpoint` (token-exchange
+        /// URL), `OauthScope` (space-separated scopes), `ClientId` (OAuth client ID), and
+        /// `OauthProvider` (the OAuth provider) for the U2M authorize request.
+        /// Enterprise-managed authorization (EMA) also uses these keys:
         /// </summary>
         public readonly ImmutableDictionary<string, string> Options;
 

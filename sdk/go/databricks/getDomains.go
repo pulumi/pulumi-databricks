@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+// [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
 //
 // [API Documentation](https://docs.databricks.com/api/workspace/domains)
 //
@@ -30,6 +30,8 @@ func GetDomains(ctx *pulumi.Context, args *GetDomainsArgs, opts ...pulumi.Invoke
 
 // A collection of arguments for invoking getDomains.
 type GetDomainsArgs struct {
+	// Maximum number of domains to return in a single page. Must be positive
+	// and at most 1000; defaults to 1000 when omitted
 	PageSize *int `pulumi:"pageSize"`
 	// Filter by parent domain.
 	// - Absent: return all domains regardless of hierarchy.
@@ -56,6 +58,8 @@ func GetDomainsOutput(ctx *pulumi.Context, args GetDomainsOutputArgs, opts ...pu
 
 // A collection of arguments for invoking getDomains.
 type GetDomainsOutputArgs struct {
+	// Maximum number of domains to return in a single page. Must be positive
+	// and at most 1000; defaults to 1000 when omitted
 	PageSize pulumi.IntPtrInput `pulumi:"pageSize"`
 	// Filter by parent domain.
 	// - Absent: return all domains regardless of hierarchy.

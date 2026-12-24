@@ -32,6 +32,11 @@ public final class PostgresProjectStatus {
      */
     private @Nullable String computeLastActiveTime;
     /**
+     * @return (string) - The compute policy that is applied to the project
+     * 
+     */
+    private @Nullable String computePolicyId;
+    /**
      * @return (list of ProjectCustomTag) - The effective custom tags associated with the project
      * 
      */
@@ -72,7 +77,7 @@ public final class PostgresProjectStatus {
      */
     private @Nullable Integer pgVersion;
     /**
-     * @return The part of the name, chosen by the user when the resource was created
+     * @return The project ID chosen when the project was created. It is the final segment of `name`
      * 
      */
     private @Nullable String projectId;
@@ -103,6 +108,13 @@ public final class PostgresProjectStatus {
      */
     public Optional<String> computeLastActiveTime() {
         return Optional.ofNullable(this.computeLastActiveTime);
+    }
+    /**
+     * @return (string) - The compute policy that is applied to the project
+     * 
+     */
+    public Optional<String> computePolicyId() {
+        return Optional.ofNullable(this.computePolicyId);
     }
     /**
      * @return (list of ProjectCustomTag) - The effective custom tags associated with the project
@@ -161,7 +173,7 @@ public final class PostgresProjectStatus {
         return Optional.ofNullable(this.pgVersion);
     }
     /**
-     * @return The part of the name, chosen by the user when the resource was created
+     * @return The project ID chosen when the project was created. It is the final segment of `name`
      * 
      */
     public Optional<String> projectId() {
@@ -187,6 +199,7 @@ public final class PostgresProjectStatus {
         private @Nullable Integer branchLogicalSizeLimitBytes;
         private @Nullable String budgetPolicyId;
         private @Nullable String computeLastActiveTime;
+        private @Nullable String computePolicyId;
         private @Nullable List<PostgresProjectStatusCustomTag> customTags;
         private @Nullable String defaultBranch;
         private @Nullable PostgresProjectStatusDefaultEndpointSettings defaultEndpointSettings;
@@ -203,6 +216,7 @@ public final class PostgresProjectStatus {
     	      this.branchLogicalSizeLimitBytes = defaults.branchLogicalSizeLimitBytes;
     	      this.budgetPolicyId = defaults.budgetPolicyId;
     	      this.computeLastActiveTime = defaults.computeLastActiveTime;
+    	      this.computePolicyId = defaults.computePolicyId;
     	      this.customTags = defaults.customTags;
     	      this.defaultBranch = defaults.defaultBranch;
     	      this.defaultEndpointSettings = defaults.defaultEndpointSettings;
@@ -231,6 +245,12 @@ public final class PostgresProjectStatus {
         public Builder computeLastActiveTime(@Nullable String computeLastActiveTime) {
 
             this.computeLastActiveTime = computeLastActiveTime;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder computePolicyId(@Nullable String computePolicyId) {
+
+            this.computePolicyId = computePolicyId;
             return this;
         }
         @CustomType.Setter
@@ -301,6 +321,7 @@ public final class PostgresProjectStatus {
             _resultValue.branchLogicalSizeLimitBytes = branchLogicalSizeLimitBytes;
             _resultValue.budgetPolicyId = budgetPolicyId;
             _resultValue.computeLastActiveTime = computeLastActiveTime;
+            _resultValue.computePolicyId = computePolicyId;
             _resultValue.customTags = customTags;
             _resultValue.defaultBranch = defaultBranch;
             _resultValue.defaultEndpointSettings = defaultEndpointSettings;

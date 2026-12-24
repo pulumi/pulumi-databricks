@@ -70,6 +70,7 @@ namespace Pulumi.Databricks.Outputs
         /// the unique identifier of the schema
         /// </summary>
         public readonly string? SchemaId;
+        public readonly Outputs.GetSchemaSchemaInfoSecretStorageResult? SecretStorage;
         /// <summary>
         /// the storage location on the cloud.
         /// </summary>
@@ -119,6 +120,8 @@ namespace Pulumi.Databricks.Outputs
 
             string? schemaId,
 
+            Outputs.GetSchemaSchemaInfoSecretStorageResult? secretStorage,
+
             string? storageLocation,
 
             string? storageRoot,
@@ -142,6 +145,7 @@ namespace Pulumi.Databricks.Outputs
             Owner = owner;
             Properties = properties;
             SchemaId = schemaId;
+            SecretStorage = secretStorage;
             StorageLocation = storageLocation;
             StorageRoot = storageRoot;
             UpdatedAt = updatedAt;

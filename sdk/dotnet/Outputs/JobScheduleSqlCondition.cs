@@ -13,18 +13,25 @@ namespace Pulumi.Databricks.Outputs
     [OutputType]
     public sealed class JobScheduleSqlCondition
     {
-        public readonly string SqlQueryId;
+        /// <summary>
+        /// block consisting of single string fields:
+        /// </summary>
+        public readonly Outputs.JobScheduleSqlConditionFile? File;
+        public readonly string? SqlQueryId;
         public readonly string? TriggerMode;
         public readonly string WarehouseId;
 
         [OutputConstructor]
         private JobScheduleSqlCondition(
-            string sqlQueryId,
+            Outputs.JobScheduleSqlConditionFile? file,
+
+            string? sqlQueryId,
 
             string? triggerMode,
 
             string warehouseId)
         {
+            File = file;
             SqlQueryId = sqlQueryId;
             TriggerMode = triggerMode;
             WarehouseId = warehouseId;

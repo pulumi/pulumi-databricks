@@ -23,7 +23,7 @@ import javax.annotation.Nullable;
  * 
  * This resource allows you to manage [Databricks SQL Alerts](https://docs.databricks.com/en/sql/user/alerts/index.html).  It supersedes databricks.SqlAlert resource - see migration guide below for more details.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  * ## Example Usage
  * 
@@ -383,14 +383,14 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.lifecycleState;
     }
     /**
-     * Whether to notify alert subscribers when alert returns back to normal.
+     * Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
      * 
      */
     @Export(name="notifyOnOk", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> notifyOnOk;
 
     /**
-     * @return Whether to notify alert subscribers when alert returns back to normal.
+     * @return Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
      * 
      */
     public Output<Optional<Boolean>> notifyOnOk() {

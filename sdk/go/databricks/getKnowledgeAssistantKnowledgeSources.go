@@ -26,6 +26,9 @@ func GetKnowledgeAssistantKnowledgeSources(ctx *pulumi.Context, args *GetKnowled
 
 // A collection of arguments for invoking getKnowledgeAssistantKnowledgeSources.
 type GetKnowledgeAssistantKnowledgeSourcesArgs struct {
+	// The maximum number of knowledge sources to return.
+	// If unspecified, at most 100 knowledge sources will be returned.
+	// The maximum value is 100; values above 100 will be coerced to 100
 	PageSize *int `pulumi:"pageSize"`
 	// Parent resource to list from.
 	// Format: knowledge-assistants/{knowledge_assistant_id}
@@ -49,6 +52,9 @@ func GetKnowledgeAssistantKnowledgeSourcesOutput(ctx *pulumi.Context, args GetKn
 
 // A collection of arguments for invoking getKnowledgeAssistantKnowledgeSources.
 type GetKnowledgeAssistantKnowledgeSourcesOutputArgs struct {
+	// The maximum number of knowledge sources to return.
+	// If unspecified, at most 100 knowledge sources will be returned.
+	// The maximum value is 100; values above 100 will be coerced to 100
 	PageSize pulumi.IntPtrInput `pulumi:"pageSize"`
 	// Parent resource to list from.
 	// Format: knowledge-assistants/{knowledge_assistant_id}

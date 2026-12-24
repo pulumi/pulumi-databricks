@@ -14,7 +14,7 @@ namespace Pulumi.Databricks.Outputs
     public sealed class SupervisorAgentToolApp
     {
         /// <summary>
-        /// App name
+        /// The name of the Databricks app
         /// </summary>
         public readonly string Name;
 

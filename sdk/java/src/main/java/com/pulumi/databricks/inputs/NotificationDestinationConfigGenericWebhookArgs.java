@@ -39,14 +39,31 @@ public final class NotificationDestinationConfigGenericWebhookArgs extends com.p
     }
 
     /**
-     * The Generic Webhook URL.
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only password for basic authentication, not stored in the Pulumi state. Conflicts with `password`. Requires `configWoVersion`. The API accepts a username and a password only together.
+     * 
+     */
+    @Import(name="passwordWo")
+    private @Nullable Output<String> passwordWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only password for basic authentication, not stored in the Pulumi state. Conflicts with `password`. Requires `configWoVersion`. The API accepts a username and a password only together.
+     * 
+     */
+    public Optional<Output<String>> passwordWo() {
+        return Optional.ofNullable(this.passwordWo);
+    }
+
+    /**
+     * The Generic Webhook URL. Exactly one of `url` or `urlWo` must be set.
      * 
      */
     @Import(name="url")
     private @Nullable Output<String> url;
 
     /**
-     * @return The Generic Webhook URL.
+     * @return The Generic Webhook URL. Exactly one of `url` or `urlWo` must be set.
      * 
      */
     public Optional<Output<String>> url() {
@@ -58,6 +75,23 @@ public final class NotificationDestinationConfigGenericWebhookArgs extends com.p
 
     public Optional<Output<Boolean>> urlSet() {
         return Optional.ofNullable(this.urlSet);
+    }
+
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Generic Webhook URL, not stored in the Pulumi state. Use it when the URL contains a token. Requires `configWoVersion`.
+     * 
+     */
+    @Import(name="urlWo")
+    private @Nullable Output<String> urlWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Generic Webhook URL, not stored in the Pulumi state. Use it when the URL contains a token. Requires `configWoVersion`.
+     * 
+     */
+    public Optional<Output<String>> urlWo() {
+        return Optional.ofNullable(this.urlWo);
     }
 
     /**
@@ -82,15 +116,35 @@ public final class NotificationDestinationConfigGenericWebhookArgs extends com.p
         return Optional.ofNullable(this.usernameSet);
     }
 
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only username for basic authentication, not stored in the Pulumi state. Conflicts with `username`. Requires `configWoVersion`.
+     * 
+     */
+    @Import(name="usernameWo")
+    private @Nullable Output<String> usernameWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only username for basic authentication, not stored in the Pulumi state. Conflicts with `username`. Requires `configWoVersion`.
+     * 
+     */
+    public Optional<Output<String>> usernameWo() {
+        return Optional.ofNullable(this.usernameWo);
+    }
+
     private NotificationDestinationConfigGenericWebhookArgs() {}
 
     private NotificationDestinationConfigGenericWebhookArgs(NotificationDestinationConfigGenericWebhookArgs $) {
         this.password = $.password;
         this.passwordSet = $.passwordSet;
+        this.passwordWo = $.passwordWo;
         this.url = $.url;
         this.urlSet = $.urlSet;
+        this.urlWo = $.urlWo;
         this.username = $.username;
         this.usernameSet = $.usernameSet;
+        this.usernameWo = $.usernameWo;
     }
 
     public static Builder builder() {
@@ -142,7 +196,30 @@ public final class NotificationDestinationConfigGenericWebhookArgs extends com.p
         }
 
         /**
-         * @param url The Generic Webhook URL.
+         * @param passwordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only password for basic authentication, not stored in the Pulumi state. Conflicts with `password`. Requires `configWoVersion`. The API accepts a username and a password only together.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWo(@Nullable Output<String> passwordWo) {
+            $.passwordWo = passwordWo;
+            return this;
+        }
+
+        /**
+         * @param passwordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only password for basic authentication, not stored in the Pulumi state. Conflicts with `password`. Requires `configWoVersion`. The API accepts a username and a password only together.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder passwordWo(String passwordWo) {
+            return passwordWo(Output.of(passwordWo));
+        }
+
+        /**
+         * @param url The Generic Webhook URL. Exactly one of `url` or `urlWo` must be set.
          * 
          * @return builder
          * 
@@ -153,7 +230,7 @@ public final class NotificationDestinationConfigGenericWebhookArgs extends com.p
         }
 
         /**
-         * @param url The Generic Webhook URL.
+         * @param url The Generic Webhook URL. Exactly one of `url` or `urlWo` must be set.
          * 
          * @return builder
          * 
@@ -169,6 +246,29 @@ public final class NotificationDestinationConfigGenericWebhookArgs extends com.p
 
         public Builder urlSet(Boolean urlSet) {
             return urlSet(Output.of(urlSet));
+        }
+
+        /**
+         * @param urlWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only Generic Webhook URL, not stored in the Pulumi state. Use it when the URL contains a token. Requires `configWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlWo(@Nullable Output<String> urlWo) {
+            $.urlWo = urlWo;
+            return this;
+        }
+
+        /**
+         * @param urlWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only Generic Webhook URL, not stored in the Pulumi state. Use it when the URL contains a token. Requires `configWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlWo(String urlWo) {
+            return urlWo(Output.of(urlWo));
         }
 
         /**
@@ -199,6 +299,29 @@ public final class NotificationDestinationConfigGenericWebhookArgs extends com.p
 
         public Builder usernameSet(Boolean usernameSet) {
             return usernameSet(Output.of(usernameSet));
+        }
+
+        /**
+         * @param usernameWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only username for basic authentication, not stored in the Pulumi state. Conflicts with `username`. Requires `configWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder usernameWo(@Nullable Output<String> usernameWo) {
+            $.usernameWo = usernameWo;
+            return this;
+        }
+
+        /**
+         * @param usernameWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only username for basic authentication, not stored in the Pulumi state. Conflicts with `username`. Requires `configWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder usernameWo(String usernameWo) {
+            return usernameWo(Output.of(usernameWo));
         }
 
         public NotificationDestinationConfigGenericWebhookArgs build() {

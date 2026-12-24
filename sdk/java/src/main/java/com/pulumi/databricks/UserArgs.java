@@ -266,14 +266,14 @@ public final class UserArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * This is a field to allow the user to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  Couldn&#39;t be used with `workspaceAccess` or `databricksSqlAccess`.
+     * This is a field to allow the user to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
      * 
      */
     @Import(name="workspaceConsume")
     private @Nullable Output<Boolean> workspaceConsume;
 
     /**
-     * @return This is a field to allow the user to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  Couldn&#39;t be used with `workspaceAccess` or `databricksSqlAccess`.
+     * @return This is a field to allow the user to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
      * 
      */
     public Optional<Output<Boolean>> workspaceConsume() {
@@ -667,7 +667,7 @@ public final class UserArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceConsume This is a field to allow the user to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  Couldn&#39;t be used with `workspaceAccess` or `databricksSqlAccess`.
+         * @param workspaceConsume This is a field to allow the user to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
          * 
          * @return builder
          * 
@@ -678,7 +678,7 @@ public final class UserArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceConsume This is a field to allow the user to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  Couldn&#39;t be used with `workspaceAccess` or `databricksSqlAccess`.
+         * @param workspaceConsume This is a field to allow the user to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
          * 
          * @return builder
          * 

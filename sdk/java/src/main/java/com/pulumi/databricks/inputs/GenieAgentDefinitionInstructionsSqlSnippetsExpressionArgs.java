@@ -25,7 +25,7 @@ public final class GenieAgentDefinitionInstructionsSqlSnippetsExpressionArgs ext
     }
 
     /**
-     * Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+     * Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
      * create, rename, or move that would collide with an existing Genie Agent&#39;s name in the target
      * folder is rejected with ALREADY_EXISTS.
      * 
@@ -37,7 +37,7 @@ public final class GenieAgentDefinitionInstructionsSqlSnippetsExpressionArgs ext
     private @Nullable Output<String> displayName;
 
     /**
-     * @return Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+     * @return Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
      * create, rename, or move that would collide with an existing Genie Agent&#39;s name in the target
      * folder is rejected with ALREADY_EXISTS.
      * 
@@ -116,7 +116,7 @@ public final class GenieAgentDefinitionInstructionsSqlSnippetsExpressionArgs ext
         }
 
         /**
-         * @param displayName Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+         * @param displayName Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
          * create, rename, or move that would collide with an existing Genie Agent&#39;s name in the target
          * folder is rejected with ALREADY_EXISTS.
          * 
@@ -132,7 +132,7 @@ public final class GenieAgentDefinitionInstructionsSqlSnippetsExpressionArgs ext
         }
 
         /**
-         * @param displayName Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+         * @param displayName Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
          * create, rename, or move that would collide with an existing Genie Agent&#39;s name in the target
          * folder is rejected with ALREADY_EXISTS.
          * 

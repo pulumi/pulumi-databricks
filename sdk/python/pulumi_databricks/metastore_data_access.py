@@ -43,6 +43,7 @@ class MetastoreDataAccessArgs:
         The set of arguments for constructing a MetastoreDataAccess resource.
 
         :param pulumi.Input[_builtins.str] api: Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
+        :param pulumi.Input[_builtins.bool] force_destroy: Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`is_default = true`). Change forces creation of a new resource.
         :param pulumi.Input[_builtins.bool] is_default: whether to set this credential as the default for the metastore. In practice, this should always be true.
         :param pulumi.Input['MetastoreDataAccessProviderConfigArgs'] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
         """
@@ -152,6 +153,9 @@ class MetastoreDataAccessArgs:
     @_builtins.property
     @pulumi.getter(name="forceDestroy")
     def force_destroy(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`is_default = true`). Change forces creation of a new resource.
+        """
         return pulumi.get(self, "force_destroy")
 
     @force_destroy.setter
@@ -280,6 +284,7 @@ class _MetastoreDataAccessState:
         Input properties used for looking up and filtering MetastoreDataAccess resources.
 
         :param pulumi.Input[_builtins.str] api: Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
+        :param pulumi.Input[_builtins.bool] force_destroy: Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`is_default = true`). Change forces creation of a new resource.
         :param pulumi.Input[_builtins.bool] is_default: whether to set this credential as the default for the metastore. In practice, this should always be true.
         :param pulumi.Input['MetastoreDataAccessProviderConfigArgs'] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
         """
@@ -389,6 +394,9 @@ class _MetastoreDataAccessState:
     @_builtins.property
     @pulumi.getter(name="forceDestroy")
     def force_destroy(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`is_default = true`). Change forces creation of a new resource.
+        """
         return pulumi.get(self, "force_destroy")
 
     @force_destroy.setter
@@ -524,6 +532,8 @@ class MetastoreDataAccess(pulumi.CustomResource):
 
         Optionally, each Metastore can have a default StorageCredential defined as `MetastoreDataAccess`. This will be used by Unity Catalog to access data in the root storage location if defined.
 
+        > A default data access configuration (`is_default = true`) is the metastore's root credential, and Databricks refuses to delete it unless the delete is forced. Set `force_destroy = true` when you create it if you plan to destroy it with Pulumi. The resource can't be updated in place, so changing `force_destroy` on an existing resource replaces it, and the delete in that replacement still uses the old value and fails.
+
         ## Example Usage
 
         For AWS
@@ -577,6 +587,7 @@ class MetastoreDataAccess(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] api: Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
+        :param pulumi.Input[_builtins.bool] force_destroy: Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`is_default = true`). Change forces creation of a new resource.
         :param pulumi.Input[_builtins.bool] is_default: whether to set this credential as the default for the metastore. In practice, this should always be true.
         :param pulumi.Input[Union['MetastoreDataAccessProviderConfigArgs', 'MetastoreDataAccessProviderConfigArgsDict', 'outputs.MetastoreDataAccessProviderConfig']] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
         """
@@ -592,6 +603,8 @@ class MetastoreDataAccess(pulumi.CustomResource):
         > This resource can be used with an account or workspace-level provider.
 
         Optionally, each Metastore can have a default StorageCredential defined as `MetastoreDataAccess`. This will be used by Unity Catalog to access data in the root storage location if defined.
+
+        > A default data access configuration (`is_default = true`) is the metastore's root credential, and Databricks refuses to delete it unless the delete is forced. Set `force_destroy = true` when you create it if you plan to destroy it with Pulumi. The resource can't be updated in place, so changing `force_destroy` on an existing resource replaces it, and the delete in that replacement still uses the old value and fails.
 
         ## Example Usage
 
@@ -739,6 +752,7 @@ class MetastoreDataAccess(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] api: Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
+        :param pulumi.Input[_builtins.bool] force_destroy: Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`is_default = true`). Change forces creation of a new resource.
         :param pulumi.Input[_builtins.bool] is_default: whether to set this credential as the default for the metastore. In practice, this should always be true.
         :param pulumi.Input[Union['MetastoreDataAccessProviderConfigArgs', 'MetastoreDataAccessProviderConfigArgsDict', 'outputs.MetastoreDataAccessProviderConfig']] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
         """
@@ -849,6 +863,9 @@ class MetastoreDataAccess(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="forceDestroy")
     def force_destroy(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`is_default = true`). Change forces creation of a new resource.
+        """
         return pulumi.get(self, "force_destroy")
 
     @_builtins.property

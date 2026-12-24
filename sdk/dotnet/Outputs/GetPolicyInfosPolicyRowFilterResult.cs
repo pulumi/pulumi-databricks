@@ -14,10 +14,9 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetPolicyInfosPolicyRowFilterResult
     {
         /// <summary>
-        /// (string) - The fully qualified name of the row filter function.
-        /// The function is called on each row of the target table. It should return a boolean value
-        /// indicating whether the row should be visible to the user.
-        /// Required on create and update
+        /// (string) - Resource name of the existing Unity Catalog function, in the form
+        /// `functions/{catalog}.{schema}.{function}`. The function must take one VARIANT parameter
+        /// (`Event`) or two (`Event`, `Config`) and return VARIANT or STRUCT
         /// </summary>
         public readonly string FunctionName;
         /// <summary>

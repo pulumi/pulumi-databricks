@@ -14,6 +14,10 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetFeatureEngineeringFeaturesFeatureFunctionAggregationFunctionFirstDistinctResult
     {
         /// <summary>
+        /// (boolean) - When true, rows whose input is NULL are skipped
+        /// </summary>
+        public readonly bool? IgnoreNulls;
+        /// <summary>
         /// (string) - The input column from which the sample variance is computed
         /// </summary>
         public readonly string Input;
@@ -24,10 +28,13 @@ namespace Pulumi.Databricks.Outputs
 
         [OutputConstructor]
         private GetFeatureEngineeringFeaturesFeatureFunctionAggregationFunctionFirstDistinctResult(
+            bool? ignoreNulls,
+
             string input,
 
             int n)
         {
+            IgnoreNulls = ignoreNulls;
             Input = input;
             N = n;
         }

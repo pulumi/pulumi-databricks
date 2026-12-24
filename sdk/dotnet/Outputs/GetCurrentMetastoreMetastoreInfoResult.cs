@@ -13,6 +13,7 @@ namespace Pulumi.Databricks.Outputs
     [OutputType]
     public sealed class GetCurrentMetastoreMetastoreInfoResult
     {
+        public readonly string? CleanRoomSecureConnectEnablement;
         public readonly string? Cloud;
         /// <summary>
         /// Timestamp (in milliseconds) when the current metastore was created.
@@ -38,6 +39,7 @@ namespace Pulumi.Databricks.Outputs
         /// Used to enable delta sharing on the metastore. Valid values: INTERNAL, INTERNAL_AND_EXTERNAL. INTERNAL only allows sharing within the same account, and INTERNAL_AND_EXTERNAL allows cross account sharing and token based sharing.
         /// </summary>
         public readonly string? DeltaSharingScope;
+        public readonly string? DeltaSharingSecureConnectEnablement;
         public readonly bool? ExternalAccessEnabled;
         /// <summary>
         /// Identifier in form of `&lt;cloud&gt;:&lt;region&gt;:&lt;metastore_id&gt;` for use in Databricks to Databricks Delta Sharing.
@@ -86,6 +88,8 @@ namespace Pulumi.Databricks.Outputs
 
         [OutputConstructor]
         private GetCurrentMetastoreMetastoreInfoResult(
+            string? cleanRoomSecureConnectEnablement,
+
             string? cloud,
 
             int? createdAt,
@@ -99,6 +103,8 @@ namespace Pulumi.Databricks.Outputs
             int? deltaSharingRecipientTokenLifetimeInSeconds,
 
             string? deltaSharingScope,
+
+            string? deltaSharingSecureConnectEnablement,
 
             bool? externalAccessEnabled,
 
@@ -124,6 +130,7 @@ namespace Pulumi.Databricks.Outputs
 
             string? updatedBy)
         {
+            CleanRoomSecureConnectEnablement = cleanRoomSecureConnectEnablement;
             Cloud = cloud;
             CreatedAt = createdAt;
             CreatedBy = createdBy;
@@ -131,6 +138,7 @@ namespace Pulumi.Databricks.Outputs
             DeltaSharingOrganizationName = deltaSharingOrganizationName;
             DeltaSharingRecipientTokenLifetimeInSeconds = deltaSharingRecipientTokenLifetimeInSeconds;
             DeltaSharingScope = deltaSharingScope;
+            DeltaSharingSecureConnectEnablement = deltaSharingSecureConnectEnablement;
             ExternalAccessEnabled = externalAccessEnabled;
             GlobalMetastoreId = globalMetastoreId;
             MetastoreId = metastoreId;

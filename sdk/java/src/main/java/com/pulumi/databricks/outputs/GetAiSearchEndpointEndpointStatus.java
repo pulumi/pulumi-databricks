@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetAiSearchEndpointEndpointStatus {
     /**
-     * @return (string) - Human-readable detail about the endpoint&#39;s current state or the reason for a state transition
+     * @return (string) - Human-readable detail about the warning, when available
      * 
      */
     private String message;
@@ -23,7 +23,7 @@ public final class GetAiSearchEndpointEndpointStatus {
 
     private GetAiSearchEndpointEndpointStatus() {}
     /**
-     * @return (string) - Human-readable detail about the endpoint&#39;s current state or the reason for a state transition
+     * @return (string) - Human-readable detail about the warning, when available
      * 
      */
     public String message() {

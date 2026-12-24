@@ -13,12 +13,20 @@ namespace Pulumi.Databricks.Outputs
     [OutputType]
     public sealed class NotificationDestinationConfig
     {
+        public readonly Outputs.NotificationDestinationConfigAsana? Asana;
+        /// <summary>
+        /// The configuration for a Slack channel reached through the Databricks app. The app must already be installed in the Slack workspace and connected to the Databricks workspace. It must contain the following:
+        /// </summary>
         public readonly Outputs.NotificationDestinationConfigDatabricksAppSlack? DatabricksAppSlack;
+        /// <summary>
+        /// The configuration for a Microsoft Teams channel reached through the Databricks app. The app must already be installed in the Microsoft 365 tenant and connected to the Databricks workspace. It must contain the following:
+        /// </summary>
         public readonly Outputs.NotificationDestinationConfigDatabricksAppTeams? DatabricksAppTeams;
         /// <summary>
         /// The email configuration of the Notification Destination. It must contain the following:
         /// </summary>
         public readonly Outputs.NotificationDestinationConfigEmail? Email;
+        public readonly Outputs.NotificationDestinationConfigEventBridge? EventBridge;
         /// <summary>
         /// The Generic Webhook configuration of the Notification Destination. It must contain the following:
         /// </summary>
@@ -31,6 +39,7 @@ namespace Pulumi.Databricks.Outputs
         /// The PagerDuty configuration of the Notification Destination. It must contain the following:
         /// </summary>
         public readonly Outputs.NotificationDestinationConfigPagerduty? Pagerduty;
+        public readonly Outputs.NotificationDestinationConfigServiceNow? ServiceNow;
         /// <summary>
         /// The Slack configuration of the Notification Destination. It must contain the following:
         /// </summary>
@@ -38,11 +47,15 @@ namespace Pulumi.Databricks.Outputs
 
         [OutputConstructor]
         private NotificationDestinationConfig(
+            Outputs.NotificationDestinationConfigAsana? asana,
+
             Outputs.NotificationDestinationConfigDatabricksAppSlack? databricksAppSlack,
 
             Outputs.NotificationDestinationConfigDatabricksAppTeams? databricksAppTeams,
 
             Outputs.NotificationDestinationConfigEmail? email,
+
+            Outputs.NotificationDestinationConfigEventBridge? eventBridge,
 
             Outputs.NotificationDestinationConfigGenericWebhook? genericWebhook,
 
@@ -50,14 +63,19 @@ namespace Pulumi.Databricks.Outputs
 
             Outputs.NotificationDestinationConfigPagerduty? pagerduty,
 
+            Outputs.NotificationDestinationConfigServiceNow? serviceNow,
+
             Outputs.NotificationDestinationConfigSlack? slack)
         {
+            Asana = asana;
             DatabricksAppSlack = databricksAppSlack;
             DatabricksAppTeams = databricksAppTeams;
             Email = email;
+            EventBridge = eventBridge;
             GenericWebhook = genericWebhook;
             MicrosoftTeams = microsoftTeams;
             Pagerduty = pagerduty;
+            ServiceNow = serviceNow;
             Slack = slack;
         }
     }

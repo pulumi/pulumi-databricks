@@ -19,17 +19,35 @@ public final class NotificationDestinationConfigGenericWebhook {
     private @Nullable String password;
     private @Nullable Boolean passwordSet;
     /**
-     * @return The Generic Webhook URL.
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only password for basic authentication, not stored in the Pulumi state. Conflicts with `password`. Requires `configWoVersion`. The API accepts a username and a password only together.
+     * 
+     */
+    private @Nullable String passwordWo;
+    /**
+     * @return The Generic Webhook URL. Exactly one of `url` or `urlWo` must be set.
      * 
      */
     private @Nullable String url;
     private @Nullable Boolean urlSet;
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Generic Webhook URL, not stored in the Pulumi state. Use it when the URL contains a token. Requires `configWoVersion`.
+     * 
+     */
+    private @Nullable String urlWo;
     /**
      * @return The username for basic authentication.
      * 
      */
     private @Nullable String username;
     private @Nullable Boolean usernameSet;
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only username for basic authentication, not stored in the Pulumi state. Conflicts with `username`. Requires `configWoVersion`.
+     * 
+     */
+    private @Nullable String usernameWo;
 
     private NotificationDestinationConfigGenericWebhook() {}
     /**
@@ -43,7 +61,15 @@ public final class NotificationDestinationConfigGenericWebhook {
         return Optional.ofNullable(this.passwordSet);
     }
     /**
-     * @return The Generic Webhook URL.
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only password for basic authentication, not stored in the Pulumi state. Conflicts with `password`. Requires `configWoVersion`. The API accepts a username and a password only together.
+     * 
+     */
+    public Optional<String> passwordWo() {
+        return Optional.ofNullable(this.passwordWo);
+    }
+    /**
+     * @return The Generic Webhook URL. Exactly one of `url` or `urlWo` must be set.
      * 
      */
     public Optional<String> url() {
@@ -51,6 +77,14 @@ public final class NotificationDestinationConfigGenericWebhook {
     }
     public Optional<Boolean> urlSet() {
         return Optional.ofNullable(this.urlSet);
+    }
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Generic Webhook URL, not stored in the Pulumi state. Use it when the URL contains a token. Requires `configWoVersion`.
+     * 
+     */
+    public Optional<String> urlWo() {
+        return Optional.ofNullable(this.urlWo);
     }
     /**
      * @return The username for basic authentication.
@@ -61,6 +95,14 @@ public final class NotificationDestinationConfigGenericWebhook {
     }
     public Optional<Boolean> usernameSet() {
         return Optional.ofNullable(this.usernameSet);
+    }
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only username for basic authentication, not stored in the Pulumi state. Conflicts with `username`. Requires `configWoVersion`.
+     * 
+     */
+    public Optional<String> usernameWo() {
+        return Optional.ofNullable(this.usernameWo);
     }
 
     public static Builder builder() {
@@ -74,19 +116,25 @@ public final class NotificationDestinationConfigGenericWebhook {
     public static final class Builder {
         private @Nullable String password;
         private @Nullable Boolean passwordSet;
+        private @Nullable String passwordWo;
         private @Nullable String url;
         private @Nullable Boolean urlSet;
+        private @Nullable String urlWo;
         private @Nullable String username;
         private @Nullable Boolean usernameSet;
+        private @Nullable String usernameWo;
         public Builder() {}
         public Builder(NotificationDestinationConfigGenericWebhook defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.password = defaults.password;
     	      this.passwordSet = defaults.passwordSet;
+    	      this.passwordWo = defaults.passwordWo;
     	      this.url = defaults.url;
     	      this.urlSet = defaults.urlSet;
+    	      this.urlWo = defaults.urlWo;
     	      this.username = defaults.username;
     	      this.usernameSet = defaults.usernameSet;
+    	      this.usernameWo = defaults.usernameWo;
         }
 
         @CustomType.Setter
@@ -102,6 +150,12 @@ public final class NotificationDestinationConfigGenericWebhook {
             return this;
         }
         @CustomType.Setter
+        public Builder passwordWo(@Nullable String passwordWo) {
+
+            this.passwordWo = passwordWo;
+            return this;
+        }
+        @CustomType.Setter
         public Builder url(@Nullable String url) {
 
             this.url = url;
@@ -111,6 +165,12 @@ public final class NotificationDestinationConfigGenericWebhook {
         public Builder urlSet(@Nullable Boolean urlSet) {
 
             this.urlSet = urlSet;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder urlWo(@Nullable String urlWo) {
+
+            this.urlWo = urlWo;
             return this;
         }
         @CustomType.Setter
@@ -125,14 +185,23 @@ public final class NotificationDestinationConfigGenericWebhook {
             this.usernameSet = usernameSet;
             return this;
         }
+        @CustomType.Setter
+        public Builder usernameWo(@Nullable String usernameWo) {
+
+            this.usernameWo = usernameWo;
+            return this;
+        }
         public NotificationDestinationConfigGenericWebhook build() {
             final var _resultValue = new NotificationDestinationConfigGenericWebhook();
             _resultValue.password = password;
             _resultValue.passwordSet = passwordSet;
+            _resultValue.passwordWo = passwordWo;
             _resultValue.url = url;
             _resultValue.urlSet = urlSet;
+            _resultValue.urlWo = urlWo;
             _resultValue.username = username;
             _resultValue.usernameSet = usernameSet;
+            _resultValue.usernameWo = usernameWo;
             return _resultValue;
         }
     }

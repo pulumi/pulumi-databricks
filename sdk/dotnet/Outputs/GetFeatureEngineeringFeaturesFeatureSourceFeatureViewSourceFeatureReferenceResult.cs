@@ -14,7 +14,7 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetFeatureEngineeringFeaturesFeatureSourceFeatureViewSourceFeatureReferenceResult
     {
         /// <summary>
-        /// (string) - The three-part full name of the upstream Feature
+        /// (FeatureReference) - The upstream Feature whose stored keys are selected
         /// </summary>
         public readonly string Feature;
 

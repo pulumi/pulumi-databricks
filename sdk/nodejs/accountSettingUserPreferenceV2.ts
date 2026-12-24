@@ -86,22 +86,34 @@ export class AccountSettingUserPreferenceV2 extends pulumi.CustomResource {
         return obj['__pulumiType'] === AccountSettingUserPreferenceV2.__pulumiType;
     }
 
+    /**
+     * Holds the value that the user set for a boolean preference. Each preference uses either
+     * `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+     * the user has not set one
+     */
     declare public readonly booleanVal: pulumi.Output<outputs.AccountSettingUserPreferenceV2BooleanVal | undefined>;
     /**
-     * (BooleanMessage)
+     * (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+     * user-set value and the preference's policy, so it can differ from `booleanVal`. When the user
+     * has not set a value, it reflects the preference's default
      */
     declare public /*out*/ readonly effectiveBooleanVal: pulumi.Output<outputs.AccountSettingUserPreferenceV2EffectiveBooleanVal>;
     /**
-     * (StringMessage)
+     * (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
      */
     declare public /*out*/ readonly effectiveStringVal: pulumi.Output<outputs.AccountSettingUserPreferenceV2EffectiveStringVal>;
     /**
-     * Name of the setting
+     * Identifies the user preference. The "List user preferences and their metadata" method returns
+     * the valid names
      */
     declare public readonly name: pulumi.Output<string>;
+    /**
+     * Holds the value that the user set for a string preference
+     */
     declare public readonly stringVal: pulumi.Output<outputs.AccountSettingUserPreferenceV2StringVal | undefined>;
     /**
-     * User ID of the user
+     * Identifies the user that the preference belongs to. The value is the numeric account user ID
+     * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
      */
     declare public readonly userId: pulumi.Output<string | undefined>;
 
@@ -142,22 +154,34 @@ export class AccountSettingUserPreferenceV2 extends pulumi.CustomResource {
  * Input properties used for looking up and filtering AccountSettingUserPreferenceV2 resources.
  */
 export interface AccountSettingUserPreferenceV2State {
+    /**
+     * Holds the value that the user set for a boolean preference. Each preference uses either
+     * `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+     * the user has not set one
+     */
     booleanVal?: pulumi.Input<inputs.AccountSettingUserPreferenceV2BooleanVal | undefined>;
     /**
-     * (BooleanMessage)
+     * (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+     * user-set value and the preference's policy, so it can differ from `booleanVal`. When the user
+     * has not set a value, it reflects the preference's default
      */
     effectiveBooleanVal?: pulumi.Input<inputs.AccountSettingUserPreferenceV2EffectiveBooleanVal | undefined>;
     /**
-     * (StringMessage)
+     * (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
      */
     effectiveStringVal?: pulumi.Input<inputs.AccountSettingUserPreferenceV2EffectiveStringVal | undefined>;
     /**
-     * Name of the setting
+     * Identifies the user preference. The "List user preferences and their metadata" method returns
+     * the valid names
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * Holds the value that the user set for a string preference
+     */
     stringVal?: pulumi.Input<inputs.AccountSettingUserPreferenceV2StringVal | undefined>;
     /**
-     * User ID of the user
+     * Identifies the user that the preference belongs to. The value is the numeric account user ID
+     * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
      */
     userId?: pulumi.Input<string | undefined>;
 }
@@ -166,14 +190,24 @@ export interface AccountSettingUserPreferenceV2State {
  * The set of arguments for constructing a AccountSettingUserPreferenceV2 resource.
  */
 export interface AccountSettingUserPreferenceV2Args {
+    /**
+     * Holds the value that the user set for a boolean preference. Each preference uses either
+     * `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+     * the user has not set one
+     */
     booleanVal?: pulumi.Input<inputs.AccountSettingUserPreferenceV2BooleanVal | undefined>;
     /**
-     * Name of the setting
+     * Identifies the user preference. The "List user preferences and their metadata" method returns
+     * the valid names
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * Holds the value that the user set for a string preference
+     */
     stringVal?: pulumi.Input<inputs.AccountSettingUserPreferenceV2StringVal | undefined>;
     /**
-     * User ID of the user
+     * Identifies the user that the preference belongs to. The value is the numeric account user ID
+     * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
      */
     userId?: pulumi.Input<string | undefined>;
 }

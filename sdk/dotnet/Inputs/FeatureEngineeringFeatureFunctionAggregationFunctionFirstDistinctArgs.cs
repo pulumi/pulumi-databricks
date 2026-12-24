@@ -12,6 +12,9 @@ namespace Pulumi.Databricks.Inputs
 
     public sealed class FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinctArgs : global::Pulumi.ResourceArgs
     {
+        [Input("ignoreNulls")]
+        public Input<bool>? IgnoreNulls { get; set; }
+
         [Input("input", required: true)]
         public Input<string> Input { get; set; } = null!;
 

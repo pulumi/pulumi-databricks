@@ -5,12 +5,20 @@ package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class GetFeatureEngineeringFeaturesFeatureFunctionAggregationFunctionLastDistinct {
+    /**
+     * @return (boolean) - When true, rows whose input is NULL are skipped
+     * 
+     */
+    private @Nullable Boolean ignoreNulls;
     /**
      * @return (string) - The input column from which the sample variance is computed
      * 
@@ -23,6 +31,13 @@ public final class GetFeatureEngineeringFeaturesFeatureFunctionAggregationFuncti
     private Integer n;
 
     private GetFeatureEngineeringFeaturesFeatureFunctionAggregationFunctionLastDistinct() {}
+    /**
+     * @return (boolean) - When true, rows whose input is NULL are skipped
+     * 
+     */
+    public Optional<Boolean> ignoreNulls() {
+        return Optional.ofNullable(this.ignoreNulls);
+    }
     /**
      * @return (string) - The input column from which the sample variance is computed
      * 
@@ -47,15 +62,23 @@ public final class GetFeatureEngineeringFeaturesFeatureFunctionAggregationFuncti
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean ignoreNulls;
         private String input;
         private Integer n;
         public Builder() {}
         public Builder(GetFeatureEngineeringFeaturesFeatureFunctionAggregationFunctionLastDistinct defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.ignoreNulls = defaults.ignoreNulls;
     	      this.input = defaults.input;
     	      this.n = defaults.n;
         }
 
+        @CustomType.Setter
+        public Builder ignoreNulls(@Nullable Boolean ignoreNulls) {
+
+            this.ignoreNulls = ignoreNulls;
+            return this;
+        }
         @CustomType.Setter
         public Builder input(String input) {
             if (input == null) {
@@ -74,6 +97,7 @@ public final class GetFeatureEngineeringFeaturesFeatureFunctionAggregationFuncti
         }
         public GetFeatureEngineeringFeaturesFeatureFunctionAggregationFunctionLastDistinct build() {
             final var _resultValue = new GetFeatureEngineeringFeaturesFeatureFunctionAggregationFunctionLastDistinct();
+            _resultValue.ignoreNulls = ignoreNulls;
             _resultValue.input = input;
             _resultValue.n = n;
             return _resultValue;

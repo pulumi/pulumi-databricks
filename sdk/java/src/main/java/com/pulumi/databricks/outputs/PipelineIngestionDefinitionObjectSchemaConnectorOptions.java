@@ -4,6 +4,7 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.databricks.outputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsAdobeAnalyticsOptions;
 import com.pulumi.databricks.outputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsApiSourceConnectorOptions;
 import com.pulumi.databricks.outputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsConfluenceOptions;
 import com.pulumi.databricks.outputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsGdriveOptions;
@@ -27,6 +28,7 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class PipelineIngestionDefinitionObjectSchemaConnectorOptions {
+    private @Nullable PipelineIngestionDefinitionObjectSchemaConnectorOptionsAdobeAnalyticsOptions adobeAnalyticsOptions;
     private @Nullable PipelineIngestionDefinitionObjectSchemaConnectorOptionsApiSourceConnectorOptions apiSourceConnectorOptions;
     private @Nullable PipelineIngestionDefinitionObjectSchemaConnectorOptionsConfluenceOptions confluenceOptions;
     private @Nullable PipelineIngestionDefinitionObjectSchemaConnectorOptionsGdriveOptions gdriveOptions;
@@ -46,6 +48,9 @@ public final class PipelineIngestionDefinitionObjectSchemaConnectorOptions {
     private @Nullable PipelineIngestionDefinitionObjectSchemaConnectorOptionsZendeskSupportOptions zendeskSupportOptions;
 
     private PipelineIngestionDefinitionObjectSchemaConnectorOptions() {}
+    public Optional<PipelineIngestionDefinitionObjectSchemaConnectorOptionsAdobeAnalyticsOptions> adobeAnalyticsOptions() {
+        return Optional.ofNullable(this.adobeAnalyticsOptions);
+    }
     public Optional<PipelineIngestionDefinitionObjectSchemaConnectorOptionsApiSourceConnectorOptions> apiSourceConnectorOptions() {
         return Optional.ofNullable(this.apiSourceConnectorOptions);
     }
@@ -107,6 +112,7 @@ public final class PipelineIngestionDefinitionObjectSchemaConnectorOptions {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable PipelineIngestionDefinitionObjectSchemaConnectorOptionsAdobeAnalyticsOptions adobeAnalyticsOptions;
         private @Nullable PipelineIngestionDefinitionObjectSchemaConnectorOptionsApiSourceConnectorOptions apiSourceConnectorOptions;
         private @Nullable PipelineIngestionDefinitionObjectSchemaConnectorOptionsConfluenceOptions confluenceOptions;
         private @Nullable PipelineIngestionDefinitionObjectSchemaConnectorOptionsGdriveOptions gdriveOptions;
@@ -127,6 +133,7 @@ public final class PipelineIngestionDefinitionObjectSchemaConnectorOptions {
         public Builder() {}
         public Builder(PipelineIngestionDefinitionObjectSchemaConnectorOptions defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.adobeAnalyticsOptions = defaults.adobeAnalyticsOptions;
     	      this.apiSourceConnectorOptions = defaults.apiSourceConnectorOptions;
     	      this.confluenceOptions = defaults.confluenceOptions;
     	      this.gdriveOptions = defaults.gdriveOptions;
@@ -146,6 +153,12 @@ public final class PipelineIngestionDefinitionObjectSchemaConnectorOptions {
     	      this.zendeskSupportOptions = defaults.zendeskSupportOptions;
         }
 
+        @CustomType.Setter
+        public Builder adobeAnalyticsOptions(@Nullable PipelineIngestionDefinitionObjectSchemaConnectorOptionsAdobeAnalyticsOptions adobeAnalyticsOptions) {
+
+            this.adobeAnalyticsOptions = adobeAnalyticsOptions;
+            return this;
+        }
         @CustomType.Setter
         public Builder apiSourceConnectorOptions(@Nullable PipelineIngestionDefinitionObjectSchemaConnectorOptionsApiSourceConnectorOptions apiSourceConnectorOptions) {
 
@@ -250,6 +263,7 @@ public final class PipelineIngestionDefinitionObjectSchemaConnectorOptions {
         }
         public PipelineIngestionDefinitionObjectSchemaConnectorOptions build() {
             final var _resultValue = new PipelineIngestionDefinitionObjectSchemaConnectorOptions();
+            _resultValue.adobeAnalyticsOptions = adobeAnalyticsOptions;
             _resultValue.apiSourceConnectorOptions = apiSourceConnectorOptions;
             _resultValue.confluenceOptions = confluenceOptions;
             _resultValue.gdriveOptions = gdriveOptions;

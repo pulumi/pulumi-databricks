@@ -4,12 +4,15 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.databricks.outputs.NotificationDestinationConfigAsana;
 import com.pulumi.databricks.outputs.NotificationDestinationConfigDatabricksAppSlack;
 import com.pulumi.databricks.outputs.NotificationDestinationConfigDatabricksAppTeams;
 import com.pulumi.databricks.outputs.NotificationDestinationConfigEmail;
+import com.pulumi.databricks.outputs.NotificationDestinationConfigEventBridge;
 import com.pulumi.databricks.outputs.NotificationDestinationConfigGenericWebhook;
 import com.pulumi.databricks.outputs.NotificationDestinationConfigMicrosoftTeams;
 import com.pulumi.databricks.outputs.NotificationDestinationConfigPagerduty;
+import com.pulumi.databricks.outputs.NotificationDestinationConfigServiceNow;
 import com.pulumi.databricks.outputs.NotificationDestinationConfigSlack;
 import java.util.Objects;
 import java.util.Optional;
@@ -17,13 +20,23 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class NotificationDestinationConfig {
+    private @Nullable NotificationDestinationConfigAsana asana;
+    /**
+     * @return The configuration for a Slack channel reached through the Databricks app. The app must already be installed in the Slack workspace and connected to the Databricks workspace. It must contain the following:
+     * 
+     */
     private @Nullable NotificationDestinationConfigDatabricksAppSlack databricksAppSlack;
+    /**
+     * @return The configuration for a Microsoft Teams channel reached through the Databricks app. The app must already be installed in the Microsoft 365 tenant and connected to the Databricks workspace. It must contain the following:
+     * 
+     */
     private @Nullable NotificationDestinationConfigDatabricksAppTeams databricksAppTeams;
     /**
      * @return The email configuration of the Notification Destination. It must contain the following:
      * 
      */
     private @Nullable NotificationDestinationConfigEmail email;
+    private @Nullable NotificationDestinationConfigEventBridge eventBridge;
     /**
      * @return The Generic Webhook configuration of the Notification Destination. It must contain the following:
      * 
@@ -39,6 +52,7 @@ public final class NotificationDestinationConfig {
      * 
      */
     private @Nullable NotificationDestinationConfigPagerduty pagerduty;
+    private @Nullable NotificationDestinationConfigServiceNow serviceNow;
     /**
      * @return The Slack configuration of the Notification Destination. It must contain the following:
      * 
@@ -46,9 +60,20 @@ public final class NotificationDestinationConfig {
     private @Nullable NotificationDestinationConfigSlack slack;
 
     private NotificationDestinationConfig() {}
+    public Optional<NotificationDestinationConfigAsana> asana() {
+        return Optional.ofNullable(this.asana);
+    }
+    /**
+     * @return The configuration for a Slack channel reached through the Databricks app. The app must already be installed in the Slack workspace and connected to the Databricks workspace. It must contain the following:
+     * 
+     */
     public Optional<NotificationDestinationConfigDatabricksAppSlack> databricksAppSlack() {
         return Optional.ofNullable(this.databricksAppSlack);
     }
+    /**
+     * @return The configuration for a Microsoft Teams channel reached through the Databricks app. The app must already be installed in the Microsoft 365 tenant and connected to the Databricks workspace. It must contain the following:
+     * 
+     */
     public Optional<NotificationDestinationConfigDatabricksAppTeams> databricksAppTeams() {
         return Optional.ofNullable(this.databricksAppTeams);
     }
@@ -58,6 +83,9 @@ public final class NotificationDestinationConfig {
      */
     public Optional<NotificationDestinationConfigEmail> email() {
         return Optional.ofNullable(this.email);
+    }
+    public Optional<NotificationDestinationConfigEventBridge> eventBridge() {
+        return Optional.ofNullable(this.eventBridge);
     }
     /**
      * @return The Generic Webhook configuration of the Notification Destination. It must contain the following:
@@ -80,6 +108,9 @@ public final class NotificationDestinationConfig {
     public Optional<NotificationDestinationConfigPagerduty> pagerduty() {
         return Optional.ofNullable(this.pagerduty);
     }
+    public Optional<NotificationDestinationConfigServiceNow> serviceNow() {
+        return Optional.ofNullable(this.serviceNow);
+    }
     /**
      * @return The Slack configuration of the Notification Destination. It must contain the following:
      * 
@@ -97,25 +128,37 @@ public final class NotificationDestinationConfig {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable NotificationDestinationConfigAsana asana;
         private @Nullable NotificationDestinationConfigDatabricksAppSlack databricksAppSlack;
         private @Nullable NotificationDestinationConfigDatabricksAppTeams databricksAppTeams;
         private @Nullable NotificationDestinationConfigEmail email;
+        private @Nullable NotificationDestinationConfigEventBridge eventBridge;
         private @Nullable NotificationDestinationConfigGenericWebhook genericWebhook;
         private @Nullable NotificationDestinationConfigMicrosoftTeams microsoftTeams;
         private @Nullable NotificationDestinationConfigPagerduty pagerduty;
+        private @Nullable NotificationDestinationConfigServiceNow serviceNow;
         private @Nullable NotificationDestinationConfigSlack slack;
         public Builder() {}
         public Builder(NotificationDestinationConfig defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.asana = defaults.asana;
     	      this.databricksAppSlack = defaults.databricksAppSlack;
     	      this.databricksAppTeams = defaults.databricksAppTeams;
     	      this.email = defaults.email;
+    	      this.eventBridge = defaults.eventBridge;
     	      this.genericWebhook = defaults.genericWebhook;
     	      this.microsoftTeams = defaults.microsoftTeams;
     	      this.pagerduty = defaults.pagerduty;
+    	      this.serviceNow = defaults.serviceNow;
     	      this.slack = defaults.slack;
         }
 
+        @CustomType.Setter
+        public Builder asana(@Nullable NotificationDestinationConfigAsana asana) {
+
+            this.asana = asana;
+            return this;
+        }
         @CustomType.Setter
         public Builder databricksAppSlack(@Nullable NotificationDestinationConfigDatabricksAppSlack databricksAppSlack) {
 
@@ -132,6 +175,12 @@ public final class NotificationDestinationConfig {
         public Builder email(@Nullable NotificationDestinationConfigEmail email) {
 
             this.email = email;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder eventBridge(@Nullable NotificationDestinationConfigEventBridge eventBridge) {
+
+            this.eventBridge = eventBridge;
             return this;
         }
         @CustomType.Setter
@@ -153,6 +202,12 @@ public final class NotificationDestinationConfig {
             return this;
         }
         @CustomType.Setter
+        public Builder serviceNow(@Nullable NotificationDestinationConfigServiceNow serviceNow) {
+
+            this.serviceNow = serviceNow;
+            return this;
+        }
+        @CustomType.Setter
         public Builder slack(@Nullable NotificationDestinationConfigSlack slack) {
 
             this.slack = slack;
@@ -160,12 +215,15 @@ public final class NotificationDestinationConfig {
         }
         public NotificationDestinationConfig build() {
             final var _resultValue = new NotificationDestinationConfig();
+            _resultValue.asana = asana;
             _resultValue.databricksAppSlack = databricksAppSlack;
             _resultValue.databricksAppTeams = databricksAppTeams;
             _resultValue.email = email;
+            _resultValue.eventBridge = eventBridge;
             _resultValue.genericWebhook = genericWebhook;
             _resultValue.microsoftTeams = microsoftTeams;
             _resultValue.pagerduty = pagerduty;
+            _resultValue.serviceNow = serviceNow;
             _resultValue.slack = slack;
             return _resultValue;
         }

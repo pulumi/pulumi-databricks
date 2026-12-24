@@ -12,9 +12,18 @@ namespace Pulumi.Databricks.Inputs
 
     public sealed class NotificationDestinationConfigArgs : global::Pulumi.ResourceArgs
     {
+        [Input("asana")]
+        public Input<Inputs.NotificationDestinationConfigAsanaArgs>? Asana { get; set; }
+
+        /// <summary>
+        /// The configuration for a Slack channel reached through the Databricks app. The app must already be installed in the Slack workspace and connected to the Databricks workspace. It must contain the following:
+        /// </summary>
         [Input("databricksAppSlack")]
         public Input<Inputs.NotificationDestinationConfigDatabricksAppSlackArgs>? DatabricksAppSlack { get; set; }
 
+        /// <summary>
+        /// The configuration for a Microsoft Teams channel reached through the Databricks app. The app must already be installed in the Microsoft 365 tenant and connected to the Databricks workspace. It must contain the following:
+        /// </summary>
         [Input("databricksAppTeams")]
         public Input<Inputs.NotificationDestinationConfigDatabricksAppTeamsArgs>? DatabricksAppTeams { get; set; }
 
@@ -23,6 +32,9 @@ namespace Pulumi.Databricks.Inputs
         /// </summary>
         [Input("email")]
         public Input<Inputs.NotificationDestinationConfigEmailArgs>? Email { get; set; }
+
+        [Input("eventBridge")]
+        public Input<Inputs.NotificationDestinationConfigEventBridgeArgs>? EventBridge { get; set; }
 
         /// <summary>
         /// The Generic Webhook configuration of the Notification Destination. It must contain the following:
@@ -41,6 +53,9 @@ namespace Pulumi.Databricks.Inputs
         /// </summary>
         [Input("pagerduty")]
         public Input<Inputs.NotificationDestinationConfigPagerdutyArgs>? Pagerduty { get; set; }
+
+        [Input("serviceNow")]
+        public Input<Inputs.NotificationDestinationConfigServiceNowArgs>? ServiceNow { get; set; }
 
         /// <summary>
         /// The Slack configuration of the Notification Destination. It must contain the following:

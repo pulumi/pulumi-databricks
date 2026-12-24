@@ -13,7 +13,7 @@ namespace Pulumi.Databricks.Inputs
     public sealed class SupervisorAgentToolVolumeGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Full uc volume name
+        /// The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;

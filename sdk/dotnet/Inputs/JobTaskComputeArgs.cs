@@ -12,6 +12,9 @@ namespace Pulumi.Databricks.Inputs
 
     public sealed class JobTaskComputeArgs : global::Pulumi.ResourceArgs
     {
+        [Input("acceleratorPoolId")]
+        public Input<string>? AcceleratorPoolId { get; set; }
+
         /// <summary>
         /// Hardware accelerator configuration for Serverless GPU workloads. Supported values are:
         /// * `GPU_1xA10`: GPU_1xA10: Single A10 GPU configuration.

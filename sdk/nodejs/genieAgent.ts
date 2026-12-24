@@ -7,11 +7,13 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+ * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
  *
- * A Genie Agent is a no-code, AI/BI-powered analytics experience that lets business users ask questions of their data in natural language. Analysts configure a Genie Agent with a SQL warehouse and a `definition` attribute (the tables, instructions, and sample questions that ground the agent); business users then query it conversationally.
+ * [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
  *
- * This resource manages the full lifecycle of a Genie Agent — create, update, and delete. The service returns `definition` exactly as it was applied, so the value never drifts; a definition the service would store differently is rejected with `INVALID_PARAMETER_VALUE`. In particular: write multi-line text (such as SQL or an instruction) as a single string, omit empty strings rather than setting them, list sample questions in `id` order, benchmark questions in descending `id` order, and MCP connections sorted by `mcpConnection`, and give every entry that has an `id` a unique 32-character lowercase hexadecimal value. Each column config must name a column that exists in its table, and a column config may set `displayName` only where column display names are enabled for the workspace; otherwise the apply is rejected with `INVALID_PARAMETER_VALUE`.
+ * A Genie Agent is a no-code, AI/BI-powered analytics experience that lets business users ask questions of their data in natural language. Analysts configure a Genie Agent with a SQL warehouse and a `definition` attribute (the resources, instructions, and sample questions that ground the agent); business users then query it conversationally.
+ *
+ * This resource manages the full lifecycle of a Genie Agent — create, update, and delete. The service returns `definition` exactly as it was applied, so the value never drifts; a definition the service would store differently is rejected with `INVALID_PARAMETER_VALUE`. In particular: write multi-line text (such as SQL or an instruction) as a single string, omit empty strings rather than setting them, list tables in `identifier` order, column configs in `column` order, volumes in `path` order, SQL functions in `id` then `identifier` order, MCP connections in `mcpConnection` order, benchmark questions in descending `id` order, and every other list whose entries have an `id` (such as sample questions and join specs) in `id` order, and give every entry that has an `id` a 32-character lowercase hexadecimal value that is unique within the Genie Agent. Each column config must name a column that exists in its table, and a column config may set `displayName` only where column display names are enabled for the workspace; otherwise the apply is rejected with `INVALID_PARAMETER_VALUE`.
  *
  * ## Example Usage
  *
@@ -33,8 +35,11 @@ import * as utilities from "./utilities";
  *                 question: "What were total sales last month?",
  *             }],
  *         },
- *         dataSources: {
+ *         resources: {
  *             tables: [
+ *                 {
+ *                     identifier: "main.sales.customers",
+ *                 },
  *                 {
  *                     identifier: "main.sales.orders",
  *                     description: "One row per order, with order date, amount, and customer.",
@@ -44,18 +49,15 @@ import * as utilities from "./utilities";
  *                         enableEntityMatching: true,
  *                     }],
  *                 },
- *                 {
- *                     identifier: "main.sales.customers",
- *                 },
  *             ],
  *         },
  *         instructions: {
- *             textInstructions: [{
+ *             textInstruction: {
  *                 id: "01f0a1b2c3d4e5f60718293a4b5c6d7f",
  *                 content: `Report revenue as the sum of order_amount, rounded to 2 decimal places.
  * Use fiscal quarters for quarterly questions.
  * `,
- *             }],
+ *             },
  *             joinSpecs: [{
  *                 id: "01f0a1b2c3d4e5f60718293a4b5c6d80",
  *                 left: {
@@ -118,11 +120,14 @@ export class GenieAgent extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The definition of the Genie Agent: its sample questions, data sources, instructions, and
-     * benchmarks. Must set at least one field. Returned on get and on list with
-     * `GENIE_AGENT_VIEW_FULL`. Create and update return a submitted definition unchanged; one the
-     * service would store differently, or with a column config the workspace can't keep (unknown
-     * column, or a display name while those are disabled), is rejected with INVALID_PARAMETER_VALUE
+     * The definition of the Genie Agent: its sample questions, resources, instructions,
+     * benchmarks, and skills. Create requires at least one table, volume, MCP connection, or sub-agent in
+     * `resources`. Returned on get and on list with `GENIE_AGENT_VIEW_FULL`. Update preserves
+     * stored skills when `skills` is omitted and keeps attached sub-agents when their list
+     * is empty or omitted. Empty `skills` clears the list and is omitted from the response.
+     * Values the service cannot store as submitted are rejected with INVALID_PARAMETER_VALUE,
+     * for example a column config for a column that doesn't exist or a column display name
+     * when display names are disabled for the workspace
      */
     declare public readonly definition: pulumi.Output<outputs.GenieAgentDefinition>;
     /**
@@ -133,7 +138,7 @@ export class GenieAgent extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+     * Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
      * create, rename, or move that would collide with an existing Genie Agent's name in the target
      * folder is rejected with ALREADY_EXISTS.
      *
@@ -153,8 +158,8 @@ export class GenieAgent extends pulumi.CustomResource {
     /**
      * The ID for the new Genie Agent: 32 lowercase hexadecimal characters (a UUID without dashes), not
      * all zeros. Assigned by the server if omitted. Fails with ALREADY_EXISTS if the ID is in use in
-     * the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the caller
-     * cannot view the Genie Agent using it
+     * the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the ID belongs
+     * to a Genie Agent the caller can't view
      */
     declare public readonly genieAgentId: pulumi.Output<string>;
     /**
@@ -164,7 +169,8 @@ export class GenieAgent extends pulumi.CustomResource {
     /**
      * The workspace folder to create the Genie Agent in. If omitted, the caller's home folder is
      * used. Returned exactly as submitted; see `effectiveParentPath` for the current folder. On
-     * update, setting it moves the Genie Agent and clearing it does not. At most 4,096 characters
+     * update, setting it moves the Genie Agent and clearing it does not. The maximum length is 4,096
+     * characters
      */
     declare public readonly parentPath: pulumi.Output<string | undefined>;
     /**
@@ -176,7 +182,7 @@ export class GenieAgent extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly updateTime: pulumi.Output<string>;
     /**
-     * Warehouse associated with the Genie Agent
+     * The ID of the SQL warehouse the Genie Agent uses to run queries
      */
     declare public readonly warehouseId: pulumi.Output<string>;
 
@@ -243,11 +249,14 @@ export interface GenieAgentState {
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The definition of the Genie Agent: its sample questions, data sources, instructions, and
-     * benchmarks. Must set at least one field. Returned on get and on list with
-     * `GENIE_AGENT_VIEW_FULL`. Create and update return a submitted definition unchanged; one the
-     * service would store differently, or with a column config the workspace can't keep (unknown
-     * column, or a display name while those are disabled), is rejected with INVALID_PARAMETER_VALUE
+     * The definition of the Genie Agent: its sample questions, resources, instructions,
+     * benchmarks, and skills. Create requires at least one table, volume, MCP connection, or sub-agent in
+     * `resources`. Returned on get and on list with `GENIE_AGENT_VIEW_FULL`. Update preserves
+     * stored skills when `skills` is omitted and keeps attached sub-agents when their list
+     * is empty or omitted. Empty `skills` clears the list and is omitted from the response.
+     * Values the service cannot store as submitted are rejected with INVALID_PARAMETER_VALUE,
+     * for example a column config for a column that doesn't exist or a column display name
+     * when display names are disabled for the workspace
      */
     definition?: pulumi.Input<inputs.GenieAgentDefinition | undefined>;
     /**
@@ -258,7 +267,7 @@ export interface GenieAgentState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+     * Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
      * create, rename, or move that would collide with an existing Genie Agent's name in the target
      * folder is rejected with ALREADY_EXISTS.
      *
@@ -278,8 +287,8 @@ export interface GenieAgentState {
     /**
      * The ID for the new Genie Agent: 32 lowercase hexadecimal characters (a UUID without dashes), not
      * all zeros. Assigned by the server if omitted. Fails with ALREADY_EXISTS if the ID is in use in
-     * the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the caller
-     * cannot view the Genie Agent using it
+     * the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the ID belongs
+     * to a Genie Agent the caller can't view
      */
     genieAgentId?: pulumi.Input<string | undefined>;
     /**
@@ -289,7 +298,8 @@ export interface GenieAgentState {
     /**
      * The workspace folder to create the Genie Agent in. If omitted, the caller's home folder is
      * used. Returned exactly as submitted; see `effectiveParentPath` for the current folder. On
-     * update, setting it moves the Genie Agent and clearing it does not. At most 4,096 characters
+     * update, setting it moves the Genie Agent and clearing it does not. The maximum length is 4,096
+     * characters
      */
     parentPath?: pulumi.Input<string | undefined>;
     /**
@@ -301,7 +311,7 @@ export interface GenieAgentState {
      */
     updateTime?: pulumi.Input<string | undefined>;
     /**
-     * Warehouse associated with the Genie Agent
+     * The ID of the SQL warehouse the Genie Agent uses to run queries
      */
     warehouseId?: pulumi.Input<string | undefined>;
 }
@@ -311,11 +321,14 @@ export interface GenieAgentState {
  */
 export interface GenieAgentArgs {
     /**
-     * The definition of the Genie Agent: its sample questions, data sources, instructions, and
-     * benchmarks. Must set at least one field. Returned on get and on list with
-     * `GENIE_AGENT_VIEW_FULL`. Create and update return a submitted definition unchanged; one the
-     * service would store differently, or with a column config the workspace can't keep (unknown
-     * column, or a display name while those are disabled), is rejected with INVALID_PARAMETER_VALUE
+     * The definition of the Genie Agent: its sample questions, resources, instructions,
+     * benchmarks, and skills. Create requires at least one table, volume, MCP connection, or sub-agent in
+     * `resources`. Returned on get and on list with `GENIE_AGENT_VIEW_FULL`. Update preserves
+     * stored skills when `skills` is omitted and keeps attached sub-agents when their list
+     * is empty or omitted. Empty `skills` clears the list and is omitted from the response.
+     * Values the service cannot store as submitted are rejected with INVALID_PARAMETER_VALUE,
+     * for example a column config for a column that doesn't exist or a column display name
+     * when display names are disabled for the workspace
      */
     definition: pulumi.Input<inputs.GenieAgentDefinition>;
     /**
@@ -326,7 +339,7 @@ export interface GenieAgentArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+     * Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
      * create, rename, or move that would collide with an existing Genie Agent's name in the target
      * folder is rejected with ALREADY_EXISTS.
      *
@@ -337,14 +350,15 @@ export interface GenieAgentArgs {
     /**
      * The ID for the new Genie Agent: 32 lowercase hexadecimal characters (a UUID without dashes), not
      * all zeros. Assigned by the server if omitted. Fails with ALREADY_EXISTS if the ID is in use in
-     * the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the caller
-     * cannot view the Genie Agent using it
+     * the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the ID belongs
+     * to a Genie Agent the caller can't view
      */
     genieAgentId?: pulumi.Input<string | undefined>;
     /**
      * The workspace folder to create the Genie Agent in. If omitted, the caller's home folder is
      * used. Returned exactly as submitted; see `effectiveParentPath` for the current folder. On
-     * update, setting it moves the Genie Agent and clearing it does not. At most 4,096 characters
+     * update, setting it moves the Genie Agent and clearing it does not. The maximum length is 4,096
+     * characters
      */
     parentPath?: pulumi.Input<string | undefined>;
     /**
@@ -352,7 +366,7 @@ export interface GenieAgentArgs {
      */
     providerConfig?: pulumi.Input<inputs.GenieAgentProviderConfig | undefined>;
     /**
-     * Warehouse associated with the Genie Agent
+     * The ID of the SQL warehouse the Genie Agent uses to run queries
      */
     warehouseId: pulumi.Input<string>;
 }

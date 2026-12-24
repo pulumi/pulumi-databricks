@@ -14,6 +14,13 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAiGatewayModelProviderServicesModelProviderServiceConfigInferenceTable {
     /**
+     * @return (boolean) - Whether payload logging is disabled. Logging is enabled by default. Set
+     * this to `true` to pause logging without deleting the inference table or its
+     * configuration. `parent` remains required when logging is disabled
+     * 
+     */
+    private @Nullable Boolean disabled;
+    /**
      * @return (boolean) - Whether the referenced inference table has been deleted. The configuration
      * remains visible so you can identify the broken dependency. Payload logging
      * cannot continue until the table is restored or the configuration is updated
@@ -28,7 +35,7 @@ public final class GetAiGatewayModelProviderServicesModelProviderServiceConfigIn
      */
     private String parent;
     /**
-     * @return (string) - Resolved UC table for payload logs.
+     * @return (string) - Resource name of the Unity Catalog table that receives the payload logs.
      * Format: `tables/{catalog}.{schema}.{table}`
      * 
      */
@@ -44,6 +51,15 @@ public final class GetAiGatewayModelProviderServicesModelProviderServiceConfigIn
     private @Nullable String tableNamePrefix;
 
     private GetAiGatewayModelProviderServicesModelProviderServiceConfigInferenceTable() {}
+    /**
+     * @return (boolean) - Whether payload logging is disabled. Logging is enabled by default. Set
+     * this to `true` to pause logging without deleting the inference table or its
+     * configuration. `parent` remains required when logging is disabled
+     * 
+     */
+    public Optional<Boolean> disabled() {
+        return Optional.ofNullable(this.disabled);
+    }
     /**
      * @return (boolean) - Whether the referenced inference table has been deleted. The configuration
      * remains visible so you can identify the broken dependency. Payload logging
@@ -63,7 +79,7 @@ public final class GetAiGatewayModelProviderServicesModelProviderServiceConfigIn
         return this.parent;
     }
     /**
-     * @return (string) - Resolved UC table for payload logs.
+     * @return (string) - Resource name of the Unity Catalog table that receives the payload logs.
      * Format: `tables/{catalog}.{schema}.{table}`
      * 
      */
@@ -91,6 +107,7 @@ public final class GetAiGatewayModelProviderServicesModelProviderServiceConfigIn
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean disabled;
         private Boolean isDeleted;
         private String parent;
         private String table;
@@ -98,12 +115,19 @@ public final class GetAiGatewayModelProviderServicesModelProviderServiceConfigIn
         public Builder() {}
         public Builder(GetAiGatewayModelProviderServicesModelProviderServiceConfigInferenceTable defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.disabled = defaults.disabled;
     	      this.isDeleted = defaults.isDeleted;
     	      this.parent = defaults.parent;
     	      this.table = defaults.table;
     	      this.tableNamePrefix = defaults.tableNamePrefix;
         }
 
+        @CustomType.Setter
+        public Builder disabled(@Nullable Boolean disabled) {
+
+            this.disabled = disabled;
+            return this;
+        }
         @CustomType.Setter
         public Builder isDeleted(Boolean isDeleted) {
             if (isDeleted == null) {
@@ -136,6 +160,7 @@ public final class GetAiGatewayModelProviderServicesModelProviderServiceConfigIn
         }
         public GetAiGatewayModelProviderServicesModelProviderServiceConfigInferenceTable build() {
             final var _resultValue = new GetAiGatewayModelProviderServicesModelProviderServiceConfigInferenceTable();
+            _resultValue.disabled = disabled;
             _resultValue.isDeleted = isDeleted;
             _resultValue.parent = parent;
             _resultValue.table = table;

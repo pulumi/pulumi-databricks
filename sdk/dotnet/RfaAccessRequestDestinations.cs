@@ -93,7 +93,7 @@ namespace Pulumi.Databricks
         public Output<ImmutableArray<Outputs.RfaAccessRequestDestinationsDestination>> Destinations { get; private set; } = null!;
 
         /// <summary>
-        /// (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+        /// (string) - The full name of the securable, repeated from **securable**
         /// </summary>
         [Output("fullName")]
         public Output<string> FullName { get; private set; } = null!;
@@ -111,10 +111,24 @@ namespace Pulumi.Databricks
         public Output<Outputs.RfaAccessRequestDestinationsSecurable> Securable { get; private set; } = null!;
 
         /// <summary>
-        /// (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+        /// (string) - The type of the securable, repeated from **securable** as a plain string
         /// </summary>
         [Output("securableType")]
         public Output<string> SecurableType { get; private set; } = null!;
+
+        /// <summary>
+        /// The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+        /// These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+        /// default owner email destination, and they take precedence over metastore destinations.
+        /// 
+        /// A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+        /// Saving a **dynamic_url** while they are on requires a metastore admin.
+        /// 
+        /// Setting this field removes the metastore destinations in this workspace. The first save also removes the
+        /// metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+        /// </summary>
+        [Output("urlConfiguration")]
+        public Output<Outputs.RfaAccessRequestDestinationsUrlConfiguration?> UrlConfiguration { get; private set; } = null!;
 
 
         /// <summary>
@@ -186,6 +200,20 @@ namespace Pulumi.Databricks
         [Input("securable", required: true)]
         public Input<Inputs.RfaAccessRequestDestinationsSecurableArgs> Securable { get; set; } = null!;
 
+        /// <summary>
+        /// The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+        /// These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+        /// default owner email destination, and they take precedence over metastore destinations.
+        /// 
+        /// A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+        /// Saving a **dynamic_url** while they are on requires a metastore admin.
+        /// 
+        /// Setting this field removes the metastore destinations in this workspace. The first save also removes the
+        /// metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+        /// </summary>
+        [Input("urlConfiguration")]
+        public Input<Inputs.RfaAccessRequestDestinationsUrlConfigurationArgs>? UrlConfiguration { get; set; }
+
         public RfaAccessRequestDestinationsArgs()
         {
         }
@@ -221,7 +249,7 @@ namespace Pulumi.Databricks
         }
 
         /// <summary>
-        /// (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+        /// (string) - The full name of the securable, repeated from **securable**
         /// </summary>
         [Input("fullName")]
         public Input<string>? FullName { get; set; }
@@ -239,10 +267,24 @@ namespace Pulumi.Databricks
         public Input<Inputs.RfaAccessRequestDestinationsSecurableGetArgs>? Securable { get; set; }
 
         /// <summary>
-        /// (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+        /// (string) - The type of the securable, repeated from **securable** as a plain string
         /// </summary>
         [Input("securableType")]
         public Input<string>? SecurableType { get; set; }
+
+        /// <summary>
+        /// The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+        /// These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+        /// default owner email destination, and they take precedence over metastore destinations.
+        /// 
+        /// A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+        /// Saving a **dynamic_url** while they are on requires a metastore admin.
+        /// 
+        /// Setting this field removes the metastore destinations in this workspace. The first save also removes the
+        /// metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+        /// </summary>
+        [Input("urlConfiguration")]
+        public Input<Inputs.RfaAccessRequestDestinationsUrlConfigurationGetArgs>? UrlConfiguration { get; set; }
 
         public RfaAccessRequestDestinationsState()
         {

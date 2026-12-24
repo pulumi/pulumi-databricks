@@ -9,6 +9,8 @@ import com.pulumi.databricks.inputs.FeatureEngineeringFeatureFunctionAggregation
 import com.pulumi.databricks.inputs.FeatureEngineeringFeatureFunctionColumnSelectionArgs;
 import com.pulumi.databricks.inputs.FeatureEngineeringFeatureFunctionCustomUdfArgs;
 import com.pulumi.databricks.inputs.FeatureEngineeringFeatureFunctionExtraParameterArgs;
+import com.pulumi.databricks.inputs.FeatureEngineeringFeatureFunctionLookupArgs;
+import com.pulumi.databricks.inputs.FeatureEngineeringFeatureFunctionSecondaryKeysArgs;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -87,6 +89,36 @@ public final class FeatureEngineeringFeatureFunctionArgs extends com.pulumi.reso
         return Optional.ofNullable(this.functionType);
     }
 
+    /**
+     * Looks up an upstream Feature using entity values from other Features or the request
+     * 
+     */
+    @Import(name="lookup")
+    private @Nullable Output<FeatureEngineeringFeatureFunctionLookupArgs> lookup;
+
+    /**
+     * @return Looks up an upstream Feature using entity values from other Features or the request
+     * 
+     */
+    public Optional<Output<FeatureEngineeringFeatureFunctionLookupArgs>> lookup() {
+        return Optional.ofNullable(this.lookup);
+    }
+
+    /**
+     * Selects the secondary key values an upstream Feature has stored for the request&#39;s entity
+     * 
+     */
+    @Import(name="secondaryKeys")
+    private @Nullable Output<FeatureEngineeringFeatureFunctionSecondaryKeysArgs> secondaryKeys;
+
+    /**
+     * @return Selects the secondary key values an upstream Feature has stored for the request&#39;s entity
+     * 
+     */
+    public Optional<Output<FeatureEngineeringFeatureFunctionSecondaryKeysArgs>> secondaryKeys() {
+        return Optional.ofNullable(this.secondaryKeys);
+    }
+
     private FeatureEngineeringFeatureFunctionArgs() {}
 
     private FeatureEngineeringFeatureFunctionArgs(FeatureEngineeringFeatureFunctionArgs $) {
@@ -95,6 +127,8 @@ public final class FeatureEngineeringFeatureFunctionArgs extends com.pulumi.reso
         this.customUdf = $.customUdf;
         this.extraParameters = $.extraParameters;
         this.functionType = $.functionType;
+        this.lookup = $.lookup;
+        this.secondaryKeys = $.secondaryKeys;
     }
 
     public static Builder builder() {
@@ -210,6 +244,48 @@ public final class FeatureEngineeringFeatureFunctionArgs extends com.pulumi.reso
          */
         public Builder functionType(String functionType) {
             return functionType(Output.of(functionType));
+        }
+
+        /**
+         * @param lookup Looks up an upstream Feature using entity values from other Features or the request
+         * 
+         * @return builder
+         * 
+         */
+        public Builder lookup(@Nullable Output<FeatureEngineeringFeatureFunctionLookupArgs> lookup) {
+            $.lookup = lookup;
+            return this;
+        }
+
+        /**
+         * @param lookup Looks up an upstream Feature using entity values from other Features or the request
+         * 
+         * @return builder
+         * 
+         */
+        public Builder lookup(FeatureEngineeringFeatureFunctionLookupArgs lookup) {
+            return lookup(Output.of(lookup));
+        }
+
+        /**
+         * @param secondaryKeys Selects the secondary key values an upstream Feature has stored for the request&#39;s entity
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secondaryKeys(@Nullable Output<FeatureEngineeringFeatureFunctionSecondaryKeysArgs> secondaryKeys) {
+            $.secondaryKeys = secondaryKeys;
+            return this;
+        }
+
+        /**
+         * @param secondaryKeys Selects the secondary key values an upstream Feature has stored for the request&#39;s entity
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secondaryKeys(FeatureEngineeringFeatureFunctionSecondaryKeysArgs secondaryKeys) {
+            return secondaryKeys(Output.of(secondaryKeys));
         }
 
         public FeatureEngineeringFeatureFunctionArgs build() {

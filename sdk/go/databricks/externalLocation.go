@@ -19,7 +19,7 @@ import (
 // - StorageCredential represent authentication methods to access cloud storage (e.g. an IAM role for Amazon S3 or a service principal for Azure Storage). Storage credentials are access-controlled to determine which users can use the credential.
 // - `ExternalLocation` are objects that combine a cloud storage path with a Storage Credential that can be used to access the location.
 //
-// > This resource can only be used with a workspace-level provider!
+// > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
 //
 // ## Example Usage
 //
@@ -213,10 +213,11 @@ type ExternalLocation struct {
 	// Unique ID of the location's storage credential.
 	CredentialId pulumi.StringOutput `pulumi:"credentialId"`
 	// Name of the StorageCredential to use with this external location.
-	CredentialName            pulumi.StringOutput                           `pulumi:"credentialName"`
+	CredentialName pulumi.StringOutput `pulumi:"credentialName"`
+	// Whether file events are actually enabled, including when the workspace enabled them by default.
 	EffectiveEnableFileEvents pulumi.BoolOutput                             `pulumi:"effectiveEnableFileEvents"`
 	EffectiveFileEventQueue   ExternalLocationEffectiveFileEventQueueOutput `pulumi:"effectiveFileEventQueue"`
-	// indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+	// Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
 	EnableFileEvents  pulumi.BoolPtrOutput                       `pulumi:"enableFileEvents"`
 	EncryptionDetails ExternalLocationEncryptionDetailsPtrOutput `pulumi:"encryptionDetails"`
 	// Indicates whether fallback mode is enabled for this external location. When fallback mode is enabled (disabled by default), the access to the location falls back to cluster credentials if UC credentials are not sufficient.
@@ -292,10 +293,11 @@ type externalLocationState struct {
 	// Unique ID of the location's storage credential.
 	CredentialId *string `pulumi:"credentialId"`
 	// Name of the StorageCredential to use with this external location.
-	CredentialName            *string                                  `pulumi:"credentialName"`
+	CredentialName *string `pulumi:"credentialName"`
+	// Whether file events are actually enabled, including when the workspace enabled them by default.
 	EffectiveEnableFileEvents *bool                                    `pulumi:"effectiveEnableFileEvents"`
 	EffectiveFileEventQueue   *ExternalLocationEffectiveFileEventQueue `pulumi:"effectiveFileEventQueue"`
-	// indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+	// Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
 	EnableFileEvents  *bool                              `pulumi:"enableFileEvents"`
 	EncryptionDetails *ExternalLocationEncryptionDetails `pulumi:"encryptionDetails"`
 	// Indicates whether fallback mode is enabled for this external location. When fallback mode is enabled (disabled by default), the access to the location falls back to cluster credentials if UC credentials are not sufficient.
@@ -336,10 +338,11 @@ type ExternalLocationState struct {
 	// Unique ID of the location's storage credential.
 	CredentialId pulumi.StringPtrInput
 	// Name of the StorageCredential to use with this external location.
-	CredentialName            pulumi.StringPtrInput
+	CredentialName pulumi.StringPtrInput
+	// Whether file events are actually enabled, including when the workspace enabled them by default.
 	EffectiveEnableFileEvents pulumi.BoolPtrInput
 	EffectiveFileEventQueue   ExternalLocationEffectiveFileEventQueuePtrInput
-	// indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+	// Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
 	EnableFileEvents  pulumi.BoolPtrInput
 	EncryptionDetails ExternalLocationEncryptionDetailsPtrInput
 	// Indicates whether fallback mode is enabled for this external location. When fallback mode is enabled (disabled by default), the access to the location falls back to cluster credentials if UC credentials are not sufficient.
@@ -385,7 +388,7 @@ type externalLocationArgs struct {
 	// Name of the StorageCredential to use with this external location.
 	CredentialName          string                                   `pulumi:"credentialName"`
 	EffectiveFileEventQueue *ExternalLocationEffectiveFileEventQueue `pulumi:"effectiveFileEventQueue"`
-	// indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+	// Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
 	EnableFileEvents  *bool                              `pulumi:"enableFileEvents"`
 	EncryptionDetails *ExternalLocationEncryptionDetails `pulumi:"encryptionDetails"`
 	// Indicates whether fallback mode is enabled for this external location. When fallback mode is enabled (disabled by default), the access to the location falls back to cluster credentials if UC credentials are not sufficient.
@@ -418,7 +421,7 @@ type ExternalLocationArgs struct {
 	// Name of the StorageCredential to use with this external location.
 	CredentialName          pulumi.StringInput
 	EffectiveFileEventQueue ExternalLocationEffectiveFileEventQueuePtrInput
-	// indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+	// Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
 	EnableFileEvents  pulumi.BoolPtrInput
 	EncryptionDetails ExternalLocationEncryptionDetailsPtrInput
 	// Indicates whether fallback mode is enabled for this external location. When fallback mode is enabled (disabled by default), the access to the location falls back to cluster credentials if UC credentials are not sufficient.
@@ -560,6 +563,7 @@ func (o ExternalLocationOutput) CredentialName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExternalLocation) pulumi.StringOutput { return v.CredentialName }).(pulumi.StringOutput)
 }
 
+// Whether file events are actually enabled, including when the workspace enabled them by default.
 func (o ExternalLocationOutput) EffectiveEnableFileEvents() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ExternalLocation) pulumi.BoolOutput { return v.EffectiveEnableFileEvents }).(pulumi.BoolOutput)
 }
@@ -570,7 +574,7 @@ func (o ExternalLocationOutput) EffectiveFileEventQueue() ExternalLocationEffect
 	}).(ExternalLocationEffectiveFileEventQueueOutput)
 }
 
-// indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+// Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
 func (o ExternalLocationOutput) EnableFileEvents() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ExternalLocation) pulumi.BoolPtrOutput { return v.EnableFileEvents }).(pulumi.BoolPtrOutput)
 }

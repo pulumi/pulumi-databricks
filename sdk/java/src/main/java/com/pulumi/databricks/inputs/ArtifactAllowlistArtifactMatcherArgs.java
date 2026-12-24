@@ -32,12 +32,16 @@ public final class ArtifactAllowlistArtifactMatcherArgs extends com.pulumi.resou
     /**
      * The pattern matching type of the artifact. Only `PREFIX_MATCH` is supported.
      * 
+     * The following arguments are optional:
+     * 
      */
     @Import(name="matchType", required=true)
     private Output<String> matchType;
 
     /**
      * @return The pattern matching type of the artifact. Only `PREFIX_MATCH` is supported.
+     * 
+     * The following arguments are optional:
      * 
      */
     public Output<String> matchType() {
@@ -93,6 +97,8 @@ public final class ArtifactAllowlistArtifactMatcherArgs extends com.pulumi.resou
         /**
          * @param matchType The pattern matching type of the artifact. Only `PREFIX_MATCH` is supported.
          * 
+         * The following arguments are optional:
+         * 
          * @return builder
          * 
          */
@@ -103,6 +109,8 @@ public final class ArtifactAllowlistArtifactMatcherArgs extends com.pulumi.resou
 
         /**
          * @param matchType The pattern matching type of the artifact. Only `PREFIX_MATCH` is supported.
+         * 
+         * The following arguments are optional:
          * 
          * @return builder
          * 

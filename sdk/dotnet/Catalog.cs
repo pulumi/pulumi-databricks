@@ -16,7 +16,7 @@ namespace Pulumi.Databricks
     /// 
     /// A `databricks.Catalog` is contained within databricks.Metastore and can contain databricks_schema. By default, Databricks creates `Default` schema for every new catalog, but Pulumi plugin is removing this auto-created schema, so that resource destruction could be done in a clean way.
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// 
     /// ## Example Usage
     /// 

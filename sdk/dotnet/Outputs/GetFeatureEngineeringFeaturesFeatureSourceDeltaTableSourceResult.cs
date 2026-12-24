@@ -20,6 +20,11 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string? DataframeSchema;
         /// <summary>
+        /// (DatePartition) - Optional date or ingestion-time pruning configuration. Exact event-time filters still apply.
+        /// Partition/event-time skew must be within the source's settling delay
+        /// </summary>
+        public readonly Outputs.GetFeatureEngineeringFeaturesFeatureSourceDeltaTableSourceDatePartitionResult? DatePartition;
+        /// <summary>
         /// (list of string, deprecated)
         /// </summary>
         public readonly ImmutableArray<string> EntityColumns;
@@ -45,6 +50,8 @@ namespace Pulumi.Databricks.Outputs
         private GetFeatureEngineeringFeaturesFeatureSourceDeltaTableSourceResult(
             string? dataframeSchema,
 
+            Outputs.GetFeatureEngineeringFeaturesFeatureSourceDeltaTableSourceDatePartitionResult? datePartition,
+
             ImmutableArray<string> entityColumns,
 
             string? filterCondition,
@@ -56,6 +63,7 @@ namespace Pulumi.Databricks.Outputs
             string? transformationSql)
         {
             DataframeSchema = dataframeSchema;
+            DatePartition = datePartition;
             EntityColumns = entityColumns;
             FilterCondition = filterCondition;
             FullName = fullName;

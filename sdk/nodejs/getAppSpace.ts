@@ -11,7 +11,7 @@ import * as utilities from "./utilities";
  *
  * [API Documentation](https://docs.databricks.com/api/workspace/apps)
  *
- * This data source can be used to get a single app space.
+ * This data source can be used to get a single app space. Use the name `default-app-space` to read the workspace's built-in default app space.
  *
  * ## Example Usage
  *
@@ -40,7 +40,8 @@ export function getAppSpace(args: GetAppSpaceArgs, opts?: pulumi.InvokeOptions):
 export interface GetAppSpaceArgs {
     /**
      * The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can't start or end with a hyphen, and it can't be changed after the space is created
      */
     name: string;
     /**
@@ -60,7 +61,7 @@ export interface GetAppSpaceResult {
      */
     readonly assumeGroupId: string;
     /**
-     * (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+     * (string) - The creation time of the app space. Formatted timestamp in ISO 8601
      */
     readonly createTime: string;
     /**
@@ -93,23 +94,28 @@ export interface GetAppSpaceResult {
      */
     readonly resources: outputs.GetAppSpaceResource[];
     /**
-     * (string) - The service principal client ID for the app space
+     * (string) - OAuth client ID of the app space's service principal
      */
     readonly servicePrincipalClientId: string;
     /**
-     * (integer) - The service principal ID for the app space
+     * (integer) - Numeric ID of the app space's service principal
      */
     readonly servicePrincipalId: number;
     /**
-     * (string) - The service principal name for the app space
+     * (string) - Display name of the app space's service principal
      */
     readonly servicePrincipalName: string;
+    /**
+     * (string) - The kind of app space. A default space is available to every workspace user and can't be
+     * updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+     */
+    readonly spaceType: string;
     /**
      * (SpaceStatus) - The status of the app space
      */
     readonly status: outputs.GetAppSpaceStatus;
     /**
-     * (string) - The update time of the app space. Formatted timestamp in ISO 6801
+     * (string) - The update time of the app space. Formatted timestamp in ISO 8601
      */
     readonly updateTime: string;
     /**
@@ -121,7 +127,8 @@ export interface GetAppSpaceResult {
      */
     readonly usagePolicyId: string;
     /**
-     * (list of string) - OAuth scopes for apps in the space
+     * (list of string) - API scopes that apps in the space can request for user authorization. See
+     * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
      */
     readonly userApiScopes: string[];
 }
@@ -130,7 +137,7 @@ export interface GetAppSpaceResult {
  *
  * [API Documentation](https://docs.databricks.com/api/workspace/apps)
  *
- * This data source can be used to get a single app space.
+ * This data source can be used to get a single app space. Use the name `default-app-space` to read the workspace's built-in default app space.
  *
  * ## Example Usage
  *
@@ -159,7 +166,8 @@ export function getAppSpaceOutput(args: GetAppSpaceOutputArgs, opts?: pulumi.Inv
 export interface GetAppSpaceOutputArgs {
     /**
      * The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can't start or end with a hyphen, and it can't be changed after the space is created
      */
     name: pulumi.Input<string>;
     /**

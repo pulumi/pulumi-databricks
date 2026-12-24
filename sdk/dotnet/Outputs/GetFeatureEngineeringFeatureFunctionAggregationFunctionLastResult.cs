@@ -14,13 +14,21 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetFeatureEngineeringFeatureFunctionAggregationFunctionLastResult
     {
         /// <summary>
+        /// (boolean) - When true, rows whose input is NULL are skipped
+        /// </summary>
+        public readonly bool? IgnoreNulls;
+        /// <summary>
         /// (string) - The input column from which the sample variance is computed
         /// </summary>
         public readonly string Input;
 
         [OutputConstructor]
-        private GetFeatureEngineeringFeatureFunctionAggregationFunctionLastResult(string input)
+        private GetFeatureEngineeringFeatureFunctionAggregationFunctionLastResult(
+            bool? ignoreNulls,
+
+            string input)
         {
+            IgnoreNulls = ignoreNulls;
             Input = input;
         }
     }

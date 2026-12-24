@@ -44,7 +44,7 @@ import (
 //
 // ```
 //
-// > This resource can only be used with a workspace-level provider!
+// > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
 //
 // It is required to define all permissions for a securable in a single resource, otherwise Pulumi cannot guarantee config drift prevention.
 //

@@ -22,8 +22,11 @@ __all__ = ['RecipientArgs', 'Recipient']
 class RecipientArgs:
     def __init__(__self__, *,
                  authentication_type: pulumi.Input[_builtins.str],
+                 allowed_acceptance_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_data_recipient_global_metastore_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  data_recipient_global_metastore_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 email: pulumi.Input[Optional[_builtins.str]] = None,
                  expiration_time: pulumi.Input[Optional[_builtins.int]] = None,
                  ip_access_list: pulumi.Input[Optional['RecipientIpAccessListArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -31,14 +34,18 @@ class RecipientArgs:
                  properties_kvpairs: pulumi.Input[Optional['RecipientPropertiesKvpairsArgs']] = None,
                  provider_config: pulumi.Input[Optional['RecipientProviderConfigArgs']] = None,
                  recipient_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
                  sharing_code: pulumi.Input[Optional[_builtins.str]] = None,
                  tokens: pulumi.Input[Optional[Sequence[pulumi.Input['RecipientTokenArgs']]]] = None):
         """
         The set of arguments for constructing a Recipient resource.
 
-        :param pulumi.Input[_builtins.str] authentication_type: The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+        :param pulumi.Input[_builtins.str] authentication_type: The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_acceptance_types: Only valid when `authentication_type` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_data_recipient_global_metastore_ids: Only valid when `authentication_type` is `EMAIL`. The set of global metastore IDs, in the format `<cloud>:<region>:<guid>` with a lower-case `<guid>`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
         :param pulumi.Input[_builtins.str] comment: Description about the recipient.
-        :param pulumi.Input[_builtins.str] data_recipient_global_metastore_id: Required when `authentication_type` is `DATABRICKS`.
+        :param pulumi.Input[_builtins.str] data_recipient_global_metastore_id: Required when `authentication_type` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowed_data_recipient_global_metastore_ids` instead.
+        :param pulumi.Input[_builtins.str] email: Required when `authentication_type` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
         :param pulumi.Input[_builtins.int] expiration_time: Expiration timestamp of the token in epoch milliseconds.
         :param pulumi.Input['RecipientIpAccessListArgs'] ip_access_list: Recipient IP access list.
         :param pulumi.Input[_builtins.str] name: Name of recipient. Change forces creation of a new resource.
@@ -50,10 +57,16 @@ class RecipientArgs:
         :param pulumi.Input[Sequence[pulumi.Input['RecipientTokenArgs']]] tokens: List of Recipient Tokens. This field is only present when the authentication_type is TOKEN. Each list element is an object with following attributes:
         """
         pulumi.set(__self__, "authentication_type", authentication_type)
+        if allowed_acceptance_types is not None:
+            pulumi.set(__self__, "allowed_acceptance_types", allowed_acceptance_types)
+        if allowed_data_recipient_global_metastore_ids is not None:
+            pulumi.set(__self__, "allowed_data_recipient_global_metastore_ids", allowed_data_recipient_global_metastore_ids)
         if comment is not None:
             pulumi.set(__self__, "comment", comment)
         if data_recipient_global_metastore_id is not None:
             pulumi.set(__self__, "data_recipient_global_metastore_id", data_recipient_global_metastore_id)
+        if email is not None:
+            pulumi.set(__self__, "email", email)
         if expiration_time is not None:
             pulumi.set(__self__, "expiration_time", expiration_time)
         if ip_access_list is not None:
@@ -68,6 +81,8 @@ class RecipientArgs:
             pulumi.set(__self__, "provider_config", provider_config)
         if recipient_id is not None:
             pulumi.set(__self__, "recipient_id", recipient_id)
+        if secure_connect_enablement is not None:
+            pulumi.set(__self__, "secure_connect_enablement", secure_connect_enablement)
         if sharing_code is not None:
             pulumi.set(__self__, "sharing_code", sharing_code)
         if tokens is not None:
@@ -77,13 +92,37 @@ class RecipientArgs:
     @pulumi.getter(name="authenticationType")
     def authentication_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+        The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
         """
         return pulumi.get(self, "authentication_type")
 
     @authentication_type.setter
     def authentication_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "authentication_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedAcceptanceTypes")
+    def allowed_acceptance_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Only valid when `authentication_type` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+        """
+        return pulumi.get(self, "allowed_acceptance_types")
+
+    @allowed_acceptance_types.setter
+    def allowed_acceptance_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_acceptance_types", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedDataRecipientGlobalMetastoreIds")
+    def allowed_data_recipient_global_metastore_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Only valid when `authentication_type` is `EMAIL`. The set of global metastore IDs, in the format `<cloud>:<region>:<guid>` with a lower-case `<guid>`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+        """
+        return pulumi.get(self, "allowed_data_recipient_global_metastore_ids")
+
+    @allowed_data_recipient_global_metastore_ids.setter
+    def allowed_data_recipient_global_metastore_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_data_recipient_global_metastore_ids", value)
 
     @_builtins.property
     @pulumi.getter
@@ -101,13 +140,25 @@ class RecipientArgs:
     @pulumi.getter(name="dataRecipientGlobalMetastoreId")
     def data_recipient_global_metastore_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Required when `authentication_type` is `DATABRICKS`.
+        Required when `authentication_type` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowed_data_recipient_global_metastore_ids` instead.
         """
         return pulumi.get(self, "data_recipient_global_metastore_id")
 
     @data_recipient_global_metastore_id.setter
     def data_recipient_global_metastore_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "data_recipient_global_metastore_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Required when `authentication_type` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+        """
+        return pulumi.get(self, "email")
+
+    @email.setter
+    def email(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "email", value)
 
     @_builtins.property
     @pulumi.getter(name="expirationTime")
@@ -194,6 +245,15 @@ class RecipientArgs:
         pulumi.set(self, "recipient_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="secureConnectEnablement")
+    def secure_connect_enablement(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "secure_connect_enablement")
+
+    @secure_connect_enablement.setter
+    def secure_connect_enablement(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "secure_connect_enablement", value)
+
+    @_builtins.property
     @pulumi.getter(name="sharingCode")
     def sharing_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -223,12 +283,15 @@ class _RecipientState:
     def __init__(__self__, *,
                  activated: pulumi.Input[Optional[_builtins.bool]] = None,
                  activation_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 allowed_acceptance_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_data_recipient_global_metastore_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  authentication_type: pulumi.Input[Optional[_builtins.str]] = None,
                  cloud: pulumi.Input[Optional[_builtins.str]] = None,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  created_at: pulumi.Input[Optional[_builtins.int]] = None,
                  created_by: pulumi.Input[Optional[_builtins.str]] = None,
                  data_recipient_global_metastore_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 email: pulumi.Input[Optional[_builtins.str]] = None,
                  expiration_time: pulumi.Input[Optional[_builtins.int]] = None,
                  ip_access_list: pulumi.Input[Optional['RecipientIpAccessListArgs']] = None,
                  metastore_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -238,6 +301,7 @@ class _RecipientState:
                  provider_config: pulumi.Input[Optional['RecipientProviderConfigArgs']] = None,
                  recipient_id: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
                  sharing_code: pulumi.Input[Optional[_builtins.str]] = None,
                  tokens: pulumi.Input[Optional[Sequence[pulumi.Input['RecipientTokenArgs']]]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.int]] = None,
@@ -246,12 +310,15 @@ class _RecipientState:
         Input properties used for looking up and filtering Recipient resources.
 
         :param pulumi.Input[_builtins.str] activation_url: Full activation URL to retrieve the access token. It will be empty if the token is already retrieved.
-        :param pulumi.Input[_builtins.str] authentication_type: The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_acceptance_types: Only valid when `authentication_type` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_data_recipient_global_metastore_ids: Only valid when `authentication_type` is `EMAIL`. The set of global metastore IDs, in the format `<cloud>:<region>:<guid>` with a lower-case `<guid>`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+        :param pulumi.Input[_builtins.str] authentication_type: The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
         :param pulumi.Input[_builtins.str] cloud: Cloud vendor of the recipient's Unity Catalog Metstore. This field is only present when the authentication_type is `DATABRICKS`.
         :param pulumi.Input[_builtins.str] comment: Description about the recipient.
         :param pulumi.Input[_builtins.int] created_at: Time at which this recipient was created, in epoch milliseconds.
         :param pulumi.Input[_builtins.str] created_by: Username of recipient creator.
-        :param pulumi.Input[_builtins.str] data_recipient_global_metastore_id: Required when `authentication_type` is `DATABRICKS`.
+        :param pulumi.Input[_builtins.str] data_recipient_global_metastore_id: Required when `authentication_type` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowed_data_recipient_global_metastore_ids` instead.
+        :param pulumi.Input[_builtins.str] email: Required when `authentication_type` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
         :param pulumi.Input[_builtins.int] expiration_time: Expiration timestamp of the token in epoch milliseconds.
         :param pulumi.Input['RecipientIpAccessListArgs'] ip_access_list: Recipient IP access list.
         :param pulumi.Input[_builtins.str] metastore_id: Unique identifier of recipient's Unity Catalog metastore. This field is only present when the authentication_type is `DATABRICKS`.
@@ -270,6 +337,10 @@ class _RecipientState:
             pulumi.set(__self__, "activated", activated)
         if activation_url is not None:
             pulumi.set(__self__, "activation_url", activation_url)
+        if allowed_acceptance_types is not None:
+            pulumi.set(__self__, "allowed_acceptance_types", allowed_acceptance_types)
+        if allowed_data_recipient_global_metastore_ids is not None:
+            pulumi.set(__self__, "allowed_data_recipient_global_metastore_ids", allowed_data_recipient_global_metastore_ids)
         if authentication_type is not None:
             pulumi.set(__self__, "authentication_type", authentication_type)
         if cloud is not None:
@@ -282,6 +353,8 @@ class _RecipientState:
             pulumi.set(__self__, "created_by", created_by)
         if data_recipient_global_metastore_id is not None:
             pulumi.set(__self__, "data_recipient_global_metastore_id", data_recipient_global_metastore_id)
+        if email is not None:
+            pulumi.set(__self__, "email", email)
         if expiration_time is not None:
             pulumi.set(__self__, "expiration_time", expiration_time)
         if ip_access_list is not None:
@@ -300,6 +373,8 @@ class _RecipientState:
             pulumi.set(__self__, "recipient_id", recipient_id)
         if region is not None:
             pulumi.set(__self__, "region", region)
+        if secure_connect_enablement is not None:
+            pulumi.set(__self__, "secure_connect_enablement", secure_connect_enablement)
         if sharing_code is not None:
             pulumi.set(__self__, "sharing_code", sharing_code)
         if tokens is not None:
@@ -331,10 +406,34 @@ class _RecipientState:
         pulumi.set(self, "activation_url", value)
 
     @_builtins.property
+    @pulumi.getter(name="allowedAcceptanceTypes")
+    def allowed_acceptance_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Only valid when `authentication_type` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+        """
+        return pulumi.get(self, "allowed_acceptance_types")
+
+    @allowed_acceptance_types.setter
+    def allowed_acceptance_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_acceptance_types", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedDataRecipientGlobalMetastoreIds")
+    def allowed_data_recipient_global_metastore_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Only valid when `authentication_type` is `EMAIL`. The set of global metastore IDs, in the format `<cloud>:<region>:<guid>` with a lower-case `<guid>`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+        """
+        return pulumi.get(self, "allowed_data_recipient_global_metastore_ids")
+
+    @allowed_data_recipient_global_metastore_ids.setter
+    def allowed_data_recipient_global_metastore_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_data_recipient_global_metastore_ids", value)
+
+    @_builtins.property
     @pulumi.getter(name="authenticationType")
     def authentication_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+        The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
         """
         return pulumi.get(self, "authentication_type")
 
@@ -394,13 +493,25 @@ class _RecipientState:
     @pulumi.getter(name="dataRecipientGlobalMetastoreId")
     def data_recipient_global_metastore_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Required when `authentication_type` is `DATABRICKS`.
+        Required when `authentication_type` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowed_data_recipient_global_metastore_ids` instead.
         """
         return pulumi.get(self, "data_recipient_global_metastore_id")
 
     @data_recipient_global_metastore_id.setter
     def data_recipient_global_metastore_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "data_recipient_global_metastore_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Required when `authentication_type` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+        """
+        return pulumi.get(self, "email")
+
+    @email.setter
+    def email(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "email", value)
 
     @_builtins.property
     @pulumi.getter(name="expirationTime")
@@ -511,6 +622,15 @@ class _RecipientState:
         pulumi.set(self, "region", value)
 
     @_builtins.property
+    @pulumi.getter(name="secureConnectEnablement")
+    def secure_connect_enablement(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "secure_connect_enablement")
+
+    @secure_connect_enablement.setter
+    def secure_connect_enablement(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "secure_connect_enablement", value)
+
+    @_builtins.property
     @pulumi.getter(name="sharingCode")
     def sharing_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -565,9 +685,12 @@ class Recipient(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 allowed_acceptance_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_data_recipient_global_metastore_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  authentication_type: pulumi.Input[Optional[_builtins.str]] = None,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  data_recipient_global_metastore_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 email: pulumi.Input[Optional[_builtins.str]] = None,
                  expiration_time: pulumi.Input[Optional[_builtins.int]] = None,
                  ip_access_list: pulumi.Input[Optional[Union['RecipientIpAccessListArgs', 'RecipientIpAccessListArgsDict', 'outputs.RecipientIpAccessList']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -575,13 +698,14 @@ class Recipient(pulumi.CustomResource):
                  properties_kvpairs: pulumi.Input[Optional[Union['RecipientPropertiesKvpairsArgs', 'RecipientPropertiesKvpairsArgsDict', 'outputs.RecipientPropertiesKvpairs']]] = None,
                  provider_config: pulumi.Input[Optional[Union['RecipientProviderConfigArgs', 'RecipientProviderConfigArgsDict', 'outputs.RecipientProviderConfig']]] = None,
                  recipient_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
                  sharing_code: pulumi.Input[Optional[_builtins.str]] = None,
                  tokens: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RecipientTokenArgs', 'RecipientTokenArgsDict', 'outputs.RecipientToken']]]]] = None,
                  __props__=None):
         """
         [API Documentation](https://docs.databricks.com/api/workspace/recipients)
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         In Delta Sharing, a recipient is an entity that receives shares from a provider. In Unity Catalog, a share is a securable object that represents an organization and associates it with a credential or secure sharing identifier that allows that organization to access one or more shares.
 
@@ -644,6 +768,34 @@ class Recipient(pulumi.CustomResource):
             data_recipient_global_metastore_id=recipient_metastore.global_metastore_id)
         ```
 
+        ### Sharing by email
+
+        Setting `authentication_type` to `EMAIL` invites a recipient by email address. When you grant the recipient
+        access to a share, Databricks emails the invitee an activation link. The invitee chooses how to accept, from the
+        methods listed in `allowed_acceptance_types`: `TOKEN` downloads a credential file, and `DATABRICKS` makes the
+        share available in one of the invitee's own Unity Catalog metastores.
+
+        If the account hasn't enabled the OpenSharing By Email preview, creating an `EMAIL` recipient fails with
+        `Email recipients are not enabled`.
+
+        Changing `email`, `allowed_acceptance_types` or `allowed_data_recipient_global_metastore_ids` replaces the
+        recipient. Databricks deletes the old recipient with its share grants and accepted invitations, and emails the
+        invitee again when you grant the new recipient a share. When you import a recipient created in the Databricks UI,
+        copy its `allowed_acceptance_types` into the configuration: an empty set and a set of both types are different
+        values to Pulumi.
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        partner = databricks.Recipient("partner",
+            name="partner-recipient",
+            comment="Made by Pulumi",
+            authentication_type="EMAIL",
+            email="data-team@partner.example.com",
+            allowed_acceptance_types=["DATABRICKS"])
+        ```
+
         ## Related Resources
 
         The following resources are often used in the same context:
@@ -655,9 +807,12 @@ class Recipient(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] authentication_type: The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_acceptance_types: Only valid when `authentication_type` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_data_recipient_global_metastore_ids: Only valid when `authentication_type` is `EMAIL`. The set of global metastore IDs, in the format `<cloud>:<region>:<guid>` with a lower-case `<guid>`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+        :param pulumi.Input[_builtins.str] authentication_type: The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
         :param pulumi.Input[_builtins.str] comment: Description about the recipient.
-        :param pulumi.Input[_builtins.str] data_recipient_global_metastore_id: Required when `authentication_type` is `DATABRICKS`.
+        :param pulumi.Input[_builtins.str] data_recipient_global_metastore_id: Required when `authentication_type` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowed_data_recipient_global_metastore_ids` instead.
+        :param pulumi.Input[_builtins.str] email: Required when `authentication_type` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
         :param pulumi.Input[_builtins.int] expiration_time: Expiration timestamp of the token in epoch milliseconds.
         :param pulumi.Input[Union['RecipientIpAccessListArgs', 'RecipientIpAccessListArgsDict', 'outputs.RecipientIpAccessList']] ip_access_list: Recipient IP access list.
         :param pulumi.Input[_builtins.str] name: Name of recipient. Change forces creation of a new resource.
@@ -677,7 +832,7 @@ class Recipient(pulumi.CustomResource):
         """
         [API Documentation](https://docs.databricks.com/api/workspace/recipients)
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         In Delta Sharing, a recipient is an entity that receives shares from a provider. In Unity Catalog, a share is a securable object that represents an organization and associates it with a credential or secure sharing identifier that allows that organization to access one or more shares.
 
@@ -738,6 +893,34 @@ class Recipient(pulumi.CustomResource):
             comment="Made by Pulumi",
             authentication_type="DATABRICKS",
             data_recipient_global_metastore_id=recipient_metastore.global_metastore_id)
+        ```
+
+        ### Sharing by email
+
+        Setting `authentication_type` to `EMAIL` invites a recipient by email address. When you grant the recipient
+        access to a share, Databricks emails the invitee an activation link. The invitee chooses how to accept, from the
+        methods listed in `allowed_acceptance_types`: `TOKEN` downloads a credential file, and `DATABRICKS` makes the
+        share available in one of the invitee's own Unity Catalog metastores.
+
+        If the account hasn't enabled the OpenSharing By Email preview, creating an `EMAIL` recipient fails with
+        `Email recipients are not enabled`.
+
+        Changing `email`, `allowed_acceptance_types` or `allowed_data_recipient_global_metastore_ids` replaces the
+        recipient. Databricks deletes the old recipient with its share grants and accepted invitations, and emails the
+        invitee again when you grant the new recipient a share. When you import a recipient created in the Databricks UI,
+        copy its `allowed_acceptance_types` into the configuration: an empty set and a set of both types are different
+        values to Pulumi.
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        partner = databricks.Recipient("partner",
+            name="partner-recipient",
+            comment="Made by Pulumi",
+            authentication_type="EMAIL",
+            email="data-team@partner.example.com",
+            allowed_acceptance_types=["DATABRICKS"])
         ```
 
         ## Related Resources
@@ -764,9 +947,12 @@ class Recipient(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 allowed_acceptance_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_data_recipient_global_metastore_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  authentication_type: pulumi.Input[Optional[_builtins.str]] = None,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  data_recipient_global_metastore_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 email: pulumi.Input[Optional[_builtins.str]] = None,
                  expiration_time: pulumi.Input[Optional[_builtins.int]] = None,
                  ip_access_list: pulumi.Input[Optional[Union['RecipientIpAccessListArgs', 'RecipientIpAccessListArgsDict', 'outputs.RecipientIpAccessList']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -774,6 +960,7 @@ class Recipient(pulumi.CustomResource):
                  properties_kvpairs: pulumi.Input[Optional[Union['RecipientPropertiesKvpairsArgs', 'RecipientPropertiesKvpairsArgsDict', 'outputs.RecipientPropertiesKvpairs']]] = None,
                  provider_config: pulumi.Input[Optional[Union['RecipientProviderConfigArgs', 'RecipientProviderConfigArgsDict', 'outputs.RecipientProviderConfig']]] = None,
                  recipient_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
                  sharing_code: pulumi.Input[Optional[_builtins.str]] = None,
                  tokens: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RecipientTokenArgs', 'RecipientTokenArgsDict', 'outputs.RecipientToken']]]]] = None,
                  __props__=None):
@@ -785,11 +972,14 @@ class Recipient(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = RecipientArgs.__new__(RecipientArgs)
 
+            __props__.__dict__["allowed_acceptance_types"] = allowed_acceptance_types
+            __props__.__dict__["allowed_data_recipient_global_metastore_ids"] = allowed_data_recipient_global_metastore_ids
             if authentication_type is None and not opts.urn:
                 raise TypeError("Missing required property 'authentication_type'")
             __props__.__dict__["authentication_type"] = authentication_type
             __props__.__dict__["comment"] = comment
             __props__.__dict__["data_recipient_global_metastore_id"] = data_recipient_global_metastore_id
+            __props__.__dict__["email"] = email
             __props__.__dict__["expiration_time"] = expiration_time
             __props__.__dict__["ip_access_list"] = ip_access_list
             __props__.__dict__["name"] = name
@@ -797,6 +987,7 @@ class Recipient(pulumi.CustomResource):
             __props__.__dict__["properties_kvpairs"] = properties_kvpairs
             __props__.__dict__["provider_config"] = provider_config
             __props__.__dict__["recipient_id"] = recipient_id
+            __props__.__dict__["secure_connect_enablement"] = secure_connect_enablement
             __props__.__dict__["sharing_code"] = None if sharing_code is None else pulumi.Output.secret(sharing_code)
             __props__.__dict__["tokens"] = tokens
             __props__.__dict__["activated"] = None
@@ -822,12 +1013,15 @@ class Recipient(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             activated: pulumi.Input[Optional[_builtins.bool]] = None,
             activation_url: pulumi.Input[Optional[_builtins.str]] = None,
+            allowed_acceptance_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            allowed_data_recipient_global_metastore_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             authentication_type: pulumi.Input[Optional[_builtins.str]] = None,
             cloud: pulumi.Input[Optional[_builtins.str]] = None,
             comment: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.int]] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
             data_recipient_global_metastore_id: pulumi.Input[Optional[_builtins.str]] = None,
+            email: pulumi.Input[Optional[_builtins.str]] = None,
             expiration_time: pulumi.Input[Optional[_builtins.int]] = None,
             ip_access_list: pulumi.Input[Optional[Union['RecipientIpAccessListArgs', 'RecipientIpAccessListArgsDict', 'outputs.RecipientIpAccessList']]] = None,
             metastore_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -837,6 +1031,7 @@ class Recipient(pulumi.CustomResource):
             provider_config: pulumi.Input[Optional[Union['RecipientProviderConfigArgs', 'RecipientProviderConfigArgsDict', 'outputs.RecipientProviderConfig']]] = None,
             recipient_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
+            secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
             sharing_code: pulumi.Input[Optional[_builtins.str]] = None,
             tokens: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RecipientTokenArgs', 'RecipientTokenArgsDict', 'outputs.RecipientToken']]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.int]] = None,
@@ -849,12 +1044,15 @@ class Recipient(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] activation_url: Full activation URL to retrieve the access token. It will be empty if the token is already retrieved.
-        :param pulumi.Input[_builtins.str] authentication_type: The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_acceptance_types: Only valid when `authentication_type` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_data_recipient_global_metastore_ids: Only valid when `authentication_type` is `EMAIL`. The set of global metastore IDs, in the format `<cloud>:<region>:<guid>` with a lower-case `<guid>`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+        :param pulumi.Input[_builtins.str] authentication_type: The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
         :param pulumi.Input[_builtins.str] cloud: Cloud vendor of the recipient's Unity Catalog Metstore. This field is only present when the authentication_type is `DATABRICKS`.
         :param pulumi.Input[_builtins.str] comment: Description about the recipient.
         :param pulumi.Input[_builtins.int] created_at: Time at which this recipient was created, in epoch milliseconds.
         :param pulumi.Input[_builtins.str] created_by: Username of recipient creator.
-        :param pulumi.Input[_builtins.str] data_recipient_global_metastore_id: Required when `authentication_type` is `DATABRICKS`.
+        :param pulumi.Input[_builtins.str] data_recipient_global_metastore_id: Required when `authentication_type` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowed_data_recipient_global_metastore_ids` instead.
+        :param pulumi.Input[_builtins.str] email: Required when `authentication_type` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
         :param pulumi.Input[_builtins.int] expiration_time: Expiration timestamp of the token in epoch milliseconds.
         :param pulumi.Input[Union['RecipientIpAccessListArgs', 'RecipientIpAccessListArgsDict', 'outputs.RecipientIpAccessList']] ip_access_list: Recipient IP access list.
         :param pulumi.Input[_builtins.str] metastore_id: Unique identifier of recipient's Unity Catalog metastore. This field is only present when the authentication_type is `DATABRICKS`.
@@ -875,12 +1073,15 @@ class Recipient(pulumi.CustomResource):
 
         __props__.__dict__["activated"] = activated
         __props__.__dict__["activation_url"] = activation_url
+        __props__.__dict__["allowed_acceptance_types"] = allowed_acceptance_types
+        __props__.__dict__["allowed_data_recipient_global_metastore_ids"] = allowed_data_recipient_global_metastore_ids
         __props__.__dict__["authentication_type"] = authentication_type
         __props__.__dict__["cloud"] = cloud
         __props__.__dict__["comment"] = comment
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["created_by"] = created_by
         __props__.__dict__["data_recipient_global_metastore_id"] = data_recipient_global_metastore_id
+        __props__.__dict__["email"] = email
         __props__.__dict__["expiration_time"] = expiration_time
         __props__.__dict__["ip_access_list"] = ip_access_list
         __props__.__dict__["metastore_id"] = metastore_id
@@ -890,6 +1091,7 @@ class Recipient(pulumi.CustomResource):
         __props__.__dict__["provider_config"] = provider_config
         __props__.__dict__["recipient_id"] = recipient_id
         __props__.__dict__["region"] = region
+        __props__.__dict__["secure_connect_enablement"] = secure_connect_enablement
         __props__.__dict__["sharing_code"] = sharing_code
         __props__.__dict__["tokens"] = tokens
         __props__.__dict__["updated_at"] = updated_at
@@ -901,12 +1103,15 @@ class Recipient(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             activated: pulumi.Input[Optional[_builtins.bool]] = None,
             activation_url: pulumi.Input[Optional[_builtins.str]] = None,
+            allowed_acceptance_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            allowed_data_recipient_global_metastore_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             authentication_type: pulumi.Input[Optional[_builtins.str]] = None,
             cloud: pulumi.Input[Optional[_builtins.str]] = None,
             comment: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.int]] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
             data_recipient_global_metastore_id: pulumi.Input[Optional[_builtins.str]] = None,
+            email: pulumi.Input[Optional[_builtins.str]] = None,
             expiration_time: pulumi.Input[Optional[_builtins.int]] = None,
             ip_access_list: pulumi.Input[Optional[Union['RecipientIpAccessListArgs', 'RecipientIpAccessListArgsDict', 'outputs.RecipientIpAccessList']]] = None,
             metastore_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -916,6 +1121,7 @@ class Recipient(pulumi.CustomResource):
             provider_config: pulumi.Input[Optional[Union['RecipientProviderConfigArgs', 'RecipientProviderConfigArgsDict', 'outputs.RecipientProviderConfig']]] = None,
             recipient_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
+            secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
             sharing_code: pulumi.Input[Optional[_builtins.str]] = None,
             tokens: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RecipientTokenArgs', 'RecipientTokenArgsDict', 'outputs.RecipientToken']]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.int]] = None,
@@ -923,12 +1129,15 @@ class Recipient(pulumi.CustomResource):
         __props__: dict = {}
         __props__["activated"] = activated
         __props__["activationUrl"] = activation_url
+        __props__["allowedAcceptanceTypes"] = allowed_acceptance_types
+        __props__["allowedDataRecipientGlobalMetastoreIds"] = allowed_data_recipient_global_metastore_ids
         __props__["authenticationType"] = authentication_type
         __props__["cloud"] = cloud
         __props__["comment"] = comment
         __props__["createdAt"] = created_at
         __props__["createdBy"] = created_by
         __props__["dataRecipientGlobalMetastoreId"] = data_recipient_global_metastore_id
+        __props__["email"] = email
         __props__["expirationTime"] = expiration_time
         __props__["ipAccessList"] = ip_access_list
         __props__["metastoreId"] = metastore_id
@@ -938,6 +1147,7 @@ class Recipient(pulumi.CustomResource):
         __props__["providerConfig"] = provider_config
         __props__["recipientId"] = recipient_id
         __props__["region"] = region
+        __props__["secureConnectEnablement"] = secure_connect_enablement
         __props__["sharingCode"] = sharing_code
         __props__["tokens"] = tokens
         __props__["updatedAt"] = updated_at
@@ -958,10 +1168,26 @@ class Recipient(pulumi.CustomResource):
         return pulumi.get(self, "activation_url")
 
     @_builtins.property
+    @pulumi.getter(name="allowedAcceptanceTypes")
+    def allowed_acceptance_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        Only valid when `authentication_type` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+        """
+        return pulumi.get(self, "allowed_acceptance_types")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedDataRecipientGlobalMetastoreIds")
+    def allowed_data_recipient_global_metastore_ids(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        Only valid when `authentication_type` is `EMAIL`. The set of global metastore IDs, in the format `<cloud>:<region>:<guid>` with a lower-case `<guid>`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+        """
+        return pulumi.get(self, "allowed_data_recipient_global_metastore_ids")
+
+    @_builtins.property
     @pulumi.getter(name="authenticationType")
     def authentication_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+        The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
         """
         return pulumi.get(self, "authentication_type")
 
@@ -1001,9 +1227,17 @@ class Recipient(pulumi.CustomResource):
     @pulumi.getter(name="dataRecipientGlobalMetastoreId")
     def data_recipient_global_metastore_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Required when `authentication_type` is `DATABRICKS`.
+        Required when `authentication_type` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowed_data_recipient_global_metastore_ids` instead.
         """
         return pulumi.get(self, "data_recipient_global_metastore_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Required when `authentication_type` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+        """
+        return pulumi.get(self, "email")
 
     @_builtins.property
     @pulumi.getter(name="expirationTime")
@@ -1076,6 +1310,11 @@ class Recipient(pulumi.CustomResource):
         Cloud region of the recipient's Unity Catalog Metstore. This field is only present when the authentication_type is `DATABRICKS`.
         """
         return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter(name="secureConnectEnablement")
+    def secure_connect_enablement(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "secure_connect_enablement")
 
     @_builtins.property
     @pulumi.getter(name="sharingCode")

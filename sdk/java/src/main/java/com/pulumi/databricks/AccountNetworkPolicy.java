@@ -10,6 +10,7 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.databricks.AccountNetworkPolicyArgs;
 import com.pulumi.databricks.Utilities;
 import com.pulumi.databricks.inputs.AccountNetworkPolicyState;
+import com.pulumi.databricks.outputs.AccountNetworkPolicyCrossWorkspacePolicy;
 import com.pulumi.databricks.outputs.AccountNetworkPolicyEgress;
 import com.pulumi.databricks.outputs.AccountNetworkPolicyIngress;
 import com.pulumi.databricks.outputs.AccountNetworkPolicyIngressDryRun;
@@ -155,6 +156,20 @@ public class AccountNetworkPolicy extends com.pulumi.resources.CustomResource {
      */
     public Output<String> accountId() {
         return this.accountId;
+    }
+    /**
+     * Access between workspaces, controlled independently from internet access
+     * 
+     */
+    @Export(name="crossWorkspacePolicy", refs={AccountNetworkPolicyCrossWorkspacePolicy.class}, tree="[0]")
+    private Output</* @Nullable */ AccountNetworkPolicyCrossWorkspacePolicy> crossWorkspacePolicy;
+
+    /**
+     * @return Access between workspaces, controlled independently from internet access
+     * 
+     */
+    public Output<Optional<AccountNetworkPolicyCrossWorkspacePolicy>> crossWorkspacePolicy() {
+        return Codegen.optional(this.crossWorkspacePolicy);
     }
     /**
      * The network policies applying for egress traffic

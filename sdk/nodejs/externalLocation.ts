@@ -14,7 +14,7 @@ import * as utilities from "./utilities";
  * - databricks.StorageCredential represent authentication methods to access cloud storage (e.g. an IAM role for Amazon S3 or a service principal for Azure Storage). Storage credentials are access-controlled to determine which users can use the credential.
  * - `databricks.ExternalLocation` are objects that combine a cloud storage path with a Storage Credential that can be used to access the location.
  *
- * > This resource can only be used with a workspace-level provider!
+ * > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
  *
  * ## Example Usage
  *
@@ -183,10 +183,13 @@ export class ExternalLocation extends pulumi.CustomResource {
      * Name of the databricks.StorageCredential to use with this external location.
      */
     declare public readonly credentialName: pulumi.Output<string>;
+    /**
+     * Whether file events are actually enabled, including when the workspace enabled them by default.
+     */
     declare public /*out*/ readonly effectiveEnableFileEvents: pulumi.Output<boolean>;
     declare public readonly effectiveFileEventQueue: pulumi.Output<outputs.ExternalLocationEffectiveFileEventQueue>;
     /**
-     * indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+     * Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
      */
     declare public readonly enableFileEvents: pulumi.Output<boolean | undefined>;
     declare public readonly encryptionDetails: pulumi.Output<outputs.ExternalLocationEncryptionDetails | undefined>;
@@ -338,10 +341,13 @@ export interface ExternalLocationState {
      * Name of the databricks.StorageCredential to use with this external location.
      */
     credentialName?: pulumi.Input<string | undefined>;
+    /**
+     * Whether file events are actually enabled, including when the workspace enabled them by default.
+     */
     effectiveEnableFileEvents?: pulumi.Input<boolean | undefined>;
     effectiveFileEventQueue?: pulumi.Input<inputs.ExternalLocationEffectiveFileEventQueue | undefined>;
     /**
-     * indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+     * Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
      */
     enableFileEvents?: pulumi.Input<boolean | undefined>;
     encryptionDetails?: pulumi.Input<inputs.ExternalLocationEncryptionDetails | undefined>;
@@ -408,7 +414,7 @@ export interface ExternalLocationArgs {
     credentialName: pulumi.Input<string>;
     effectiveFileEventQueue?: pulumi.Input<inputs.ExternalLocationEffectiveFileEventQueue | undefined>;
     /**
-     * indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+     * Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
      */
     enableFileEvents?: pulumi.Input<boolean | undefined>;
     encryptionDetails?: pulumi.Input<inputs.ExternalLocationEncryptionDetails | undefined>;

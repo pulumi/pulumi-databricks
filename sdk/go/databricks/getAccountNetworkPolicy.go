@@ -66,6 +66,8 @@ type LookupAccountNetworkPolicyArgs struct {
 type LookupAccountNetworkPolicyResult struct {
 	// (string) - The associated account ID for this Network Policy object
 	AccountId string `pulumi:"accountId"`
+	// (CrossWorkspacePolicy) - Access between workspaces, controlled independently from internet access
+	CrossWorkspacePolicy GetAccountNetworkPolicyCrossWorkspacePolicy `pulumi:"crossWorkspacePolicy"`
 	// (NetworkPolicyEgress) - The network policies applying for egress traffic
 	Egress GetAccountNetworkPolicyEgress `pulumi:"egress"`
 	// (CustomerFacingIngressNetworkPolicy) - The network policies applying for ingress traffic
@@ -111,6 +113,13 @@ func (o LookupAccountNetworkPolicyResultOutput) ToLookupAccountNetworkPolicyResu
 // (string) - The associated account ID for this Network Policy object
 func (o LookupAccountNetworkPolicyResultOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAccountNetworkPolicyResult) string { return v.AccountId }).(pulumi.StringOutput)
+}
+
+// (CrossWorkspacePolicy) - Access between workspaces, controlled independently from internet access
+func (o LookupAccountNetworkPolicyResultOutput) CrossWorkspacePolicy() GetAccountNetworkPolicyCrossWorkspacePolicyOutput {
+	return o.ApplyT(func(v LookupAccountNetworkPolicyResult) GetAccountNetworkPolicyCrossWorkspacePolicy {
+		return v.CrossWorkspacePolicy
+	}).(GetAccountNetworkPolicyCrossWorkspacePolicyOutput)
 }
 
 // (NetworkPolicyEgress) - The network policies applying for egress traffic

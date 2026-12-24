@@ -14,7 +14,8 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetFeatureEngineeringFeaturesFeatureFunctionExtraParameterResult
     {
         /// <summary>
-        /// (string) - The name of the parameter
+        /// (string) - The entity column of the upstream Feature to return values for. It is not supplied
+        /// by the request
         /// </summary>
         public readonly string Key;
         /// <summary>

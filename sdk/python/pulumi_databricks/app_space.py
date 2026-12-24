@@ -36,11 +36,13 @@ class AppSpaceArgs:
                Set only at space creation
         :param pulumi.Input[_builtins.str] description: The description of the app space
         :param pulumi.Input[_builtins.str] name: The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-               It must be unique within the workspace
+               It must be unique within the workspace.
+               It can't start or end with a hyphen, and it can't be changed after the space is created
         :param pulumi.Input['AppSpaceProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[Sequence[pulumi.Input['AppSpaceResourceArgs']]] resources: Resources for the app space. Resources configured at the space level are available to all apps in the space
         :param pulumi.Input[_builtins.str] usage_policy_id: The usage policy ID for managing cost at the space level
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_api_scopes: OAuth scopes for apps in the space
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_api_scopes: API scopes that apps in the space can request for user authorization. See
+               https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
         """
         if assume_group_id is not None:
             pulumi.set(__self__, "assume_group_id", assume_group_id)
@@ -88,7 +90,8 @@ class AppSpaceArgs:
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-        It must be unique within the workspace
+        It must be unique within the workspace.
+        It can't start or end with a hyphen, and it can't be changed after the space is created
         """
         return pulumi.get(self, "name")
 
@@ -136,7 +139,8 @@ class AppSpaceArgs:
     @pulumi.getter(name="userApiScopes")
     def user_api_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        OAuth scopes for apps in the space
+        API scopes that apps in the space can request for user authorization. See
+        https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
         """
         return pulumi.get(self, "user_api_scopes")
 
@@ -160,6 +164,7 @@ class _AppSpaceState:
                  service_principal_client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_principal_id: pulumi.Input[Optional[_builtins.int]] = None,
                  service_principal_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 space_type: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional['AppSpaceStatusArgs']] = None,
                  update_time: pulumi.Input[Optional[_builtins.str]] = None,
                  updater: pulumi.Input[Optional[_builtins.str]] = None,
@@ -171,23 +176,27 @@ class _AppSpaceState:
         :param pulumi.Input[_builtins.str] assume_group_id: The group whose permissions users assume via Role Authorization for apps in this space. When
                set, user tokens assume the role of this group instead of doing regular obo token downscoping.
                Set only at space creation
-        :param pulumi.Input[_builtins.str] create_time: (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+        :param pulumi.Input[_builtins.str] create_time: (string) - The creation time of the app space. Formatted timestamp in ISO 8601
         :param pulumi.Input[_builtins.str] creator: (string) - The email of the user that created the app space
         :param pulumi.Input[_builtins.str] description: The description of the app space
         :param pulumi.Input[_builtins.str] effective_usage_policy_id: (string) - The effective usage policy ID used by apps in the space
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] effective_user_api_scopes: (list of string) - The effective api scopes granted to the user access token
         :param pulumi.Input[_builtins.str] name: The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-               It must be unique within the workspace
+               It must be unique within the workspace.
+               It can't start or end with a hyphen, and it can't be changed after the space is created
         :param pulumi.Input['AppSpaceProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[Sequence[pulumi.Input['AppSpaceResourceArgs']]] resources: Resources for the app space. Resources configured at the space level are available to all apps in the space
-        :param pulumi.Input[_builtins.str] service_principal_client_id: (string) - The service principal client ID for the app space
-        :param pulumi.Input[_builtins.int] service_principal_id: (integer) - The service principal ID for the app space
-        :param pulumi.Input[_builtins.str] service_principal_name: (string) - The service principal name for the app space
+        :param pulumi.Input[_builtins.str] service_principal_client_id: (string) - OAuth client ID of the app space's service principal
+        :param pulumi.Input[_builtins.int] service_principal_id: (integer) - Numeric ID of the app space's service principal
+        :param pulumi.Input[_builtins.str] service_principal_name: (string) - Display name of the app space's service principal
+        :param pulumi.Input[_builtins.str] space_type: (string) - The kind of app space. A default space is available to every workspace user and can't be
+               updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
         :param pulumi.Input['AppSpaceStatusArgs'] status: (SpaceStatus) - The status of the app space
-        :param pulumi.Input[_builtins.str] update_time: (string) - The update time of the app space. Formatted timestamp in ISO 6801
+        :param pulumi.Input[_builtins.str] update_time: (string) - The update time of the app space. Formatted timestamp in ISO 8601
         :param pulumi.Input[_builtins.str] updater: (string) - The email of the user that last updated the app space
         :param pulumi.Input[_builtins.str] usage_policy_id: The usage policy ID for managing cost at the space level
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_api_scopes: OAuth scopes for apps in the space
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_api_scopes: API scopes that apps in the space can request for user authorization. See
+               https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
         """
         if assume_group_id is not None:
             pulumi.set(__self__, "assume_group_id", assume_group_id)
@@ -213,6 +222,8 @@ class _AppSpaceState:
             pulumi.set(__self__, "service_principal_id", service_principal_id)
         if service_principal_name is not None:
             pulumi.set(__self__, "service_principal_name", service_principal_name)
+        if space_type is not None:
+            pulumi.set(__self__, "space_type", space_type)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if update_time is not None:
@@ -242,7 +253,7 @@ class _AppSpaceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+        (string) - The creation time of the app space. Formatted timestamp in ISO 8601
         """
         return pulumi.get(self, "create_time")
 
@@ -303,7 +314,8 @@ class _AppSpaceState:
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-        It must be unique within the workspace
+        It must be unique within the workspace.
+        It can't start or end with a hyphen, and it can't be changed after the space is created
         """
         return pulumi.get(self, "name")
 
@@ -339,7 +351,7 @@ class _AppSpaceState:
     @pulumi.getter(name="servicePrincipalClientId")
     def service_principal_client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - The service principal client ID for the app space
+        (string) - OAuth client ID of the app space's service principal
         """
         return pulumi.get(self, "service_principal_client_id")
 
@@ -351,7 +363,7 @@ class _AppSpaceState:
     @pulumi.getter(name="servicePrincipalId")
     def service_principal_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (integer) - The service principal ID for the app space
+        (integer) - Numeric ID of the app space's service principal
         """
         return pulumi.get(self, "service_principal_id")
 
@@ -363,13 +375,26 @@ class _AppSpaceState:
     @pulumi.getter(name="servicePrincipalName")
     def service_principal_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - The service principal name for the app space
+        (string) - Display name of the app space's service principal
         """
         return pulumi.get(self, "service_principal_name")
 
     @service_principal_name.setter
     def service_principal_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "service_principal_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="spaceType")
+    def space_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (string) - The kind of app space. A default space is available to every workspace user and can't be
+        updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+        """
+        return pulumi.get(self, "space_type")
+
+    @space_type.setter
+    def space_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "space_type", value)
 
     @_builtins.property
     @pulumi.getter
@@ -387,7 +412,7 @@ class _AppSpaceState:
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - The update time of the app space. Formatted timestamp in ISO 6801
+        (string) - The update time of the app space. Formatted timestamp in ISO 8601
         """
         return pulumi.get(self, "update_time")
 
@@ -423,7 +448,8 @@ class _AppSpaceState:
     @pulumi.getter(name="userApiScopes")
     def user_api_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        OAuth scopes for apps in the space
+        API scopes that apps in the space can request for user authorization. See
+        https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
         """
         return pulumi.get(self, "user_api_scopes")
 
@@ -507,11 +533,13 @@ class AppSpace(pulumi.CustomResource):
                Set only at space creation
         :param pulumi.Input[_builtins.str] description: The description of the app space
         :param pulumi.Input[_builtins.str] name: The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-               It must be unique within the workspace
+               It must be unique within the workspace.
+               It can't start or end with a hyphen, and it can't be changed after the space is created
         :param pulumi.Input[Union['AppSpaceProviderConfigArgs', 'AppSpaceProviderConfigArgsDict', 'outputs.AppSpaceProviderConfig']] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AppSpaceResourceArgs', 'AppSpaceResourceArgsDict', 'outputs.AppSpaceResource']]]] resources: Resources for the app space. Resources configured at the space level are available to all apps in the space
         :param pulumi.Input[_builtins.str] usage_policy_id: The usage policy ID for managing cost at the space level
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_api_scopes: OAuth scopes for apps in the space
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_api_scopes: API scopes that apps in the space can request for user authorization. See
+               https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
         """
         ...
     @overload
@@ -618,6 +646,7 @@ class AppSpace(pulumi.CustomResource):
             __props__.__dict__["service_principal_client_id"] = None
             __props__.__dict__["service_principal_id"] = None
             __props__.__dict__["service_principal_name"] = None
+            __props__.__dict__["space_type"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["update_time"] = None
             __props__.__dict__["updater"] = None
@@ -643,6 +672,7 @@ class AppSpace(pulumi.CustomResource):
             service_principal_client_id: pulumi.Input[Optional[_builtins.str]] = None,
             service_principal_id: pulumi.Input[Optional[_builtins.int]] = None,
             service_principal_name: pulumi.Input[Optional[_builtins.str]] = None,
+            space_type: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[Union['AppSpaceStatusArgs', 'AppSpaceStatusArgsDict', 'outputs.AppSpaceStatus']]] = None,
             update_time: pulumi.Input[Optional[_builtins.str]] = None,
             updater: pulumi.Input[Optional[_builtins.str]] = None,
@@ -658,23 +688,27 @@ class AppSpace(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] assume_group_id: The group whose permissions users assume via Role Authorization for apps in this space. When
                set, user tokens assume the role of this group instead of doing regular obo token downscoping.
                Set only at space creation
-        :param pulumi.Input[_builtins.str] create_time: (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+        :param pulumi.Input[_builtins.str] create_time: (string) - The creation time of the app space. Formatted timestamp in ISO 8601
         :param pulumi.Input[_builtins.str] creator: (string) - The email of the user that created the app space
         :param pulumi.Input[_builtins.str] description: The description of the app space
         :param pulumi.Input[_builtins.str] effective_usage_policy_id: (string) - The effective usage policy ID used by apps in the space
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] effective_user_api_scopes: (list of string) - The effective api scopes granted to the user access token
         :param pulumi.Input[_builtins.str] name: The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-               It must be unique within the workspace
+               It must be unique within the workspace.
+               It can't start or end with a hyphen, and it can't be changed after the space is created
         :param pulumi.Input[Union['AppSpaceProviderConfigArgs', 'AppSpaceProviderConfigArgsDict', 'outputs.AppSpaceProviderConfig']] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AppSpaceResourceArgs', 'AppSpaceResourceArgsDict', 'outputs.AppSpaceResource']]]] resources: Resources for the app space. Resources configured at the space level are available to all apps in the space
-        :param pulumi.Input[_builtins.str] service_principal_client_id: (string) - The service principal client ID for the app space
-        :param pulumi.Input[_builtins.int] service_principal_id: (integer) - The service principal ID for the app space
-        :param pulumi.Input[_builtins.str] service_principal_name: (string) - The service principal name for the app space
+        :param pulumi.Input[_builtins.str] service_principal_client_id: (string) - OAuth client ID of the app space's service principal
+        :param pulumi.Input[_builtins.int] service_principal_id: (integer) - Numeric ID of the app space's service principal
+        :param pulumi.Input[_builtins.str] service_principal_name: (string) - Display name of the app space's service principal
+        :param pulumi.Input[_builtins.str] space_type: (string) - The kind of app space. A default space is available to every workspace user and can't be
+               updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
         :param pulumi.Input[Union['AppSpaceStatusArgs', 'AppSpaceStatusArgsDict', 'outputs.AppSpaceStatus']] status: (SpaceStatus) - The status of the app space
-        :param pulumi.Input[_builtins.str] update_time: (string) - The update time of the app space. Formatted timestamp in ISO 6801
+        :param pulumi.Input[_builtins.str] update_time: (string) - The update time of the app space. Formatted timestamp in ISO 8601
         :param pulumi.Input[_builtins.str] updater: (string) - The email of the user that last updated the app space
         :param pulumi.Input[_builtins.str] usage_policy_id: The usage policy ID for managing cost at the space level
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_api_scopes: OAuth scopes for apps in the space
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_api_scopes: API scopes that apps in the space can request for user authorization. See
+               https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -692,6 +726,7 @@ class AppSpace(pulumi.CustomResource):
         __props__.__dict__["service_principal_client_id"] = service_principal_client_id
         __props__.__dict__["service_principal_id"] = service_principal_id
         __props__.__dict__["service_principal_name"] = service_principal_name
+        __props__.__dict__["space_type"] = space_type
         __props__.__dict__["status"] = status
         __props__.__dict__["update_time"] = update_time
         __props__.__dict__["updater"] = updater
@@ -714,6 +749,7 @@ class AppSpace(pulumi.CustomResource):
             service_principal_client_id: pulumi.Input[Optional[_builtins.str]] = None,
             service_principal_id: pulumi.Input[Optional[_builtins.int]] = None,
             service_principal_name: pulumi.Input[Optional[_builtins.str]] = None,
+            space_type: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[Union['AppSpaceStatusArgs', 'AppSpaceStatusArgsDict', 'outputs.AppSpaceStatus']]] = None,
             update_time: pulumi.Input[Optional[_builtins.str]] = None,
             updater: pulumi.Input[Optional[_builtins.str]] = None,
@@ -732,6 +768,7 @@ class AppSpace(pulumi.CustomResource):
         __props__["servicePrincipalClientId"] = service_principal_client_id
         __props__["servicePrincipalId"] = service_principal_id
         __props__["servicePrincipalName"] = service_principal_name
+        __props__["spaceType"] = space_type
         __props__["status"] = status
         __props__["updateTime"] = update_time
         __props__["updater"] = updater
@@ -753,7 +790,7 @@ class AppSpace(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+        (string) - The creation time of the app space. Formatted timestamp in ISO 8601
         """
         return pulumi.get(self, "create_time")
 
@@ -794,7 +831,8 @@ class AppSpace(pulumi.CustomResource):
     def name(self) -> pulumi.Output[_builtins.str]:
         """
         The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-        It must be unique within the workspace
+        It must be unique within the workspace.
+        It can't start or end with a hyphen, and it can't be changed after the space is created
         """
         return pulumi.get(self, "name")
 
@@ -818,7 +856,7 @@ class AppSpace(pulumi.CustomResource):
     @pulumi.getter(name="servicePrincipalClientId")
     def service_principal_client_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - The service principal client ID for the app space
+        (string) - OAuth client ID of the app space's service principal
         """
         return pulumi.get(self, "service_principal_client_id")
 
@@ -826,7 +864,7 @@ class AppSpace(pulumi.CustomResource):
     @pulumi.getter(name="servicePrincipalId")
     def service_principal_id(self) -> pulumi.Output[_builtins.int]:
         """
-        (integer) - The service principal ID for the app space
+        (integer) - Numeric ID of the app space's service principal
         """
         return pulumi.get(self, "service_principal_id")
 
@@ -834,9 +872,18 @@ class AppSpace(pulumi.CustomResource):
     @pulumi.getter(name="servicePrincipalName")
     def service_principal_name(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - The service principal name for the app space
+        (string) - Display name of the app space's service principal
         """
         return pulumi.get(self, "service_principal_name")
+
+    @_builtins.property
+    @pulumi.getter(name="spaceType")
+    def space_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        (string) - The kind of app space. A default space is available to every workspace user and can't be
+        updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+        """
+        return pulumi.get(self, "space_type")
 
     @_builtins.property
     @pulumi.getter
@@ -850,7 +897,7 @@ class AppSpace(pulumi.CustomResource):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - The update time of the app space. Formatted timestamp in ISO 6801
+        (string) - The update time of the app space. Formatted timestamp in ISO 8601
         """
         return pulumi.get(self, "update_time")
 
@@ -874,7 +921,8 @@ class AppSpace(pulumi.CustomResource):
     @pulumi.getter(name="userApiScopes")
     def user_api_scopes(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        OAuth scopes for apps in the space
+        API scopes that apps in the space can request for user authorization. See
+        https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
         """
         return pulumi.get(self, "user_api_scopes")
 

@@ -6,8 +6,8 @@ package com.pulumi.databricks.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.databricks.outputs.GetGenieAgentDefinitionBenchmarks;
 import com.pulumi.databricks.outputs.GetGenieAgentDefinitionConfig;
-import com.pulumi.databricks.outputs.GetGenieAgentDefinitionDataSources;
 import com.pulumi.databricks.outputs.GetGenieAgentDefinitionInstructions;
+import com.pulumi.databricks.outputs.GetGenieAgentDefinitionResources;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -25,15 +25,15 @@ public final class GetGenieAgentDefinition {
      */
     private @Nullable GetGenieAgentDefinitionConfig config;
     /**
-     * @return (GenieAgentDataSources) - The data the Genie Agent can access
-     * 
-     */
-    private @Nullable GetGenieAgentDefinitionDataSources dataSources;
-    /**
      * @return (GenieAgentInstructions) - Instructions and SQL that guide how the Genie Agent answers questions
      * 
      */
     private @Nullable GetGenieAgentDefinitionInstructions instructions;
+    /**
+     * @return (GenieAgentResources) - The resources the Genie Agent can use: data, SQL functions, connections, and sub-agents
+     * 
+     */
+    private @Nullable GetGenieAgentDefinitionResources resources;
 
     private GetGenieAgentDefinition() {}
     /**
@@ -51,18 +51,18 @@ public final class GetGenieAgentDefinition {
         return Optional.ofNullable(this.config);
     }
     /**
-     * @return (GenieAgentDataSources) - The data the Genie Agent can access
-     * 
-     */
-    public Optional<GetGenieAgentDefinitionDataSources> dataSources() {
-        return Optional.ofNullable(this.dataSources);
-    }
-    /**
      * @return (GenieAgentInstructions) - Instructions and SQL that guide how the Genie Agent answers questions
      * 
      */
     public Optional<GetGenieAgentDefinitionInstructions> instructions() {
         return Optional.ofNullable(this.instructions);
+    }
+    /**
+     * @return (GenieAgentResources) - The resources the Genie Agent can use: data, SQL functions, connections, and sub-agents
+     * 
+     */
+    public Optional<GetGenieAgentDefinitionResources> resources() {
+        return Optional.ofNullable(this.resources);
     }
 
     public static Builder builder() {
@@ -76,15 +76,15 @@ public final class GetGenieAgentDefinition {
     public static final class Builder {
         private @Nullable GetGenieAgentDefinitionBenchmarks benchmarks;
         private @Nullable GetGenieAgentDefinitionConfig config;
-        private @Nullable GetGenieAgentDefinitionDataSources dataSources;
         private @Nullable GetGenieAgentDefinitionInstructions instructions;
+        private @Nullable GetGenieAgentDefinitionResources resources;
         public Builder() {}
         public Builder(GetGenieAgentDefinition defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.benchmarks = defaults.benchmarks;
     	      this.config = defaults.config;
-    	      this.dataSources = defaults.dataSources;
     	      this.instructions = defaults.instructions;
+    	      this.resources = defaults.resources;
         }
 
         @CustomType.Setter
@@ -100,23 +100,23 @@ public final class GetGenieAgentDefinition {
             return this;
         }
         @CustomType.Setter
-        public Builder dataSources(@Nullable GetGenieAgentDefinitionDataSources dataSources) {
-
-            this.dataSources = dataSources;
-            return this;
-        }
-        @CustomType.Setter
         public Builder instructions(@Nullable GetGenieAgentDefinitionInstructions instructions) {
 
             this.instructions = instructions;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder resources(@Nullable GetGenieAgentDefinitionResources resources) {
+
+            this.resources = resources;
             return this;
         }
         public GetGenieAgentDefinition build() {
             final var _resultValue = new GetGenieAgentDefinition();
             _resultValue.benchmarks = benchmarks;
             _resultValue.config = config;
-            _resultValue.dataSources = dataSources;
             _resultValue.instructions = instructions;
+            _resultValue.resources = resources;
             return _resultValue;
         }
     }

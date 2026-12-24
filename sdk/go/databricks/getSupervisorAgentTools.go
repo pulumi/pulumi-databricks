@@ -26,6 +26,9 @@ func GetSupervisorAgentTools(ctx *pulumi.Context, args *GetSupervisorAgentToolsA
 
 // A collection of arguments for invoking getSupervisorAgentTools.
 type GetSupervisorAgentToolsArgs struct {
+	// The maximum number of tools to return.
+	// If unspecified, at most 100 tools will be returned.
+	// The maximum value is 100; values above 100 will be coerced to 100
 	PageSize *int `pulumi:"pageSize"`
 	// Parent resource to list from.
 	// Format: supervisor-agents/{supervisor_agent_id}
@@ -49,6 +52,9 @@ func GetSupervisorAgentToolsOutput(ctx *pulumi.Context, args GetSupervisorAgentT
 
 // A collection of arguments for invoking getSupervisorAgentTools.
 type GetSupervisorAgentToolsOutputArgs struct {
+	// The maximum number of tools to return.
+	// If unspecified, at most 100 tools will be returned.
+	// The maximum value is 100; values above 100 will be coerced to 100
 	PageSize pulumi.IntPtrInput `pulumi:"pageSize"`
 	// Parent resource to list from.
 	// Format: supervisor-agents/{supervisor_agent_id}

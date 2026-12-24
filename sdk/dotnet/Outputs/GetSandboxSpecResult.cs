@@ -14,22 +14,46 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetSandboxSpecResult
     {
         /// <summary>
-        /// (ComputeSpec) - Compute configuration (size, inactivity timeout) requested for the sandbox
+        /// (ComputeSpec) - Compute settings requested for the sandbox, such as the inactivity timeout
         /// </summary>
         public readonly Outputs.GetSandboxSpecComputeResult? Compute;
         /// <summary>
-        /// (EnvironmentSpec) - The execution environment to use for the sandbox
+        /// (EnvironmentSpec) - Software environment for the sandbox, such as the container image it runs
         /// </summary>
         public readonly Outputs.GetSandboxSpecEnvironmentResult? Environment;
+        /// <summary>
+        /// (IdentitySpec) - The sandbox's Databricks credentials. Omit this field to give the sandbox a workspace access
+        /// token with your permissions. List `ApiScopes` to limit that token to specific APIs. Set it
+        /// with no `ApiScopes` for a sandbox with no Databricks credentials.
+        /// This setting is fixed when the sandbox is created
+        /// </summary>
+        public readonly Outputs.GetSandboxSpecIdentityResult? Identity;
+        /// <summary>
+        /// (NetworkSpec) - Network configuration requested for the sandbox
+        /// </summary>
+        public readonly Outputs.GetSandboxSpecNetworkResult? Network;
+        /// <summary>
+        /// (StorageSpec) - Persistence configuration requested for the sandbox at creation time
+        /// </summary>
+        public readonly Outputs.GetSandboxSpecStorageResult? Storage;
 
         [OutputConstructor]
         private GetSandboxSpecResult(
             Outputs.GetSandboxSpecComputeResult? compute,
 
-            Outputs.GetSandboxSpecEnvironmentResult? environment)
+            Outputs.GetSandboxSpecEnvironmentResult? environment,
+
+            Outputs.GetSandboxSpecIdentityResult? identity,
+
+            Outputs.GetSandboxSpecNetworkResult? network,
+
+            Outputs.GetSandboxSpecStorageResult? storage)
         {
             Compute = compute;
             Environment = environment;
+            Identity = identity;
+            Network = network;
+            Storage = storage;
         }
     }
 }

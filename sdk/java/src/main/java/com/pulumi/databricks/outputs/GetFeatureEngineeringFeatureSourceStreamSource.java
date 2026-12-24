@@ -4,6 +4,7 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.databricks.outputs.GetFeatureEngineeringFeatureSourceStreamSourceDatePartition;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
@@ -19,6 +20,12 @@ public final class GetFeatureEngineeringFeatureSourceStreamSource {
      * 
      */
     private @Nullable String dataframeSchema;
+    /**
+     * @return (DatePartition) - Optional date or ingestion-time pruning configuration. Exact event-time filters still apply.
+     * Partition/event-time skew must be within the source&#39;s settling delay
+     * 
+     */
+    private @Nullable GetFeatureEngineeringFeatureSourceStreamSourceDatePartition datePartition;
     /**
      * @return (string) - The filter condition applied to the source data before aggregation
      * 
@@ -45,6 +52,14 @@ public final class GetFeatureEngineeringFeatureSourceStreamSource {
      */
     public Optional<String> dataframeSchema() {
         return Optional.ofNullable(this.dataframeSchema);
+    }
+    /**
+     * @return (DatePartition) - Optional date or ingestion-time pruning configuration. Exact event-time filters still apply.
+     * Partition/event-time skew must be within the source&#39;s settling delay
+     * 
+     */
+    public Optional<GetFeatureEngineeringFeatureSourceStreamSourceDatePartition> datePartition() {
+        return Optional.ofNullable(this.datePartition);
     }
     /**
      * @return (string) - The filter condition applied to the source data before aggregation
@@ -79,6 +94,7 @@ public final class GetFeatureEngineeringFeatureSourceStreamSource {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String dataframeSchema;
+        private @Nullable GetFeatureEngineeringFeatureSourceStreamSourceDatePartition datePartition;
         private @Nullable String filterCondition;
         private String fullName;
         private @Nullable String transformationSql;
@@ -86,6 +102,7 @@ public final class GetFeatureEngineeringFeatureSourceStreamSource {
         public Builder(GetFeatureEngineeringFeatureSourceStreamSource defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.dataframeSchema = defaults.dataframeSchema;
+    	      this.datePartition = defaults.datePartition;
     	      this.filterCondition = defaults.filterCondition;
     	      this.fullName = defaults.fullName;
     	      this.transformationSql = defaults.transformationSql;
@@ -95,6 +112,12 @@ public final class GetFeatureEngineeringFeatureSourceStreamSource {
         public Builder dataframeSchema(@Nullable String dataframeSchema) {
 
             this.dataframeSchema = dataframeSchema;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder datePartition(@Nullable GetFeatureEngineeringFeatureSourceStreamSourceDatePartition datePartition) {
+
+            this.datePartition = datePartition;
             return this;
         }
         @CustomType.Setter
@@ -120,6 +143,7 @@ public final class GetFeatureEngineeringFeatureSourceStreamSource {
         public GetFeatureEngineeringFeatureSourceStreamSource build() {
             final var _resultValue = new GetFeatureEngineeringFeatureSourceStreamSource();
             _resultValue.dataframeSchema = dataframeSchema;
+            _resultValue.datePartition = datePartition;
             _resultValue.filterCondition = filterCondition;
             _resultValue.fullName = fullName;
             _resultValue.transformationSql = transformationSql;

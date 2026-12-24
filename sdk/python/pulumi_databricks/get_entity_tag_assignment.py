@@ -66,7 +66,9 @@ class GetEntityTagAssignmentResult:
     @pulumi.getter(name="entityType")
     def entity_type(self) -> _builtins.str:
         """
-        (string) - The type of the entity to which the tag is assigned
+        (string) - The type of the entity to which the tag is assigned. Canonical values are
+        plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+        "volumes", "model-versions", "model-services", "mcp-services"
         """
         return pulumi.get(self, "entity_type")
 
@@ -171,7 +173,9 @@ def get_entity_tag_assignment(entity_name: Optional[_builtins.str] = None,
 
 
     :param _builtins.str entity_name: The fully qualified name of the entity to which the tag is assigned
-    :param _builtins.str entity_type: The type of the entity to which the tag is assigned
+    :param _builtins.str entity_type: The type of the entity to which the tag is assigned. Canonical values are
+           plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+           "volumes", "model-versions", "model-services", "mcp-services"
     :param Union['GetEntityTagAssignmentProviderConfigArgs', 'GetEntityTagAssignmentProviderConfigArgsDict', 'outputs.GetEntityTagAssignmentProviderConfigResult'] provider_config: Configure the provider for management through account provider.
     :param _builtins.str tag_key: The key of the tag
     """
@@ -231,7 +235,9 @@ def get_entity_tag_assignment_output(entity_name: pulumi.Input[Optional[_builtin
 
 
     :param _builtins.str entity_name: The fully qualified name of the entity to which the tag is assigned
-    :param _builtins.str entity_type: The type of the entity to which the tag is assigned
+    :param _builtins.str entity_type: The type of the entity to which the tag is assigned. Canonical values are
+           plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+           "volumes", "model-versions", "model-services", "mcp-services"
     :param Union['GetEntityTagAssignmentProviderConfigArgs', 'GetEntityTagAssignmentProviderConfigArgsDict', 'outputs.GetEntityTagAssignmentProviderConfigResult'] provider_config: Configure the provider for management through account provider.
     :param _builtins.str tag_key: The key of the tag
     """

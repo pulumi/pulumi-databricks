@@ -17,6 +17,7 @@ namespace Pulumi.Databricks.Outputs
         /// The resource name of the UC connection to authenticate from Databricks to Power BI
         /// </summary>
         public readonly string? ConnectionResourceName;
+        public readonly Outputs.JobTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig? IncrementalRefreshConfig;
         /// <summary>
         /// The semantic model to update. Block consists of following fields:
         /// </summary>
@@ -38,6 +39,8 @@ namespace Pulumi.Databricks.Outputs
         private JobTaskForEachTaskTaskPowerBiTask(
             string? connectionResourceName,
 
+            Outputs.JobTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig? incrementalRefreshConfig,
+
             Outputs.JobTaskForEachTaskTaskPowerBiTaskPowerBiModel? powerBiModel,
 
             bool? refreshAfterUpdate,
@@ -47,6 +50,7 @@ namespace Pulumi.Databricks.Outputs
             string? warehouseId)
         {
             ConnectionResourceName = connectionResourceName;
+            IncrementalRefreshConfig = incrementalRefreshConfig;
             PowerBiModel = powerBiModel;
             RefreshAfterUpdate = refreshAfterUpdate;
             Tables = tables;

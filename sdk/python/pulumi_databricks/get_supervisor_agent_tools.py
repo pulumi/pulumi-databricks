@@ -85,6 +85,9 @@ def get_supervisor_agent_tools(page_size: Optional[_builtins.int] = None,
     [API Documentation](https://docs.databricks.com/api/workspace/supervisoragents)
 
 
+    :param _builtins.int page_size: The maximum number of tools to return.
+           If unspecified, at most 100 tools will be returned.
+           The maximum value is 100; values above 100 will be coerced to 100
     :param _builtins.str parent: Parent resource to list from.
            Format: supervisor-agents/{supervisor_agent_id}
     :param Union['GetSupervisorAgentToolsProviderConfigArgs', 'GetSupervisorAgentToolsProviderConfigArgsDict', 'outputs.GetSupervisorAgentToolsProviderConfigResult'] provider_config: Configure the provider for management through account provider.
@@ -111,6 +114,9 @@ def get_supervisor_agent_tools_output(page_size: pulumi.Input[Optional[_builtins
     [API Documentation](https://docs.databricks.com/api/workspace/supervisoragents)
 
 
+    :param _builtins.int page_size: The maximum number of tools to return.
+           If unspecified, at most 100 tools will be returned.
+           The maximum value is 100; values above 100 will be coerced to 100
     :param _builtins.str parent: Parent resource to list from.
            Format: supervisor-agents/{supervisor_agent_id}
     :param Union['GetSupervisorAgentToolsProviderConfigArgs', 'GetSupervisorAgentToolsProviderConfigArgsDict', 'outputs.GetSupervisorAgentToolsProviderConfigResult'] provider_config: Configure the provider for management through account provider.

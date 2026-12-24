@@ -132,6 +132,21 @@ public final class ModelServingConfigServedEntityArgs extends com.pulumi.resourc
     }
 
     /**
+     * The maximum number of replicas (GPU instances serving the model) that a custom model on GPU can scale up to. Running replicas can briefly exceed it during updates. Conflicts with `workloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+     * 
+     */
+    @Import(name="maxReplicas")
+    private @Nullable Output<Integer> maxReplicas;
+
+    /**
+     * @return The maximum number of replicas (GPU instances serving the model) that a custom model on GPU can scale up to. Running replicas can briefly exceed it during updates. Conflicts with `workloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+     * 
+     */
+    public Optional<Output<Integer>> maxReplicas() {
+        return Optional.ofNullable(this.maxReplicas);
+    }
+
+    /**
      * The minimum provisioned concurrency that the endpoint can scale down to. Conflicts with `workloadSize`.
      * 
      */
@@ -159,6 +174,21 @@ public final class ModelServingConfigServedEntityArgs extends com.pulumi.resourc
      */
     public Optional<Output<Integer>> minProvisionedThroughput() {
         return Optional.ofNullable(this.minProvisionedThroughput);
+    }
+
+    /**
+     * The minimum number of replicas (GPU instances serving the model) that a custom model on GPU can scale down to. Defaults to `0`, and must be `0` with scale-to-zero. Running replicas can briefly fall below it during startup and recovery. Conflicts with `workloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+     * 
+     */
+    @Import(name="minReplicas")
+    private @Nullable Output<Integer> minReplicas;
+
+    /**
+     * @return The minimum number of replicas (GPU instances serving the model) that a custom model on GPU can scale down to. Defaults to `0`, and must be `0` with scale-to-zero. Running replicas can briefly fall below it during startup and recovery. Conflicts with `workloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+     * 
+     */
+    public Optional<Output<Integer>> minReplicas() {
+        return Optional.ofNullable(this.minReplicas);
     }
 
     /**
@@ -239,8 +269,10 @@ public final class ModelServingConfigServedEntityArgs extends com.pulumi.resourc
         this.instanceProfileArn = $.instanceProfileArn;
         this.maxProvisionedConcurrency = $.maxProvisionedConcurrency;
         this.maxProvisionedThroughput = $.maxProvisionedThroughput;
+        this.maxReplicas = $.maxReplicas;
         this.minProvisionedConcurrency = $.minProvisionedConcurrency;
         this.minProvisionedThroughput = $.minProvisionedThroughput;
+        this.minReplicas = $.minReplicas;
         this.name = $.name;
         this.provisionedModelUnits = $.provisionedModelUnits;
         this.scaleToZeroEnabled = $.scaleToZeroEnabled;
@@ -423,6 +455,27 @@ public final class ModelServingConfigServedEntityArgs extends com.pulumi.resourc
         }
 
         /**
+         * @param maxReplicas The maximum number of replicas (GPU instances serving the model) that a custom model on GPU can scale up to. Running replicas can briefly exceed it during updates. Conflicts with `workloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maxReplicas(@Nullable Output<Integer> maxReplicas) {
+            $.maxReplicas = maxReplicas;
+            return this;
+        }
+
+        /**
+         * @param maxReplicas The maximum number of replicas (GPU instances serving the model) that a custom model on GPU can scale up to. Running replicas can briefly exceed it during updates. Conflicts with `workloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maxReplicas(Integer maxReplicas) {
+            return maxReplicas(Output.of(maxReplicas));
+        }
+
+        /**
          * @param minProvisionedConcurrency The minimum provisioned concurrency that the endpoint can scale down to. Conflicts with `workloadSize`.
          * 
          * @return builder
@@ -462,6 +515,27 @@ public final class ModelServingConfigServedEntityArgs extends com.pulumi.resourc
          */
         public Builder minProvisionedThroughput(Integer minProvisionedThroughput) {
             return minProvisionedThroughput(Output.of(minProvisionedThroughput));
+        }
+
+        /**
+         * @param minReplicas The minimum number of replicas (GPU instances serving the model) that a custom model on GPU can scale down to. Defaults to `0`, and must be `0` with scale-to-zero. Running replicas can briefly fall below it during startup and recovery. Conflicts with `workloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder minReplicas(@Nullable Output<Integer> minReplicas) {
+            $.minReplicas = minReplicas;
+            return this;
+        }
+
+        /**
+         * @param minReplicas The minimum number of replicas (GPU instances serving the model) that a custom model on GPU can scale down to. Defaults to `0`, and must be `0` with scale-to-zero. Running replicas can briefly fall below it during startup and recovery. Conflicts with `workloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder minReplicas(Integer minReplicas) {
+            return minReplicas(Output.of(minReplicas));
         }
 
         /**

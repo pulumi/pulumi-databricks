@@ -69,8 +69,8 @@ export interface GetFeatureEngineeringFeatureResult {
      */
     readonly description: string;
     /**
-     * (list of EntityColumn) - The entity columns for the feature, used as aggregation keys and for query-time lookup.
-     * Optional since entities are not set for RequestSource features or on-demand calculated features
+     * (list of EntityBinding) - One binding per entity column of the upstream Feature. Every entity column must be
+     * bound exactly once
      */
     readonly entities: outputs.GetFeatureEngineeringFeatureEntity[];
     /**
@@ -106,6 +106,10 @@ export interface GetFeatureEngineeringFeatureResult {
      * backwards compatibility but is deprecated; migrate to dot notation
      */
     readonly name: string;
+    /**
+     * (string) - Output type in Databricks SQL DDL (e.g., "BIGINT", "DECIMAL(10,2)", "ARRAY<STRING>", "STRUCT<name:STRING>")
+     */
+    readonly outputTypeText: string;
     readonly providerConfig?: outputs.GetFeatureEngineeringFeatureProviderConfig;
     /**
      * (string) - Name of parent schema relative to its parent catalog

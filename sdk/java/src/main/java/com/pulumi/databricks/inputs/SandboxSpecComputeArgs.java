@@ -5,6 +5,8 @@ package com.pulumi.databricks.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Double;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -16,24 +18,64 @@ public final class SandboxSpecComputeArgs extends com.pulumi.resources.ResourceA
     public static final SandboxSpecComputeArgs Empty = new SandboxSpecComputeArgs();
 
     /**
-     * Idle duration after which the sandbox is automatically terminated
+     * Number of vCPUs, set at creation. See
+     * [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+     * 
+     */
+    @Import(name="cpu")
+    private @Nullable Output<Double> cpu;
+
+    /**
+     * @return Number of vCPUs, set at creation. See
+     * [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+     * 
+     */
+    public Optional<Output<Double>> cpu() {
+        return Optional.ofNullable(this.cpu);
+    }
+
+    /**
+     * Idle time after which the sandbox is automatically stopped. Unset or 0 disables inactivity
+     * auto-stop. Otherwise the minimum is 30s; shorter and negative values are rejected. Can be
+     * changed on an existing sandbox with UpdateSandbox
      * 
      */
     @Import(name="inactivityTimeout")
     private @Nullable Output<String> inactivityTimeout;
 
     /**
-     * @return Idle duration after which the sandbox is automatically terminated
+     * @return Idle time after which the sandbox is automatically stopped. Unset or 0 disables inactivity
+     * auto-stop. Otherwise the minimum is 30s; shorter and negative values are rejected. Can be
+     * changed on an existing sandbox with UpdateSandbox
      * 
      */
     public Optional<Output<String>> inactivityTimeout() {
         return Optional.ofNullable(this.inactivityTimeout);
     }
 
+    /**
+     * Memory in MiB, set at creation. See
+     * [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+     * 
+     */
+    @Import(name="memoryMib")
+    private @Nullable Output<Integer> memoryMib;
+
+    /**
+     * @return Memory in MiB, set at creation. See
+     * [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+     * 
+     */
+    public Optional<Output<Integer>> memoryMib() {
+        return Optional.ofNullable(this.memoryMib);
+    }
+
     private SandboxSpecComputeArgs() {}
 
     private SandboxSpecComputeArgs(SandboxSpecComputeArgs $) {
+        this.cpu = $.cpu;
         this.inactivityTimeout = $.inactivityTimeout;
+        this.memoryMib = $.memoryMib;
     }
 
     public static Builder builder() {
@@ -55,7 +97,32 @@ public final class SandboxSpecComputeArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param inactivityTimeout Idle duration after which the sandbox is automatically terminated
+         * @param cpu Number of vCPUs, set at creation. See
+         * [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cpu(@Nullable Output<Double> cpu) {
+            $.cpu = cpu;
+            return this;
+        }
+
+        /**
+         * @param cpu Number of vCPUs, set at creation. See
+         * [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cpu(Double cpu) {
+            return cpu(Output.of(cpu));
+        }
+
+        /**
+         * @param inactivityTimeout Idle time after which the sandbox is automatically stopped. Unset or 0 disables inactivity
+         * auto-stop. Otherwise the minimum is 30s; shorter and negative values are rejected. Can be
+         * changed on an existing sandbox with UpdateSandbox
          * 
          * @return builder
          * 
@@ -66,13 +133,38 @@ public final class SandboxSpecComputeArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param inactivityTimeout Idle duration after which the sandbox is automatically terminated
+         * @param inactivityTimeout Idle time after which the sandbox is automatically stopped. Unset or 0 disables inactivity
+         * auto-stop. Otherwise the minimum is 30s; shorter and negative values are rejected. Can be
+         * changed on an existing sandbox with UpdateSandbox
          * 
          * @return builder
          * 
          */
         public Builder inactivityTimeout(String inactivityTimeout) {
             return inactivityTimeout(Output.of(inactivityTimeout));
+        }
+
+        /**
+         * @param memoryMib Memory in MiB, set at creation. See
+         * [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder memoryMib(@Nullable Output<Integer> memoryMib) {
+            $.memoryMib = memoryMib;
+            return this;
+        }
+
+        /**
+         * @param memoryMib Memory in MiB, set at creation. See
+         * [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder memoryMib(Integer memoryMib) {
+            return memoryMib(Output.of(memoryMib));
         }
 
         public SandboxSpecComputeArgs build() {

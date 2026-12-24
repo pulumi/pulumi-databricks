@@ -27,7 +27,7 @@ export function getAgentKitSessions(args: GetAgentKitSessionsArgs, opts?: pulumi
  */
 export interface GetAgentKitSessionsArgs {
     /**
-     * Filter expression. Supported fields include `actorId` and `metadata`; for example,
+     * Filter expression. The only supported expression is `actorId` equality; for example,
      * `actorId = "support-customer-123"`
      */
     filter?: string;
@@ -85,7 +85,7 @@ export function getAgentKitSessionsOutput(args: GetAgentKitSessionsOutputArgs, o
  */
 export interface GetAgentKitSessionsOutputArgs {
     /**
-     * Filter expression. Supported fields include `actorId` and `metadata`; for example,
+     * Filter expression. The only supported expression is `actorId` equality; for example,
      * `actorId = "support-customer-123"`
      */
     filter?: pulumi.Input<string | undefined>;

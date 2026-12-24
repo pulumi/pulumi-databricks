@@ -51,8 +51,9 @@ public final class PostgresSnapshotScheduleScheduleArgs extends com.pulumi.resou
 
     /**
      * How long snapshots from this cadence are kept before automatic deletion.
-     * Must be at least 1 hour. Applied when a snapshot is taken; not retroactive,
-     * so changing it affects only later snapshots
+     * The retention must be between 1 hour and 35 days. It is applied when a
+     * snapshot is taken and is not retroactive, so changing it affects only later
+     * snapshots
      * 
      */
     @Import(name="retention", required=true)
@@ -60,8 +61,9 @@ public final class PostgresSnapshotScheduleScheduleArgs extends com.pulumi.resou
 
     /**
      * @return How long snapshots from this cadence are kept before automatic deletion.
-     * Must be at least 1 hour. Applied when a snapshot is taken; not retroactive,
-     * so changing it affects only later snapshots
+     * The retention must be between 1 hour and 35 days. It is applied when a
+     * snapshot is taken and is not retroactive, so changing it affects only later
+     * snapshots
      * 
      */
     public Output<String> retention() {
@@ -154,8 +156,9 @@ public final class PostgresSnapshotScheduleScheduleArgs extends com.pulumi.resou
 
         /**
          * @param retention How long snapshots from this cadence are kept before automatic deletion.
-         * Must be at least 1 hour. Applied when a snapshot is taken; not retroactive,
-         * so changing it affects only later snapshots
+         * The retention must be between 1 hour and 35 days. It is applied when a
+         * snapshot is taken and is not retroactive, so changing it affects only later
+         * snapshots
          * 
          * @return builder
          * 
@@ -167,8 +170,9 @@ public final class PostgresSnapshotScheduleScheduleArgs extends com.pulumi.resou
 
         /**
          * @param retention How long snapshots from this cadence are kept before automatic deletion.
-         * Must be at least 1 hour. Applied when a snapshot is taken; not retroactive,
-         * so changing it affects only later snapshots
+         * The retention must be between 1 hour and 35 days. It is applied when a
+         * snapshot is taken and is not retroactive, so changing it affects only later
+         * snapshots
          * 
          * @return builder
          * 

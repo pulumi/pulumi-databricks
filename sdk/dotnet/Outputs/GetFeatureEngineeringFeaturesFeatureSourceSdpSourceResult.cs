@@ -20,6 +20,11 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string? DataframeSchema;
         /// <summary>
+        /// (DatePartition) - Optional date or ingestion-time pruning configuration. Exact event-time filters still apply.
+        /// Partition/event-time skew must be within the source's settling delay
+        /// </summary>
+        public readonly Outputs.GetFeatureEngineeringFeaturesFeatureSourceSdpSourceDatePartitionResult? DatePartition;
+        /// <summary>
         /// (string) - The filter condition applied to the source data before aggregation
         /// </summary>
         public readonly string? FilterCondition;
@@ -27,7 +32,7 @@ namespace Pulumi.Databricks.Outputs
         /// (list of string) - The full three-part names of the tables the pipeline reads from. Required to materialize this
         /// feature with a TableTrigger, which starts a run when these tables update. Each table must exist
         /// when the feature is created. Feature Store doesn't confirm that the pipeline reads from these
-        /// tables. At most 100 tables
+        /// tables. At most 25 tables
         /// </summary>
         public readonly ImmutableArray<string> InputTables;
         /// <summary>
@@ -58,6 +63,8 @@ namespace Pulumi.Databricks.Outputs
         private GetFeatureEngineeringFeaturesFeatureSourceSdpSourceResult(
             string? dataframeSchema,
 
+            Outputs.GetFeatureEngineeringFeaturesFeatureSourceSdpSourceDatePartitionResult? datePartition,
+
             string? filterCondition,
 
             ImmutableArray<string> inputTables,
@@ -71,6 +78,7 @@ namespace Pulumi.Databricks.Outputs
             string? transformationSql)
         {
             DataframeSchema = dataframeSchema;
+            DatePartition = datePartition;
             FilterCondition = filterCondition;
             InputTables = inputTables;
             OutputTable = outputTable;

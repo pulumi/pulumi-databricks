@@ -15,6 +15,13 @@ public final class JobTaskComputeArgs extends com.pulumi.resources.ResourceArgs 
 
     public static final JobTaskComputeArgs Empty = new JobTaskComputeArgs();
 
+    @Import(name="acceleratorPoolId")
+    private @Nullable Output<String> acceleratorPoolId;
+
+    public Optional<Output<String>> acceleratorPoolId() {
+        return Optional.ofNullable(this.acceleratorPoolId);
+    }
+
     /**
      * Hardware accelerator configuration for Serverless GPU workloads. Supported values are:
      * * `GPU_1xA10`: GPU_1xA10: Single A10 GPU configuration.
@@ -37,6 +44,7 @@ public final class JobTaskComputeArgs extends com.pulumi.resources.ResourceArgs 
     private JobTaskComputeArgs() {}
 
     private JobTaskComputeArgs(JobTaskComputeArgs $) {
+        this.acceleratorPoolId = $.acceleratorPoolId;
         this.hardwareAccelerator = $.hardwareAccelerator;
     }
 
@@ -56,6 +64,15 @@ public final class JobTaskComputeArgs extends com.pulumi.resources.ResourceArgs 
 
         public Builder(JobTaskComputeArgs defaults) {
             $ = new JobTaskComputeArgs(Objects.requireNonNull(defaults));
+        }
+
+        public Builder acceleratorPoolId(@Nullable Output<String> acceleratorPoolId) {
+            $.acceleratorPoolId = acceleratorPoolId;
+            return this;
+        }
+
+        public Builder acceleratorPoolId(String acceleratorPoolId) {
+            return acceleratorPoolId(Output.of(acceleratorPoolId));
         }
 
         /**

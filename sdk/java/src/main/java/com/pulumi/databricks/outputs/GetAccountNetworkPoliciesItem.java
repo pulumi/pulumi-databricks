@@ -4,6 +4,7 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.databricks.outputs.GetAccountNetworkPoliciesItemCrossWorkspacePolicy;
 import com.pulumi.databricks.outputs.GetAccountNetworkPoliciesItemEgress;
 import com.pulumi.databricks.outputs.GetAccountNetworkPoliciesItemIngress;
 import com.pulumi.databricks.outputs.GetAccountNetworkPoliciesItemIngressDryRun;
@@ -18,6 +19,11 @@ public final class GetAccountNetworkPoliciesItem {
      * 
      */
     private String accountId;
+    /**
+     * @return (CrossWorkspacePolicy) - Access between workspaces, controlled independently from internet access
+     * 
+     */
+    private GetAccountNetworkPoliciesItemCrossWorkspacePolicy crossWorkspacePolicy;
     /**
      * @return (NetworkPolicyEgress) - The network policies applying for egress traffic
      * 
@@ -48,6 +54,13 @@ public final class GetAccountNetworkPoliciesItem {
      */
     public String accountId() {
         return this.accountId;
+    }
+    /**
+     * @return (CrossWorkspacePolicy) - Access between workspaces, controlled independently from internet access
+     * 
+     */
+    public GetAccountNetworkPoliciesItemCrossWorkspacePolicy crossWorkspacePolicy() {
+        return this.crossWorkspacePolicy;
     }
     /**
      * @return (NetworkPolicyEgress) - The network policies applying for egress traffic
@@ -90,6 +103,7 @@ public final class GetAccountNetworkPoliciesItem {
     @CustomType.Builder
     public static final class Builder {
         private String accountId;
+        private GetAccountNetworkPoliciesItemCrossWorkspacePolicy crossWorkspacePolicy;
         private GetAccountNetworkPoliciesItemEgress egress;
         private GetAccountNetworkPoliciesItemIngress ingress;
         private GetAccountNetworkPoliciesItemIngressDryRun ingressDryRun;
@@ -98,6 +112,7 @@ public final class GetAccountNetworkPoliciesItem {
         public Builder(GetAccountNetworkPoliciesItem defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.accountId = defaults.accountId;
+    	      this.crossWorkspacePolicy = defaults.crossWorkspacePolicy;
     	      this.egress = defaults.egress;
     	      this.ingress = defaults.ingress;
     	      this.ingressDryRun = defaults.ingressDryRun;
@@ -110,6 +125,14 @@ public final class GetAccountNetworkPoliciesItem {
               throw new MissingRequiredPropertyException("GetAccountNetworkPoliciesItem", "accountId");
             }
             this.accountId = accountId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder crossWorkspacePolicy(GetAccountNetworkPoliciesItemCrossWorkspacePolicy crossWorkspacePolicy) {
+            if (crossWorkspacePolicy == null) {
+              throw new MissingRequiredPropertyException("GetAccountNetworkPoliciesItem", "crossWorkspacePolicy");
+            }
+            this.crossWorkspacePolicy = crossWorkspacePolicy;
             return this;
         }
         @CustomType.Setter
@@ -147,6 +170,7 @@ public final class GetAccountNetworkPoliciesItem {
         public GetAccountNetworkPoliciesItem build() {
             final var _resultValue = new GetAccountNetworkPoliciesItem();
             _resultValue.accountId = accountId;
+            _resultValue.crossWorkspacePolicy = crossWorkspacePolicy;
             _resultValue.egress = egress;
             _resultValue.ingress = ingress;
             _resultValue.ingressDryRun = ingressDryRun;

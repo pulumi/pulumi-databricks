@@ -13,7 +13,7 @@ namespace Pulumi.Databricks.Inputs
     public sealed class CredentialDatabricksGcpServiceAccountGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Unique ID of the credential.
+        /// The Databricks internal ID that represents this service account.
         /// </summary>
         [Input("credentialId")]
         public Input<string>? CredentialId { get; set; }
@@ -24,6 +24,9 @@ namespace Pulumi.Databricks.Inputs
         [Input("email")]
         public Input<string>? Email { get; set; }
 
+        /// <summary>
+        /// The ID that represents the private key for this service account.
+        /// </summary>
         [Input("privateKeyId")]
         public Input<string>? PrivateKeyId { get; set; }
 

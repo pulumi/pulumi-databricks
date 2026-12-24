@@ -141,6 +141,66 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Per-trigger job parameters
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.databricks.Job;
+ * import com.pulumi.databricks.JobArgs;
+ * import com.pulumi.databricks.inputs.JobParameterArgs;
+ * import com.pulumi.databricks.inputs.JobTaskArgs;
+ * import com.pulumi.databricks.inputs.JobTaskNotebookTaskArgs;
+ * import com.pulumi.databricks.inputs.JobTriggerArgs;
+ * import com.pulumi.databricks.inputs.JobTriggerPeriodicArgs;
+ * import com.pulumi.databricks.inputs.JobTriggerOverridesArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var this_ = new Job("this", JobArgs.builder()
+ *             .name("Regional ingestion")
+ *             .parameters(JobParameterArgs.builder()
+ *                 .name("region")
+ *                 .default_("global")
+ *                 .build())
+ *             .tasks(JobTaskArgs.builder()
+ *                 .taskKey("ingest")
+ *                 .existingClusterId("1234-567890-abcd123")
+ *                 .notebookTask(JobTaskNotebookTaskArgs.builder()
+ *                     .notebookPath("/Shared/ingest")
+ *                     .build())
+ *                 .build())
+ *             .triggers(JobTriggerArgs.builder()
+ *                 .pauseStatus("UNPAUSED")
+ *                 .periodic(JobTriggerPeriodicArgs.builder()
+ *                     .interval(1)
+ *                     .unit("DAYS")
+ *                     .build())
+ *                 .overrides(JobTriggerOverridesArgs.builder()
+ *                     .jobParameters(Map.of("region", "eu"))
+ *                     .build())
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Access Control
  * 
  * By default, all users can create and modify jobs unless an administrator [enables jobs access control](https://docs.databricks.com/administration-guide/access-control/jobs-acl.html). With jobs access control, individual permissions determine a user&#39;s abilities.
@@ -385,7 +445,7 @@ public class Job extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.maxRetries);
     }
     /**
-     * (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+     * (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
      * 
      * @deprecated should be used inside a task block and not inside a job block
      * 
@@ -395,7 +455,7 @@ public class Job extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> minRetryIntervalMillis;
 
     /**
-     * @return (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+     * @return (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
      * 
      */
     public Output<Optional<Integer>> minRetryIntervalMillis() {
@@ -673,9 +733,17 @@ public class Job extends com.pulumi.resources.CustomResource {
     public Output<Optional<JobTrigger>> trigger() {
         return Codegen.optional(this.trigger);
     }
+    /**
+     * Set per-trigger job parameter overrides on a job that uses `task` blocks.
+     * 
+     */
     @Export(name="triggers", refs={List.class,JobTrigger.class}, tree="[0,1]")
     private Output</* @Nullable */ List<JobTrigger>> triggers;
 
+    /**
+     * @return Set per-trigger job parameter overrides on a job that uses `task` blocks.
+     * 
+     */
     public Output<Optional<List<JobTrigger>>> triggers() {
         return Codegen.optional(this.triggers);
     }

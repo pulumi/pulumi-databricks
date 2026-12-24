@@ -14,7 +14,7 @@ namespace Pulumi.Databricks
     /// 
     /// This resource allows you to manage [Databricks Clusters](https://docs.databricks.com/clusters/index.html).
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// 
     /// &gt; In case of `Cannot access cluster ####-######-####### that was terminated or unpinned more than 30 days ago` errors, please upgrade to v0.5.5 or later. If for some reason you cannot upgrade the version of provider, then the other viable option to unblock the apply pipeline is `terraform state rm path.to.databricks_cluster.resource` command.
     /// 
@@ -86,6 +86,8 @@ namespace Pulumi.Databricks
     /// ```sh
     /// $ pulumi import databricks:index/cluster:Cluster this &lt;cluster-id&gt;
     /// ```
+    /// 
+    /// &gt; Import doesn't read the libraries installed on the cluster, so neither the imported state nor the configuration that `pulumi preview -generate-config-out` writes has `Library` blocks. databricks.Library can't be imported either. To manage these libraries with Pulumi, add a library block for each of them to the cluster's configuration.
     /// </summary>
     [DatabricksResourceType("databricks:index/cluster:Cluster")]
     public partial class Cluster : global::Pulumi.CustomResource

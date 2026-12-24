@@ -1485,7 +1485,7 @@ class Cluster(pulumi.CustomResource):
 
         This resource allows you to manage [Databricks Clusters](https://docs.databricks.com/clusters/index.html).
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         > In case of `Cannot access cluster ####-######-####### that was terminated or unpinned more than 30 days ago` errors, please upgrade to v0.5.5 or later. If for some reason you cannot upgrade the version of provider, then the other viable option to unblock the apply pipeline is `terraform state rm path.to.databricks_cluster.resource` command.
 
@@ -1540,6 +1540,8 @@ class Cluster(pulumi.CustomResource):
         ```sh
         $ pulumi import databricks:index/cluster:Cluster this <cluster-id>
         ```
+
+        > Import doesn't read the libraries installed on the cluster, so neither the imported state nor the configuration that `pulumi preview -generate-config-out` writes has `library` blocks. Library can't be imported either. To manage these libraries with Pulumi, add a library block for each of them to the cluster's configuration.
 
 
         :param str resource_name: The name of the resource.
@@ -1610,7 +1612,7 @@ class Cluster(pulumi.CustomResource):
 
         This resource allows you to manage [Databricks Clusters](https://docs.databricks.com/clusters/index.html).
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         > In case of `Cannot access cluster ####-######-####### that was terminated or unpinned more than 30 days ago` errors, please upgrade to v0.5.5 or later. If for some reason you cannot upgrade the version of provider, then the other viable option to unblock the apply pipeline is `terraform state rm path.to.databricks_cluster.resource` command.
 
@@ -1665,6 +1667,8 @@ class Cluster(pulumi.CustomResource):
         ```sh
         $ pulumi import databricks:index/cluster:Cluster this <cluster-id>
         ```
+
+        > Import doesn't read the libraries installed on the cluster, so neither the imported state nor the configuration that `pulumi preview -generate-config-out` writes has `library` blocks. Library can't be imported either. To manage these libraries with Pulumi, add a library block for each of them to the cluster's configuration.
 
 
         :param str resource_name: The name of the resource.

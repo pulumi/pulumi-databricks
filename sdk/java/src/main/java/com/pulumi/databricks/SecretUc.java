@@ -55,11 +55,9 @@ import javax.annotation.Nullable;
  *         var example = new SecretUc("example", SecretUcArgs.builder()
  *             .catalogName("my_catalog")
  *             .schemaName("my_schema")
- *             .secret(Arrays.asList(Map.ofEntries(
- *                 Map.entry("name", "my_secret"),
- *                 Map.entry("value", "secret_value"),
- *                 Map.entry("comment", "My secret for external service authentication")
- *             )))
+ *             .name("my_secret")
+ *             .value("secret_value")
+ *             .comment("My secret for external service authentication")
  *             .build());
  * 
  *     }
@@ -219,16 +217,16 @@ public class SecretUc extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-     * transfer ownership of the secret to another principal
+     * The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+     * principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
      * 
      */
     @Export(name="owner", refs={String.class}, tree="[0]")
     private Output<String> owner;
 
     /**
-     * @return The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-     * transfer ownership of the secret to another principal
+     * @return The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+     * principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
      * 
      */
     public Output<String> owner() {
@@ -291,20 +289,18 @@ public class SecretUc extends com.pulumi.resources.CustomResource {
         return this.updatedBy;
     }
     /**
-     * The secret value to store. This field is input-only and is not returned in responses — use
-     * the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-     * secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-     * passwords, tokens, keys, and other sensitive credential data
+     * The secret value to store, such as a password, token, or key. It is never returned in
+     * responses. To read it, call GetSecret with **include_value** set to true and use the
+     * **effective_value** field. The maximum size is 60 KiB before encryption
      * 
      */
     @Export(name="value", refs={String.class}, tree="[0]")
     private Output<String> value;
 
     /**
-     * @return The secret value to store. This field is input-only and is not returned in responses — use
-     * the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-     * secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-     * passwords, tokens, keys, and other sensitive credential data
+     * @return The secret value to store, such as a password, token, or key. It is never returned in
+     * responses. To read it, call GetSecret with **include_value** set to true and use the
+     * **effective_value** field. The maximum size is 60 KiB before encryption
      * 
      */
     public Output<String> value() {

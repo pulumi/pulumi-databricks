@@ -6,8 +6,8 @@ package com.pulumi.databricks.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.databricks.outputs.GetGenieAgentsGenieAgentDefinitionBenchmarks;
 import com.pulumi.databricks.outputs.GetGenieAgentsGenieAgentDefinitionConfig;
-import com.pulumi.databricks.outputs.GetGenieAgentsGenieAgentDefinitionDataSources;
 import com.pulumi.databricks.outputs.GetGenieAgentsGenieAgentDefinitionInstructions;
+import com.pulumi.databricks.outputs.GetGenieAgentsGenieAgentDefinitionResources;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -25,15 +25,15 @@ public final class GetGenieAgentsGenieAgentDefinition {
      */
     private @Nullable GetGenieAgentsGenieAgentDefinitionConfig config;
     /**
-     * @return (GenieAgentDataSources) - The data the Genie Agent can access
-     * 
-     */
-    private @Nullable GetGenieAgentsGenieAgentDefinitionDataSources dataSources;
-    /**
      * @return (GenieAgentInstructions) - Instructions and SQL that guide how the Genie Agent answers questions
      * 
      */
     private @Nullable GetGenieAgentsGenieAgentDefinitionInstructions instructions;
+    /**
+     * @return (GenieAgentResources) - The resources the Genie Agent can use: data, SQL functions, connections, and sub-agents
+     * 
+     */
+    private @Nullable GetGenieAgentsGenieAgentDefinitionResources resources;
 
     private GetGenieAgentsGenieAgentDefinition() {}
     /**
@@ -51,18 +51,18 @@ public final class GetGenieAgentsGenieAgentDefinition {
         return Optional.ofNullable(this.config);
     }
     /**
-     * @return (GenieAgentDataSources) - The data the Genie Agent can access
-     * 
-     */
-    public Optional<GetGenieAgentsGenieAgentDefinitionDataSources> dataSources() {
-        return Optional.ofNullable(this.dataSources);
-    }
-    /**
      * @return (GenieAgentInstructions) - Instructions and SQL that guide how the Genie Agent answers questions
      * 
      */
     public Optional<GetGenieAgentsGenieAgentDefinitionInstructions> instructions() {
         return Optional.ofNullable(this.instructions);
+    }
+    /**
+     * @return (GenieAgentResources) - The resources the Genie Agent can use: data, SQL functions, connections, and sub-agents
+     * 
+     */
+    public Optional<GetGenieAgentsGenieAgentDefinitionResources> resources() {
+        return Optional.ofNullable(this.resources);
     }
 
     public static Builder builder() {
@@ -76,15 +76,15 @@ public final class GetGenieAgentsGenieAgentDefinition {
     public static final class Builder {
         private @Nullable GetGenieAgentsGenieAgentDefinitionBenchmarks benchmarks;
         private @Nullable GetGenieAgentsGenieAgentDefinitionConfig config;
-        private @Nullable GetGenieAgentsGenieAgentDefinitionDataSources dataSources;
         private @Nullable GetGenieAgentsGenieAgentDefinitionInstructions instructions;
+        private @Nullable GetGenieAgentsGenieAgentDefinitionResources resources;
         public Builder() {}
         public Builder(GetGenieAgentsGenieAgentDefinition defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.benchmarks = defaults.benchmarks;
     	      this.config = defaults.config;
-    	      this.dataSources = defaults.dataSources;
     	      this.instructions = defaults.instructions;
+    	      this.resources = defaults.resources;
         }
 
         @CustomType.Setter
@@ -100,23 +100,23 @@ public final class GetGenieAgentsGenieAgentDefinition {
             return this;
         }
         @CustomType.Setter
-        public Builder dataSources(@Nullable GetGenieAgentsGenieAgentDefinitionDataSources dataSources) {
-
-            this.dataSources = dataSources;
-            return this;
-        }
-        @CustomType.Setter
         public Builder instructions(@Nullable GetGenieAgentsGenieAgentDefinitionInstructions instructions) {
 
             this.instructions = instructions;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder resources(@Nullable GetGenieAgentsGenieAgentDefinitionResources resources) {
+
+            this.resources = resources;
             return this;
         }
         public GetGenieAgentsGenieAgentDefinition build() {
             final var _resultValue = new GetGenieAgentsGenieAgentDefinition();
             _resultValue.benchmarks = benchmarks;
             _resultValue.config = config;
-            _resultValue.dataSources = dataSources;
             _resultValue.instructions = instructions;
+            _resultValue.resources = resources;
             return _resultValue;
         }
     }

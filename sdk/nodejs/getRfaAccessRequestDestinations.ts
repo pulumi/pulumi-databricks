@@ -41,7 +41,7 @@ export function getRfaAccessRequestDestinations(args: GetRfaAccessRequestDestina
  */
 export interface GetRfaAccessRequestDestinationsArgs {
     /**
-     * The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+     * The full name of the securable, repeated from **securable**
      */
     fullName: string;
     /**
@@ -49,7 +49,7 @@ export interface GetRfaAccessRequestDestinationsArgs {
      */
     providerConfig?: inputs.GetRfaAccessRequestDestinationsProviderConfig;
     /**
-     * The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+     * The type of the securable, repeated from **securable** as a plain string
      */
     securableType: string;
 }
@@ -83,9 +83,15 @@ export interface GetRfaAccessRequestDestinationsResult {
      */
     readonly securable: outputs.GetRfaAccessRequestDestinationsSecurable;
     /**
-     * (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+     * (string) - The type of the securable, repeated from **securable** as a plain string
      */
     readonly securableType: string;
+    /**
+     * (UrlConfiguration) - The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+     * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+     * default owner email destination, and they take precedence over metastore destinations.
+     */
+    readonly urlConfiguration: outputs.GetRfaAccessRequestDestinationsUrlConfiguration;
 }
 /**
  * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
@@ -122,7 +128,7 @@ export function getRfaAccessRequestDestinationsOutput(args: GetRfaAccessRequestD
  */
 export interface GetRfaAccessRequestDestinationsOutputArgs {
     /**
-     * The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+     * The full name of the securable, repeated from **securable**
      */
     fullName: pulumi.Input<string>;
     /**
@@ -130,7 +136,7 @@ export interface GetRfaAccessRequestDestinationsOutputArgs {
      */
     providerConfig?: pulumi.Input<inputs.GetRfaAccessRequestDestinationsProviderConfigArgs | undefined>;
     /**
-     * The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+     * The type of the securable, repeated from **securable** as a plain string
      */
     securableType: pulumi.Input<string>;
 }

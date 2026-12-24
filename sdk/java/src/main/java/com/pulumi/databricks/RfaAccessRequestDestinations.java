@@ -14,6 +14,7 @@ import com.pulumi.databricks.outputs.RfaAccessRequestDestinationsDestination;
 import com.pulumi.databricks.outputs.RfaAccessRequestDestinationsDestinationSourceSecurable;
 import com.pulumi.databricks.outputs.RfaAccessRequestDestinationsProviderConfig;
 import com.pulumi.databricks.outputs.RfaAccessRequestDestinationsSecurable;
+import com.pulumi.databricks.outputs.RfaAccessRequestDestinationsUrlConfiguration;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
@@ -139,14 +140,14 @@ public class RfaAccessRequestDestinations extends com.pulumi.resources.CustomRes
         return Codegen.optional(this.destinations);
     }
     /**
-     * (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+     * (string) - The full name of the securable, repeated from **securable**
      * 
      */
     @Export(name="fullName", refs={String.class}, tree="[0]")
     private Output<String> fullName;
 
     /**
-     * @return (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+     * @return (string) - The full name of the securable, repeated from **securable**
      * 
      */
     public Output<String> fullName() {
@@ -181,18 +182,48 @@ public class RfaAccessRequestDestinations extends com.pulumi.resources.CustomRes
         return this.securable;
     }
     /**
-     * (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+     * (string) - The type of the securable, repeated from **securable** as a plain string
      * 
      */
     @Export(name="securableType", refs={String.class}, tree="[0]")
     private Output<String> securableType;
 
     /**
-     * @return (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+     * @return (string) - The type of the securable, repeated from **securable** as a plain string
      * 
      */
     public Output<String> securableType() {
         return this.securableType;
+    }
+    /**
+     * The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+     * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+     * default owner email destination, and they take precedence over metastore destinations.
+     * 
+     * A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+     * Saving a **dynamic_url** while they are on requires a metastore admin.
+     * 
+     * Setting this field removes the metastore destinations in this workspace. The first save also removes the
+     * metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+     * 
+     */
+    @Export(name="urlConfiguration", refs={RfaAccessRequestDestinationsUrlConfiguration.class}, tree="[0]")
+    private Output</* @Nullable */ RfaAccessRequestDestinationsUrlConfiguration> urlConfiguration;
+
+    /**
+     * @return The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+     * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+     * default owner email destination, and they take precedence over metastore destinations.
+     * 
+     * A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+     * Saving a **dynamic_url** while they are on requires a metastore admin.
+     * 
+     * Setting this field removes the metastore destinations in this workspace. The first save also removes the
+     * metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+     * 
+     */
+    public Output<Optional<RfaAccessRequestDestinationsUrlConfiguration>> urlConfiguration() {
+        return Codegen.optional(this.urlConfiguration);
     }
 
     /**

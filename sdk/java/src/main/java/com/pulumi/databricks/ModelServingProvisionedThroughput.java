@@ -27,7 +27,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; This resource is currently in private preview, and only available for enrolled customers.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  * ## Example Usage
  * 

@@ -24,6 +24,11 @@ export function getSupervisorAgentTools(args: GetSupervisorAgentToolsArgs, opts?
  * A collection of arguments for invoking getSupervisorAgentTools.
  */
 export interface GetSupervisorAgentToolsArgs {
+    /**
+     * The maximum number of tools to return.
+     * If unspecified, at most 100 tools will be returned.
+     * The maximum value is 100; values above 100 will be coerced to 100
+     */
     pageSize?: number;
     /**
      * Parent resource to list from.
@@ -63,6 +68,11 @@ export function getSupervisorAgentToolsOutput(args: GetSupervisorAgentToolsOutpu
  * A collection of arguments for invoking getSupervisorAgentTools.
  */
 export interface GetSupervisorAgentToolsOutputArgs {
+    /**
+     * The maximum number of tools to return.
+     * If unspecified, at most 100 tools will be returned.
+     * The maximum value is 100; values above 100 will be coerced to 100
+     */
     pageSize?: pulumi.Input<number | undefined>;
     /**
      * Parent resource to list from.

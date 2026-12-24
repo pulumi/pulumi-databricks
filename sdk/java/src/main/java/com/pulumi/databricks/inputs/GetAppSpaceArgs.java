@@ -19,7 +19,8 @@ public final class GetAppSpaceArgs extends com.pulumi.resources.InvokeArgs {
 
     /**
      * The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     @Import(name="name", required=true)
@@ -27,7 +28,8 @@ public final class GetAppSpaceArgs extends com.pulumi.resources.InvokeArgs {
 
     /**
      * @return The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     public Output<String> name() {
@@ -76,7 +78,8 @@ public final class GetAppSpaceArgs extends com.pulumi.resources.InvokeArgs {
 
         /**
          * @param name The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-         * It must be unique within the workspace
+         * It must be unique within the workspace.
+         * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
          * 
          * @return builder
          * 
@@ -88,7 +91,8 @@ public final class GetAppSpaceArgs extends com.pulumi.resources.InvokeArgs {
 
         /**
          * @param name The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-         * It must be unique within the workspace
+         * It must be unique within the workspace.
+         * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
          * 
          * @return builder
          * 

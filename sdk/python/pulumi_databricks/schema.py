@@ -30,6 +30,7 @@ class SchemaArgs:
                  owner: pulumi.Input[Optional[_builtins.str]] = None,
                  properties: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  provider_config: pulumi.Input[Optional['SchemaProviderConfigArgs']] = None,
+                 secret_storage: pulumi.Input[Optional['SchemaSecretStorageArgs']] = None,
                  storage_root: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Schema resource.
@@ -42,6 +43,7 @@ class SchemaArgs:
         :param pulumi.Input[_builtins.str] owner: Username/groupname/sp application_id of the schema owner.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] properties: Extensible Schema properties.
         :param pulumi.Input['SchemaProviderConfigArgs'] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
+        :param pulumi.Input['SchemaSecretStorageArgs'] secret_storage: Configuration for secrets stored in this schema. The block contains:
         :param pulumi.Input[_builtins.str] storage_root: Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&`, etc., they should be percent-encoded (space > `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
         """
         pulumi.set(__self__, "catalog_name", catalog_name)
@@ -61,6 +63,8 @@ class SchemaArgs:
             pulumi.set(__self__, "properties", properties)
         if provider_config is not None:
             pulumi.set(__self__, "provider_config", provider_config)
+        if secret_storage is not None:
+            pulumi.set(__self__, "secret_storage", secret_storage)
         if storage_root is not None:
             pulumi.set(__self__, "storage_root", storage_root)
 
@@ -170,6 +174,18 @@ class SchemaArgs:
         pulumi.set(self, "provider_config", value)
 
     @_builtins.property
+    @pulumi.getter(name="secretStorage")
+    def secret_storage(self) -> pulumi.Input[Optional['SchemaSecretStorageArgs']]:
+        """
+        Configuration for secrets stored in this schema. The block contains:
+        """
+        return pulumi.get(self, "secret_storage")
+
+    @secret_storage.setter
+    def secret_storage(self, value: pulumi.Input[Optional['SchemaSecretStorageArgs']]):
+        pulumi.set(self, "secret_storage", value)
+
+    @_builtins.property
     @pulumi.getter(name="storageRoot")
     def storage_root(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -195,6 +211,7 @@ class _SchemaState:
                  properties: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  provider_config: pulumi.Input[Optional['SchemaProviderConfigArgs']] = None,
                  schema_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_storage: pulumi.Input[Optional['SchemaSecretStorageArgs']] = None,
                  storage_root: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Schema resources.
@@ -208,6 +225,7 @@ class _SchemaState:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] properties: Extensible Schema properties.
         :param pulumi.Input['SchemaProviderConfigArgs'] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
         :param pulumi.Input[_builtins.str] schema_id: The unique identifier of the schema.
+        :param pulumi.Input['SchemaSecretStorageArgs'] secret_storage: Configuration for secrets stored in this schema. The block contains:
         :param pulumi.Input[_builtins.str] storage_root: Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&`, etc., they should be percent-encoded (space > `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
         """
         if catalog_name is not None:
@@ -230,6 +248,8 @@ class _SchemaState:
             pulumi.set(__self__, "provider_config", provider_config)
         if schema_id is not None:
             pulumi.set(__self__, "schema_id", schema_id)
+        if secret_storage is not None:
+            pulumi.set(__self__, "secret_storage", secret_storage)
         if storage_root is not None:
             pulumi.set(__self__, "storage_root", storage_root)
 
@@ -351,6 +371,18 @@ class _SchemaState:
         pulumi.set(self, "schema_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="secretStorage")
+    def secret_storage(self) -> pulumi.Input[Optional['SchemaSecretStorageArgs']]:
+        """
+        Configuration for secrets stored in this schema. The block contains:
+        """
+        return pulumi.get(self, "secret_storage")
+
+    @secret_storage.setter
+    def secret_storage(self, value: pulumi.Input[Optional['SchemaSecretStorageArgs']]):
+        pulumi.set(self, "secret_storage", value)
+
+    @_builtins.property
     @pulumi.getter(name="storageRoot")
     def storage_root(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -378,6 +410,7 @@ class Schema(pulumi.CustomResource):
                  owner: pulumi.Input[Optional[_builtins.str]] = None,
                  properties: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  provider_config: pulumi.Input[Optional[Union['SchemaProviderConfigArgs', 'SchemaProviderConfigArgsDict', 'outputs.SchemaProviderConfig']]] = None,
+                 secret_storage: pulumi.Input[Optional[Union['SchemaSecretStorageArgs', 'SchemaSecretStorageArgsDict', 'outputs.SchemaSecretStorage']]] = None,
                  storage_root: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -385,7 +418,7 @@ class Schema(pulumi.CustomResource):
 
         Within a metastore, Unity Catalog provides a 3-level namespace for organizing data: Catalogs, Databases (also called Schemas), and Tables / Views.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         A `Schema` is contained within Catalog and can contain tables & views.
 
@@ -429,6 +462,7 @@ class Schema(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] owner: Username/groupname/sp application_id of the schema owner.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] properties: Extensible Schema properties.
         :param pulumi.Input[Union['SchemaProviderConfigArgs', 'SchemaProviderConfigArgsDict', 'outputs.SchemaProviderConfig']] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
+        :param pulumi.Input[Union['SchemaSecretStorageArgs', 'SchemaSecretStorageArgsDict', 'outputs.SchemaSecretStorage']] secret_storage: Configuration for secrets stored in this schema. The block contains:
         :param pulumi.Input[_builtins.str] storage_root: Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&`, etc., they should be percent-encoded (space > `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
         """
         ...
@@ -442,7 +476,7 @@ class Schema(pulumi.CustomResource):
 
         Within a metastore, Unity Catalog provides a 3-level namespace for organizing data: Catalogs, Databases (also called Schemas), and Tables / Views.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         A `Schema` is contained within Catalog and can contain tables & views.
 
@@ -500,6 +534,7 @@ class Schema(pulumi.CustomResource):
                  owner: pulumi.Input[Optional[_builtins.str]] = None,
                  properties: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  provider_config: pulumi.Input[Optional[Union['SchemaProviderConfigArgs', 'SchemaProviderConfigArgsDict', 'outputs.SchemaProviderConfig']]] = None,
+                 secret_storage: pulumi.Input[Optional[Union['SchemaSecretStorageArgs', 'SchemaSecretStorageArgsDict', 'outputs.SchemaSecretStorage']]] = None,
                  storage_root: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -521,6 +556,7 @@ class Schema(pulumi.CustomResource):
             __props__.__dict__["owner"] = owner
             __props__.__dict__["properties"] = properties
             __props__.__dict__["provider_config"] = provider_config
+            __props__.__dict__["secret_storage"] = secret_storage
             __props__.__dict__["storage_root"] = storage_root
             __props__.__dict__["schema_id"] = None
         super(Schema, __self__).__init__(
@@ -543,6 +579,7 @@ class Schema(pulumi.CustomResource):
             properties: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             provider_config: pulumi.Input[Optional[Union['SchemaProviderConfigArgs', 'SchemaProviderConfigArgsDict', 'outputs.SchemaProviderConfig']]] = None,
             schema_id: pulumi.Input[Optional[_builtins.str]] = None,
+            secret_storage: pulumi.Input[Optional[Union['SchemaSecretStorageArgs', 'SchemaSecretStorageArgsDict', 'outputs.SchemaSecretStorage']]] = None,
             storage_root: pulumi.Input[Optional[_builtins.str]] = None) -> 'Schema':
         """
         Get an existing Schema resource's state with the given name, id, and optional extra
@@ -560,6 +597,7 @@ class Schema(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] properties: Extensible Schema properties.
         :param pulumi.Input[Union['SchemaProviderConfigArgs', 'SchemaProviderConfigArgsDict', 'outputs.SchemaProviderConfig']] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
         :param pulumi.Input[_builtins.str] schema_id: The unique identifier of the schema.
+        :param pulumi.Input[Union['SchemaSecretStorageArgs', 'SchemaSecretStorageArgsDict', 'outputs.SchemaSecretStorage']] secret_storage: Configuration for secrets stored in this schema. The block contains:
         :param pulumi.Input[_builtins.str] storage_root: Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&`, etc., they should be percent-encoded (space > `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -576,6 +614,7 @@ class Schema(pulumi.CustomResource):
         __props__.__dict__["properties"] = properties
         __props__.__dict__["provider_config"] = provider_config
         __props__.__dict__["schema_id"] = schema_id
+        __props__.__dict__["secret_storage"] = secret_storage
         __props__.__dict__["storage_root"] = storage_root
         return Schema(resource_name, opts=opts, __props__=__props__)
 
@@ -592,6 +631,7 @@ class Schema(pulumi.CustomResource):
             properties: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             provider_config: pulumi.Input[Optional[Union['SchemaProviderConfigArgs', 'SchemaProviderConfigArgsDict', 'outputs.SchemaProviderConfig']]] = None,
             schema_id: pulumi.Input[Optional[_builtins.str]] = None,
+            secret_storage: pulumi.Input[Optional[Union['SchemaSecretStorageArgs', 'SchemaSecretStorageArgsDict', 'outputs.SchemaSecretStorage']]] = None,
             storage_root: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["catalogName"] = catalog_name
@@ -604,6 +644,7 @@ class Schema(pulumi.CustomResource):
         __props__["properties"] = properties
         __props__["providerConfig"] = provider_config
         __props__["schemaId"] = schema_id
+        __props__["secretStorage"] = secret_storage
         __props__["storageRoot"] = storage_root
         return pulumi.runtime.exists_resource(None, 'databricks:index/schema:Schema', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -683,6 +724,14 @@ class Schema(pulumi.CustomResource):
         The unique identifier of the schema.
         """
         return pulumi.get(self, "schema_id")
+
+    @_builtins.property
+    @pulumi.getter(name="secretStorage")
+    def secret_storage(self) -> pulumi.Output[Optional['outputs.SchemaSecretStorage']]:
+        """
+        Configuration for secrets stored in this schema. The block contains:
+        """
+        return pulumi.get(self, "secret_storage")
 
     @_builtins.property
     @pulumi.getter(name="storageRoot")

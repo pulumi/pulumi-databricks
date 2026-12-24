@@ -69,32 +69,44 @@ namespace Pulumi.Databricks
     [DatabricksResourceType("databricks:index/accountSettingUserPreferenceV2:AccountSettingUserPreferenceV2")]
     public partial class AccountSettingUserPreferenceV2 : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// Holds the value that the user set for a boolean preference. Each preference uses either
+        /// `BooleanVal` or `StringVal`, depending on its type. Responses omit the user-set value when
+        /// the user has not set one
+        /// </summary>
         [Output("booleanVal")]
         public Output<Outputs.AccountSettingUserPreferenceV2BooleanVal?> BooleanVal { get; private set; } = null!;
 
         /// <summary>
-        /// (BooleanMessage)
+        /// (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+        /// user-set value and the preference's policy, so it can differ from `BooleanVal`. When the user
+        /// has not set a value, it reflects the preference's default
         /// </summary>
         [Output("effectiveBooleanVal")]
         public Output<Outputs.AccountSettingUserPreferenceV2EffectiveBooleanVal> EffectiveBooleanVal { get; private set; } = null!;
 
         /// <summary>
-        /// (StringMessage)
+        /// (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
         /// </summary>
         [Output("effectiveStringVal")]
         public Output<Outputs.AccountSettingUserPreferenceV2EffectiveStringVal> EffectiveStringVal { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the setting
+        /// Identifies the user preference. The "List user preferences and their metadata" method returns
+        /// the valid names
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
+        /// <summary>
+        /// Holds the value that the user set for a string preference
+        /// </summary>
         [Output("stringVal")]
         public Output<Outputs.AccountSettingUserPreferenceV2StringVal?> StringVal { get; private set; } = null!;
 
         /// <summary>
-        /// User ID of the user
+        /// Identifies the user that the preference belongs to. The value is the numeric account user ID
+        /// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
         /// </summary>
         [Output("userId")]
         public Output<string?> UserId { get; private set; } = null!;
@@ -145,20 +157,30 @@ namespace Pulumi.Databricks
 
     public sealed class AccountSettingUserPreferenceV2Args : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Holds the value that the user set for a boolean preference. Each preference uses either
+        /// `BooleanVal` or `StringVal`, depending on its type. Responses omit the user-set value when
+        /// the user has not set one
+        /// </summary>
         [Input("booleanVal")]
         public Input<Inputs.AccountSettingUserPreferenceV2BooleanValArgs>? BooleanVal { get; set; }
 
         /// <summary>
-        /// Name of the setting
+        /// Identifies the user preference. The "List user preferences and their metadata" method returns
+        /// the valid names
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        /// <summary>
+        /// Holds the value that the user set for a string preference
+        /// </summary>
         [Input("stringVal")]
         public Input<Inputs.AccountSettingUserPreferenceV2StringValArgs>? StringVal { get; set; }
 
         /// <summary>
-        /// User ID of the user
+        /// Identifies the user that the preference belongs to. The value is the numeric account user ID
+        /// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
         /// </summary>
         [Input("userId")]
         public Input<string>? UserId { get; set; }
@@ -171,32 +193,44 @@ namespace Pulumi.Databricks
 
     public sealed class AccountSettingUserPreferenceV2State : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Holds the value that the user set for a boolean preference. Each preference uses either
+        /// `BooleanVal` or `StringVal`, depending on its type. Responses omit the user-set value when
+        /// the user has not set one
+        /// </summary>
         [Input("booleanVal")]
         public Input<Inputs.AccountSettingUserPreferenceV2BooleanValGetArgs>? BooleanVal { get; set; }
 
         /// <summary>
-        /// (BooleanMessage)
+        /// (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+        /// user-set value and the preference's policy, so it can differ from `BooleanVal`. When the user
+        /// has not set a value, it reflects the preference's default
         /// </summary>
         [Input("effectiveBooleanVal")]
         public Input<Inputs.AccountSettingUserPreferenceV2EffectiveBooleanValGetArgs>? EffectiveBooleanVal { get; set; }
 
         /// <summary>
-        /// (StringMessage)
+        /// (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
         /// </summary>
         [Input("effectiveStringVal")]
         public Input<Inputs.AccountSettingUserPreferenceV2EffectiveStringValGetArgs>? EffectiveStringVal { get; set; }
 
         /// <summary>
-        /// Name of the setting
+        /// Identifies the user preference. The "List user preferences and their metadata" method returns
+        /// the valid names
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        /// <summary>
+        /// Holds the value that the user set for a string preference
+        /// </summary>
         [Input("stringVal")]
         public Input<Inputs.AccountSettingUserPreferenceV2StringValGetArgs>? StringVal { get; set; }
 
         /// <summary>
-        /// User ID of the user
+        /// Identifies the user that the preference belongs to. The value is the numeric account user ID
+        /// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
         /// </summary>
         [Input("userId")]
         public Input<string>? UserId { get; set; }

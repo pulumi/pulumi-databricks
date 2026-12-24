@@ -26,8 +26,9 @@ namespace Pulumi.Databricks.Inputs
 
         /// <summary>
         /// How long snapshots from this cadence are kept before automatic deletion.
-        /// Must be at least 1 hour. Applied when a snapshot is taken; not retroactive,
-        /// so changing it affects only later snapshots
+        /// The retention must be between 1 hour and 35 days. It is applied when a
+        /// snapshot is taken and is not retroactive, so changing it affects only later
+        /// snapshots
         /// </summary>
         [Input("retention", required: true)]
         public Input<string> Retention { get; set; } = null!;

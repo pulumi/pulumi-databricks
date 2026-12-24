@@ -31,6 +31,11 @@ public final class GetPostgresProjectStatus {
      */
     private String computeLastActiveTime;
     /**
+     * @return (string) - The compute policy that is applied to the project
+     * 
+     */
+    private String computePolicyId;
+    /**
      * @return (list of ProjectCustomTag) - The effective custom tags associated with the project
      * 
      */
@@ -71,7 +76,7 @@ public final class GetPostgresProjectStatus {
      */
     private Integer pgVersion;
     /**
-     * @return (string) - Part of the resource name
+     * @return (string) - The project ID, which is the final segment of the project&#39;s resource name
      * 
      */
     private String projectId;
@@ -102,6 +107,13 @@ public final class GetPostgresProjectStatus {
      */
     public String computeLastActiveTime() {
         return this.computeLastActiveTime;
+    }
+    /**
+     * @return (string) - The compute policy that is applied to the project
+     * 
+     */
+    public String computePolicyId() {
+        return this.computePolicyId;
     }
     /**
      * @return (list of ProjectCustomTag) - The effective custom tags associated with the project
@@ -160,7 +172,7 @@ public final class GetPostgresProjectStatus {
         return this.pgVersion;
     }
     /**
-     * @return (string) - Part of the resource name
+     * @return (string) - The project ID, which is the final segment of the project&#39;s resource name
      * 
      */
     public String projectId() {
@@ -186,6 +198,7 @@ public final class GetPostgresProjectStatus {
         private Integer branchLogicalSizeLimitBytes;
         private String budgetPolicyId;
         private String computeLastActiveTime;
+        private String computePolicyId;
         private List<GetPostgresProjectStatusCustomTag> customTags;
         private String defaultBranch;
         private GetPostgresProjectStatusDefaultEndpointSettings defaultEndpointSettings;
@@ -202,6 +215,7 @@ public final class GetPostgresProjectStatus {
     	      this.branchLogicalSizeLimitBytes = defaults.branchLogicalSizeLimitBytes;
     	      this.budgetPolicyId = defaults.budgetPolicyId;
     	      this.computeLastActiveTime = defaults.computeLastActiveTime;
+    	      this.computePolicyId = defaults.computePolicyId;
     	      this.customTags = defaults.customTags;
     	      this.defaultBranch = defaults.defaultBranch;
     	      this.defaultEndpointSettings = defaults.defaultEndpointSettings;
@@ -236,6 +250,14 @@ public final class GetPostgresProjectStatus {
               throw new MissingRequiredPropertyException("GetPostgresProjectStatus", "computeLastActiveTime");
             }
             this.computeLastActiveTime = computeLastActiveTime;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder computePolicyId(String computePolicyId) {
+            if (computePolicyId == null) {
+              throw new MissingRequiredPropertyException("GetPostgresProjectStatus", "computePolicyId");
+            }
+            this.computePolicyId = computePolicyId;
             return this;
         }
         @CustomType.Setter
@@ -326,6 +348,7 @@ public final class GetPostgresProjectStatus {
             _resultValue.branchLogicalSizeLimitBytes = branchLogicalSizeLimitBytes;
             _resultValue.budgetPolicyId = budgetPolicyId;
             _resultValue.computeLastActiveTime = computeLastActiveTime;
+            _resultValue.computePolicyId = computePolicyId;
             _resultValue.customTags = customTags;
             _resultValue.defaultBranch = defaultBranch;
             _resultValue.defaultEndpointSettings = defaultEndpointSettings;

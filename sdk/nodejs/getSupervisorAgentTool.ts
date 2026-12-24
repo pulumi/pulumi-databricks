@@ -24,8 +24,9 @@ export function getSupervisorAgentTool(args: GetSupervisorAgentToolArgs, opts?: 
  */
 export interface GetSupervisorAgentToolArgs {
     /**
-     * Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      */
     name: string;
     /**
@@ -43,7 +44,7 @@ export interface GetSupervisorAgentToolResult {
      */
     readonly app: outputs.GetSupervisorAgentToolApp;
     /**
-     * (string) - Description of what this tool does (user-facing)
+     * (string) - A description of what the tool does. It is shown to users of the Supervisor Agent
      */
     readonly description: string;
     /**
@@ -51,8 +52,7 @@ export interface GetSupervisorAgentToolResult {
      */
     readonly genieSpace: outputs.GetSupervisorAgentToolGenieSpace;
     /**
-     * (string, deprecated) - Deprecated: use spaceId instead. Still REQUIRED for backward compatibility
-     * until a future API version removes it
+     * (string, deprecated) - Deprecated: The ID of the Genie space to attach
      */
     readonly id: string;
     /**
@@ -60,16 +60,17 @@ export interface GetSupervisorAgentToolResult {
      */
     readonly knowledgeAssistant: outputs.GetSupervisorAgentToolKnowledgeAssistant;
     /**
-     * (string) - Full uc volume name
+     * (string) - The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
      */
     readonly name: string;
     readonly providerConfig?: outputs.GetSupervisorAgentToolProviderConfig;
     /**
-     * (string) - User specified id of the Tool
+     * (string) - The ID of the tool. It is the last segment of `name`
      */
     readonly toolId: string;
     /**
-     * (string) - Tool type. Must be one of: "genieSpace", "knowledgeAssistant", "ucFunction", "ucConnection", "ucMcp", "app", "volume", "dashboard", "servingEndpoint", "table", "vectorSearchIndex", "catalog", "schema", "supervisorAgent", "databricksWebSearch", "skill". The legacy values "lakeviewDashboard", "ucTable", and "webSearch" are also accepted and remain equivalent to "dashboard", "table", and "databricksWebSearch" respectively. The "databricksWebSearch" toolType maps to the `webSearch` spec field
+     * (string) - The type of tool to attach. It must match the spec field that is set in the same request:
+     * "genieSpace", "knowledgeAssistant", "ucFunction", "ucConnection", "app", or "volume"
      */
     readonly toolType: string;
     /**
@@ -103,8 +104,9 @@ export function getSupervisorAgentToolOutput(args: GetSupervisorAgentToolOutputA
  */
 export interface GetSupervisorAgentToolOutputArgs {
     /**
-     * Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      */
     name: pulumi.Input<string>;
     /**

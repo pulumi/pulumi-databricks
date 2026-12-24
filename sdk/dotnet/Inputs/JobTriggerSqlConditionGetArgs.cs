@@ -12,8 +12,14 @@ namespace Pulumi.Databricks.Inputs
 
     public sealed class JobTriggerSqlConditionGetArgs : global::Pulumi.ResourceArgs
     {
-        [Input("sqlQueryId", required: true)]
-        public Input<string> SqlQueryId { get; set; } = null!;
+        /// <summary>
+        /// block consisting of single string fields:
+        /// </summary>
+        [Input("file")]
+        public Input<Inputs.JobTriggerSqlConditionFileGetArgs>? File { get; set; }
+
+        [Input("sqlQueryId")]
+        public Input<string>? SqlQueryId { get; set; }
 
         [Input("triggerMode")]
         public Input<string>? TriggerMode { get; set; }

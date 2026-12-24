@@ -10,17 +10,9 @@ import java.util.Objects;
 
 @CustomType
 public final class FeatureEngineeringFeatureSourceFeatureViewSourceFeatureReference {
-    /**
-     * @return The three-part full name of the upstream Feature
-     * 
-     */
     private String feature;
 
     private FeatureEngineeringFeatureSourceFeatureViewSourceFeatureReference() {}
-    /**
-     * @return The three-part full name of the upstream Feature
-     * 
-     */
     public String feature() {
         return this.feature;
     }

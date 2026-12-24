@@ -37,6 +37,12 @@ namespace Pulumi.Databricks.Outputs
         /// The deployment mode (`AUTO_SYNC` or `SNAPSHOT`).
         /// </summary>
         public readonly string? Mode;
+        public readonly bool ScanIntegrityProtected;
+        public readonly bool ScanOmittedCountIsLowerBound;
+        public readonly int ScanOmittedFindingsCount;
+        public readonly string ScanStatus;
+        public readonly int ScanSuppressedFindingsCount;
+        public readonly string ScanVulnerabilityDbUpdateTime;
         /// <summary>
         /// The snapshotted workspace file system path of the source code loaded by the deployed app.
         /// </summary>
@@ -70,6 +76,18 @@ namespace Pulumi.Databricks.Outputs
 
             string? mode,
 
+            bool scanIntegrityProtected,
+
+            bool scanOmittedCountIsLowerBound,
+
+            int scanOmittedFindingsCount,
+
+            string scanStatus,
+
+            int scanSuppressedFindingsCount,
+
+            string scanVulnerabilityDbUpdateTime,
+
             string? sourceCodePath,
 
             Outputs.GetAppAppActiveDeploymentStatusResult status,
@@ -85,6 +103,12 @@ namespace Pulumi.Databricks.Outputs
             GitSource = gitSource;
             HealthCheck = healthCheck;
             Mode = mode;
+            ScanIntegrityProtected = scanIntegrityProtected;
+            ScanOmittedCountIsLowerBound = scanOmittedCountIsLowerBound;
+            ScanOmittedFindingsCount = scanOmittedFindingsCount;
+            ScanStatus = scanStatus;
+            ScanSuppressedFindingsCount = scanSuppressedFindingsCount;
+            ScanVulnerabilityDbUpdateTime = scanVulnerabilityDbUpdateTime;
             SourceCodePath = sourceCodePath;
             Status = status;
             UpdateTime = updateTime;

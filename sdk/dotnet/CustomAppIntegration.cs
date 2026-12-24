@@ -47,11 +47,58 @@ namespace Pulumi.Databricks
     /// });
     /// ```
     /// 
+    /// ### Client secret with a bounded lifetime
+    /// 
+    /// The client secret returned on create is valid for 730 days. To issue a secret with a shorter lifetime and rotate it, create a databricks.ServicePrincipalSecret for the service principal behind the integration:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Databricks = Pulumi.Databricks;
+    /// using Time = Pulumiverse.Time;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var @this = new Databricks.CustomAppIntegration("this", new()
+    ///     {
+    ///         Name = "custom_integration_name",
+    ///         Confidential = true,
+    ///         RedirectUrls = new[]
+    ///         {
+    ///             "https://example.com",
+    ///         },
+    ///         Scopes = new[]
+    ///         {
+    ///             "all-apis",
+    ///         },
+    ///     });
+    /// 
+    ///     var thisRotating = new Time.Rotating("this", new()
+    ///     {
+    ///         RotationDays = 30,
+    ///     });
+    /// 
+    ///     var thisServicePrincipalSecret = new Databricks.ServicePrincipalSecret("this", new()
+    ///     {
+    ///         ServicePrincipalId = @this.PrincipalId,
+    ///         Lifetime = "5184000s",
+    ///         TimeRotating = thisRotating.Rfc3339.Apply(rfc3339 =&gt; $"Pulumi (created: {rfc3339})"),
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// Use `databricks_custom_app_integration.this.client_id` with `databricks_service_principal_secret.this.secret` to authenticate the app.
+    /// 
+    /// &gt; The `ClientSecret` generated when the integration is created stays valid until `ClientSecretExpireTime`, and Pulumi keeps it in state. To rely only on the bounded secret, rotate or delete the initial secret outside Pulumi.
+    /// 
     /// ## Related Resources
     /// 
     /// The following resources are used in the context:
     /// 
     /// * databricks.MwsWorkspaces to set up Databricks workspaces.
+    /// * databricks.ServicePrincipalSecret to issue client secrets with a bounded lifetime.
     /// </summary>
     [DatabricksResourceType("databricks:index/customAppIntegration:CustomAppIntegration")]
     public partial class CustomAppIntegration : global::Pulumi.CustomResource
@@ -67,6 +114,12 @@ namespace Pulumi.Databricks
         /// </summary>
         [Output("clientSecret")]
         public Output<string> ClientSecret { get; private set; } = null!;
+
+        /// <summary>
+        /// Expiration time of `ClientSecret`, as an RFC 3339 timestamp. Only set when the integration is created by this provider version or later. It is empty after import.
+        /// </summary>
+        [Output("clientSecretExpireTime")]
+        public Output<string> ClientSecretExpireTime { get; private set; } = null!;
 
         /// <summary>
         /// Indicates whether an OAuth client secret is required to authenticate this client. Default to `False`. Change requires a new resource.
@@ -96,13 +149,19 @@ namespace Pulumi.Databricks
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
+        /// ID of the service principal that backs the OAuth app. Use it as `ServicePrincipalId` in databricks.ServicePrincipalSecret to issue additional client secrets.
+        /// </summary>
+        [Output("principalId")]
+        public Output<string> PrincipalId { get; private set; } = null!;
+
+        /// <summary>
         /// List of OAuth redirect urls.
         /// </summary>
         [Output("redirectUrls")]
         public Output<ImmutableArray<string>> RedirectUrls { get; private set; } = null!;
 
         /// <summary>
-        /// OAuth scopes granted to the application. Supported scopes: `all-apis`, `Sql`, `OfflineAccess`, `Openid`, `Profile`, `Email`.
+        /// OAuth scopes granted to the application, for example `all-apis`, `Sql`, `OfflineAccess`, `Openid`, `Profile` and `Email`. Fine-grained API scopes, such as `unity-catalog` or `Jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn't check scope names and passes them to the API as given.
         /// </summary>
         [Output("scopes")]
         public Output<ImmutableArray<string>> Scopes { get; private set; } = null!;
@@ -228,7 +287,7 @@ namespace Pulumi.Databricks
         private InputList<string>? _scopes;
 
         /// <summary>
-        /// OAuth scopes granted to the application. Supported scopes: `all-apis`, `Sql`, `OfflineAccess`, `Openid`, `Profile`, `Email`.
+        /// OAuth scopes granted to the application, for example `all-apis`, `Sql`, `OfflineAccess`, `Openid`, `Profile` and `Email`. Fine-grained API scopes, such as `unity-catalog` or `Jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn't check scope names and passes them to the API as given.
         /// </summary>
         public InputList<string> Scopes
         {
@@ -278,6 +337,12 @@ namespace Pulumi.Databricks
         }
 
         /// <summary>
+        /// Expiration time of `ClientSecret`, as an RFC 3339 timestamp. Only set when the integration is created by this provider version or later. It is empty after import.
+        /// </summary>
+        [Input("clientSecretExpireTime")]
+        public Input<string>? ClientSecretExpireTime { get; set; }
+
+        /// <summary>
         /// Indicates whether an OAuth client secret is required to authenticate this client. Default to `False`. Change requires a new resource.
         /// </summary>
         [Input("confidential")]
@@ -304,6 +369,12 @@ namespace Pulumi.Databricks
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        /// <summary>
+        /// ID of the service principal that backs the OAuth app. Use it as `ServicePrincipalId` in databricks.ServicePrincipalSecret to issue additional client secrets.
+        /// </summary>
+        [Input("principalId")]
+        public Input<string>? PrincipalId { get; set; }
+
         [Input("redirectUrls")]
         private InputList<string>? _redirectUrls;
 
@@ -320,7 +391,7 @@ namespace Pulumi.Databricks
         private InputList<string>? _scopes;
 
         /// <summary>
-        /// OAuth scopes granted to the application. Supported scopes: `all-apis`, `Sql`, `OfflineAccess`, `Openid`, `Profile`, `Email`.
+        /// OAuth scopes granted to the application, for example `all-apis`, `Sql`, `OfflineAccess`, `Openid`, `Profile` and `Email`. Fine-grained API scopes, such as `unity-catalog` or `Jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn't check scope names and passes them to the API as given.
         /// </summary>
         public InputList<string> Scopes
         {

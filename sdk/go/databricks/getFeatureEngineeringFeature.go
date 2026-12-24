@@ -72,8 +72,8 @@ type LookupFeatureEngineeringFeatureResult struct {
 	CreatedBy string `pulumi:"createdBy"`
 	// (string) - The description of the feature
 	Description string `pulumi:"description"`
-	// (list of EntityColumn) - The entity columns for the feature, used as aggregation keys and for query-time lookup.
-	// Optional since entities are not set for RequestSource features or on-demand calculated features
+	// (list of EntityBinding) - One binding per entity column of the upstream Feature. Every entity column must be
+	// bound exactly once
 	Entities []GetFeatureEngineeringFeatureEntity `pulumi:"entities"`
 	// (string) - The filter condition applied to the source data before aggregation
 	FilterCondition string `pulumi:"filterCondition"`
@@ -95,7 +95,9 @@ type LookupFeatureEngineeringFeatureResult struct {
 	// is what will be present in materialized tables and expected to match at query time.
 	// Colon-prefixed notation (e.g., "value:event_timestamp") is supported for
 	// backwards compatibility but is deprecated; migrate to dot notation
-	Name           string                                      `pulumi:"name"`
+	Name string `pulumi:"name"`
+	// (string) - Output type in Databricks SQL DDL (e.g., "BIGINT", "DECIMAL(10,2)", "ARRAY<STRING>", "STRUCT<name:STRING>")
+	OutputTypeText string                                      `pulumi:"outputTypeText"`
 	ProviderConfig *GetFeatureEngineeringFeatureProviderConfig `pulumi:"providerConfig"`
 	// (string) - Name of parent schema relative to its parent catalog
 	SchemaName string `pulumi:"schemaName"`
@@ -159,8 +161,8 @@ func (o LookupFeatureEngineeringFeatureResultOutput) Description() pulumi.String
 	return o.ApplyT(func(v LookupFeatureEngineeringFeatureResult) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// (list of EntityColumn) - The entity columns for the feature, used as aggregation keys and for query-time lookup.
-// Optional since entities are not set for RequestSource features or on-demand calculated features
+// (list of EntityBinding) - One binding per entity column of the upstream Feature. Every entity column must be
+// bound exactly once
 func (o LookupFeatureEngineeringFeatureResultOutput) Entities() GetFeatureEngineeringFeatureEntityArrayOutput {
 	return o.ApplyT(func(v LookupFeatureEngineeringFeatureResult) []GetFeatureEngineeringFeatureEntity { return v.Entities }).(GetFeatureEngineeringFeatureEntityArrayOutput)
 }
@@ -204,6 +206,11 @@ func (o LookupFeatureEngineeringFeatureResultOutput) LineageContext() GetFeature
 // backwards compatibility but is deprecated; migrate to dot notation
 func (o LookupFeatureEngineeringFeatureResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFeatureEngineeringFeatureResult) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (string) - Output type in Databricks SQL DDL (e.g., "BIGINT", "DECIMAL(10,2)", "ARRAY<STRING>", "STRUCT<name:STRING>")
+func (o LookupFeatureEngineeringFeatureResultOutput) OutputTypeText() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupFeatureEngineeringFeatureResult) string { return v.OutputTypeText }).(pulumi.StringOutput)
 }
 
 func (o LookupFeatureEngineeringFeatureResultOutput) ProviderConfig() GetFeatureEngineeringFeatureProviderConfigPtrOutput {

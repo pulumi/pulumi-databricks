@@ -39,17 +39,28 @@ namespace Pulumi.Databricks
         [Output("displayName")]
         public Output<string> DisplayName { get; private set; } = null!;
 
+        /// <summary>
+        /// Specification for a Unity Catalog table that contains file content
+        /// </summary>
         [Output("fileTable")]
         public Output<Outputs.KnowledgeAssistantKnowledgeSourceFileTable?> FileTable { get; private set; } = null!;
 
+        /// <summary>
+        /// Specification for a Unity Catalog volume path that contains files
+        /// </summary>
         [Output("files")]
         public Output<Outputs.KnowledgeAssistantKnowledgeSourceFiles?> Files { get; private set; } = null!;
 
+        /// <summary>
+        /// Specification for a Vector Search index source
+        /// </summary>
         [Output("index")]
         public Output<Outputs.KnowledgeAssistantKnowledgeSourceIndex?> Index { get; private set; } = null!;
 
         /// <summary>
-        /// (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+        /// (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+        /// been ingested. The server sets this field as ingestion progresses; it is not the time
+        /// the source was created
         /// </summary>
         [Output("knowledgeCutoffTime")]
         public Output<string> KnowledgeCutoffTime { get; private set; } = null!;
@@ -76,6 +87,7 @@ namespace Pulumi.Databricks
 
         /// <summary>
         /// The type of the source: "index", "files", or "FileTable".
+        /// It must match the spec field that is set in the same request.
         /// Required when creating a Knowledge Source.
         /// When updating a Knowledge Source, this field is ignored
         /// </summary>
@@ -83,7 +95,8 @@ namespace Pulumi.Databricks
         public Output<string> SourceType { get; private set; } = null!;
 
         /// <summary>
-        /// (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+        /// (string) - The ingestion state of the knowledge source.
+        /// The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
         /// </summary>
         [Output("state")]
         public Output<string> State { get; private set; } = null!;
@@ -150,12 +163,21 @@ namespace Pulumi.Databricks
         [Input("displayName", required: true)]
         public Input<string> DisplayName { get; set; } = null!;
 
+        /// <summary>
+        /// Specification for a Unity Catalog table that contains file content
+        /// </summary>
         [Input("fileTable")]
         public Input<Inputs.KnowledgeAssistantKnowledgeSourceFileTableArgs>? FileTable { get; set; }
 
+        /// <summary>
+        /// Specification for a Unity Catalog volume path that contains files
+        /// </summary>
         [Input("files")]
         public Input<Inputs.KnowledgeAssistantKnowledgeSourceFilesArgs>? Files { get; set; }
 
+        /// <summary>
+        /// Specification for a Vector Search index source
+        /// </summary>
         [Input("index")]
         public Input<Inputs.KnowledgeAssistantKnowledgeSourceIndexArgs>? Index { get; set; }
 
@@ -174,6 +196,7 @@ namespace Pulumi.Databricks
 
         /// <summary>
         /// The type of the source: "index", "files", or "FileTable".
+        /// It must match the spec field that is set in the same request.
         /// Required when creating a Knowledge Source.
         /// When updating a Knowledge Source, this field is ignored
         /// </summary>
@@ -210,17 +233,28 @@ namespace Pulumi.Databricks
         [Input("displayName")]
         public Input<string>? DisplayName { get; set; }
 
+        /// <summary>
+        /// Specification for a Unity Catalog table that contains file content
+        /// </summary>
         [Input("fileTable")]
         public Input<Inputs.KnowledgeAssistantKnowledgeSourceFileTableGetArgs>? FileTable { get; set; }
 
+        /// <summary>
+        /// Specification for a Unity Catalog volume path that contains files
+        /// </summary>
         [Input("files")]
         public Input<Inputs.KnowledgeAssistantKnowledgeSourceFilesGetArgs>? Files { get; set; }
 
+        /// <summary>
+        /// Specification for a Vector Search index source
+        /// </summary>
         [Input("index")]
         public Input<Inputs.KnowledgeAssistantKnowledgeSourceIndexGetArgs>? Index { get; set; }
 
         /// <summary>
-        /// (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+        /// (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+        /// been ingested. The server sets this field as ingestion progresses; it is not the time
+        /// the source was created
         /// </summary>
         [Input("knowledgeCutoffTime")]
         public Input<string>? KnowledgeCutoffTime { get; set; }
@@ -247,6 +281,7 @@ namespace Pulumi.Databricks
 
         /// <summary>
         /// The type of the source: "index", "files", or "FileTable".
+        /// It must match the spec field that is set in the same request.
         /// Required when creating a Knowledge Source.
         /// When updating a Knowledge Source, this field is ignored
         /// </summary>
@@ -254,7 +289,8 @@ namespace Pulumi.Databricks
         public Input<string>? SourceType { get; set; }
 
         /// <summary>
-        /// (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+        /// (string) - The ingestion state of the knowledge source.
+        /// The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
         /// </summary>
         [Input("state")]
         public Input<string>? State { get; set; }

@@ -85,6 +85,9 @@ def get_knowledge_assistant_knowledge_sources(page_size: Optional[_builtins.int]
     [API Documentation](https://docs.databricks.com/api/workspace/knowledgeassistants)
 
 
+    :param _builtins.int page_size: The maximum number of knowledge sources to return.
+           If unspecified, at most 100 knowledge sources will be returned.
+           The maximum value is 100; values above 100 will be coerced to 100
     :param _builtins.str parent: Parent resource to list from.
            Format: knowledge-assistants/{knowledge_assistant_id}
     :param Union['GetKnowledgeAssistantKnowledgeSourcesProviderConfigArgs', 'GetKnowledgeAssistantKnowledgeSourcesProviderConfigArgsDict', 'outputs.GetKnowledgeAssistantKnowledgeSourcesProviderConfigResult'] provider_config: Configure the provider for management through account provider.
@@ -111,6 +114,9 @@ def get_knowledge_assistant_knowledge_sources_output(page_size: pulumi.Input[Opt
     [API Documentation](https://docs.databricks.com/api/workspace/knowledgeassistants)
 
 
+    :param _builtins.int page_size: The maximum number of knowledge sources to return.
+           If unspecified, at most 100 knowledge sources will be returned.
+           The maximum value is 100; values above 100 will be coerced to 100
     :param _builtins.str parent: Parent resource to list from.
            Format: knowledge-assistants/{knowledge_assistant_id}
     :param Union['GetKnowledgeAssistantKnowledgeSourcesProviderConfigArgs', 'GetKnowledgeAssistantKnowledgeSourcesProviderConfigArgsDict', 'outputs.GetKnowledgeAssistantKnowledgeSourcesProviderConfigResult'] provider_config: Configure the provider for management through account provider.

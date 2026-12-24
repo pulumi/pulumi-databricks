@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class SupervisorAgentToolApp {
     /**
-     * @return App name
+     * @return The name of the Databricks app
      * 
      */
     private String name;
 
     private SupervisorAgentToolApp() {}
     /**
-     * @return App name
+     * @return The name of the Databricks app
      * 
      */
     public String name() {

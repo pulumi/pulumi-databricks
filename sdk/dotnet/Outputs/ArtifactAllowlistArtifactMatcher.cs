@@ -19,6 +19,8 @@ namespace Pulumi.Databricks.Outputs
         public readonly string Artifact;
         /// <summary>
         /// The pattern matching type of the artifact. Only `PREFIX_MATCH` is supported.
+        /// 
+        /// The following arguments are optional:
         /// </summary>
         public readonly string MatchType;
 

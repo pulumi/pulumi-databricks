@@ -14,12 +14,16 @@ import javax.annotation.Nullable;
 @CustomType
 public final class JobTaskAiRuntimeTaskDeploymentCompute {
     private Integer acceleratorCount;
+    private @Nullable String acceleratorPoolId;
     private String acceleratorType;
     private @Nullable String provisionedCapacityId;
 
     private JobTaskAiRuntimeTaskDeploymentCompute() {}
     public Integer acceleratorCount() {
         return this.acceleratorCount;
+    }
+    public Optional<String> acceleratorPoolId() {
+        return Optional.ofNullable(this.acceleratorPoolId);
     }
     public String acceleratorType() {
         return this.acceleratorType;
@@ -38,12 +42,14 @@ public final class JobTaskAiRuntimeTaskDeploymentCompute {
     @CustomType.Builder
     public static final class Builder {
         private Integer acceleratorCount;
+        private @Nullable String acceleratorPoolId;
         private String acceleratorType;
         private @Nullable String provisionedCapacityId;
         public Builder() {}
         public Builder(JobTaskAiRuntimeTaskDeploymentCompute defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.acceleratorCount = defaults.acceleratorCount;
+    	      this.acceleratorPoolId = defaults.acceleratorPoolId;
     	      this.acceleratorType = defaults.acceleratorType;
     	      this.provisionedCapacityId = defaults.provisionedCapacityId;
         }
@@ -54,6 +60,12 @@ public final class JobTaskAiRuntimeTaskDeploymentCompute {
               throw new MissingRequiredPropertyException("JobTaskAiRuntimeTaskDeploymentCompute", "acceleratorCount");
             }
             this.acceleratorCount = acceleratorCount;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder acceleratorPoolId(@Nullable String acceleratorPoolId) {
+
+            this.acceleratorPoolId = acceleratorPoolId;
             return this;
         }
         @CustomType.Setter
@@ -73,6 +85,7 @@ public final class JobTaskAiRuntimeTaskDeploymentCompute {
         public JobTaskAiRuntimeTaskDeploymentCompute build() {
             final var _resultValue = new JobTaskAiRuntimeTaskDeploymentCompute();
             _resultValue.acceleratorCount = acceleratorCount;
+            _resultValue.acceleratorPoolId = acceleratorPoolId;
             _resultValue.acceleratorType = acceleratorType;
             _resultValue.provisionedCapacityId = provisionedCapacityId;
             return _resultValue;

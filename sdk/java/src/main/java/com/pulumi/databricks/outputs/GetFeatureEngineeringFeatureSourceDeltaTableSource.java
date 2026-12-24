@@ -4,6 +4,7 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.databricks.outputs.GetFeatureEngineeringFeatureSourceDeltaTableSourceDatePartition;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.List;
@@ -20,6 +21,12 @@ public final class GetFeatureEngineeringFeatureSourceDeltaTableSource {
      * 
      */
     private @Nullable String dataframeSchema;
+    /**
+     * @return (DatePartition) - Optional date or ingestion-time pruning configuration. Exact event-time filters still apply.
+     * Partition/event-time skew must be within the source&#39;s settling delay
+     * 
+     */
+    private @Nullable GetFeatureEngineeringFeatureSourceDeltaTableSourceDatePartition datePartition;
     /**
      * @return (list of string, deprecated)
      * 
@@ -56,6 +63,14 @@ public final class GetFeatureEngineeringFeatureSourceDeltaTableSource {
      */
     public Optional<String> dataframeSchema() {
         return Optional.ofNullable(this.dataframeSchema);
+    }
+    /**
+     * @return (DatePartition) - Optional date or ingestion-time pruning configuration. Exact event-time filters still apply.
+     * Partition/event-time skew must be within the source&#39;s settling delay
+     * 
+     */
+    public Optional<GetFeatureEngineeringFeatureSourceDeltaTableSourceDatePartition> datePartition() {
+        return Optional.ofNullable(this.datePartition);
     }
     /**
      * @return (list of string, deprecated)
@@ -104,6 +119,7 @@ public final class GetFeatureEngineeringFeatureSourceDeltaTableSource {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String dataframeSchema;
+        private @Nullable GetFeatureEngineeringFeatureSourceDeltaTableSourceDatePartition datePartition;
         private @Nullable List<String> entityColumns;
         private @Nullable String filterCondition;
         private String fullName;
@@ -113,6 +129,7 @@ public final class GetFeatureEngineeringFeatureSourceDeltaTableSource {
         public Builder(GetFeatureEngineeringFeatureSourceDeltaTableSource defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.dataframeSchema = defaults.dataframeSchema;
+    	      this.datePartition = defaults.datePartition;
     	      this.entityColumns = defaults.entityColumns;
     	      this.filterCondition = defaults.filterCondition;
     	      this.fullName = defaults.fullName;
@@ -124,6 +141,12 @@ public final class GetFeatureEngineeringFeatureSourceDeltaTableSource {
         public Builder dataframeSchema(@Nullable String dataframeSchema) {
 
             this.dataframeSchema = dataframeSchema;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder datePartition(@Nullable GetFeatureEngineeringFeatureSourceDeltaTableSourceDatePartition datePartition) {
+
+            this.datePartition = datePartition;
             return this;
         }
         @CustomType.Setter
@@ -164,6 +187,7 @@ public final class GetFeatureEngineeringFeatureSourceDeltaTableSource {
         public GetFeatureEngineeringFeatureSourceDeltaTableSource build() {
             final var _resultValue = new GetFeatureEngineeringFeatureSourceDeltaTableSource();
             _resultValue.dataframeSchema = dataframeSchema;
+            _resultValue.datePartition = datePartition;
             _resultValue.entityColumns = entityColumns;
             _resultValue.filterCondition = filterCondition;
             _resultValue.fullName = fullName;

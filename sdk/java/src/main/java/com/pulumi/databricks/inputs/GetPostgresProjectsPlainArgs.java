@@ -17,14 +17,22 @@ public final class GetPostgresProjectsPlainArgs extends com.pulumi.resources.Inv
     public static final GetPostgresProjectsPlainArgs Empty = new GetPostgresProjectsPlainArgs();
 
     /**
-     * Upper bound for items returned. Cannot be negative. The maximum value is 100
+     * The requested number of projects in one page. Cannot be negative. If not set or 0, the default
+     * is 10. A value above 100 is lowered to 100 without an error. A page can contain fewer projects,
+     * or none, while `nextPageToken` is set; keep reading pages until `nextPageToken` is empty. A
+     * page can contain more projects than this number when several projects were created at the same
+     * time
      * 
      */
     @Import(name="pageSize")
     private @Nullable Integer pageSize;
 
     /**
-     * @return Upper bound for items returned. Cannot be negative. The maximum value is 100
+     * @return The requested number of projects in one page. Cannot be negative. If not set or 0, the default
+     * is 10. A value above 100 is lowered to 100 without an error. A page can contain fewer projects,
+     * or none, while `nextPageToken` is set; keep reading pages until `nextPageToken` is empty. A
+     * page can contain more projects than this number when several projects were created at the same
+     * time
      * 
      */
     public Optional<Integer> pageSize() {
@@ -92,7 +100,11 @@ public final class GetPostgresProjectsPlainArgs extends com.pulumi.resources.Inv
         }
 
         /**
-         * @param pageSize Upper bound for items returned. Cannot be negative. The maximum value is 100
+         * @param pageSize The requested number of projects in one page. Cannot be negative. If not set or 0, the default
+         * is 10. A value above 100 is lowered to 100 without an error. A page can contain fewer projects,
+         * or none, while `nextPageToken` is set; keep reading pages until `nextPageToken` is empty. A
+         * page can contain more projects than this number when several projects were created at the same
+         * time
          * 
          * @return builder
          * 

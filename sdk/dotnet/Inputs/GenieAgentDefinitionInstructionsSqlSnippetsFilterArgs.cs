@@ -13,7 +13,7 @@ namespace Pulumi.Databricks.Inputs
     public sealed class GenieAgentDefinitionInstructionsSqlSnippetsFilterArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+        /// Display name of the Genie Agent. Must be unique within its folder (`EffectiveParentPath`): a
         /// create, rename, or move that would collide with an existing Genie Agent's name in the target
         /// folder is rejected with ALREADY_EXISTS.
         /// 

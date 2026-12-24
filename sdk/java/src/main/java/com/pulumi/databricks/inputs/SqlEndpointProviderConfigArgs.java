@@ -18,12 +18,16 @@ public final class SqlEndpointProviderConfigArgs extends com.pulumi.resources.Re
     /**
      * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
      * 
+     * For `REALTIME` warehouses, you can omit `enablePhoton`, `enableServerlessCompute`, `minNumClusters`, `maxNumClusters`, and `spotInstancePolicy` from your configuration. If the API omits them during refresh, Pulumi records `true` for both booleans, `1` for both cluster counts, and `COST_OPTIMIZED` for the spot policy. Existing configurations that specify these values also produce an empty plan for an unchanged warehouse.
+     * 
      */
     @Import(name="workspaceId")
     private @Nullable Output<String> workspaceId;
 
     /**
      * @return Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     * 
+     * For `REALTIME` warehouses, you can omit `enablePhoton`, `enableServerlessCompute`, `minNumClusters`, `maxNumClusters`, and `spotInstancePolicy` from your configuration. If the API omits them during refresh, Pulumi records `true` for both booleans, `1` for both cluster counts, and `COST_OPTIMIZED` for the spot policy. Existing configurations that specify these values also produce an empty plan for an unchanged warehouse.
      * 
      */
     public Optional<Output<String>> workspaceId() {
@@ -57,6 +61,8 @@ public final class SqlEndpointProviderConfigArgs extends com.pulumi.resources.Re
         /**
          * @param workspaceId Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
          * 
+         * For `REALTIME` warehouses, you can omit `enablePhoton`, `enableServerlessCompute`, `minNumClusters`, `maxNumClusters`, and `spotInstancePolicy` from your configuration. If the API omits them during refresh, Pulumi records `true` for both booleans, `1` for both cluster counts, and `COST_OPTIMIZED` for the spot policy. Existing configurations that specify these values also produce an empty plan for an unchanged warehouse.
+         * 
          * @return builder
          * 
          */
@@ -67,6 +73,8 @@ public final class SqlEndpointProviderConfigArgs extends com.pulumi.resources.Re
 
         /**
          * @param workspaceId Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+         * 
+         * For `REALTIME` warehouses, you can omit `enablePhoton`, `enableServerlessCompute`, `minNumClusters`, `maxNumClusters`, and `spotInstancePolicy` from your configuration. If the API omits them during refresh, Pulumi records `true` for both booleans, `1` for both cluster counts, and `COST_OPTIMIZED` for the spot policy. Existing configurations that specify these values also produce an empty plan for an unchanged warehouse.
          * 
          * @return builder
          * 

@@ -17,6 +17,7 @@ import com.pulumi.databricks.outputs.PolicyInfoGrant;
 import com.pulumi.databricks.outputs.PolicyInfoMatchColumn;
 import com.pulumi.databricks.outputs.PolicyInfoProviderConfig;
 import com.pulumi.databricks.outputs.PolicyInfoRowFilter;
+import com.pulumi.databricks.outputs.PolicyInfoService;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -334,32 +335,42 @@ public class PolicyInfo extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.onSecurableFullname);
     }
     /**
-     * Type of the securable on which the policy is defined.
-     * Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-     * Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+     * Type of the securable on which the policy is defined. Supported types depend on
+     * `policyType`:
+     * - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+     * - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+     *   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+     * - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+     *   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+     *   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
      * 
      */
     @Export(name="onSecurableType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> onSecurableType;
 
     /**
-     * @return Type of the securable on which the policy is defined.
-     * Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-     * Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+     * @return Type of the securable on which the policy is defined. Supported types depend on
+     * `policyType`:
+     * - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+     * - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+     *   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+     * - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+     *   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+     *   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
      * 
      */
     public Output<Optional<String>> onSecurableType() {
         return Codegen.optional(this.onSecurableType);
     }
     /**
-     * Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+     * Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
      * 
      */
     @Export(name="policyType", refs={String.class}, tree="[0]")
     private Output<String> policyType;
 
     /**
-     * @return Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+     * @return Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
      * 
      */
     public Output<String> policyType() {
@@ -396,6 +407,24 @@ public class PolicyInfo extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<PolicyInfoRowFilter>> rowFilter() {
         return Codegen.optional(this.rowFilter);
+    }
+    /**
+     * Options for service policies. Valid only if `policyType` is `POLICY_TYPE_SERVICE`.
+     * Required on create and optional on update. When specified on update,
+     * the new options will replace the existing options as a whole
+     * 
+     */
+    @Export(name="service", refs={PolicyInfoService.class}, tree="[0]")
+    private Output</* @Nullable */ PolicyInfoService> service;
+
+    /**
+     * @return Options for service policies. Valid only if `policyType` is `POLICY_TYPE_SERVICE`.
+     * Required on create and optional on update. When specified on update,
+     * the new options will replace the existing options as a whole
+     * 
+     */
+    public Output<Optional<PolicyInfoService>> service() {
+        return Codegen.optional(this.service);
     }
     /**
      * List of user or group names that the policy applies to.

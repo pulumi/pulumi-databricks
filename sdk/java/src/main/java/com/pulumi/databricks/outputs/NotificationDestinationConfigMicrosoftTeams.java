@@ -25,6 +25,12 @@ public final class NotificationDestinationConfigMicrosoftTeams {
     private @Nullable String authSecret;
     private @Nullable Boolean authSecretSet;
     /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret for Microsoft Teams App authentication, not stored in the Pulumi state. Conflicts with `authSecret`. Requires `configWoVersion`. The API accepts a secret only together with `appId`, `channelUrl` and `tenantId`.
+     * 
+     */
+    private @Nullable String authSecretWo;
+    /**
      * @return Channel URL for Microsoft Teams App.
      * 
      */
@@ -37,11 +43,17 @@ public final class NotificationDestinationConfigMicrosoftTeams {
     private @Nullable String tenantId;
     private @Nullable Boolean tenantIdSet;
     /**
-     * @return The Microsoft Teams webhook URL.
+     * @return The Microsoft Teams webhook URL. Exactly one of `url` or `urlWo` must be set.
      * 
      */
     private @Nullable String url;
     private @Nullable Boolean urlSet;
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Microsoft Teams webhook URL, not stored in the Pulumi state. Requires `configWoVersion`.
+     * 
+     */
+    private @Nullable String urlWo;
 
     private NotificationDestinationConfigMicrosoftTeams() {}
     /**
@@ -65,6 +77,14 @@ public final class NotificationDestinationConfigMicrosoftTeams {
         return Optional.ofNullable(this.authSecretSet);
     }
     /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret for Microsoft Teams App authentication, not stored in the Pulumi state. Conflicts with `authSecret`. Requires `configWoVersion`. The API accepts a secret only together with `appId`, `channelUrl` and `tenantId`.
+     * 
+     */
+    public Optional<String> authSecretWo() {
+        return Optional.ofNullable(this.authSecretWo);
+    }
+    /**
      * @return Channel URL for Microsoft Teams App.
      * 
      */
@@ -85,7 +105,7 @@ public final class NotificationDestinationConfigMicrosoftTeams {
         return Optional.ofNullable(this.tenantIdSet);
     }
     /**
-     * @return The Microsoft Teams webhook URL.
+     * @return The Microsoft Teams webhook URL. Exactly one of `url` or `urlWo` must be set.
      * 
      */
     public Optional<String> url() {
@@ -93,6 +113,14 @@ public final class NotificationDestinationConfigMicrosoftTeams {
     }
     public Optional<Boolean> urlSet() {
         return Optional.ofNullable(this.urlSet);
+    }
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Microsoft Teams webhook URL, not stored in the Pulumi state. Requires `configWoVersion`.
+     * 
+     */
+    public Optional<String> urlWo() {
+        return Optional.ofNullable(this.urlWo);
     }
 
     public static Builder builder() {
@@ -108,12 +136,14 @@ public final class NotificationDestinationConfigMicrosoftTeams {
         private @Nullable Boolean appIdSet;
         private @Nullable String authSecret;
         private @Nullable Boolean authSecretSet;
+        private @Nullable String authSecretWo;
         private @Nullable String channelUrl;
         private @Nullable Boolean channelUrlSet;
         private @Nullable String tenantId;
         private @Nullable Boolean tenantIdSet;
         private @Nullable String url;
         private @Nullable Boolean urlSet;
+        private @Nullable String urlWo;
         public Builder() {}
         public Builder(NotificationDestinationConfigMicrosoftTeams defaults) {
     	      Objects.requireNonNull(defaults);
@@ -121,12 +151,14 @@ public final class NotificationDestinationConfigMicrosoftTeams {
     	      this.appIdSet = defaults.appIdSet;
     	      this.authSecret = defaults.authSecret;
     	      this.authSecretSet = defaults.authSecretSet;
+    	      this.authSecretWo = defaults.authSecretWo;
     	      this.channelUrl = defaults.channelUrl;
     	      this.channelUrlSet = defaults.channelUrlSet;
     	      this.tenantId = defaults.tenantId;
     	      this.tenantIdSet = defaults.tenantIdSet;
     	      this.url = defaults.url;
     	      this.urlSet = defaults.urlSet;
+    	      this.urlWo = defaults.urlWo;
         }
 
         @CustomType.Setter
@@ -151,6 +183,12 @@ public final class NotificationDestinationConfigMicrosoftTeams {
         public Builder authSecretSet(@Nullable Boolean authSecretSet) {
 
             this.authSecretSet = authSecretSet;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder authSecretWo(@Nullable String authSecretWo) {
+
+            this.authSecretWo = authSecretWo;
             return this;
         }
         @CustomType.Setter
@@ -189,18 +227,26 @@ public final class NotificationDestinationConfigMicrosoftTeams {
             this.urlSet = urlSet;
             return this;
         }
+        @CustomType.Setter
+        public Builder urlWo(@Nullable String urlWo) {
+
+            this.urlWo = urlWo;
+            return this;
+        }
         public NotificationDestinationConfigMicrosoftTeams build() {
             final var _resultValue = new NotificationDestinationConfigMicrosoftTeams();
             _resultValue.appId = appId;
             _resultValue.appIdSet = appIdSet;
             _resultValue.authSecret = authSecret;
             _resultValue.authSecretSet = authSecretSet;
+            _resultValue.authSecretWo = authSecretWo;
             _resultValue.channelUrl = channelUrl;
             _resultValue.channelUrlSet = channelUrlSet;
             _resultValue.tenantId = tenantId;
             _resultValue.tenantIdSet = tenantIdSet;
             _resultValue.url = url;
             _resultValue.urlSet = urlSet;
+            _resultValue.urlWo = urlWo;
             return _resultValue;
         }
     }

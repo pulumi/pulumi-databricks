@@ -67,7 +67,9 @@ export class AgentKitManagedMemoryEntry extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Optional caller-selected memory entry ID. The service generates an ID when omitted
+     * Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+     * underscores, and it becomes the last segment of the entry's `name`. The service generates a
+     * UUID when it is omitted
      */
     declare public readonly managedMemoryEntryId: pulumi.Output<string>;
     /**
@@ -82,7 +84,8 @@ export class AgentKitManagedMemoryEntry extends pulumi.CustomResource {
      */
     declare public readonly parent: pulumi.Output<string>;
     /**
-     * Absolute, case-sensitive path identifying the entry within its actor and optional session.
+     * Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+     * `sessionId` is not ignored, its optional session.
      * Paths must begin with `/` and must not contain empty, `.` or `..` segments
      */
     declare public readonly path: pulumi.Output<string>;
@@ -91,12 +94,14 @@ export class AgentKitManagedMemoryEntry extends pulumi.CustomResource {
      */
     declare public readonly providerConfig: pulumi.Output<outputs.AgentKitManagedMemoryEntryProviderConfig>;
     /**
-     * Optional identifier for the session associated with this memory entry. When omitted, the
+     * Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+     * field, writes store no session and responses omit it. Otherwise, an omitted value means the
      * entry applies across the actor's sessions
      */
     declare public readonly sessionId: pulumi.Output<string | undefined>;
     /**
-     * Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+     * Which writer created this entry. Caller sets this on Create; immutable after creation.
+     * The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
      */
     declare public readonly sourceType: pulumi.Output<string | undefined>;
     /**
@@ -179,7 +184,9 @@ export interface AgentKitManagedMemoryEntryState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Optional caller-selected memory entry ID. The service generates an ID when omitted
+     * Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+     * underscores, and it becomes the last segment of the entry's `name`. The service generates a
+     * UUID when it is omitted
      */
     managedMemoryEntryId?: pulumi.Input<string | undefined>;
     /**
@@ -194,7 +201,8 @@ export interface AgentKitManagedMemoryEntryState {
      */
     parent?: pulumi.Input<string | undefined>;
     /**
-     * Absolute, case-sensitive path identifying the entry within its actor and optional session.
+     * Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+     * `sessionId` is not ignored, its optional session.
      * Paths must begin with `/` and must not contain empty, `.` or `..` segments
      */
     path?: pulumi.Input<string | undefined>;
@@ -203,12 +211,14 @@ export interface AgentKitManagedMemoryEntryState {
      */
     providerConfig?: pulumi.Input<inputs.AgentKitManagedMemoryEntryProviderConfig | undefined>;
     /**
-     * Optional identifier for the session associated with this memory entry. When omitted, the
+     * Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+     * field, writes store no session and responses omit it. Otherwise, an omitted value means the
      * entry applies across the actor's sessions
      */
     sessionId?: pulumi.Input<string | undefined>;
     /**
-     * Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+     * Which writer created this entry. Caller sets this on Create; immutable after creation.
+     * The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
      */
     sourceType?: pulumi.Input<string | undefined>;
     /**
@@ -234,7 +244,9 @@ export interface AgentKitManagedMemoryEntryArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Optional caller-selected memory entry ID. The service generates an ID when omitted
+     * Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+     * underscores, and it becomes the last segment of the entry's `name`. The service generates a
+     * UUID when it is omitted
      */
     managedMemoryEntryId?: pulumi.Input<string | undefined>;
     /**
@@ -243,7 +255,8 @@ export interface AgentKitManagedMemoryEntryArgs {
      */
     parent: pulumi.Input<string>;
     /**
-     * Absolute, case-sensitive path identifying the entry within its actor and optional session.
+     * Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+     * `sessionId` is not ignored, its optional session.
      * Paths must begin with `/` and must not contain empty, `.` or `..` segments
      */
     path: pulumi.Input<string>;
@@ -252,12 +265,14 @@ export interface AgentKitManagedMemoryEntryArgs {
      */
     providerConfig?: pulumi.Input<inputs.AgentKitManagedMemoryEntryProviderConfig | undefined>;
     /**
-     * Optional identifier for the session associated with this memory entry. When omitted, the
+     * Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+     * field, writes store no session and responses omit it. Otherwise, an omitted value means the
      * entry applies across the actor's sessions
      */
     sessionId?: pulumi.Input<string | undefined>;
     /**
-     * Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+     * Which writer created this entry. Caller sets this on Create; immutable after creation.
+     * The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
      */
     sourceType?: pulumi.Input<string | undefined>;
 }

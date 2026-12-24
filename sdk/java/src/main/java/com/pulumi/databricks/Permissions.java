@@ -22,7 +22,7 @@ import javax.annotation.Nullable;
  * 
  * This resource allows you to generically manage [access control](https://docs.databricks.com/security/access-control/index.html) in Databricks workspaces. It ensures that only _admins_, _authenticated principal_ and those declared within `accessControl` blocks would have specified access. It is not possible to remove management rights from _admins_ group.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  * &gt; This resource is _authoritative_ for permissions on objects. Configuring this resource for an object will **OVERWRITE** any existing permissions of the same type unless imported, and changes made outside of Pulumi will be reset.
  * 
@@ -1808,6 +1808,112 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ## Serverless compute usage
+ * 
+ * [Serverless compute](https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute) access controls decide who can run serverless workloads. Serverless computes and compute policies have two possible permissions: `CAN_USE` and `CAN_MANAGE`.
+ * 
+ * Every workspace has a Default Interactive Compute, for notebooks and Databricks Connect, and a Default Automated Compute, for jobs and pipelines. Interactive computes use the `serverless-compute` permissions object. Automated computes are managed as compute policies and use the `compute-policy` permissions object. Use `defaultServerlessCompute` and `defaultComputePolicy` to manage the two defaults by type, so that the same configuration works in every workspace without looking up their IDs:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.databricks.Group;
+ * import com.pulumi.databricks.GroupArgs;
+ * import com.pulumi.databricks.Permissions;
+ * import com.pulumi.databricks.PermissionsArgs;
+ * import com.pulumi.databricks.inputs.PermissionsAccessControlArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var ds = new Group("ds", GroupArgs.builder()
+ *             .displayName("Data Science")
+ *             .build());
+ * 
+ *         // Only Data Science can run serverless notebooks.
+ *         var serverlessInteractive = new Permissions("serverlessInteractive", PermissionsArgs.builder()
+ *             .defaultServerlessCompute("INTERACTIVE")
+ *             .accessControls(PermissionsAccessControlArgs.builder()
+ *                 .groupName(ds.displayName())
+ *                 .permissionLevel("CAN_USE")
+ *                 .build())
+ *             .build());
+ * 
+ *         // Every workspace user can run serverless jobs and pipelines.
+ *         var serverlessAutomated = new Permissions("serverlessAutomated", PermissionsArgs.builder()
+ *             .defaultComputePolicy("AUTOMATED")
+ *             .accessControls(PermissionsAccessControlArgs.builder()
+ *                 .groupName("users")
+ *                 .permissionLevel("CAN_USE")
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * Use `computePolicyId` to manage a custom automated compute by its ID, or `serverlessComputeId` to manage an interactive compute by its ID:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.databricks.Permissions;
+ * import com.pulumi.databricks.PermissionsArgs;
+ * import com.pulumi.databricks.inputs.PermissionsAccessControlArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var teamCompute = new Permissions("teamCompute", PermissionsArgs.builder()
+ *             .computePolicyId("00000000-0000-0000-0000-000000000000")
+ *             .accessControls(PermissionsAccessControlArgs.builder()
+ *                 .groupName(ds.get("displayName"))
+ *                 .permissionLevel("CAN_USE")
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * &gt; By default, the `users` group has `CAN_USE` on both default computes. This resource replaces the whole access control list, so leave out `users` to restrict access, or include it to keep serverless open to everyone. Workspace admins always keep `CAN_MANAGE`.
+ * 
+ * &gt; Destroying a `databricks.Permissions` resource for serverless compute leaves only workspace admins and the applying user with access, so other users can no longer run serverless workloads on that compute. To return a default compute to all-users access, apply `groupName = &#34;users&#34;` with `CAN_USE` before removing the resource.
+ * 
+ * &gt; Manage each compute with only one `databricks.Permissions` resource. A compute&#39;s `serverless-compute` and `compute-policy` permissions are the same access control list, so two resources for the same compute overwrite each other on every apply. For example, don&#39;t set `serverlessComputeId` in one resource and `computePolicyId` with the same ID in another, or manage the Default Automated Compute with both `defaultComputePolicy` and its ID.
+ * 
+ * `defaultServerlessCompute` and `defaultComputePolicy` find the default computes through the serverless compute and compute policy list APIs. These APIs are in Private Preview and only work in workspaces enrolled in the serverless compute preview, so the lookups fail in other workspaces, while `serverlessComputeId` and `computePolicyId` still work. The lists also only return computes the caller can use or manage, so a lookup can fail for a user who has no access to the default compute.
+ * 
+ * You don&#39;t need to import a default compute&#39;s permissions before managing them, because applying the resource replaces the existing access control list. If you do import, configure the resource with `serverlessComputeId` or `computePolicyId` and import `/serverless-compute/&lt;id&gt;` or `/compute-policy/&lt;id&gt;`. Importing into a resource configured with `defaultServerlessCompute` or `defaultComputePolicy` makes Pulumi replace the resource on the next apply, which briefly removes access for everyone except admins.
+ * 
  * ## Instance Profiles
  * 
  * Instance Profiles are not managed by General Permissions API and therefore databricks.GroupInstanceProfile and databricks.UserInstanceProfile should be used to allow usage of specific AWS EC2 IAM roles to users or groups.
@@ -1871,6 +1977,12 @@ public class Permissions extends com.pulumi.resources.CustomResource {
     public Output<Optional<String>> clusterPolicyId() {
         return Codegen.optional(this.clusterPolicyId);
     }
+    @Export(name="computePolicyId", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> computePolicyId;
+
+    public Output<Optional<String>> computePolicyId() {
+        return Codegen.optional(this.computePolicyId);
+    }
     @Export(name="dashboardId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> dashboardId;
 
@@ -1888,6 +2000,18 @@ public class Permissions extends com.pulumi.resources.CustomResource {
 
     public Output<Optional<String>> databaseProjectName() {
         return Codegen.optional(this.databaseProjectName);
+    }
+    @Export(name="defaultComputePolicy", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> defaultComputePolicy;
+
+    public Output<Optional<String>> defaultComputePolicy() {
+        return Codegen.optional(this.defaultComputePolicy);
+    }
+    @Export(name="defaultServerlessCompute", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> defaultServerlessCompute;
+
+    public Output<Optional<String>> defaultServerlessCompute() {
+        return Codegen.optional(this.defaultServerlessCompute);
     }
     @Export(name="directoryId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> directoryId;
@@ -1980,6 +2104,12 @@ public class Permissions extends com.pulumi.resources.CustomResource {
 
     public Output<Optional<String>> repoPath() {
         return Codegen.optional(this.repoPath);
+    }
+    @Export(name="serverlessComputeId", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> serverlessComputeId;
+
+    public Output<Optional<String>> serverlessComputeId() {
+        return Codegen.optional(this.serverlessComputeId);
     }
     @Export(name="servingEndpointId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> servingEndpointId;

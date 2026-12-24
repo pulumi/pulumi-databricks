@@ -24,10 +24,20 @@ namespace Pulumi.Databricks.Outputs
         public readonly string? OauthToken;
         public readonly bool? OauthTokenSet;
         /// <summary>
-        /// The Slack webhook URL.
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only OAuth token for Slack authentication, not stored in the Pulumi state. Conflicts with `OauthToken`. Requires `ConfigWoVersion`.
+        /// </summary>
+        public readonly string? OauthTokenWo;
+        /// <summary>
+        /// The Slack webhook URL. Exactly one of `Url` or `UrlWo` must be set.
         /// </summary>
         public readonly string? Url;
         public readonly bool? UrlSet;
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only Slack webhook URL, not stored in the Pulumi state. Requires `ConfigWoVersion`.
+        /// </summary>
+        public readonly string? UrlWo;
 
         [OutputConstructor]
         private NotificationDestinationConfigSlack(
@@ -39,16 +49,22 @@ namespace Pulumi.Databricks.Outputs
 
             bool? oauthTokenSet,
 
+            string? oauthTokenWo,
+
             string? url,
 
-            bool? urlSet)
+            bool? urlSet,
+
+            string? urlWo)
         {
             ChannelId = channelId;
             ChannelIdSet = channelIdSet;
             OauthToken = oauthToken;
             OauthTokenSet = oauthTokenSet;
+            OauthTokenWo = oauthTokenWo;
             Url = url;
             UrlSet = urlSet;
+            UrlWo = urlWo;
         }
     }
 }

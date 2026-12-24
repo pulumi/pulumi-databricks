@@ -14,14 +14,33 @@ namespace Pulumi.Databricks.Outputs
     public sealed class SandboxSpecCompute
     {
         /// <summary>
-        /// Idle duration after which the sandbox is automatically terminated
+        /// Number of vCPUs, set at creation. See
+        /// [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+        /// </summary>
+        public readonly double? Cpu;
+        /// <summary>
+        /// Idle time after which the sandbox is automatically stopped. Unset or 0 disables inactivity
+        /// auto-stop. Otherwise the minimum is 30s; shorter and negative values are rejected. Can be
+        /// changed on an existing sandbox with UpdateSandbox
         /// </summary>
         public readonly string? InactivityTimeout;
+        /// <summary>
+        /// Memory in MiB, set at creation. See
+        /// [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+        /// </summary>
+        public readonly int? MemoryMib;
 
         [OutputConstructor]
-        private SandboxSpecCompute(string? inactivityTimeout)
+        private SandboxSpecCompute(
+            double? cpu,
+
+            string? inactivityTimeout,
+
+            int? memoryMib)
         {
+            Cpu = cpu;
             InactivityTimeout = inactivityTimeout;
+            MemoryMib = memoryMib;
         }
     }
 }

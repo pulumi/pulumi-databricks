@@ -120,6 +120,8 @@ type AccountNetworkPolicy struct {
 
 	// (string) - The associated account ID for this Network Policy object
 	AccountId pulumi.StringOutput `pulumi:"accountId"`
+	// Access between workspaces, controlled independently from internet access
+	CrossWorkspacePolicy AccountNetworkPolicyCrossWorkspacePolicyPtrOutput `pulumi:"crossWorkspacePolicy"`
 	// The network policies applying for egress traffic
 	Egress AccountNetworkPolicyEgressPtrOutput `pulumi:"egress"`
 	// The network policies applying for ingress traffic
@@ -164,6 +166,8 @@ func GetAccountNetworkPolicy(ctx *pulumi.Context,
 type accountNetworkPolicyState struct {
 	// (string) - The associated account ID for this Network Policy object
 	AccountId *string `pulumi:"accountId"`
+	// Access between workspaces, controlled independently from internet access
+	CrossWorkspacePolicy *AccountNetworkPolicyCrossWorkspacePolicy `pulumi:"crossWorkspacePolicy"`
 	// The network policies applying for egress traffic
 	Egress *AccountNetworkPolicyEgress `pulumi:"egress"`
 	// The network policies applying for ingress traffic
@@ -179,6 +183,8 @@ type accountNetworkPolicyState struct {
 type AccountNetworkPolicyState struct {
 	// (string) - The associated account ID for this Network Policy object
 	AccountId pulumi.StringPtrInput
+	// Access between workspaces, controlled independently from internet access
+	CrossWorkspacePolicy AccountNetworkPolicyCrossWorkspacePolicyPtrInput
 	// The network policies applying for egress traffic
 	Egress AccountNetworkPolicyEgressPtrInput
 	// The network policies applying for ingress traffic
@@ -204,6 +210,8 @@ func AccountNetworkPolicyExists(ctx *pulumi.Context,
 type accountNetworkPolicyArgs struct {
 	// (string) - The associated account ID for this Network Policy object
 	AccountId *string `pulumi:"accountId"`
+	// Access between workspaces, controlled independently from internet access
+	CrossWorkspacePolicy *AccountNetworkPolicyCrossWorkspacePolicy `pulumi:"crossWorkspacePolicy"`
 	// The network policies applying for egress traffic
 	Egress *AccountNetworkPolicyEgress `pulumi:"egress"`
 	// The network policies applying for ingress traffic
@@ -220,6 +228,8 @@ type accountNetworkPolicyArgs struct {
 type AccountNetworkPolicyArgs struct {
 	// (string) - The associated account ID for this Network Policy object
 	AccountId pulumi.StringPtrInput
+	// Access between workspaces, controlled independently from internet access
+	CrossWorkspacePolicy AccountNetworkPolicyCrossWorkspacePolicyPtrInput
 	// The network policies applying for egress traffic
 	Egress AccountNetworkPolicyEgressPtrInput
 	// The network policies applying for ingress traffic
@@ -322,6 +332,13 @@ func (o AccountNetworkPolicyOutput) ToAccountNetworkPolicyOutputWithContext(ctx 
 // (string) - The associated account ID for this Network Policy object
 func (o AccountNetworkPolicyOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccountNetworkPolicy) pulumi.StringOutput { return v.AccountId }).(pulumi.StringOutput)
+}
+
+// Access between workspaces, controlled independently from internet access
+func (o AccountNetworkPolicyOutput) CrossWorkspacePolicy() AccountNetworkPolicyCrossWorkspacePolicyPtrOutput {
+	return o.ApplyT(func(v *AccountNetworkPolicy) AccountNetworkPolicyCrossWorkspacePolicyPtrOutput {
+		return v.CrossWorkspacePolicy
+	}).(AccountNetworkPolicyCrossWorkspacePolicyPtrOutput)
 }
 
 // The network policies applying for egress traffic

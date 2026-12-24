@@ -14,7 +14,7 @@ namespace Pulumi.Databricks.Outputs
     public sealed class JobTaskForEachTaskTaskHealth
     {
         /// <summary>
-        /// list of rules that are represented as objects with the following attributes:
+        /// A block that defines one health rule. Repeat the `Rules` block to define more than one rule. `Rules` is a nested block, not an argument, so write `rules { ... }` rather than `rules = [ ... ]`. Each `Rules` block has the following arguments:
         /// </summary>
         public readonly ImmutableArray<Outputs.JobTaskForEachTaskTaskHealthRule> Rules;
 

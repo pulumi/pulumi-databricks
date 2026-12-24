@@ -11,9 +11,13 @@ import * as utilities from "./utilities";
  *
  * A credential represents an authentication and authorization mechanism for accessing services on your cloud tenant. Each credential is subject to Unity Catalog access-control policies that control which users and groups can access the credential.
  *
- * > This resource can only be used with a workspace-level provider!
+ * > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
  *
- * The type of credential to be created is determined by the `purpose` field, which should be either `SERVICE` or `STORAGE`.
+ * The type of credential to be created is determined by the `purpose` field, which should be either `SERVICE` or `STORAGE`:
+ *
+ * - `purpose = "SERVICE"` creates a service credential, which gives access to external cloud services.
+ * - `purpose = "STORAGE"` creates a storage credential, which gives access to cloud storage, for example through a databricks_external_location. The databricks.StorageCredential resource also manages storage credentials, but not service credentials.
+ *
  * The caller must be a metastore admin or have the metastore privilege `CREATE_STORAGE_CREDENTIAL` for storage credentials, or `CREATE_SERVICE_CREDENTIAL` for service credentials. The user who creates the credential can delegate ownership to another user or group to manage permissions on it
  *
  * On AWS, the IAM role for a credential requires a trust policy. See [documentation](https://docs.databricks.com/en/connect/unity-catalog/cloud-services/service-credentials.html#step-1-create-an-iam-role) for more details. The data source databricks.getAwsUnityCatalogAssumeRolePolicy can be used to create the necessary AWS Unity Catalog assume role policy.
@@ -40,6 +44,34 @@ import * as utilities from "./utilities";
  *         principal: "Data Engineers",
  *         privileges: ["ACCESS"],
  *     }],
+ * });
+ * ```
+ *
+ * For AWS, to build the IAM role's trust policy from the credential's computed `externalId` and `unityCatalogIamArn`, create the credential with `skipValidation` first and the IAM role after it:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ * import * as databricks from "@pulumi/databricks";
+ *
+ * const roleName = "example-service-credential";
+ * const thisCredential = new databricks.Credential("this", {
+ *     name: roleName,
+ *     purpose: "SERVICE",
+ *     skipValidation: true,
+ *     awsIamRole: {
+ *         roleArn: `arn:aws:iam::${awsAccountId}:role/${roleName}`,
+ *     },
+ * });
+ * const _this = databricks.getAwsUnityCatalogAssumeRolePolicyOutput({
+ *     awsAccountId: awsAccountId,
+ *     roleName: roleName,
+ *     externalId: thisCredential.awsIamRole.apply(awsIamRole => awsIamRole?.externalId),
+ *     unityCatalogIamArn: thisCredential.awsIamRole.apply(awsIamRole => awsIamRole?.unityCatalogIamArn),
+ * });
+ * const thisIamRole = new aws.index.IamRole("this", {
+ *     name: roleName,
+ *     assumeRolePolicy: _this.json,
  * });
  * ```
  *
@@ -126,20 +158,35 @@ export class Credential extends pulumi.CustomResource {
         return obj['__pulumiType'] === Credential.__pulumiType;
     }
 
+    /**
+     * exposes two additional attributes:
+     */
     declare public readonly awsIamRole: pulumi.Output<outputs.CredentialAwsIamRole | undefined>;
+    /**
+     * exposes one additional attribute:
+     */
     declare public readonly azureManagedIdentity: pulumi.Output<outputs.CredentialAzureManagedIdentity | undefined>;
     declare public readonly azureServicePrincipal: pulumi.Output<outputs.CredentialAzureServicePrincipal | undefined>;
     declare public readonly comment: pulumi.Output<string | undefined>;
+    /**
+     * Time at which this credential was created, in epoch milliseconds.
+     */
     declare public readonly createdAt: pulumi.Output<number>;
+    /**
+     * Username of the credential creator.
+     */
     declare public readonly createdBy: pulumi.Output<string>;
     /**
-     * Unique ID of the credential.
+     * The Databricks internal ID that represents this service account.
      */
     declare public /*out*/ readonly credentialId: pulumi.Output<string>;
     /**
      * ID of this credential - same as the `name`.
      */
     declare public readonly databricksCredentialId: pulumi.Output<string>;
+    /**
+     * exposes these attributes:
+     */
     declare public readonly databricksGcpServiceAccount: pulumi.Output<outputs.CredentialDatabricksGcpServiceAccount>;
     /**
      * Delete credential regardless of its dependencies.
@@ -149,6 +196,9 @@ export class Credential extends pulumi.CustomResource {
      * Update credential regardless of its dependents.
      */
     declare public readonly forceUpdate: pulumi.Output<boolean | undefined>;
+    /**
+     * The full name of the credential.
+     */
     declare public readonly fullName: pulumi.Output<string>;
     /**
      * Whether the credential is accessible from all workspaces or a specific set of workspaces. Can be `ISOLATION_MODE_ISOLATED` or `ISOLATION_MODE_OPEN`. Setting the credential to `ISOLATION_MODE_ISOLATED` will automatically restrict access to only from the current workspace.
@@ -156,9 +206,12 @@ export class Credential extends pulumi.CustomResource {
      * `awsIamRole` optional configuration block for credential details for AWS:
      */
     declare public readonly isolationMode: pulumi.Output<string>;
+    /**
+     * Unique identifier of the parent metastore.
+     */
     declare public readonly metastoreId: pulumi.Output<string>;
     /**
-     * Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+     * Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -181,8 +234,17 @@ export class Credential extends pulumi.CustomResource {
      * Suppress validation errors if any & force save the credential.
      */
     declare public readonly skipValidation: pulumi.Output<boolean | undefined>;
+    /**
+     * Time at which this credential was last modified, in epoch milliseconds.
+     */
     declare public readonly updatedAt: pulumi.Output<number>;
+    /**
+     * Username of the user who last modified the credential.
+     */
     declare public readonly updatedBy: pulumi.Output<string>;
+    /**
+     * Whether this credential is the current metastore's root storage credential. Only applicable when purpose is `STORAGE`.
+     */
     declare public readonly usedForManagedStorage: pulumi.Output<boolean>;
 
     /**
@@ -259,20 +321,35 @@ export class Credential extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Credential resources.
  */
 export interface CredentialState {
+    /**
+     * exposes two additional attributes:
+     */
     awsIamRole?: pulumi.Input<inputs.CredentialAwsIamRole | undefined>;
+    /**
+     * exposes one additional attribute:
+     */
     azureManagedIdentity?: pulumi.Input<inputs.CredentialAzureManagedIdentity | undefined>;
     azureServicePrincipal?: pulumi.Input<inputs.CredentialAzureServicePrincipal | undefined>;
     comment?: pulumi.Input<string | undefined>;
+    /**
+     * Time at which this credential was created, in epoch milliseconds.
+     */
     createdAt?: pulumi.Input<number | undefined>;
+    /**
+     * Username of the credential creator.
+     */
     createdBy?: pulumi.Input<string | undefined>;
     /**
-     * Unique ID of the credential.
+     * The Databricks internal ID that represents this service account.
      */
     credentialId?: pulumi.Input<string | undefined>;
     /**
      * ID of this credential - same as the `name`.
      */
     databricksCredentialId?: pulumi.Input<string | undefined>;
+    /**
+     * exposes these attributes:
+     */
     databricksGcpServiceAccount?: pulumi.Input<inputs.CredentialDatabricksGcpServiceAccount | undefined>;
     /**
      * Delete credential regardless of its dependencies.
@@ -282,6 +359,9 @@ export interface CredentialState {
      * Update credential regardless of its dependents.
      */
     forceUpdate?: pulumi.Input<boolean | undefined>;
+    /**
+     * The full name of the credential.
+     */
     fullName?: pulumi.Input<string | undefined>;
     /**
      * Whether the credential is accessible from all workspaces or a specific set of workspaces. Can be `ISOLATION_MODE_ISOLATED` or `ISOLATION_MODE_OPEN`. Setting the credential to `ISOLATION_MODE_ISOLATED` will automatically restrict access to only from the current workspace.
@@ -289,9 +369,12 @@ export interface CredentialState {
      * `awsIamRole` optional configuration block for credential details for AWS:
      */
     isolationMode?: pulumi.Input<string | undefined>;
+    /**
+     * Unique identifier of the parent metastore.
+     */
     metastoreId?: pulumi.Input<string | undefined>;
     /**
-     * Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+     * Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -314,8 +397,17 @@ export interface CredentialState {
      * Suppress validation errors if any & force save the credential.
      */
     skipValidation?: pulumi.Input<boolean | undefined>;
+    /**
+     * Time at which this credential was last modified, in epoch milliseconds.
+     */
     updatedAt?: pulumi.Input<number | undefined>;
+    /**
+     * Username of the user who last modified the credential.
+     */
     updatedBy?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this credential is the current metastore's root storage credential. Only applicable when purpose is `STORAGE`.
+     */
     usedForManagedStorage?: pulumi.Input<boolean | undefined>;
 }
 
@@ -323,16 +415,31 @@ export interface CredentialState {
  * The set of arguments for constructing a Credential resource.
  */
 export interface CredentialArgs {
+    /**
+     * exposes two additional attributes:
+     */
     awsIamRole?: pulumi.Input<inputs.CredentialAwsIamRole | undefined>;
+    /**
+     * exposes one additional attribute:
+     */
     azureManagedIdentity?: pulumi.Input<inputs.CredentialAzureManagedIdentity | undefined>;
     azureServicePrincipal?: pulumi.Input<inputs.CredentialAzureServicePrincipal | undefined>;
     comment?: pulumi.Input<string | undefined>;
+    /**
+     * Time at which this credential was created, in epoch milliseconds.
+     */
     createdAt?: pulumi.Input<number | undefined>;
+    /**
+     * Username of the credential creator.
+     */
     createdBy?: pulumi.Input<string | undefined>;
     /**
      * ID of this credential - same as the `name`.
      */
     databricksCredentialId?: pulumi.Input<string | undefined>;
+    /**
+     * exposes these attributes:
+     */
     databricksGcpServiceAccount?: pulumi.Input<inputs.CredentialDatabricksGcpServiceAccount | undefined>;
     /**
      * Delete credential regardless of its dependencies.
@@ -342,6 +449,9 @@ export interface CredentialArgs {
      * Update credential regardless of its dependents.
      */
     forceUpdate?: pulumi.Input<boolean | undefined>;
+    /**
+     * The full name of the credential.
+     */
     fullName?: pulumi.Input<string | undefined>;
     /**
      * Whether the credential is accessible from all workspaces or a specific set of workspaces. Can be `ISOLATION_MODE_ISOLATED` or `ISOLATION_MODE_OPEN`. Setting the credential to `ISOLATION_MODE_ISOLATED` will automatically restrict access to only from the current workspace.
@@ -349,9 +459,12 @@ export interface CredentialArgs {
      * `awsIamRole` optional configuration block for credential details for AWS:
      */
     isolationMode?: pulumi.Input<string | undefined>;
+    /**
+     * Unique identifier of the parent metastore.
+     */
     metastoreId?: pulumi.Input<string | undefined>;
     /**
-     * Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+     * Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -374,7 +487,16 @@ export interface CredentialArgs {
      * Suppress validation errors if any & force save the credential.
      */
     skipValidation?: pulumi.Input<boolean | undefined>;
+    /**
+     * Time at which this credential was last modified, in epoch milliseconds.
+     */
     updatedAt?: pulumi.Input<number | undefined>;
+    /**
+     * Username of the user who last modified the credential.
+     */
     updatedBy?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this credential is the current metastore's root storage credential. Only applicable when purpose is `STORAGE`.
+     */
     usedForManagedStorage?: pulumi.Input<boolean | undefined>;
 }

@@ -9,6 +9,8 @@ import com.pulumi.databricks.outputs.AppPendingDeploymentEnvVar;
 import com.pulumi.databricks.outputs.AppPendingDeploymentGitSource;
 import com.pulumi.databricks.outputs.AppPendingDeploymentHealthCheck;
 import com.pulumi.databricks.outputs.AppPendingDeploymentStatus;
+import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -50,6 +52,12 @@ public final class AppPendingDeployment {
      * 
      */
     private @Nullable String mode;
+    private @Nullable Boolean scanIntegrityProtected;
+    private @Nullable Boolean scanOmittedCountIsLowerBound;
+    private @Nullable Integer scanOmittedFindingsCount;
+    private @Nullable String scanStatus;
+    private @Nullable Integer scanSuppressedFindingsCount;
+    private @Nullable String scanVulnerabilityDbUpdateTime;
     /**
      * @return Workspace filesystem path of the source code to deploy from, as an alternative to Git-based deployment (`gitRepository`/`gitSource`). This value is not returned by the service; the workspace path of the last active deployment is exported as `defaultSourceCodePath`.
      * 
@@ -118,6 +126,24 @@ public final class AppPendingDeployment {
     public Optional<String> mode() {
         return Optional.ofNullable(this.mode);
     }
+    public Optional<Boolean> scanIntegrityProtected() {
+        return Optional.ofNullable(this.scanIntegrityProtected);
+    }
+    public Optional<Boolean> scanOmittedCountIsLowerBound() {
+        return Optional.ofNullable(this.scanOmittedCountIsLowerBound);
+    }
+    public Optional<Integer> scanOmittedFindingsCount() {
+        return Optional.ofNullable(this.scanOmittedFindingsCount);
+    }
+    public Optional<String> scanStatus() {
+        return Optional.ofNullable(this.scanStatus);
+    }
+    public Optional<Integer> scanSuppressedFindingsCount() {
+        return Optional.ofNullable(this.scanSuppressedFindingsCount);
+    }
+    public Optional<String> scanVulnerabilityDbUpdateTime() {
+        return Optional.ofNullable(this.scanVulnerabilityDbUpdateTime);
+    }
     /**
      * @return Workspace filesystem path of the source code to deploy from, as an alternative to Git-based deployment (`gitRepository`/`gitSource`). This value is not returned by the service; the workspace path of the last active deployment is exported as `defaultSourceCodePath`.
      * 
@@ -158,6 +184,12 @@ public final class AppPendingDeployment {
         private @Nullable AppPendingDeploymentGitSource gitSource;
         private @Nullable AppPendingDeploymentHealthCheck healthCheck;
         private @Nullable String mode;
+        private @Nullable Boolean scanIntegrityProtected;
+        private @Nullable Boolean scanOmittedCountIsLowerBound;
+        private @Nullable Integer scanOmittedFindingsCount;
+        private @Nullable String scanStatus;
+        private @Nullable Integer scanSuppressedFindingsCount;
+        private @Nullable String scanVulnerabilityDbUpdateTime;
         private @Nullable String sourceCodePath;
         private @Nullable AppPendingDeploymentStatus status;
         private @Nullable String updateTime;
@@ -173,6 +205,12 @@ public final class AppPendingDeployment {
     	      this.gitSource = defaults.gitSource;
     	      this.healthCheck = defaults.healthCheck;
     	      this.mode = defaults.mode;
+    	      this.scanIntegrityProtected = defaults.scanIntegrityProtected;
+    	      this.scanOmittedCountIsLowerBound = defaults.scanOmittedCountIsLowerBound;
+    	      this.scanOmittedFindingsCount = defaults.scanOmittedFindingsCount;
+    	      this.scanStatus = defaults.scanStatus;
+    	      this.scanSuppressedFindingsCount = defaults.scanSuppressedFindingsCount;
+    	      this.scanVulnerabilityDbUpdateTime = defaults.scanVulnerabilityDbUpdateTime;
     	      this.sourceCodePath = defaults.sourceCodePath;
     	      this.status = defaults.status;
     	      this.updateTime = defaults.updateTime;
@@ -239,6 +277,42 @@ public final class AppPendingDeployment {
             return this;
         }
         @CustomType.Setter
+        public Builder scanIntegrityProtected(@Nullable Boolean scanIntegrityProtected) {
+
+            this.scanIntegrityProtected = scanIntegrityProtected;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder scanOmittedCountIsLowerBound(@Nullable Boolean scanOmittedCountIsLowerBound) {
+
+            this.scanOmittedCountIsLowerBound = scanOmittedCountIsLowerBound;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder scanOmittedFindingsCount(@Nullable Integer scanOmittedFindingsCount) {
+
+            this.scanOmittedFindingsCount = scanOmittedFindingsCount;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder scanStatus(@Nullable String scanStatus) {
+
+            this.scanStatus = scanStatus;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder scanSuppressedFindingsCount(@Nullable Integer scanSuppressedFindingsCount) {
+
+            this.scanSuppressedFindingsCount = scanSuppressedFindingsCount;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder scanVulnerabilityDbUpdateTime(@Nullable String scanVulnerabilityDbUpdateTime) {
+
+            this.scanVulnerabilityDbUpdateTime = scanVulnerabilityDbUpdateTime;
+            return this;
+        }
+        @CustomType.Setter
         public Builder sourceCodePath(@Nullable String sourceCodePath) {
 
             this.sourceCodePath = sourceCodePath;
@@ -267,6 +341,12 @@ public final class AppPendingDeployment {
             _resultValue.gitSource = gitSource;
             _resultValue.healthCheck = healthCheck;
             _resultValue.mode = mode;
+            _resultValue.scanIntegrityProtected = scanIntegrityProtected;
+            _resultValue.scanOmittedCountIsLowerBound = scanOmittedCountIsLowerBound;
+            _resultValue.scanOmittedFindingsCount = scanOmittedFindingsCount;
+            _resultValue.scanStatus = scanStatus;
+            _resultValue.scanSuppressedFindingsCount = scanSuppressedFindingsCount;
+            _resultValue.scanVulnerabilityDbUpdateTime = scanVulnerabilityDbUpdateTime;
             _resultValue.sourceCodePath = sourceCodePath;
             _resultValue.status = status;
             _resultValue.updateTime = updateTime;

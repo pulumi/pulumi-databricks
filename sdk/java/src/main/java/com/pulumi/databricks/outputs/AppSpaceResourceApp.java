@@ -13,7 +13,8 @@ import javax.annotation.Nullable;
 public final class AppSpaceResourceApp {
     /**
      * @return The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     private @Nullable String name;
@@ -22,7 +23,8 @@ public final class AppSpaceResourceApp {
     private AppSpaceResourceApp() {}
     /**
      * @return The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     public Optional<String> name() {

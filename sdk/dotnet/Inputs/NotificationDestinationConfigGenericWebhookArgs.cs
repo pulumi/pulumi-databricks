@@ -31,11 +31,28 @@ namespace Pulumi.Databricks.Inputs
         [Input("passwordSet")]
         public Input<bool>? PasswordSet { get; set; }
 
+        [Input("passwordWo")]
+        private Input<string>? _passwordWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only password for basic authentication, not stored in the Pulumi state. Conflicts with `Password`. Requires `ConfigWoVersion`. The API accepts a username and a password only together.
+        /// </summary>
+        public Input<string>? PasswordWo
+        {
+            get => _passwordWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _passwordWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
         [Input("url")]
         private Input<string>? _url;
 
         /// <summary>
-        /// The Generic Webhook URL.
+        /// The Generic Webhook URL. Exactly one of `Url` or `UrlWo` must be set.
         /// </summary>
         public Input<string>? Url
         {
@@ -49,6 +66,23 @@ namespace Pulumi.Databricks.Inputs
 
         [Input("urlSet")]
         public Input<bool>? UrlSet { get; set; }
+
+        [Input("urlWo")]
+        private Input<string>? _urlWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only Generic Webhook URL, not stored in the Pulumi state. Use it when the URL contains a token. Requires `ConfigWoVersion`.
+        /// </summary>
+        public Input<string>? UrlWo
+        {
+            get => _urlWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _urlWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("username")]
         private Input<string>? _username;
@@ -68,6 +102,23 @@ namespace Pulumi.Databricks.Inputs
 
         [Input("usernameSet")]
         public Input<bool>? UsernameSet { get; set; }
+
+        [Input("usernameWo")]
+        private Input<string>? _usernameWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only username for basic authentication, not stored in the Pulumi state. Conflicts with `Username`. Requires `ConfigWoVersion`.
+        /// </summary>
+        public Input<string>? UsernameWo
+        {
+            get => _usernameWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _usernameWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         public NotificationDestinationConfigGenericWebhookArgs()
         {

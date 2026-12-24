@@ -65,11 +65,68 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Client secret with a bounded lifetime
+ * 
+ * The client secret returned on create is valid for 730 days. To issue a secret with a shorter lifetime and rotate it, create a databricks.ServicePrincipalSecret for the service principal behind the integration:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.databricks.CustomAppIntegration;
+ * import com.pulumi.databricks.CustomAppIntegrationArgs;
+ * import com.pulumiverse.time.Rotating;
+ * import com.pulumiverse.time.RotatingArgs;
+ * import com.pulumi.databricks.ServicePrincipalSecret;
+ * import com.pulumi.databricks.ServicePrincipalSecretArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var this_ = new CustomAppIntegration("this", CustomAppIntegrationArgs.builder()
+ *             .name("custom_integration_name")
+ *             .confidential(true)
+ *             .redirectUrls("https://example.com")
+ *             .scopes("all-apis")
+ *             .build());
+ * 
+ *         var thisRotating = new Rotating("thisRotating", RotatingArgs.builder()
+ *             .rotationDays(30)
+ *             .build());
+ * 
+ *         var thisServicePrincipalSecret = new ServicePrincipalSecret("thisServicePrincipalSecret", ServicePrincipalSecretArgs.builder()
+ *             .servicePrincipalId(this_.principalId())
+ *             .lifetime("5184000s")
+ *             .timeRotating(thisRotating.rfc3339().applyValue(_rfc3339 -> String.format("Pulumi (created: %s)", _rfc3339)))
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * Use `databricks_custom_app_integration.this.client_id` with `databricks_service_principal_secret.this.secret` to authenticate the app.
+ * 
+ * &gt; The `clientSecret` generated when the integration is created stays valid until `clientSecretExpireTime`, and Pulumi keeps it in state. To rely only on the bounded secret, rotate or delete the initial secret outside Pulumi.
+ * 
  * ## Related Resources
  * 
  * The following resources are used in the context:
  * 
  * * databricks.MwsWorkspaces to set up Databricks workspaces.
+ * * databricks.ServicePrincipalSecret to issue client secrets with a bounded lifetime.
  * 
  */
 @ResourceType(type="databricks:index/customAppIntegration:CustomAppIntegration")
@@ -101,6 +158,20 @@ public class CustomAppIntegration extends com.pulumi.resources.CustomResource {
      */
     public Output<String> clientSecret() {
         return this.clientSecret;
+    }
+    /**
+     * Expiration time of `clientSecret`, as an RFC 3339 timestamp. Only set when the integration is created by this provider version or later. It is empty after import.
+     * 
+     */
+    @Export(name="clientSecretExpireTime", refs={String.class}, tree="[0]")
+    private Output<String> clientSecretExpireTime;
+
+    /**
+     * @return Expiration time of `clientSecret`, as an RFC 3339 timestamp. Only set when the integration is created by this provider version or later. It is empty after import.
+     * 
+     */
+    public Output<String> clientSecretExpireTime() {
+        return this.clientSecretExpireTime;
     }
     /**
      * Indicates whether an OAuth client secret is required to authenticate this client. Default to `false`. Change requires a new resource.
@@ -163,6 +234,20 @@ public class CustomAppIntegration extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
+     * ID of the service principal that backs the OAuth app. Use it as `servicePrincipalId` in databricks.ServicePrincipalSecret to issue additional client secrets.
+     * 
+     */
+    @Export(name="principalId", refs={String.class}, tree="[0]")
+    private Output<String> principalId;
+
+    /**
+     * @return ID of the service principal that backs the OAuth app. Use it as `servicePrincipalId` in databricks.ServicePrincipalSecret to issue additional client secrets.
+     * 
+     */
+    public Output<String> principalId() {
+        return this.principalId;
+    }
+    /**
      * List of OAuth redirect urls.
      * 
      */
@@ -177,14 +262,14 @@ public class CustomAppIntegration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.redirectUrls);
     }
     /**
-     * OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+     * OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn&#39;t check scope names and passes them to the API as given.
      * 
      */
     @Export(name="scopes", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> scopes;
 
     /**
-     * @return OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+     * @return OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn&#39;t check scope names and passes them to the API as given.
      * 
      */
     public Output<Optional<List<String>>> scopes() {

@@ -19,12 +19,14 @@ public final class GetPostgresCdfStatusesCdfStatus {
      */
     private String committedLsn;
     /**
-     * @return (string) - When replication for this table was first established
+     * @return (string) - When replication for this table was first established. Omitted when no
+     * Unity Catalog mapping is available to the caller
      * 
      */
     private String createTime;
     /**
-     * @return (string) - The last time changes for this table were written to Delta Lake
+     * @return (string) - The last time changes for this table were written to Delta Lake. Omitted
+     * until the table has a recorded write
      * 
      */
     private String lastSyncTime;
@@ -57,7 +59,8 @@ public final class GetPostgresCdfStatusesCdfStatus {
      */
     private String statusDetail;
     /**
-     * @return (string) - The Unity Catalog table receiving replicated data
+     * @return (string) - The Unity Catalog table receiving replicated data. Omitted when no Unity
+     * Catalog mapping is available to the caller
      * 
      */
     private String ucTable;
@@ -71,14 +74,16 @@ public final class GetPostgresCdfStatusesCdfStatus {
         return this.committedLsn;
     }
     /**
-     * @return (string) - When replication for this table was first established
+     * @return (string) - When replication for this table was first established. Omitted when no
+     * Unity Catalog mapping is available to the caller
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return (string) - The last time changes for this table were written to Delta Lake
+     * @return (string) - The last time changes for this table were written to Delta Lake. Omitted
+     * until the table has a recorded write
      * 
      */
     public String lastSyncTime() {
@@ -123,7 +128,8 @@ public final class GetPostgresCdfStatusesCdfStatus {
         return this.statusDetail;
     }
     /**
-     * @return (string) - The Unity Catalog table receiving replicated data
+     * @return (string) - The Unity Catalog table receiving replicated data. Omitted when no Unity
+     * Catalog mapping is available to the caller
      * 
      */
     public String ucTable() {

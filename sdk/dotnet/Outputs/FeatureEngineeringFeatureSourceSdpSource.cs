@@ -14,12 +14,13 @@ namespace Pulumi.Databricks.Outputs
     public sealed class FeatureEngineeringFeatureSourceSdpSource
     {
         public readonly string? DataframeSchema;
+        public readonly Outputs.FeatureEngineeringFeatureSourceSdpSourceDatePartition? DatePartition;
         public readonly string? FilterCondition;
         /// <summary>
         /// The full three-part names of the tables the pipeline reads from. Required to materialize this
         /// feature with a TableTrigger, which starts a run when these tables update. Each table must exist
         /// when the feature is created. Feature Store doesn't confirm that the pipeline reads from these
-        /// tables. At most 100 tables
+        /// tables. At most 25 tables
         /// </summary>
         public readonly ImmutableArray<string> InputTables;
         /// <summary>
@@ -46,6 +47,8 @@ namespace Pulumi.Databricks.Outputs
         private FeatureEngineeringFeatureSourceSdpSource(
             string? dataframeSchema,
 
+            Outputs.FeatureEngineeringFeatureSourceSdpSourceDatePartition? datePartition,
+
             string? filterCondition,
 
             ImmutableArray<string> inputTables,
@@ -59,6 +62,7 @@ namespace Pulumi.Databricks.Outputs
             string? transformationSql)
         {
             DataframeSchema = dataframeSchema;
+            DatePartition = datePartition;
             FilterCondition = filterCondition;
             InputTables = inputTables;
             OutputTable = outputTable;

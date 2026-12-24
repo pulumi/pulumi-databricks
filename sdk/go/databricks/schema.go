@@ -16,7 +16,7 @@ import (
 //
 // Within a metastore, Unity Catalog provides a 3-level namespace for organizing data: Catalogs, Databases (also called Schemas), and Tables / Views.
 //
-// > This resource can only be used with a workspace-level provider!
+// > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
 //
 // A `Schema` is contained within Catalog and can contain tables & views.
 //
@@ -90,6 +90,8 @@ type Schema struct {
 	ProviderConfig SchemaProviderConfigOutput `pulumi:"providerConfig"`
 	// The unique identifier of the schema.
 	SchemaId pulumi.StringOutput `pulumi:"schemaId"`
+	// Configuration for secrets stored in this schema. The block contains:
+	SecretStorage SchemaSecretStoragePtrOutput `pulumi:"secretStorage"`
 	// Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&`, etc., they should be percent-encoded (space > `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
 	StorageRoot pulumi.StringPtrOutput `pulumi:"storageRoot"`
 }
@@ -146,6 +148,8 @@ type schemaState struct {
 	ProviderConfig *SchemaProviderConfig `pulumi:"providerConfig"`
 	// The unique identifier of the schema.
 	SchemaId *string `pulumi:"schemaId"`
+	// Configuration for secrets stored in this schema. The block contains:
+	SecretStorage *SchemaSecretStorage `pulumi:"secretStorage"`
 	// Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&`, etc., they should be percent-encoded (space > `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
 	StorageRoot *string `pulumi:"storageRoot"`
 }
@@ -170,6 +174,8 @@ type SchemaState struct {
 	ProviderConfig SchemaProviderConfigPtrInput
 	// The unique identifier of the schema.
 	SchemaId pulumi.StringPtrInput
+	// Configuration for secrets stored in this schema. The block contains:
+	SecretStorage SchemaSecretStoragePtrInput
 	// Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&`, etc., they should be percent-encoded (space > `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
 	StorageRoot pulumi.StringPtrInput
 }
@@ -202,6 +208,8 @@ type schemaArgs struct {
 	Properties map[string]string `pulumi:"properties"`
 	// Configure the provider for management through account provider. This block consists of the following fields:
 	ProviderConfig *SchemaProviderConfig `pulumi:"providerConfig"`
+	// Configuration for secrets stored in this schema. The block contains:
+	SecretStorage *SchemaSecretStorage `pulumi:"secretStorage"`
 	// Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&`, etc., they should be percent-encoded (space > `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
 	StorageRoot *string `pulumi:"storageRoot"`
 }
@@ -225,6 +233,8 @@ type SchemaArgs struct {
 	Properties pulumi.StringMapInput
 	// Configure the provider for management through account provider. This block consists of the following fields:
 	ProviderConfig SchemaProviderConfigPtrInput
+	// Configuration for secrets stored in this schema. The block contains:
+	SecretStorage SchemaSecretStoragePtrInput
 	// Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&`, etc., they should be percent-encoded (space > `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
 	StorageRoot pulumi.StringPtrInput
 }
@@ -363,6 +373,11 @@ func (o SchemaOutput) ProviderConfig() SchemaProviderConfigOutput {
 // The unique identifier of the schema.
 func (o SchemaOutput) SchemaId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Schema) pulumi.StringOutput { return v.SchemaId }).(pulumi.StringOutput)
+}
+
+// Configuration for secrets stored in this schema. The block contains:
+func (o SchemaOutput) SecretStorage() SchemaSecretStoragePtrOutput {
+	return o.ApplyT(func(v *Schema) SchemaSecretStoragePtrOutput { return v.SecretStorage }).(SchemaSecretStoragePtrOutput)
 }
 
 // Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&`, etc., they should be percent-encoded (space > `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.

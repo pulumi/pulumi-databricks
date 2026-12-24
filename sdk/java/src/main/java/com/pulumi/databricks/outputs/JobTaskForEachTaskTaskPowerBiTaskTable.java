@@ -16,6 +16,8 @@ public final class JobTaskForEachTaskTaskPowerBiTaskTable {
      * 
      */
     private @Nullable String catalog;
+    private @Nullable String detectDataChangesColumn;
+    private @Nullable String incrementalRefreshDatetimeColumn;
     /**
      * @return The table name in Databricks. If empty, all tables under the schema are selected.
      * 
@@ -39,6 +41,12 @@ public final class JobTaskForEachTaskTaskPowerBiTaskTable {
      */
     public Optional<String> catalog() {
         return Optional.ofNullable(this.catalog);
+    }
+    public Optional<String> detectDataChangesColumn() {
+        return Optional.ofNullable(this.detectDataChangesColumn);
+    }
+    public Optional<String> incrementalRefreshDatetimeColumn() {
+        return Optional.ofNullable(this.incrementalRefreshDatetimeColumn);
     }
     /**
      * @return The table name in Databricks. If empty, all tables under the schema are selected.
@@ -72,6 +80,8 @@ public final class JobTaskForEachTaskTaskPowerBiTaskTable {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String catalog;
+        private @Nullable String detectDataChangesColumn;
+        private @Nullable String incrementalRefreshDatetimeColumn;
         private @Nullable String name;
         private @Nullable String schema;
         private @Nullable String storageMode;
@@ -79,6 +89,8 @@ public final class JobTaskForEachTaskTaskPowerBiTaskTable {
         public Builder(JobTaskForEachTaskTaskPowerBiTaskTable defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.catalog = defaults.catalog;
+    	      this.detectDataChangesColumn = defaults.detectDataChangesColumn;
+    	      this.incrementalRefreshDatetimeColumn = defaults.incrementalRefreshDatetimeColumn;
     	      this.name = defaults.name;
     	      this.schema = defaults.schema;
     	      this.storageMode = defaults.storageMode;
@@ -88,6 +100,18 @@ public final class JobTaskForEachTaskTaskPowerBiTaskTable {
         public Builder catalog(@Nullable String catalog) {
 
             this.catalog = catalog;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder detectDataChangesColumn(@Nullable String detectDataChangesColumn) {
+
+            this.detectDataChangesColumn = detectDataChangesColumn;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder incrementalRefreshDatetimeColumn(@Nullable String incrementalRefreshDatetimeColumn) {
+
+            this.incrementalRefreshDatetimeColumn = incrementalRefreshDatetimeColumn;
             return this;
         }
         @CustomType.Setter
@@ -111,6 +135,8 @@ public final class JobTaskForEachTaskTaskPowerBiTaskTable {
         public JobTaskForEachTaskTaskPowerBiTaskTable build() {
             final var _resultValue = new JobTaskForEachTaskTaskPowerBiTaskTable();
             _resultValue.catalog = catalog;
+            _resultValue.detectDataChangesColumn = detectDataChangesColumn;
+            _resultValue.incrementalRefreshDatetimeColumn = incrementalRefreshDatetimeColumn;
             _resultValue.name = name;
             _resultValue.schema = schema;
             _resultValue.storageMode = storageMode;

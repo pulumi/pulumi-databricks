@@ -59,14 +59,14 @@ public final class ExternalLocationArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+     * Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
      * 
      */
     @Import(name="enableFileEvents")
     private @Nullable Output<Boolean> enableFileEvents;
 
     /**
-     * @return indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+     * @return Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
      * 
      */
     public Optional<Output<Boolean>> enableFileEvents() {
@@ -328,7 +328,7 @@ public final class ExternalLocationArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param enableFileEvents indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+         * @param enableFileEvents Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
          * 
          * @return builder
          * 
@@ -339,7 +339,7 @@ public final class ExternalLocationArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param enableFileEvents indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+         * @param enableFileEvents Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
          * 
          * @return builder
          * 

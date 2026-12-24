@@ -32,7 +32,8 @@ func GetPostgresCdfConfigs(ctx *pulumi.Context, args *GetPostgresCdfConfigsArgs,
 
 // A collection of arguments for invoking getPostgresCdfConfigs.
 type GetPostgresCdfConfigsArgs struct {
-	// Maximum number of CdfConfigs to return
+	// Maximum number of CdfConfigs to return. Defaults to 50 when unset or zero,
+	// and larger values are capped at 50. Negative values are rejected
 	PageSize *int `pulumi:"pageSize"`
 	// The parent database to list CdfConfigs for.
 	// Format: projects/{project}/branches/{branch}/databases/{database}
@@ -56,7 +57,8 @@ func GetPostgresCdfConfigsOutput(ctx *pulumi.Context, args GetPostgresCdfConfigs
 
 // A collection of arguments for invoking getPostgresCdfConfigs.
 type GetPostgresCdfConfigsOutputArgs struct {
-	// Maximum number of CdfConfigs to return
+	// Maximum number of CdfConfigs to return. Defaults to 50 when unset or zero,
+	// and larger values are capped at 50. Negative values are rejected
 	PageSize pulumi.IntPtrInput `pulumi:"pageSize"`
 	// The parent database to list CdfConfigs for.
 	// Format: projects/{project}/branches/{branch}/databases/{database}

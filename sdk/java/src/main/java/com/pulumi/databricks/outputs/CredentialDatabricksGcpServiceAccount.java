@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class CredentialDatabricksGcpServiceAccount {
     /**
-     * @return Unique ID of the credential.
+     * @return The Databricks internal ID that represents this service account.
      * 
      */
     private @Nullable String credentialId;
@@ -21,11 +21,15 @@ public final class CredentialDatabricksGcpServiceAccount {
      * 
      */
     private @Nullable String email;
+    /**
+     * @return The ID that represents the private key for this service account.
+     * 
+     */
     private @Nullable String privateKeyId;
 
     private CredentialDatabricksGcpServiceAccount() {}
     /**
-     * @return Unique ID of the credential.
+     * @return The Databricks internal ID that represents this service account.
      * 
      */
     public Optional<String> credentialId() {
@@ -38,6 +42,10 @@ public final class CredentialDatabricksGcpServiceAccount {
     public Optional<String> email() {
         return Optional.ofNullable(this.email);
     }
+    /**
+     * @return The ID that represents the private key for this service account.
+     * 
+     */
     public Optional<String> privateKeyId() {
         return Optional.ofNullable(this.privateKeyId);
     }

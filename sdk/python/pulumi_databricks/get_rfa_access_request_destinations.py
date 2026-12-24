@@ -28,7 +28,7 @@ class GetRfaAccessRequestDestinationsResult:
     """
     A collection of values returned by getRfaAccessRequestDestinations.
     """
-    def __init__(__self__, are_any_destinations_hidden=None, destination_source_securable=None, destinations=None, full_name=None, provider_config=None, securable=None, securable_type=None):
+    def __init__(__self__, are_any_destinations_hidden=None, destination_source_securable=None, destinations=None, full_name=None, provider_config=None, securable=None, securable_type=None, url_configuration=None):
         if are_any_destinations_hidden and not isinstance(are_any_destinations_hidden, bool):
             raise TypeError("Expected argument 'are_any_destinations_hidden' to be a bool")
         pulumi.set(__self__, "are_any_destinations_hidden", are_any_destinations_hidden)
@@ -50,6 +50,9 @@ class GetRfaAccessRequestDestinationsResult:
         if securable_type and not isinstance(securable_type, str):
             raise TypeError("Expected argument 'securable_type' to be a str")
         pulumi.set(__self__, "securable_type", securable_type)
+        if url_configuration and not isinstance(url_configuration, dict):
+            raise TypeError("Expected argument 'url_configuration' to be a dict")
+        pulumi.set(__self__, "url_configuration", url_configuration)
 
     @_builtins.property
     @pulumi.getter(name="areAnyDestinationsHidden")
@@ -103,9 +106,19 @@ class GetRfaAccessRequestDestinationsResult:
     @pulumi.getter(name="securableType")
     def securable_type(self) -> _builtins.str:
         """
-        (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+        (string) - The type of the securable, repeated from **securable** as a plain string
         """
         return pulumi.get(self, "securable_type")
+
+    @_builtins.property
+    @pulumi.getter(name="urlConfiguration")
+    def url_configuration(self) -> 'outputs.GetRfaAccessRequestDestinationsUrlConfigurationResult':
+        """
+        (UrlConfiguration) - The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+        These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+        default owner email destination, and they take precedence over metastore destinations.
+        """
+        return pulumi.get(self, "url_configuration")
 
 
 class AwaitableGetRfaAccessRequestDestinationsResult(GetRfaAccessRequestDestinationsResult):
@@ -120,7 +133,8 @@ class AwaitableGetRfaAccessRequestDestinationsResult(GetRfaAccessRequestDestinat
             full_name=self.full_name,
             provider_config=self.provider_config,
             securable=self.securable,
-            securable_type=self.securable_type)
+            securable_type=self.securable_type,
+            url_configuration=self.url_configuration)
 
 
 def get_rfa_access_request_destinations(full_name: Optional[_builtins.str] = None,
@@ -147,9 +161,9 @@ def get_rfa_access_request_destinations(full_name: Optional[_builtins.str] = Non
     ```
 
 
-    :param _builtins.str full_name: The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+    :param _builtins.str full_name: The full name of the securable, repeated from **securable**
     :param Union['GetRfaAccessRequestDestinationsProviderConfigArgs', 'GetRfaAccessRequestDestinationsProviderConfigArgsDict', 'outputs.GetRfaAccessRequestDestinationsProviderConfigResult'] provider_config: Configure the provider for management through account provider.
-    :param _builtins.str securable_type: The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+    :param _builtins.str securable_type: The type of the securable, repeated from **securable** as a plain string
     """
     __args__ = dict()
     __args__['fullName'] = full_name
@@ -165,7 +179,8 @@ def get_rfa_access_request_destinations(full_name: Optional[_builtins.str] = Non
         full_name=pulumi.get(__ret__, 'full_name'),
         provider_config=pulumi.get(__ret__, 'provider_config'),
         securable=pulumi.get(__ret__, 'securable'),
-        securable_type=pulumi.get(__ret__, 'securable_type'))
+        securable_type=pulumi.get(__ret__, 'securable_type'),
+        url_configuration=pulumi.get(__ret__, 'url_configuration'))
 def get_rfa_access_request_destinations_output(full_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                provider_config: pulumi.Input[Optional[Union['GetRfaAccessRequestDestinationsProviderConfigArgs', 'GetRfaAccessRequestDestinationsProviderConfigArgsDict', 'outputs.GetRfaAccessRequestDestinationsProviderConfigResult']]] = None,
                                                securable_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -190,9 +205,9 @@ def get_rfa_access_request_destinations_output(full_name: pulumi.Input[Optional[
     ```
 
 
-    :param _builtins.str full_name: The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+    :param _builtins.str full_name: The full name of the securable, repeated from **securable**
     :param Union['GetRfaAccessRequestDestinationsProviderConfigArgs', 'GetRfaAccessRequestDestinationsProviderConfigArgsDict', 'outputs.GetRfaAccessRequestDestinationsProviderConfigResult'] provider_config: Configure the provider for management through account provider.
-    :param _builtins.str securable_type: The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+    :param _builtins.str securable_type: The type of the securable, repeated from **securable** as a plain string
     """
     __args__ = dict()
     __args__['fullName'] = full_name
@@ -207,4 +222,5 @@ def get_rfa_access_request_destinations_output(full_name: pulumi.Input[Optional[
         full_name=pulumi.get(__response__, 'full_name'),
         provider_config=pulumi.get(__response__, 'provider_config'),
         securable=pulumi.get(__response__, 'securable'),
-        securable_type=pulumi.get(__response__, 'securable_type')))
+        securable_type=pulumi.get(__response__, 'securable_type'),
+        url_configuration=pulumi.get(__response__, 'url_configuration')))

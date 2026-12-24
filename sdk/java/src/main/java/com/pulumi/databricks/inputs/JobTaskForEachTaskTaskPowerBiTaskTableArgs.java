@@ -30,6 +30,20 @@ public final class JobTaskForEachTaskTaskPowerBiTaskTableArgs extends com.pulumi
         return Optional.ofNullable(this.catalog);
     }
 
+    @Import(name="detectDataChangesColumn")
+    private @Nullable Output<String> detectDataChangesColumn;
+
+    public Optional<Output<String>> detectDataChangesColumn() {
+        return Optional.ofNullable(this.detectDataChangesColumn);
+    }
+
+    @Import(name="incrementalRefreshDatetimeColumn")
+    private @Nullable Output<String> incrementalRefreshDatetimeColumn;
+
+    public Optional<Output<String>> incrementalRefreshDatetimeColumn() {
+        return Optional.ofNullable(this.incrementalRefreshDatetimeColumn);
+    }
+
     /**
      * The table name in Databricks. If empty, all tables under the schema are selected.
      * 
@@ -79,6 +93,8 @@ public final class JobTaskForEachTaskTaskPowerBiTaskTableArgs extends com.pulumi
 
     private JobTaskForEachTaskTaskPowerBiTaskTableArgs(JobTaskForEachTaskTaskPowerBiTaskTableArgs $) {
         this.catalog = $.catalog;
+        this.detectDataChangesColumn = $.detectDataChangesColumn;
+        this.incrementalRefreshDatetimeColumn = $.incrementalRefreshDatetimeColumn;
         this.name = $.name;
         this.schema = $.schema;
         this.storageMode = $.storageMode;
@@ -121,6 +137,24 @@ public final class JobTaskForEachTaskTaskPowerBiTaskTableArgs extends com.pulumi
          */
         public Builder catalog(String catalog) {
             return catalog(Output.of(catalog));
+        }
+
+        public Builder detectDataChangesColumn(@Nullable Output<String> detectDataChangesColumn) {
+            $.detectDataChangesColumn = detectDataChangesColumn;
+            return this;
+        }
+
+        public Builder detectDataChangesColumn(String detectDataChangesColumn) {
+            return detectDataChangesColumn(Output.of(detectDataChangesColumn));
+        }
+
+        public Builder incrementalRefreshDatetimeColumn(@Nullable Output<String> incrementalRefreshDatetimeColumn) {
+            $.incrementalRefreshDatetimeColumn = incrementalRefreshDatetimeColumn;
+            return this;
+        }
+
+        public Builder incrementalRefreshDatetimeColumn(String incrementalRefreshDatetimeColumn) {
+            return incrementalRefreshDatetimeColumn(Output.of(incrementalRefreshDatetimeColumn));
         }
 
         /**

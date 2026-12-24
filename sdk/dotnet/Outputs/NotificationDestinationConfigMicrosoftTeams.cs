@@ -24,6 +24,11 @@ namespace Pulumi.Databricks.Outputs
         public readonly string? AuthSecret;
         public readonly bool? AuthSecretSet;
         /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only secret for Microsoft Teams App authentication, not stored in the Pulumi state. Conflicts with `AuthSecret`. Requires `ConfigWoVersion`. The API accepts a secret only together with `AppId`, `ChannelUrl` and `TenantId`.
+        /// </summary>
+        public readonly string? AuthSecretWo;
+        /// <summary>
         /// Channel URL for Microsoft Teams App.
         /// </summary>
         public readonly string? ChannelUrl;
@@ -34,10 +39,15 @@ namespace Pulumi.Databricks.Outputs
         public readonly string? TenantId;
         public readonly bool? TenantIdSet;
         /// <summary>
-        /// The Microsoft Teams webhook URL.
+        /// The Microsoft Teams webhook URL. Exactly one of `Url` or `UrlWo` must be set.
         /// </summary>
         public readonly string? Url;
         public readonly bool? UrlSet;
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only Microsoft Teams webhook URL, not stored in the Pulumi state. Requires `ConfigWoVersion`.
+        /// </summary>
+        public readonly string? UrlWo;
 
         [OutputConstructor]
         private NotificationDestinationConfigMicrosoftTeams(
@@ -49,6 +59,8 @@ namespace Pulumi.Databricks.Outputs
 
             bool? authSecretSet,
 
+            string? authSecretWo,
+
             string? channelUrl,
 
             bool? channelUrlSet,
@@ -59,18 +71,22 @@ namespace Pulumi.Databricks.Outputs
 
             string? url,
 
-            bool? urlSet)
+            bool? urlSet,
+
+            string? urlWo)
         {
             AppId = appId;
             AppIdSet = appIdSet;
             AuthSecret = authSecret;
             AuthSecretSet = authSecretSet;
+            AuthSecretWo = authSecretWo;
             ChannelUrl = channelUrl;
             ChannelUrlSet = channelUrlSet;
             TenantId = tenantId;
             TenantIdSet = tenantIdSet;
             Url = url;
             UrlSet = urlSet;
+            UrlWo = urlWo;
         }
     }
 }

@@ -11,6 +11,7 @@ import com.pulumi.databricks.SchemaArgs;
 import com.pulumi.databricks.Utilities;
 import com.pulumi.databricks.inputs.SchemaState;
 import com.pulumi.databricks.outputs.SchemaProviderConfig;
+import com.pulumi.databricks.outputs.SchemaSecretStorage;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.Map;
@@ -22,7 +23,7 @@ import javax.annotation.Nullable;
  * 
  * Within a metastore, Unity Catalog provides a 3-level namespace for organizing data: Catalogs, Databases (also called Schemas), and Tables / Views.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  * A `databricks.Schema` is contained within databricks.Catalog and can contain tables &amp; views.
  * 
@@ -212,6 +213,20 @@ public class Schema extends com.pulumi.resources.CustomResource {
      */
     public Output<String> schemaId() {
         return this.schemaId;
+    }
+    /**
+     * Configuration for secrets stored in this schema. The block contains:
+     * 
+     */
+    @Export(name="secretStorage", refs={SchemaSecretStorage.class}, tree="[0]")
+    private Output</* @Nullable */ SchemaSecretStorage> secretStorage;
+
+    /**
+     * @return Configuration for secrets stored in this schema. The block contains:
+     * 
+     */
+    public Output<Optional<SchemaSecretStorage>> secretStorage() {
+        return Codegen.optional(this.secretStorage);
     }
     /**
      * Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&amp;`, etc., they should be percent-encoded (space &gt; `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.

@@ -28,7 +28,7 @@ import javax.annotation.Nullable;
  * - databricks.StorageCredential represent authentication methods to access cloud storage (e.g. an IAM role for Amazon S3 or a service principal for Azure Storage). Storage credentials are access-controlled to determine which users can use the credential.
  * - `databricks.ExternalLocation` are objects that combine a cloud storage path with a Storage Credential that can be used to access the location.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  * ## Example Usage
  * 
@@ -305,9 +305,17 @@ public class ExternalLocation extends com.pulumi.resources.CustomResource {
     public Output<String> credentialName() {
         return this.credentialName;
     }
+    /**
+     * Whether file events are actually enabled, including when the workspace enabled them by default.
+     * 
+     */
     @Export(name="effectiveEnableFileEvents", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> effectiveEnableFileEvents;
 
+    /**
+     * @return Whether file events are actually enabled, including when the workspace enabled them by default.
+     * 
+     */
     public Output<Boolean> effectiveEnableFileEvents() {
         return this.effectiveEnableFileEvents;
     }
@@ -318,14 +326,14 @@ public class ExternalLocation extends com.pulumi.resources.CustomResource {
         return this.effectiveFileEventQueue;
     }
     /**
-     * indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+     * Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
      * 
      */
     @Export(name="enableFileEvents", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> enableFileEvents;
 
     /**
-     * @return indicates if managed file events are enabled for this external location.  Requires `fileEventQueue` block.
+     * @return Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `false` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `fileEventQueue` block. When enabling file events, provide the required `fileEventQueue` configuration. See `effectiveEnableFileEvents` for the actual server-side status.
      * 
      */
     public Output<Optional<Boolean>> enableFileEvents() {

@@ -110,14 +110,14 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to notify alert subscribers when alert returns back to normal.
+     * Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
      * 
      */
     @Import(name="notifyOnOk")
     private @Nullable Output<Boolean> notifyOnOk;
 
     /**
-     * @return Whether to notify alert subscribers when alert returns back to normal.
+     * @return Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
      * 
      */
     public Optional<Output<Boolean>> notifyOnOk() {
@@ -409,7 +409,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param notifyOnOk Whether to notify alert subscribers when alert returns back to normal.
+         * @param notifyOnOk Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
          * 
          * @return builder
          * 
@@ -420,7 +420,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param notifyOnOk Whether to notify alert subscribers when alert returns back to normal.
+         * @param notifyOnOk Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
          * 
          * @return builder
          * 

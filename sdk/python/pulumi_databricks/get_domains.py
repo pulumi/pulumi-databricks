@@ -84,7 +84,7 @@ def get_domains(page_size: Optional[_builtins.int] = None,
                 provider_config: Optional[Union['GetDomainsProviderConfigArgs', 'GetDomainsProviderConfigArgsDict', 'outputs.GetDomainsProviderConfigResult']] = None,
                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDomainsResult:
     """
-    [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+    [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
 
     [API Documentation](https://docs.databricks.com/api/workspace/domains)
 
@@ -101,6 +101,8 @@ def get_domains(page_size: Optional[_builtins.int] = None,
     ```
 
 
+    :param _builtins.int page_size: Maximum number of domains to return in a single page. Must be positive
+           and at most 1000; defaults to 1000 when omitted
     :param _builtins.str parent_domain_id: Filter by parent domain.
            - Absent: return all domains regardless of hierarchy.
            - Present: return only direct children of the specified domain
@@ -123,7 +125,7 @@ def get_domains_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
                        provider_config: pulumi.Input[Optional[Union['GetDomainsProviderConfigArgs', 'GetDomainsProviderConfigArgsDict', 'outputs.GetDomainsProviderConfigResult']]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsResult]:
     """
-    [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+    [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
 
     [API Documentation](https://docs.databricks.com/api/workspace/domains)
 
@@ -140,6 +142,8 @@ def get_domains_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
     ```
 
 
+    :param _builtins.int page_size: Maximum number of domains to return in a single page. Must be positive
+           and at most 1000; defaults to 1000 when omitted
     :param _builtins.str parent_domain_id: Filter by parent domain.
            - Absent: return all domains regardless of hierarchy.
            - Present: return only direct children of the specified domain

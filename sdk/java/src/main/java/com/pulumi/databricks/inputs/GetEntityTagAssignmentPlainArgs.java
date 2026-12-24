@@ -32,14 +32,18 @@ public final class GetEntityTagAssignmentPlainArgs extends com.pulumi.resources.
     }
 
     /**
-     * The type of the entity to which the tag is assigned
+     * The type of the entity to which the tag is assigned. Canonical values are
+     * plural, kebab-case strings, e.g. &#34;catalogs&#34;, &#34;schemas&#34;, &#34;tables&#34;,
+     * &#34;volumes&#34;, &#34;model-versions&#34;, &#34;model-services&#34;, &#34;mcp-services&#34;
      * 
      */
     @Import(name="entityType", required=true)
     private String entityType;
 
     /**
-     * @return The type of the entity to which the tag is assigned
+     * @return The type of the entity to which the tag is assigned. Canonical values are
+     * plural, kebab-case strings, e.g. &#34;catalogs&#34;, &#34;schemas&#34;, &#34;tables&#34;,
+     * &#34;volumes&#34;, &#34;model-versions&#34;, &#34;model-services&#34;, &#34;mcp-services&#34;
      * 
      */
     public String entityType() {
@@ -115,7 +119,9 @@ public final class GetEntityTagAssignmentPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param entityType The type of the entity to which the tag is assigned
+         * @param entityType The type of the entity to which the tag is assigned. Canonical values are
+         * plural, kebab-case strings, e.g. &#34;catalogs&#34;, &#34;schemas&#34;, &#34;tables&#34;,
+         * &#34;volumes&#34;, &#34;model-versions&#34;, &#34;model-services&#34;, &#34;mcp-services&#34;
          * 
          * @return builder
          * 

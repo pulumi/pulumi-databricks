@@ -14,7 +14,7 @@ namespace Pulumi.Databricks
     /// 
     /// This resource creates [Personal Access Tokens](https://docs.databricks.com/sql/user/security/personal-access-tokens.html) for the same user that is authenticated with the provider. Most likely you should use databricks.OboToken to create [On-Behalf-Of tokens](https://docs.databricks.com/administration-guide/users-groups/service-principals.html#manage-personal-access-tokens-for-a-service-principal) for a databricks.ServicePrincipal in Databricks workspaces on AWS. Databricks workspaces on other clouds use their own native OAuth token flows.
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// 
     /// ## Example Usage
     /// 
@@ -31,6 +31,11 @@ namespace Pulumi.Databricks
     ///     {
     ///         Comment = "Pulumi Provisioning",
     ///         LifetimeSeconds = 8640000,
+    ///         Scopes = new[]
+    ///         {
+    ///             "clusters",
+    ///             "sql",
+    ///         },
     ///     });
     /// 
     ///     return new Dictionary&lt;string, object?&gt;
@@ -65,6 +70,24 @@ namespace Pulumi.Databricks
     /// });
     /// ```
     /// 
+    /// Autoscoping lets the workspace reduce unused token scopes. To request a token without autoscoping, set `DisableAutoscoping` to `True` and omit `Scopes`:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Databricks = Pulumi.Databricks;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var withoutAutoscoping = new Databricks.Token("without_autoscoping", new()
+    ///     {
+    ///         DisableAutoscoping = true,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// &gt; Importing this resource is not currently supported.
@@ -81,6 +104,18 @@ namespace Pulumi.Databricks
         [Output("creationTime")]
         public Output<int> CreationTime { get; private set; } = null!;
 
+        /// <summary>
+        /// When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `Scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `Scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+        /// </summary>
+        [Output("disableAutoscoping")]
+        public Output<bool?> DisableAutoscoping { get; private set; } = null!;
+
+        /// <summary>
+        /// The API scopes enforced by the workspace, when reported. These can be narrower than `Scopes`. A change in `EffectiveScopes` alone never replaces the token.
+        /// </summary>
+        [Output("effectiveScopes")]
+        public Output<ImmutableArray<string>> EffectiveScopes { get; private set; } = null!;
+
         [Output("expiryTime")]
         public Output<int> ExpiryTime { get; private set; } = null!;
 
@@ -95,6 +130,12 @@ namespace Pulumi.Databricks
         /// </summary>
         [Output("providerConfig")]
         public Output<Outputs.TokenProviderConfig> ProviderConfig { get; private set; } = null!;
+
+        /// <summary>
+        /// The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `Scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `Scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { CreateBeforeDestroy = true }`.
+        /// </summary>
+        [Output("scopes")]
+        public Output<ImmutableArray<string>> Scopes { get; private set; } = null!;
 
         [Output("tokenId")]
         public Output<string> TokenId { get; private set; } = null!;
@@ -164,6 +205,12 @@ namespace Pulumi.Databricks
         [Input("creationTime")]
         public Input<int>? CreationTime { get; set; }
 
+        /// <summary>
+        /// When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `Scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `Scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+        /// </summary>
+        [Input("disableAutoscoping")]
+        public Input<bool>? DisableAutoscoping { get; set; }
+
         [Input("expiryTime")]
         public Input<int>? ExpiryTime { get; set; }
 
@@ -178,6 +225,18 @@ namespace Pulumi.Databricks
         /// </summary>
         [Input("providerConfig")]
         public Input<Inputs.TokenProviderConfigArgs>? ProviderConfig { get; set; }
+
+        [Input("scopes")]
+        private InputList<string>? _scopes;
+
+        /// <summary>
+        /// The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `Scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `Scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { CreateBeforeDestroy = true }`.
+        /// </summary>
+        public InputList<string> Scopes
+        {
+            get => _scopes ?? (_scopes = new InputList<string>());
+            set => _scopes = value;
+        }
 
         [Input("tokenId")]
         public Input<string>? TokenId { get; set; }
@@ -199,6 +258,24 @@ namespace Pulumi.Databricks
         [Input("creationTime")]
         public Input<int>? CreationTime { get; set; }
 
+        /// <summary>
+        /// When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `Scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `Scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+        /// </summary>
+        [Input("disableAutoscoping")]
+        public Input<bool>? DisableAutoscoping { get; set; }
+
+        [Input("effectiveScopes")]
+        private InputList<string>? _effectiveScopes;
+
+        /// <summary>
+        /// The API scopes enforced by the workspace, when reported. These can be narrower than `Scopes`. A change in `EffectiveScopes` alone never replaces the token.
+        /// </summary>
+        public InputList<string> EffectiveScopes
+        {
+            get => _effectiveScopes ?? (_effectiveScopes = new InputList<string>());
+            set => _effectiveScopes = value;
+        }
+
         [Input("expiryTime")]
         public Input<int>? ExpiryTime { get; set; }
 
@@ -213,6 +290,18 @@ namespace Pulumi.Databricks
         /// </summary>
         [Input("providerConfig")]
         public Input<Inputs.TokenProviderConfigGetArgs>? ProviderConfig { get; set; }
+
+        [Input("scopes")]
+        private InputList<string>? _scopes;
+
+        /// <summary>
+        /// The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `Scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `Scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { CreateBeforeDestroy = true }`.
+        /// </summary>
+        public InputList<string> Scopes
+        {
+            get => _scopes ?? (_scopes = new InputList<string>());
+            set => _scopes = value;
+        }
 
         [Input("tokenId")]
         public Input<string>? TokenId { get; set; }

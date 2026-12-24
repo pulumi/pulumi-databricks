@@ -98,7 +98,7 @@ namespace Pulumi.Databricks
         public Output<string?> AssumeGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+        /// (string) - The creation time of the app space. Formatted timestamp in ISO 8601
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -129,7 +129,8 @@ namespace Pulumi.Databricks
 
         /// <summary>
         /// The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-        /// It must be unique within the workspace
+        /// It must be unique within the workspace.
+        /// It can't start or end with a hyphen, and it can't be changed after the space is created
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -147,22 +148,29 @@ namespace Pulumi.Databricks
         public Output<ImmutableArray<Outputs.AppSpaceResource>> Resources { get; private set; } = null!;
 
         /// <summary>
-        /// (string) - The service principal client ID for the app space
+        /// (string) - OAuth client ID of the app space's service principal
         /// </summary>
         [Output("servicePrincipalClientId")]
         public Output<string> ServicePrincipalClientId { get; private set; } = null!;
 
         /// <summary>
-        /// (integer) - The service principal ID for the app space
+        /// (integer) - Numeric ID of the app space's service principal
         /// </summary>
         [Output("servicePrincipalId")]
         public Output<int> ServicePrincipalId { get; private set; } = null!;
 
         /// <summary>
-        /// (string) - The service principal name for the app space
+        /// (string) - Display name of the app space's service principal
         /// </summary>
         [Output("servicePrincipalName")]
         public Output<string> ServicePrincipalName { get; private set; } = null!;
+
+        /// <summary>
+        /// (string) - The kind of app space. A default space is available to every workspace user and can't be
+        /// updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+        /// </summary>
+        [Output("spaceType")]
+        public Output<string> SpaceType { get; private set; } = null!;
 
         /// <summary>
         /// (SpaceStatus) - The status of the app space
@@ -171,7 +179,7 @@ namespace Pulumi.Databricks
         public Output<Outputs.AppSpaceStatus> Status { get; private set; } = null!;
 
         /// <summary>
-        /// (string) - The update time of the app space. Formatted timestamp in ISO 6801
+        /// (string) - The update time of the app space. Formatted timestamp in ISO 8601
         /// </summary>
         [Output("updateTime")]
         public Output<string> UpdateTime { get; private set; } = null!;
@@ -189,7 +197,8 @@ namespace Pulumi.Databricks
         public Output<string?> UsagePolicyId { get; private set; } = null!;
 
         /// <summary>
-        /// OAuth scopes for apps in the space
+        /// API scopes that apps in the space can request for user authorization. See
+        /// https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
         /// </summary>
         [Output("userApiScopes")]
         public Output<ImmutableArray<string>> UserApiScopes { get; private set; } = null!;
@@ -256,7 +265,8 @@ namespace Pulumi.Databricks
 
         /// <summary>
         /// The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-        /// It must be unique within the workspace
+        /// It must be unique within the workspace.
+        /// It can't start or end with a hyphen, and it can't be changed after the space is created
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -289,7 +299,8 @@ namespace Pulumi.Databricks
         private InputList<string>? _userApiScopes;
 
         /// <summary>
-        /// OAuth scopes for apps in the space
+        /// API scopes that apps in the space can request for user authorization. See
+        /// https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
         /// </summary>
         public InputList<string> UserApiScopes
         {
@@ -314,7 +325,7 @@ namespace Pulumi.Databricks
         public Input<string>? AssumeGroupId { get; set; }
 
         /// <summary>
-        /// (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+        /// (string) - The creation time of the app space. Formatted timestamp in ISO 8601
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -351,7 +362,8 @@ namespace Pulumi.Databricks
 
         /// <summary>
         /// The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-        /// It must be unique within the workspace
+        /// It must be unique within the workspace.
+        /// It can't start or end with a hyphen, and it can't be changed after the space is created
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -375,22 +387,29 @@ namespace Pulumi.Databricks
         }
 
         /// <summary>
-        /// (string) - The service principal client ID for the app space
+        /// (string) - OAuth client ID of the app space's service principal
         /// </summary>
         [Input("servicePrincipalClientId")]
         public Input<string>? ServicePrincipalClientId { get; set; }
 
         /// <summary>
-        /// (integer) - The service principal ID for the app space
+        /// (integer) - Numeric ID of the app space's service principal
         /// </summary>
         [Input("servicePrincipalId")]
         public Input<int>? ServicePrincipalId { get; set; }
 
         /// <summary>
-        /// (string) - The service principal name for the app space
+        /// (string) - Display name of the app space's service principal
         /// </summary>
         [Input("servicePrincipalName")]
         public Input<string>? ServicePrincipalName { get; set; }
+
+        /// <summary>
+        /// (string) - The kind of app space. A default space is available to every workspace user and can't be
+        /// updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+        /// </summary>
+        [Input("spaceType")]
+        public Input<string>? SpaceType { get; set; }
 
         /// <summary>
         /// (SpaceStatus) - The status of the app space
@@ -399,7 +418,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.AppSpaceStatusGetArgs>? Status { get; set; }
 
         /// <summary>
-        /// (string) - The update time of the app space. Formatted timestamp in ISO 6801
+        /// (string) - The update time of the app space. Formatted timestamp in ISO 8601
         /// </summary>
         [Input("updateTime")]
         public Input<string>? UpdateTime { get; set; }
@@ -420,7 +439,8 @@ namespace Pulumi.Databricks
         private InputList<string>? _userApiScopes;
 
         /// <summary>
-        /// OAuth scopes for apps in the space
+        /// API scopes that apps in the space can request for user authorization. See
+        /// https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
         /// </summary>
         public InputList<string> UserApiScopes
         {

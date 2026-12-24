@@ -41,8 +41,12 @@ class KnowledgeAssistantKnowledgeSourceArgs:
         :param pulumi.Input[_builtins.str] parent: Parent resource where this source will be created.
                Format: knowledge-assistants/{knowledge_assistant_id}
         :param pulumi.Input[_builtins.str] source_type: The type of the source: "index", "files", or "file_table".
+               It must match the spec field that is set in the same request.
                Required when creating a Knowledge Source.
                When updating a Knowledge Source, this field is ignored
+        :param pulumi.Input['KnowledgeAssistantKnowledgeSourceFileTableArgs'] file_table: Specification for a Unity Catalog table that contains file content
+        :param pulumi.Input['KnowledgeAssistantKnowledgeSourceFilesArgs'] files: Specification for a Unity Catalog volume path that contains files
+        :param pulumi.Input['KnowledgeAssistantKnowledgeSourceIndexArgs'] index: Specification for a Vector Search index source
         :param pulumi.Input['KnowledgeAssistantKnowledgeSourceProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
         """
         pulumi.set(__self__, "description", description)
@@ -104,6 +108,7 @@ class KnowledgeAssistantKnowledgeSourceArgs:
     def source_type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of the source: "index", "files", or "file_table".
+        It must match the spec field that is set in the same request.
         Required when creating a Knowledge Source.
         When updating a Knowledge Source, this field is ignored
         """
@@ -116,6 +121,9 @@ class KnowledgeAssistantKnowledgeSourceArgs:
     @_builtins.property
     @pulumi.getter(name="fileTable")
     def file_table(self) -> pulumi.Input[Optional['KnowledgeAssistantKnowledgeSourceFileTableArgs']]:
+        """
+        Specification for a Unity Catalog table that contains file content
+        """
         return pulumi.get(self, "file_table")
 
     @file_table.setter
@@ -125,6 +133,9 @@ class KnowledgeAssistantKnowledgeSourceArgs:
     @_builtins.property
     @pulumi.getter
     def files(self) -> pulumi.Input[Optional['KnowledgeAssistantKnowledgeSourceFilesArgs']]:
+        """
+        Specification for a Unity Catalog volume path that contains files
+        """
         return pulumi.get(self, "files")
 
     @files.setter
@@ -134,6 +145,9 @@ class KnowledgeAssistantKnowledgeSourceArgs:
     @_builtins.property
     @pulumi.getter
     def index(self) -> pulumi.Input[Optional['KnowledgeAssistantKnowledgeSourceIndexArgs']]:
+        """
+        Specification for a Vector Search index source
+        """
         return pulumi.get(self, "index")
 
     @index.setter
@@ -178,16 +192,23 @@ class _KnowledgeAssistantKnowledgeSourceState:
         :param pulumi.Input[_builtins.str] display_name: Human-readable display name of the knowledge source.
                Required when creating a Knowledge Source.
                When updating a Knowledge Source, optional unless included in update_mask
-        :param pulumi.Input[_builtins.str] knowledge_cutoff_time: (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+        :param pulumi.Input['KnowledgeAssistantKnowledgeSourceFileTableArgs'] file_table: Specification for a Unity Catalog table that contains file content
+        :param pulumi.Input['KnowledgeAssistantKnowledgeSourceFilesArgs'] files: Specification for a Unity Catalog volume path that contains files
+        :param pulumi.Input['KnowledgeAssistantKnowledgeSourceIndexArgs'] index: Specification for a Vector Search index source
+        :param pulumi.Input[_builtins.str] knowledge_cutoff_time: (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+               been ingested. The server sets this field as ingestion progresses; it is not the time
+               the source was created
         :param pulumi.Input[_builtins.str] name: (string) - Full resource name:
                knowledge-assistants/{knowledge_assistant_id}/knowledge-sources/{knowledge_source_id}
         :param pulumi.Input[_builtins.str] parent: Parent resource where this source will be created.
                Format: knowledge-assistants/{knowledge_assistant_id}
         :param pulumi.Input['KnowledgeAssistantKnowledgeSourceProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[_builtins.str] source_type: The type of the source: "index", "files", or "file_table".
+               It must match the spec field that is set in the same request.
                Required when creating a Knowledge Source.
                When updating a Knowledge Source, this field is ignored
-        :param pulumi.Input[_builtins.str] state: (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+        :param pulumi.Input[_builtins.str] state: (string) - The ingestion state of the knowledge source.
+               The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -257,6 +278,9 @@ class _KnowledgeAssistantKnowledgeSourceState:
     @_builtins.property
     @pulumi.getter(name="fileTable")
     def file_table(self) -> pulumi.Input[Optional['KnowledgeAssistantKnowledgeSourceFileTableArgs']]:
+        """
+        Specification for a Unity Catalog table that contains file content
+        """
         return pulumi.get(self, "file_table")
 
     @file_table.setter
@@ -266,6 +290,9 @@ class _KnowledgeAssistantKnowledgeSourceState:
     @_builtins.property
     @pulumi.getter
     def files(self) -> pulumi.Input[Optional['KnowledgeAssistantKnowledgeSourceFilesArgs']]:
+        """
+        Specification for a Unity Catalog volume path that contains files
+        """
         return pulumi.get(self, "files")
 
     @files.setter
@@ -275,6 +302,9 @@ class _KnowledgeAssistantKnowledgeSourceState:
     @_builtins.property
     @pulumi.getter
     def index(self) -> pulumi.Input[Optional['KnowledgeAssistantKnowledgeSourceIndexArgs']]:
+        """
+        Specification for a Vector Search index source
+        """
         return pulumi.get(self, "index")
 
     @index.setter
@@ -285,7 +315,9 @@ class _KnowledgeAssistantKnowledgeSourceState:
     @pulumi.getter(name="knowledgeCutoffTime")
     def knowledge_cutoff_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+        (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+        been ingested. The server sets this field as ingestion progresses; it is not the time
+        the source was created
         """
         return pulumi.get(self, "knowledge_cutoff_time")
 
@@ -336,6 +368,7 @@ class _KnowledgeAssistantKnowledgeSourceState:
     def source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of the source: "index", "files", or "file_table".
+        It must match the spec field that is set in the same request.
         Required when creating a Knowledge Source.
         When updating a Knowledge Source, this field is ignored
         """
@@ -349,7 +382,8 @@ class _KnowledgeAssistantKnowledgeSourceState:
     @pulumi.getter
     def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+        (string) - The ingestion state of the knowledge source.
+        The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
         """
         return pulumi.get(self, "state")
 
@@ -387,10 +421,14 @@ class KnowledgeAssistantKnowledgeSource(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] display_name: Human-readable display name of the knowledge source.
                Required when creating a Knowledge Source.
                When updating a Knowledge Source, optional unless included in update_mask
+        :param pulumi.Input[Union['KnowledgeAssistantKnowledgeSourceFileTableArgs', 'KnowledgeAssistantKnowledgeSourceFileTableArgsDict', 'outputs.KnowledgeAssistantKnowledgeSourceFileTable']] file_table: Specification for a Unity Catalog table that contains file content
+        :param pulumi.Input[Union['KnowledgeAssistantKnowledgeSourceFilesArgs', 'KnowledgeAssistantKnowledgeSourceFilesArgsDict', 'outputs.KnowledgeAssistantKnowledgeSourceFiles']] files: Specification for a Unity Catalog volume path that contains files
+        :param pulumi.Input[Union['KnowledgeAssistantKnowledgeSourceIndexArgs', 'KnowledgeAssistantKnowledgeSourceIndexArgsDict', 'outputs.KnowledgeAssistantKnowledgeSourceIndex']] index: Specification for a Vector Search index source
         :param pulumi.Input[_builtins.str] parent: Parent resource where this source will be created.
                Format: knowledge-assistants/{knowledge_assistant_id}
         :param pulumi.Input[Union['KnowledgeAssistantKnowledgeSourceProviderConfigArgs', 'KnowledgeAssistantKnowledgeSourceProviderConfigArgsDict', 'outputs.KnowledgeAssistantKnowledgeSourceProviderConfig']] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[_builtins.str] source_type: The type of the source: "index", "files", or "file_table".
+               It must match the spec field that is set in the same request.
                Required when creating a Knowledge Source.
                When updating a Knowledge Source, this field is ignored
         """
@@ -494,16 +532,23 @@ class KnowledgeAssistantKnowledgeSource(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] display_name: Human-readable display name of the knowledge source.
                Required when creating a Knowledge Source.
                When updating a Knowledge Source, optional unless included in update_mask
-        :param pulumi.Input[_builtins.str] knowledge_cutoff_time: (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+        :param pulumi.Input[Union['KnowledgeAssistantKnowledgeSourceFileTableArgs', 'KnowledgeAssistantKnowledgeSourceFileTableArgsDict', 'outputs.KnowledgeAssistantKnowledgeSourceFileTable']] file_table: Specification for a Unity Catalog table that contains file content
+        :param pulumi.Input[Union['KnowledgeAssistantKnowledgeSourceFilesArgs', 'KnowledgeAssistantKnowledgeSourceFilesArgsDict', 'outputs.KnowledgeAssistantKnowledgeSourceFiles']] files: Specification for a Unity Catalog volume path that contains files
+        :param pulumi.Input[Union['KnowledgeAssistantKnowledgeSourceIndexArgs', 'KnowledgeAssistantKnowledgeSourceIndexArgsDict', 'outputs.KnowledgeAssistantKnowledgeSourceIndex']] index: Specification for a Vector Search index source
+        :param pulumi.Input[_builtins.str] knowledge_cutoff_time: (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+               been ingested. The server sets this field as ingestion progresses; it is not the time
+               the source was created
         :param pulumi.Input[_builtins.str] name: (string) - Full resource name:
                knowledge-assistants/{knowledge_assistant_id}/knowledge-sources/{knowledge_source_id}
         :param pulumi.Input[_builtins.str] parent: Parent resource where this source will be created.
                Format: knowledge-assistants/{knowledge_assistant_id}
         :param pulumi.Input[Union['KnowledgeAssistantKnowledgeSourceProviderConfigArgs', 'KnowledgeAssistantKnowledgeSourceProviderConfigArgsDict', 'outputs.KnowledgeAssistantKnowledgeSourceProviderConfig']] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[_builtins.str] source_type: The type of the source: "index", "files", or "file_table".
+               It must match the spec field that is set in the same request.
                Required when creating a Knowledge Source.
                When updating a Knowledge Source, this field is ignored
-        :param pulumi.Input[_builtins.str] state: (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+        :param pulumi.Input[_builtins.str] state: (string) - The ingestion state of the knowledge source.
+               The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -584,23 +629,34 @@ class KnowledgeAssistantKnowledgeSource(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="fileTable")
     def file_table(self) -> pulumi.Output[Optional['outputs.KnowledgeAssistantKnowledgeSourceFileTable']]:
+        """
+        Specification for a Unity Catalog table that contains file content
+        """
         return pulumi.get(self, "file_table")
 
     @_builtins.property
     @pulumi.getter
     def files(self) -> pulumi.Output[Optional['outputs.KnowledgeAssistantKnowledgeSourceFiles']]:
+        """
+        Specification for a Unity Catalog volume path that contains files
+        """
         return pulumi.get(self, "files")
 
     @_builtins.property
     @pulumi.getter
     def index(self) -> pulumi.Output[Optional['outputs.KnowledgeAssistantKnowledgeSourceIndex']]:
+        """
+        Specification for a Vector Search index source
+        """
         return pulumi.get(self, "index")
 
     @_builtins.property
     @pulumi.getter(name="knowledgeCutoffTime")
     def knowledge_cutoff_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+        (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+        been ingested. The server sets this field as ingestion progresses; it is not the time
+        the source was created
         """
         return pulumi.get(self, "knowledge_cutoff_time")
 
@@ -635,6 +691,7 @@ class KnowledgeAssistantKnowledgeSource(pulumi.CustomResource):
     def source_type(self) -> pulumi.Output[_builtins.str]:
         """
         The type of the source: "index", "files", or "file_table".
+        It must match the spec field that is set in the same request.
         Required when creating a Knowledge Source.
         When updating a Knowledge Source, this field is ignored
         """
@@ -644,7 +701,8 @@ class KnowledgeAssistantKnowledgeSource(pulumi.CustomResource):
     @pulumi.getter
     def state(self) -> pulumi.Output[_builtins.str]:
         """
-        (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+        (string) - The ingestion state of the knowledge source.
+        The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
         """
         return pulumi.get(self, "state")
 

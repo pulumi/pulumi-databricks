@@ -83,13 +83,13 @@ def get_dashboards(dashboard_name_contains: Optional[_builtins.str] = None,
     import pulumi
     from typing import Any
     import pulumi_databricks as databricks
+    import pulumi_std as std
     import typing
 
     all = databricks.get_dashboards()
     dashboards_permissions: list[databricks.Permissions] = []
-    for dashboards_permissions_range in [{"key": k, "value": v} for [k, v] in enumerate([__item.dashboard_id for __item in typing.cast(typing.Iterable, all.dashboards)])]:
+    for dashboards_permissions_range in [{"key": k, "value": v} for [k, v] in enumerate(std.toset(input=[__item.dashboard_id for __item in typing.cast(typing.Iterable, all.dashboards)]).result)]:
         dashboards_permissions.append(databricks.Permissions(f"dashboards_permissions-{dashboards_permissions_range['key']}",
-            depends=[all],
             dashboard_id=dashboards_permissions_range["value"],
             access_controls=[{
                 "group_name": "Example Group",
@@ -124,13 +124,13 @@ def get_dashboards_output(dashboard_name_contains: pulumi.Input[Optional[_builti
     import pulumi
     from typing import Any
     import pulumi_databricks as databricks
+    import pulumi_std as std
     import typing
 
     all = databricks.get_dashboards()
     dashboards_permissions: list[databricks.Permissions] = []
-    for dashboards_permissions_range in [{"key": k, "value": v} for [k, v] in enumerate([__item.dashboard_id for __item in typing.cast(typing.Iterable, all.dashboards)])]:
+    for dashboards_permissions_range in [{"key": k, "value": v} for [k, v] in enumerate(std.toset(input=[__item.dashboard_id for __item in typing.cast(typing.Iterable, all.dashboards)]).result)]:
         dashboards_permissions.append(databricks.Permissions(f"dashboards_permissions-{dashboards_permissions_range['key']}",
-            depends=[all],
             dashboard_id=dashboards_permissions_range["value"],
             access_controls=[{
                 "group_name": "Example Group",

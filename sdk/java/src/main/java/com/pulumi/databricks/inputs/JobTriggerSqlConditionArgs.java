@@ -5,6 +5,7 @@ package com.pulumi.databricks.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.databricks.inputs.JobTriggerSqlConditionFileArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
@@ -16,11 +17,26 @@ public final class JobTriggerSqlConditionArgs extends com.pulumi.resources.Resou
 
     public static final JobTriggerSqlConditionArgs Empty = new JobTriggerSqlConditionArgs();
 
-    @Import(name="sqlQueryId", required=true)
-    private Output<String> sqlQueryId;
+    /**
+     * block consisting of single string fields:
+     * 
+     */
+    @Import(name="file")
+    private @Nullable Output<JobTriggerSqlConditionFileArgs> file;
 
-    public Output<String> sqlQueryId() {
-        return this.sqlQueryId;
+    /**
+     * @return block consisting of single string fields:
+     * 
+     */
+    public Optional<Output<JobTriggerSqlConditionFileArgs>> file() {
+        return Optional.ofNullable(this.file);
+    }
+
+    @Import(name="sqlQueryId")
+    private @Nullable Output<String> sqlQueryId;
+
+    public Optional<Output<String>> sqlQueryId() {
+        return Optional.ofNullable(this.sqlQueryId);
     }
 
     @Import(name="triggerMode")
@@ -40,6 +56,7 @@ public final class JobTriggerSqlConditionArgs extends com.pulumi.resources.Resou
     private JobTriggerSqlConditionArgs() {}
 
     private JobTriggerSqlConditionArgs(JobTriggerSqlConditionArgs $) {
+        this.file = $.file;
         this.sqlQueryId = $.sqlQueryId;
         this.triggerMode = $.triggerMode;
         this.warehouseId = $.warehouseId;
@@ -63,7 +80,28 @@ public final class JobTriggerSqlConditionArgs extends com.pulumi.resources.Resou
             $ = new JobTriggerSqlConditionArgs(Objects.requireNonNull(defaults));
         }
 
-        public Builder sqlQueryId(Output<String> sqlQueryId) {
+        /**
+         * @param file block consisting of single string fields:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder file(@Nullable Output<JobTriggerSqlConditionFileArgs> file) {
+            $.file = file;
+            return this;
+        }
+
+        /**
+         * @param file block consisting of single string fields:
+         * 
+         * @return builder
+         * 
+         */
+        public Builder file(JobTriggerSqlConditionFileArgs file) {
+            return file(Output.of(file));
+        }
+
+        public Builder sqlQueryId(@Nullable Output<String> sqlQueryId) {
             $.sqlQueryId = sqlQueryId;
             return this;
         }
@@ -91,9 +129,6 @@ public final class JobTriggerSqlConditionArgs extends com.pulumi.resources.Resou
         }
 
         public JobTriggerSqlConditionArgs build() {
-            if ($.sqlQueryId == null) {
-                throw new MissingRequiredPropertyException("JobTriggerSqlConditionArgs", "sqlQueryId");
-            }
             if ($.warehouseId == null) {
                 throw new MissingRequiredPropertyException("JobTriggerSqlConditionArgs", "warehouseId");
             }

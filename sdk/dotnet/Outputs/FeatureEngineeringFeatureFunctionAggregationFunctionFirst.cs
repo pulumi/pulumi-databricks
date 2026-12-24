@@ -13,11 +13,16 @@ namespace Pulumi.Databricks.Outputs
     [OutputType]
     public sealed class FeatureEngineeringFeatureFunctionAggregationFunctionFirst
     {
+        public readonly bool? IgnoreNulls;
         public readonly string Input;
 
         [OutputConstructor]
-        private FeatureEngineeringFeatureFunctionAggregationFunctionFirst(string input)
+        private FeatureEngineeringFeatureFunctionAggregationFunctionFirst(
+            bool? ignoreNulls,
+
+            string input)
         {
+            IgnoreNulls = ignoreNulls;
             Input = input;
         }
     }

@@ -18,7 +18,7 @@ public final class CredentialAzureManagedIdentity {
      */
     private String accessConnectorId;
     /**
-     * @return Unique ID of the credential.
+     * @return The Databricks internal ID that represents this service account.
      * 
      */
     private @Nullable String credentialId;
@@ -39,7 +39,7 @@ public final class CredentialAzureManagedIdentity {
         return this.accessConnectorId;
     }
     /**
-     * @return Unique ID of the credential.
+     * @return The Databricks internal ID that represents this service account.
      * 
      */
     public Optional<String> credentialId() {

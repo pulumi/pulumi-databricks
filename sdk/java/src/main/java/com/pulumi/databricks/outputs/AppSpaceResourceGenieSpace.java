@@ -12,17 +12,23 @@ import java.util.Objects;
 public final class AppSpaceResourceGenieSpace {
     /**
      * @return The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     private String name;
     private String permission;
+    /**
+     * @return ID of the Genie space
+     * 
+     */
     private String spaceId;
 
     private AppSpaceResourceGenieSpace() {}
     /**
      * @return The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     public String name() {
@@ -31,6 +37,10 @@ public final class AppSpaceResourceGenieSpace {
     public String permission() {
         return this.permission;
     }
+    /**
+     * @return ID of the Genie space
+     * 
+     */
     public String spaceId() {
         return this.spaceId;
     }

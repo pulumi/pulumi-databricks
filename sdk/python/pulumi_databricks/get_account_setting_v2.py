@@ -27,7 +27,7 @@ class GetAccountSettingV2Result:
     """
     A collection of values returned by getAccountSettingV2.
     """
-    def __init__(__self__, aibi_dashboard_embedding_access_policy=None, aibi_dashboard_embedding_approved_domains=None, allowed_apps_user_api_scopes=None, automatic_cluster_update_workspace=None, boolean_val=None, collaboration_platform_connectivity=None, effective_aibi_dashboard_embedding_access_policy=None, effective_aibi_dashboard_embedding_approved_domains=None, effective_allowed_apps_user_api_scopes=None, effective_automatic_cluster_update_workspace=None, effective_boolean_val=None, effective_collaboration_platform_connectivity=None, effective_integer_val=None, effective_operational_email_custom_recipient=None, effective_personal_compute=None, effective_restrict_workspace_admins=None, effective_string_val=None, effective_workspace_label=None, integer_val=None, name=None, operational_email_custom_recipient=None, personal_compute=None, restrict_workspace_admins=None, string_val=None, workspace_label=None):
+    def __init__(__self__, aibi_dashboard_embedding_access_policy=None, aibi_dashboard_embedding_approved_domains=None, allowed_apps_user_api_scopes=None, automatic_cluster_update_workspace=None, boolean_val=None, collaboration_platform_connectivity=None, effective_aibi_dashboard_embedding_access_policy=None, effective_aibi_dashboard_embedding_approved_domains=None, effective_allowed_apps_user_api_scopes=None, effective_automatic_cluster_update_workspace=None, effective_boolean_val=None, effective_collaboration_platform_connectivity=None, effective_integer_val=None, effective_operational_email_custom_recipient=None, effective_personal_compute=None, effective_repo_allowlist_permission=None, effective_restrict_workspace_admins=None, effective_string_val=None, effective_workspace_dashboard_theme=None, effective_workspace_label=None, integer_val=None, name=None, operational_email_custom_recipient=None, personal_compute=None, repo_allowlist_permission=None, restrict_workspace_admins=None, string_val=None, workspace_dashboard_theme=None, workspace_label=None):
         if aibi_dashboard_embedding_access_policy and not isinstance(aibi_dashboard_embedding_access_policy, dict):
             raise TypeError("Expected argument 'aibi_dashboard_embedding_access_policy' to be a dict")
         pulumi.set(__self__, "aibi_dashboard_embedding_access_policy", aibi_dashboard_embedding_access_policy)
@@ -73,12 +73,18 @@ class GetAccountSettingV2Result:
         if effective_personal_compute and not isinstance(effective_personal_compute, dict):
             raise TypeError("Expected argument 'effective_personal_compute' to be a dict")
         pulumi.set(__self__, "effective_personal_compute", effective_personal_compute)
+        if effective_repo_allowlist_permission and not isinstance(effective_repo_allowlist_permission, dict):
+            raise TypeError("Expected argument 'effective_repo_allowlist_permission' to be a dict")
+        pulumi.set(__self__, "effective_repo_allowlist_permission", effective_repo_allowlist_permission)
         if effective_restrict_workspace_admins and not isinstance(effective_restrict_workspace_admins, dict):
             raise TypeError("Expected argument 'effective_restrict_workspace_admins' to be a dict")
         pulumi.set(__self__, "effective_restrict_workspace_admins", effective_restrict_workspace_admins)
         if effective_string_val and not isinstance(effective_string_val, dict):
             raise TypeError("Expected argument 'effective_string_val' to be a dict")
         pulumi.set(__self__, "effective_string_val", effective_string_val)
+        if effective_workspace_dashboard_theme and not isinstance(effective_workspace_dashboard_theme, dict):
+            raise TypeError("Expected argument 'effective_workspace_dashboard_theme' to be a dict")
+        pulumi.set(__self__, "effective_workspace_dashboard_theme", effective_workspace_dashboard_theme)
         if effective_workspace_label and not isinstance(effective_workspace_label, dict):
             raise TypeError("Expected argument 'effective_workspace_label' to be a dict")
         pulumi.set(__self__, "effective_workspace_label", effective_workspace_label)
@@ -94,12 +100,18 @@ class GetAccountSettingV2Result:
         if personal_compute and not isinstance(personal_compute, dict):
             raise TypeError("Expected argument 'personal_compute' to be a dict")
         pulumi.set(__self__, "personal_compute", personal_compute)
+        if repo_allowlist_permission and not isinstance(repo_allowlist_permission, dict):
+            raise TypeError("Expected argument 'repo_allowlist_permission' to be a dict")
+        pulumi.set(__self__, "repo_allowlist_permission", repo_allowlist_permission)
         if restrict_workspace_admins and not isinstance(restrict_workspace_admins, dict):
             raise TypeError("Expected argument 'restrict_workspace_admins' to be a dict")
         pulumi.set(__self__, "restrict_workspace_admins", restrict_workspace_admins)
         if string_val and not isinstance(string_val, dict):
             raise TypeError("Expected argument 'string_val' to be a dict")
         pulumi.set(__self__, "string_val", string_val)
+        if workspace_dashboard_theme and not isinstance(workspace_dashboard_theme, dict):
+            raise TypeError("Expected argument 'workspace_dashboard_theme' to be a dict")
+        pulumi.set(__self__, "workspace_dashboard_theme", workspace_dashboard_theme)
         if workspace_label and not isinstance(workspace_label, dict):
             raise TypeError("Expected argument 'workspace_label' to be a dict")
         pulumi.set(__self__, "workspace_label", workspace_label)
@@ -225,6 +237,14 @@ class GetAccountSettingV2Result:
         return pulumi.get(self, "effective_personal_compute")
 
     @_builtins.property
+    @pulumi.getter(name="effectiveRepoAllowlistPermission")
+    def effective_repo_allowlist_permission(self) -> 'outputs.GetAccountSettingV2EffectiveRepoAllowlistPermissionResult':
+        """
+        (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+        """
+        return pulumi.get(self, "effective_repo_allowlist_permission")
+
+    @_builtins.property
     @pulumi.getter(name="effectiveRestrictWorkspaceAdmins")
     def effective_restrict_workspace_admins(self) -> 'outputs.GetAccountSettingV2EffectiveRestrictWorkspaceAdminsResult':
         """
@@ -239,6 +259,14 @@ class GetAccountSettingV2Result:
         (StringMessage) - Effective setting value for string type setting. This is the final effective value of setting. To set a value use string_val
         """
         return pulumi.get(self, "effective_string_val")
+
+    @_builtins.property
+    @pulumi.getter(name="effectiveWorkspaceDashboardTheme")
+    def effective_workspace_dashboard_theme(self) -> 'outputs.GetAccountSettingV2EffectiveWorkspaceDashboardThemeResult':
+        """
+        (DashboardTheme) - Effective setting value for the workspace_dashboard_theme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+        """
+        return pulumi.get(self, "effective_workspace_dashboard_theme")
 
     @_builtins.property
     @pulumi.getter(name="effectiveWorkspaceLabel")
@@ -260,7 +288,7 @@ class GetAccountSettingV2Result:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        (string) - Name of the setting
+        (string) - Name of the setting. The settings metadata endpoint lists the names available at each scope
         """
         return pulumi.get(self, "name")
 
@@ -281,6 +309,14 @@ class GetAccountSettingV2Result:
         return pulumi.get(self, "personal_compute")
 
     @_builtins.property
+    @pulumi.getter(name="repoAllowlistPermission")
+    def repo_allowlist_permission(self) -> 'outputs.GetAccountSettingV2RepoAllowlistPermissionResult':
+        """
+        (ReposAllowListPermissionMessage) - Saved Git folder allowlist permission. Check effective_repo_allowlist_permission for the evaluated value
+        """
+        return pulumi.get(self, "repo_allowlist_permission")
+
+    @_builtins.property
     @pulumi.getter(name="restrictWorkspaceAdmins")
     def restrict_workspace_admins(self) -> 'outputs.GetAccountSettingV2RestrictWorkspaceAdminsResult':
         """
@@ -295,6 +331,14 @@ class GetAccountSettingV2Result:
         (StringMessage) - Setting value for string type setting. This is the setting value set by consumers, check effective_string_val for final setting value
         """
         return pulumi.get(self, "string_val")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceDashboardTheme")
+    def workspace_dashboard_theme(self) -> 'outputs.GetAccountSettingV2WorkspaceDashboardThemeResult':
+        """
+        (DashboardTheme) - Setting value for the workspace_dashboard_theme setting. This is the setting value set by consumers. Check effective_workspace_dashboard_theme for the final setting value
+        """
+        return pulumi.get(self, "workspace_dashboard_theme")
 
     @_builtins.property
     @pulumi.getter(name="workspaceLabel")
@@ -326,15 +370,19 @@ class AwaitableGetAccountSettingV2Result(GetAccountSettingV2Result):
             effective_integer_val=self.effective_integer_val,
             effective_operational_email_custom_recipient=self.effective_operational_email_custom_recipient,
             effective_personal_compute=self.effective_personal_compute,
+            effective_repo_allowlist_permission=self.effective_repo_allowlist_permission,
             effective_restrict_workspace_admins=self.effective_restrict_workspace_admins,
             effective_string_val=self.effective_string_val,
+            effective_workspace_dashboard_theme=self.effective_workspace_dashboard_theme,
             effective_workspace_label=self.effective_workspace_label,
             integer_val=self.integer_val,
             name=self.name,
             operational_email_custom_recipient=self.operational_email_custom_recipient,
             personal_compute=self.personal_compute,
+            repo_allowlist_permission=self.repo_allowlist_permission,
             restrict_workspace_admins=self.restrict_workspace_admins,
             string_val=self.string_val,
+            workspace_dashboard_theme=self.workspace_dashboard_theme,
             workspace_label=self.workspace_label)
 
 
@@ -362,7 +410,7 @@ def get_account_setting_v2(name: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str name: Name of the setting
+    :param _builtins.str name: Name of the setting. The settings metadata endpoint lists the names available at each scope
     """
     __args__ = dict()
     __args__['name'] = name
@@ -385,15 +433,19 @@ def get_account_setting_v2(name: Optional[_builtins.str] = None,
         effective_integer_val=pulumi.get(__ret__, 'effective_integer_val'),
         effective_operational_email_custom_recipient=pulumi.get(__ret__, 'effective_operational_email_custom_recipient'),
         effective_personal_compute=pulumi.get(__ret__, 'effective_personal_compute'),
+        effective_repo_allowlist_permission=pulumi.get(__ret__, 'effective_repo_allowlist_permission'),
         effective_restrict_workspace_admins=pulumi.get(__ret__, 'effective_restrict_workspace_admins'),
         effective_string_val=pulumi.get(__ret__, 'effective_string_val'),
+        effective_workspace_dashboard_theme=pulumi.get(__ret__, 'effective_workspace_dashboard_theme'),
         effective_workspace_label=pulumi.get(__ret__, 'effective_workspace_label'),
         integer_val=pulumi.get(__ret__, 'integer_val'),
         name=pulumi.get(__ret__, 'name'),
         operational_email_custom_recipient=pulumi.get(__ret__, 'operational_email_custom_recipient'),
         personal_compute=pulumi.get(__ret__, 'personal_compute'),
+        repo_allowlist_permission=pulumi.get(__ret__, 'repo_allowlist_permission'),
         restrict_workspace_admins=pulumi.get(__ret__, 'restrict_workspace_admins'),
         string_val=pulumi.get(__ret__, 'string_val'),
+        workspace_dashboard_theme=pulumi.get(__ret__, 'workspace_dashboard_theme'),
         workspace_label=pulumi.get(__ret__, 'workspace_label'))
 def get_account_setting_v2_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountSettingV2Result]:
@@ -419,7 +471,7 @@ def get_account_setting_v2_output(name: pulumi.Input[Optional[_builtins.str]] = 
     ```
 
 
-    :param _builtins.str name: Name of the setting
+    :param _builtins.str name: Name of the setting. The settings metadata endpoint lists the names available at each scope
     """
     __args__ = dict()
     __args__['name'] = name
@@ -441,13 +493,17 @@ def get_account_setting_v2_output(name: pulumi.Input[Optional[_builtins.str]] = 
         effective_integer_val=pulumi.get(__response__, 'effective_integer_val'),
         effective_operational_email_custom_recipient=pulumi.get(__response__, 'effective_operational_email_custom_recipient'),
         effective_personal_compute=pulumi.get(__response__, 'effective_personal_compute'),
+        effective_repo_allowlist_permission=pulumi.get(__response__, 'effective_repo_allowlist_permission'),
         effective_restrict_workspace_admins=pulumi.get(__response__, 'effective_restrict_workspace_admins'),
         effective_string_val=pulumi.get(__response__, 'effective_string_val'),
+        effective_workspace_dashboard_theme=pulumi.get(__response__, 'effective_workspace_dashboard_theme'),
         effective_workspace_label=pulumi.get(__response__, 'effective_workspace_label'),
         integer_val=pulumi.get(__response__, 'integer_val'),
         name=pulumi.get(__response__, 'name'),
         operational_email_custom_recipient=pulumi.get(__response__, 'operational_email_custom_recipient'),
         personal_compute=pulumi.get(__response__, 'personal_compute'),
+        repo_allowlist_permission=pulumi.get(__response__, 'repo_allowlist_permission'),
         restrict_workspace_admins=pulumi.get(__response__, 'restrict_workspace_admins'),
         string_val=pulumi.get(__response__, 'string_val'),
+        workspace_dashboard_theme=pulumi.get(__response__, 'workspace_dashboard_theme'),
         workspace_label=pulumi.get(__response__, 'workspace_label')))

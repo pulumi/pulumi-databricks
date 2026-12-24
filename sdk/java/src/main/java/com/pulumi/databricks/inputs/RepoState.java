@@ -34,14 +34,14 @@ public final class RepoState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Hash of the HEAD commit at time of the last executed operation. It won&#39;t change if you manually perform pull operation via UI or API
+     * Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn&#39;t check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
      * 
      */
     @Import(name="commitHash")
     private @Nullable Output<String> commitHash;
 
     /**
-     * @return Hash of the HEAD commit at time of the last executed operation. It won&#39;t change if you manually perform pull operation via UI or API
+     * @return Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn&#39;t check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
      * 
      */
     public Optional<Output<String>> commitHash() {
@@ -207,7 +207,7 @@ public final class RepoState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commitHash Hash of the HEAD commit at time of the last executed operation. It won&#39;t change if you manually perform pull operation via UI or API
+         * @param commitHash Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn&#39;t check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class RepoState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commitHash Hash of the HEAD commit at time of the last executed operation. It won&#39;t change if you manually perform pull operation via UI or API
+         * @param commitHash Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn&#39;t check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
          * 
          * @return builder
          * 

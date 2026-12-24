@@ -8,6 +8,8 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class JobTriggerJobCompletionJobArgs extends com.pulumi.resources.ResourceArgs {
@@ -18,15 +20,15 @@ public final class JobTriggerJobCompletionJobArgs extends com.pulumi.resources.R
      * (String) ID of the job
      * 
      */
-    @Import(name="jobId", required=true)
-    private Output<String> jobId;
+    @Import(name="jobId")
+    private @Nullable Output<String> jobId;
 
     /**
      * @return (String) ID of the job
      * 
      */
-    public Output<String> jobId() {
-        return this.jobId;
+    public Optional<Output<String>> jobId() {
+        return Optional.ofNullable(this.jobId);
     }
 
     /**
@@ -75,7 +77,7 @@ public final class JobTriggerJobCompletionJobArgs extends com.pulumi.resources.R
          * @return builder
          * 
          */
-        public Builder jobId(Output<String> jobId) {
+        public Builder jobId(@Nullable Output<String> jobId) {
             $.jobId = jobId;
             return this;
         }
@@ -112,9 +114,6 @@ public final class JobTriggerJobCompletionJobArgs extends com.pulumi.resources.R
         }
 
         public JobTriggerJobCompletionJobArgs build() {
-            if ($.jobId == null) {
-                throw new MissingRequiredPropertyException("JobTriggerJobCompletionJobArgs", "jobId");
-            }
             if ($.workspaceId == null) {
                 throw new MissingRequiredPropertyException("JobTriggerJobCompletionJobArgs", "workspaceId");
             }

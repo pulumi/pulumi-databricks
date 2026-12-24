@@ -6,6 +6,7 @@ package com.pulumi.databricks.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.databricks.outputs.GetAccountNetworkPolicyIngressPublicAccessAllowRuleOriginExcludedIpRanges;
 import com.pulumi.databricks.outputs.GetAccountNetworkPolicyIngressPublicAccessAllowRuleOriginIncludedIpRanges;
+import com.pulumi.databricks.outputs.GetAccountNetworkPolicyIngressPublicAccessAllowRuleOriginManagedClientApplication;
 import java.lang.Boolean;
 import java.util.Objects;
 import java.util.Optional;
@@ -28,6 +29,15 @@ public final class GetAccountNetworkPolicyIngressPublicAccessAllowRuleOrigin {
      * 
      */
     private @Nullable GetAccountNetworkPolicyIngressPublicAccessAllowRuleOriginIncludedIpRanges includedIpRanges;
+    /**
+     * @return (CustomerFacingIngressNetworkPolicyManagedClientApplication) - A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+     * OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+     * and are supported in workspace-attached policies only. IP-based partners are matched by
+     * their published ranges and are supported in both workspace-attached policies and the
+     * account-policy. Supported in allow rules only
+     * 
+     */
+    private @Nullable GetAccountNetworkPolicyIngressPublicAccessAllowRuleOriginManagedClientApplication managedClientApplication;
 
     private GetAccountNetworkPolicyIngressPublicAccessAllowRuleOrigin() {}
     /**
@@ -51,6 +61,17 @@ public final class GetAccountNetworkPolicyIngressPublicAccessAllowRuleOrigin {
     public Optional<GetAccountNetworkPolicyIngressPublicAccessAllowRuleOriginIncludedIpRanges> includedIpRanges() {
         return Optional.ofNullable(this.includedIpRanges);
     }
+    /**
+     * @return (CustomerFacingIngressNetworkPolicyManagedClientApplication) - A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+     * OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+     * and are supported in workspace-attached policies only. IP-based partners are matched by
+     * their published ranges and are supported in both workspace-attached policies and the
+     * account-policy. Supported in allow rules only
+     * 
+     */
+    public Optional<GetAccountNetworkPolicyIngressPublicAccessAllowRuleOriginManagedClientApplication> managedClientApplication() {
+        return Optional.ofNullable(this.managedClientApplication);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -64,12 +85,14 @@ public final class GetAccountNetworkPolicyIngressPublicAccessAllowRuleOrigin {
         private @Nullable Boolean allIpRanges;
         private @Nullable GetAccountNetworkPolicyIngressPublicAccessAllowRuleOriginExcludedIpRanges excludedIpRanges;
         private @Nullable GetAccountNetworkPolicyIngressPublicAccessAllowRuleOriginIncludedIpRanges includedIpRanges;
+        private @Nullable GetAccountNetworkPolicyIngressPublicAccessAllowRuleOriginManagedClientApplication managedClientApplication;
         public Builder() {}
         public Builder(GetAccountNetworkPolicyIngressPublicAccessAllowRuleOrigin defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.allIpRanges = defaults.allIpRanges;
     	      this.excludedIpRanges = defaults.excludedIpRanges;
     	      this.includedIpRanges = defaults.includedIpRanges;
+    	      this.managedClientApplication = defaults.managedClientApplication;
         }
 
         @CustomType.Setter
@@ -90,11 +113,18 @@ public final class GetAccountNetworkPolicyIngressPublicAccessAllowRuleOrigin {
             this.includedIpRanges = includedIpRanges;
             return this;
         }
+        @CustomType.Setter
+        public Builder managedClientApplication(@Nullable GetAccountNetworkPolicyIngressPublicAccessAllowRuleOriginManagedClientApplication managedClientApplication) {
+
+            this.managedClientApplication = managedClientApplication;
+            return this;
+        }
         public GetAccountNetworkPolicyIngressPublicAccessAllowRuleOrigin build() {
             final var _resultValue = new GetAccountNetworkPolicyIngressPublicAccessAllowRuleOrigin();
             _resultValue.allIpRanges = allIpRanges;
             _resultValue.excludedIpRanges = excludedIpRanges;
             _resultValue.includedIpRanges = includedIpRanges;
+            _resultValue.managedClientApplication = managedClientApplication;
             return _resultValue;
         }
     }

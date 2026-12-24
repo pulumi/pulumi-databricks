@@ -28,25 +28,33 @@ func LookupAccountSettingUserPreferenceV2(ctx *pulumi.Context, args *LookupAccou
 
 // A collection of arguments for invoking getAccountSettingUserPreferenceV2.
 type LookupAccountSettingUserPreferenceV2Args struct {
-	// Name of the setting
+	// Identifies the user preference. The "List user preferences and their metadata" method returns
+	// the valid names
 	Name string `pulumi:"name"`
-	// User ID of the user
+	// Identifies the user that the preference belongs to. The value is the numeric account user ID
+	// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
 	UserId string `pulumi:"userId"`
 }
 
 // A collection of values returned by getAccountSettingUserPreferenceV2.
 type LookupAccountSettingUserPreferenceV2Result struct {
-	// (BooleanMessage)
+	// (BooleanMessage) - Holds the value that the user set for a boolean preference. Each preference uses either
+	// `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+	// the user has not set one
 	BooleanVal GetAccountSettingUserPreferenceV2BooleanVal `pulumi:"booleanVal"`
-	// (BooleanMessage)
+	// (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+	// user-set value and the preference's policy, so it can differ from `booleanVal`. When the user
+	// has not set a value, it reflects the preference's default
 	EffectiveBooleanVal GetAccountSettingUserPreferenceV2EffectiveBooleanVal `pulumi:"effectiveBooleanVal"`
-	// (StringMessage)
+	// (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
 	EffectiveStringVal GetAccountSettingUserPreferenceV2EffectiveStringVal `pulumi:"effectiveStringVal"`
-	// (string) - Name of the setting
+	// (string) - Identifies the user preference. The "List user preferences and their metadata" method returns
+	// the valid names
 	Name string `pulumi:"name"`
-	// (StringMessage)
+	// (StringMessage) - Holds the value that the user set for a string preference
 	StringVal GetAccountSettingUserPreferenceV2StringVal `pulumi:"stringVal"`
-	// (string) - User ID of the user
+	// (string) - Identifies the user that the preference belongs to. The value is the numeric account user ID
+	// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
 	UserId string `pulumi:"userId"`
 }
 
@@ -57,9 +65,11 @@ func LookupAccountSettingUserPreferenceV2Output(ctx *pulumi.Context, args Lookup
 
 // A collection of arguments for invoking getAccountSettingUserPreferenceV2.
 type LookupAccountSettingUserPreferenceV2OutputArgs struct {
-	// Name of the setting
+	// Identifies the user preference. The "List user preferences and their metadata" method returns
+	// the valid names
 	Name pulumi.StringInput `pulumi:"name"`
-	// User ID of the user
+	// Identifies the user that the preference belongs to. The value is the numeric account user ID
+	// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
 	UserId pulumi.StringInput `pulumi:"userId"`
 }
 
@@ -82,40 +92,46 @@ func (o LookupAccountSettingUserPreferenceV2ResultOutput) ToLookupAccountSetting
 	return o
 }
 
-// (BooleanMessage)
+// (BooleanMessage) - Holds the value that the user set for a boolean preference. Each preference uses either
+// `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+// the user has not set one
 func (o LookupAccountSettingUserPreferenceV2ResultOutput) BooleanVal() GetAccountSettingUserPreferenceV2BooleanValOutput {
 	return o.ApplyT(func(v LookupAccountSettingUserPreferenceV2Result) GetAccountSettingUserPreferenceV2BooleanVal {
 		return v.BooleanVal
 	}).(GetAccountSettingUserPreferenceV2BooleanValOutput)
 }
 
-// (BooleanMessage)
+// (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+// user-set value and the preference's policy, so it can differ from `booleanVal`. When the user
+// has not set a value, it reflects the preference's default
 func (o LookupAccountSettingUserPreferenceV2ResultOutput) EffectiveBooleanVal() GetAccountSettingUserPreferenceV2EffectiveBooleanValOutput {
 	return o.ApplyT(func(v LookupAccountSettingUserPreferenceV2Result) GetAccountSettingUserPreferenceV2EffectiveBooleanVal {
 		return v.EffectiveBooleanVal
 	}).(GetAccountSettingUserPreferenceV2EffectiveBooleanValOutput)
 }
 
-// (StringMessage)
+// (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
 func (o LookupAccountSettingUserPreferenceV2ResultOutput) EffectiveStringVal() GetAccountSettingUserPreferenceV2EffectiveStringValOutput {
 	return o.ApplyT(func(v LookupAccountSettingUserPreferenceV2Result) GetAccountSettingUserPreferenceV2EffectiveStringVal {
 		return v.EffectiveStringVal
 	}).(GetAccountSettingUserPreferenceV2EffectiveStringValOutput)
 }
 
-// (string) - Name of the setting
+// (string) - Identifies the user preference. The "List user preferences and their metadata" method returns
+// the valid names
 func (o LookupAccountSettingUserPreferenceV2ResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAccountSettingUserPreferenceV2Result) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// (StringMessage)
+// (StringMessage) - Holds the value that the user set for a string preference
 func (o LookupAccountSettingUserPreferenceV2ResultOutput) StringVal() GetAccountSettingUserPreferenceV2StringValOutput {
 	return o.ApplyT(func(v LookupAccountSettingUserPreferenceV2Result) GetAccountSettingUserPreferenceV2StringVal {
 		return v.StringVal
 	}).(GetAccountSettingUserPreferenceV2StringValOutput)
 }
 
-// (string) - User ID of the user
+// (string) - Identifies the user that the preference belongs to. The value is the numeric account user ID
+// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
 func (o LookupAccountSettingUserPreferenceV2ResultOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAccountSettingUserPreferenceV2Result) string { return v.UserId }).(pulumi.StringOutput)
 }

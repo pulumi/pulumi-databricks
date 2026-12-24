@@ -26,9 +26,13 @@ import javax.annotation.Nullable;
  * 
  * A credential represents an authentication and authorization mechanism for accessing services on your cloud tenant. Each credential is subject to Unity Catalog access-control policies that control which users and groups can access the credential.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
- * The type of credential to be created is determined by the `purpose` field, which should be either `SERVICE` or `STORAGE`.
+ * The type of credential to be created is determined by the `purpose` field, which should be either `SERVICE` or `STORAGE`:
+ * 
+ * - `purpose = &#34;SERVICE&#34;` creates a service credential, which gives access to external cloud services.
+ * - `purpose = &#34;STORAGE&#34;` creates a storage credential, which gives access to cloud storage, for example through a databricks_external_location. The databricks.StorageCredential resource also manages storage credentials, but not service credentials.
+ * 
  * The caller must be a metastore admin or have the metastore privilege `CREATE_STORAGE_CREDENTIAL` for storage credentials, or `CREATE_SERVICE_CREDENTIAL` for service credentials. The user who creates the credential can delegate ownership to another user or group to manage permissions on it
  * 
  * On AWS, the IAM role for a credential requires a trust policy. See [documentation](https://docs.databricks.com/en/connect/unity-catalog/cloud-services/service-credentials.html#step-1-create-an-iam-role) for more details. The data source databricks.getAwsUnityCatalogAssumeRolePolicy can be used to create the necessary AWS Unity Catalog assume role policy.
@@ -78,6 +82,63 @@ import javax.annotation.Nullable;
  *                 .principal("Data Engineers")
  *                 .privileges("ACCESS")
  *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * For AWS, to build the IAM role&#39;s trust policy from the credential&#39;s computed `externalId` and `unityCatalogIamArn`, create the credential with `skipValidation` first and the IAM role after it:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.databricks.Credential;
+ * import com.pulumi.databricks.CredentialArgs;
+ * import com.pulumi.databricks.inputs.CredentialAwsIamRoleArgs;
+ * import com.pulumi.databricks.DatabricksFunctions;
+ * import com.pulumi.databricks.inputs.GetAwsUnityCatalogAssumeRolePolicyArgs;
+ * import com.pulumi.aws.IamRole;
+ * import com.pulumi.aws.IamRoleArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         final var roleName = "example-service-credential";
+ * 
+ *         var thisCredential = new Credential("thisCredential", CredentialArgs.builder()
+ *             .name(roleName)
+ *             .purpose("SERVICE")
+ *             .skipValidation(true)
+ *             .awsIamRole(CredentialAwsIamRoleArgs.builder()
+ *                 .roleArn(String.format("arn:aws:iam::%s:role/%s", awsAccountId,roleName))
+ *                 .build())
+ *             .build());
+ * 
+ *         final var this = DatabricksFunctions.getAwsUnityCatalogAssumeRolePolicy(GetAwsUnityCatalogAssumeRolePolicyArgs.builder()
+ *             .awsAccountId(awsAccountId)
+ *             .roleName(roleName)
+ *             .externalId(thisCredential.awsIamRole().applyValue(_awsIamRole -> _awsIamRole.externalId()))
+ *             .unityCatalogIamArn(thisCredential.awsIamRole().applyValue(_awsIamRole -> _awsIamRole.unityCatalogIamArn()))
+ *             .build());
+ * 
+ *         var thisIamRole = new IamRole("thisIamRole", IamRoleArgs.builder()
+ *             .name(roleName)
+ *             .assumeRolePolicy(this_.json())
  *             .build());
  * 
  *     }
@@ -187,15 +248,31 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="databricks:index/credential:Credential")
 public class Credential extends com.pulumi.resources.CustomResource {
+    /**
+     * exposes two additional attributes:
+     * 
+     */
     @Export(name="awsIamRole", refs={CredentialAwsIamRole.class}, tree="[0]")
     private Output</* @Nullable */ CredentialAwsIamRole> awsIamRole;
 
+    /**
+     * @return exposes two additional attributes:
+     * 
+     */
     public Output<Optional<CredentialAwsIamRole>> awsIamRole() {
         return Codegen.optional(this.awsIamRole);
     }
+    /**
+     * exposes one additional attribute:
+     * 
+     */
     @Export(name="azureManagedIdentity", refs={CredentialAzureManagedIdentity.class}, tree="[0]")
     private Output</* @Nullable */ CredentialAzureManagedIdentity> azureManagedIdentity;
 
+    /**
+     * @return exposes one additional attribute:
+     * 
+     */
     public Output<Optional<CredentialAzureManagedIdentity>> azureManagedIdentity() {
         return Codegen.optional(this.azureManagedIdentity);
     }
@@ -211,27 +288,43 @@ public class Credential extends com.pulumi.resources.CustomResource {
     public Output<Optional<String>> comment() {
         return Codegen.optional(this.comment);
     }
+    /**
+     * Time at which this credential was created, in epoch milliseconds.
+     * 
+     */
     @Export(name="createdAt", refs={Integer.class}, tree="[0]")
     private Output<Integer> createdAt;
 
+    /**
+     * @return Time at which this credential was created, in epoch milliseconds.
+     * 
+     */
     public Output<Integer> createdAt() {
         return this.createdAt;
     }
+    /**
+     * Username of the credential creator.
+     * 
+     */
     @Export(name="createdBy", refs={String.class}, tree="[0]")
     private Output<String> createdBy;
 
+    /**
+     * @return Username of the credential creator.
+     * 
+     */
     public Output<String> createdBy() {
         return this.createdBy;
     }
     /**
-     * Unique ID of the credential.
+     * The Databricks internal ID that represents this service account.
      * 
      */
     @Export(name="credentialId", refs={String.class}, tree="[0]")
     private Output<String> credentialId;
 
     /**
-     * @return Unique ID of the credential.
+     * @return The Databricks internal ID that represents this service account.
      * 
      */
     public Output<String> credentialId() {
@@ -251,9 +344,17 @@ public class Credential extends com.pulumi.resources.CustomResource {
     public Output<String> databricksCredentialId() {
         return this.databricksCredentialId;
     }
+    /**
+     * exposes these attributes:
+     * 
+     */
     @Export(name="databricksGcpServiceAccount", refs={CredentialDatabricksGcpServiceAccount.class}, tree="[0]")
     private Output<CredentialDatabricksGcpServiceAccount> databricksGcpServiceAccount;
 
+    /**
+     * @return exposes these attributes:
+     * 
+     */
     public Output<CredentialDatabricksGcpServiceAccount> databricksGcpServiceAccount() {
         return this.databricksGcpServiceAccount;
     }
@@ -285,9 +386,17 @@ public class Credential extends com.pulumi.resources.CustomResource {
     public Output<Optional<Boolean>> forceUpdate() {
         return Codegen.optional(this.forceUpdate);
     }
+    /**
+     * The full name of the credential.
+     * 
+     */
     @Export(name="fullName", refs={String.class}, tree="[0]")
     private Output<String> fullName;
 
+    /**
+     * @return The full name of the credential.
+     * 
+     */
     public Output<String> fullName() {
         return this.fullName;
     }
@@ -309,21 +418,29 @@ public class Credential extends com.pulumi.resources.CustomResource {
     public Output<String> isolationMode() {
         return this.isolationMode;
     }
+    /**
+     * Unique identifier of the parent metastore.
+     * 
+     */
     @Export(name="metastoreId", refs={String.class}, tree="[0]")
     private Output<String> metastoreId;
 
+    /**
+     * @return Unique identifier of the parent metastore.
+     * 
+     */
     public Output<String> metastoreId() {
         return this.metastoreId;
     }
     /**
-     * Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+     * Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return Name of Credentials, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
+     * @return Name of the credential, which must be unique within the databricks_metastore. Change of the `name` forces creation of a new resource.
      * 
      */
     public Output<String> name() {
@@ -399,21 +516,45 @@ public class Credential extends com.pulumi.resources.CustomResource {
     public Output<Optional<Boolean>> skipValidation() {
         return Codegen.optional(this.skipValidation);
     }
+    /**
+     * Time at which this credential was last modified, in epoch milliseconds.
+     * 
+     */
     @Export(name="updatedAt", refs={Integer.class}, tree="[0]")
     private Output<Integer> updatedAt;
 
+    /**
+     * @return Time at which this credential was last modified, in epoch milliseconds.
+     * 
+     */
     public Output<Integer> updatedAt() {
         return this.updatedAt;
     }
+    /**
+     * Username of the user who last modified the credential.
+     * 
+     */
     @Export(name="updatedBy", refs={String.class}, tree="[0]")
     private Output<String> updatedBy;
 
+    /**
+     * @return Username of the user who last modified the credential.
+     * 
+     */
     public Output<String> updatedBy() {
         return this.updatedBy;
     }
+    /**
+     * Whether this credential is the current metastore&#39;s root storage credential. Only applicable when purpose is `STORAGE`.
+     * 
+     */
     @Export(name="usedForManagedStorage", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> usedForManagedStorage;
 
+    /**
+     * @return Whether this credential is the current metastore&#39;s root storage credential. Only applicable when purpose is `STORAGE`.
+     * 
+     */
     public Output<Boolean> usedForManagedStorage() {
         return this.usedForManagedStorage;
     }

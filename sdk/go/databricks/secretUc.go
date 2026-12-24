@@ -40,13 +40,9 @@ import (
 //			_, err := databricks.NewSecretUc(ctx, "example", &databricks.SecretUcArgs{
 //				CatalogName: pulumi.String("my_catalog"),
 //				SchemaName:  pulumi.String("my_schema"),
-//				Secret: []map[string]string{
-//					{
-//						"name":    "my_secret",
-//						"value":   "secret_value",
-//						"comment": "My secret for external service authentication",
-//					},
-//				},
+//				Name:        pulumi.String("my_secret"),
+//				Value:       pulumi.String("secret_value"),
+//				Comment:     pulumi.String("My secret for external service authentication"),
 //			})
 //			if err != nil {
 //				return err
@@ -83,8 +79,8 @@ type SecretUc struct {
 	MetastoreId pulumi.StringOutput `pulumi:"metastoreId"`
 	// The name of the secret, relative to its parent schema
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-	// transfer ownership of the secret to another principal
+	// The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+	// principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
 	Owner pulumi.StringOutput `pulumi:"owner"`
 	// Configure the provider for management through account provider.
 	ProviderConfig SecretUcProviderConfigOutput `pulumi:"providerConfig"`
@@ -94,10 +90,9 @@ type SecretUc struct {
 	UpdateTime pulumi.StringOutput `pulumi:"updateTime"`
 	// (string) - The principal that last updated the secret
 	UpdatedBy pulumi.StringOutput `pulumi:"updatedBy"`
-	// The secret value to store. This field is input-only and is not returned in responses — use
-	// the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-	// secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-	// passwords, tokens, keys, and other sensitive credential data
+	// The secret value to store, such as a password, token, or key. It is never returned in
+	// responses. To read it, call GetSecret with **include_value** set to true and use the
+	// **effective_value** field. The maximum size is 60 KiB before encryption
 	Value pulumi.StringOutput `pulumi:"value"`
 }
 
@@ -172,8 +167,8 @@ type secretUcState struct {
 	MetastoreId *string `pulumi:"metastoreId"`
 	// The name of the secret, relative to its parent schema
 	Name *string `pulumi:"name"`
-	// The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-	// transfer ownership of the secret to another principal
+	// The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+	// principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
 	Owner *string `pulumi:"owner"`
 	// Configure the provider for management through account provider.
 	ProviderConfig *SecretUcProviderConfig `pulumi:"providerConfig"`
@@ -183,10 +178,9 @@ type secretUcState struct {
 	UpdateTime *string `pulumi:"updateTime"`
 	// (string) - The principal that last updated the secret
 	UpdatedBy *string `pulumi:"updatedBy"`
-	// The secret value to store. This field is input-only and is not returned in responses — use
-	// the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-	// secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-	// passwords, tokens, keys, and other sensitive credential data
+	// The secret value to store, such as a password, token, or key. It is never returned in
+	// responses. To read it, call GetSecret with **include_value** set to true and use the
+	// **effective_value** field. The maximum size is 60 KiB before encryption
 	Value *string `pulumi:"value"`
 }
 
@@ -215,8 +209,8 @@ type SecretUcState struct {
 	MetastoreId pulumi.StringPtrInput
 	// The name of the secret, relative to its parent schema
 	Name pulumi.StringPtrInput
-	// The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-	// transfer ownership of the secret to another principal
+	// The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+	// principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
 	Owner pulumi.StringPtrInput
 	// Configure the provider for management through account provider.
 	ProviderConfig SecretUcProviderConfigPtrInput
@@ -226,10 +220,9 @@ type SecretUcState struct {
 	UpdateTime pulumi.StringPtrInput
 	// (string) - The principal that last updated the secret
 	UpdatedBy pulumi.StringPtrInput
-	// The secret value to store. This field is input-only and is not returned in responses — use
-	// the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-	// secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-	// passwords, tokens, keys, and other sensitive credential data
+	// The secret value to store, such as a password, token, or key. It is never returned in
+	// responses. To read it, call GetSecret with **include_value** set to true and use the
+	// **effective_value** field. The maximum size is 60 KiB before encryption
 	Value pulumi.StringPtrInput
 }
 
@@ -254,17 +247,16 @@ type secretUcArgs struct {
 	ExpireTime *string `pulumi:"expireTime"`
 	// The name of the secret, relative to its parent schema
 	Name *string `pulumi:"name"`
-	// The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-	// transfer ownership of the secret to another principal
+	// The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+	// principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
 	Owner *string `pulumi:"owner"`
 	// Configure the provider for management through account provider.
 	ProviderConfig *SecretUcProviderConfig `pulumi:"providerConfig"`
 	// The name of the schema where the secret resides
 	SchemaName string `pulumi:"schemaName"`
-	// The secret value to store. This field is input-only and is not returned in responses — use
-	// the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-	// secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-	// passwords, tokens, keys, and other sensitive credential data
+	// The secret value to store, such as a password, token, or key. It is never returned in
+	// responses. To read it, call GetSecret with **include_value** set to true and use the
+	// **effective_value** field. The maximum size is 60 KiB before encryption
 	Value string `pulumi:"value"`
 }
 
@@ -280,17 +272,16 @@ type SecretUcArgs struct {
 	ExpireTime pulumi.StringPtrInput
 	// The name of the secret, relative to its parent schema
 	Name pulumi.StringPtrInput
-	// The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-	// transfer ownership of the secret to another principal
+	// The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+	// principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
 	Owner pulumi.StringPtrInput
 	// Configure the provider for management through account provider.
 	ProviderConfig SecretUcProviderConfigPtrInput
 	// The name of the schema where the secret resides
 	SchemaName pulumi.StringInput
-	// The secret value to store. This field is input-only and is not returned in responses — use
-	// the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-	// secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-	// passwords, tokens, keys, and other sensitive credential data
+	// The secret value to store, such as a password, token, or key. It is never returned in
+	// responses. To read it, call GetSecret with **include_value** set to true and use the
+	// **effective_value** field. The maximum size is 60 KiB before encryption
 	Value pulumi.StringInput
 }
 
@@ -435,8 +426,8 @@ func (o SecretUcOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecretUc) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-// transfer ownership of the secret to another principal
+// The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+// principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
 func (o SecretUcOutput) Owner() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecretUc) pulumi.StringOutput { return v.Owner }).(pulumi.StringOutput)
 }
@@ -461,10 +452,9 @@ func (o SecretUcOutput) UpdatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecretUc) pulumi.StringOutput { return v.UpdatedBy }).(pulumi.StringOutput)
 }
 
-// The secret value to store. This field is input-only and is not returned in responses — use
-// the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-// secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-// passwords, tokens, keys, and other sensitive credential data
+// The secret value to store, such as a password, token, or key. It is never returned in
+// responses. To read it, call GetSecret with **include_value** set to true and use the
+// **effective_value** field. The maximum size is 60 KiB before encryption
 func (o SecretUcOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecretUc) pulumi.StringOutput { return v.Value }).(pulumi.StringOutput)
 }

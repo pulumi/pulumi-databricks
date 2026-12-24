@@ -10,6 +10,7 @@ from .access_control_rule_set import *
 from .account_federation_policy import *
 from .account_iam_direct_group_member_v2 import *
 from .account_iam_group_v2 import *
+from .account_iam_identity_visibility_filter_v2 import *
 from .account_iam_service_principal_v2 import *
 from .account_iam_user_v2 import *
 from .account_iam_workspace_assignment_v2 import *
@@ -33,6 +34,7 @@ from .app import *
 from .app_space import *
 from .apps_settings_custom_template import *
 from .artifact_allowlist import *
+from .assume_group_restricted_sharing_group import *
 from .automatic_cluster_update_workspace_setting import *
 from .budget import *
 from .budget_policy import *
@@ -80,6 +82,8 @@ from .get_account_iam_external_service_principal_v2 import *
 from .get_account_iam_external_user_v2 import *
 from .get_account_iam_group_v2 import *
 from .get_account_iam_groups_v2 import *
+from .get_account_iam_identity_visibility_filter_v2 import *
+from .get_account_iam_identity_visibility_filters_v2 import *
 from .get_account_iam_service_principal_v2 import *
 from .get_account_iam_service_principals_v2 import *
 from .get_account_iam_user_v2 import *
@@ -116,6 +120,8 @@ from .get_app_spaces import *
 from .get_apps import *
 from .get_apps_settings_custom_template import *
 from .get_apps_settings_custom_templates import *
+from .get_assume_group_restricted_sharing_group import *
+from .get_assume_group_restricted_sharing_groups import *
 from .get_aws_assume_role_policy import *
 from .get_aws_bucket_policy import *
 from .get_aws_cross_account_policy import *
@@ -177,6 +183,26 @@ from .get_knowledge_assistant import *
 from .get_knowledge_assistant_knowledge_source import *
 from .get_knowledge_assistant_knowledge_sources import *
 from .get_knowledge_assistants import *
+from .get_knowledge_page import *
+from .get_knowledge_pages import *
+from .get_lakewatch_alert_config import *
+from .get_lakewatch_builtin_parser import *
+from .get_lakewatch_builtin_parser_version import *
+from .get_lakewatch_builtin_parser_versions import *
+from .get_lakewatch_builtin_parsers import *
+from .get_lakewatch_common_config import *
+from .get_lakewatch_content_library_rule import *
+from .get_lakewatch_content_library_rules import *
+from .get_lakewatch_datasource import *
+from .get_lakewatch_datasource_config import *
+from .get_lakewatch_datasources import *
+from .get_lakewatch_parser import *
+from .get_lakewatch_parser_version import *
+from .get_lakewatch_parser_versions import *
+from .get_lakewatch_parsers import *
+from .get_lakewatch_rule import *
+from .get_lakewatch_rule_config import *
+from .get_lakewatch_rules import *
 from .get_materialized_features_feature_tag import *
 from .get_materialized_features_feature_tags import *
 from .get_metastore import *
@@ -274,6 +300,9 @@ from .get_workspace_iam_workspace_assignments_v2 import *
 from .get_workspace_iam_workspace_identity_detail_v2 import *
 from .get_workspace_network_option import *
 from .get_workspace_setting_v2 import *
+from .get_zero_ops_agent import *
+from .get_zero_ops_agent_notification_subscription import *
+from .get_zero_ops_agents import *
 from .get_zones import *
 from .git_credential import *
 from .global_init_script import *
@@ -289,7 +318,16 @@ from .ip_access_list import *
 from .job import *
 from .knowledge_assistant import *
 from .knowledge_assistant_knowledge_source import *
+from .knowledge_page import *
 from .lakehouse_monitor import *
+from .lakewatch_alert_config import *
+from .lakewatch_common_config import *
+from .lakewatch_datasource import *
+from .lakewatch_datasource_config import *
+from .lakewatch_parser import *
+from .lakewatch_parser_version import *
+from .lakewatch_rule import *
+from .lakewatch_rule_config import *
 from .library import *
 from .materialized_features_feature_tag import *
 from .metastore import *
@@ -389,6 +427,8 @@ from .workspace_iam_workspace_assignment_v2 import *
 from .workspace_iam_workspace_identity_detail_v2 import *
 from .workspace_network_option import *
 from .workspace_setting_v2 import *
+from .zero_ops_agent import *
+from .zero_ops_agent_notification_subscription import *
 from ._inputs import *
 from . import outputs
 
@@ -432,6 +472,14 @@ _utilities.register(
   "fqn": "pulumi_databricks",
   "classes": {
    "databricks:index/accountIamGroupV2:AccountIamGroupV2": "AccountIamGroupV2"
+  }
+ },
+ {
+  "pkg": "databricks",
+  "mod": "index/accountIamIdentityVisibilityFilterV2",
+  "fqn": "pulumi_databricks",
+  "classes": {
+   "databricks:index/accountIamIdentityVisibilityFilterV2:AccountIamIdentityVisibilityFilterV2": "AccountIamIdentityVisibilityFilterV2"
   }
  },
  {
@@ -616,6 +664,14 @@ _utilities.register(
   "fqn": "pulumi_databricks",
   "classes": {
    "databricks:index/artifactAllowlist:ArtifactAllowlist": "ArtifactAllowlist"
+  }
+ },
+ {
+  "pkg": "databricks",
+  "mod": "index/assumeGroupRestrictedSharingGroup",
+  "fqn": "pulumi_databricks",
+  "classes": {
+   "databricks:index/assumeGroupRestrictedSharingGroup:AssumeGroupRestrictedSharingGroup": "AssumeGroupRestrictedSharingGroup"
   }
  },
  {
@@ -1036,10 +1092,82 @@ _utilities.register(
  },
  {
   "pkg": "databricks",
+  "mod": "index/knowledgePage",
+  "fqn": "pulumi_databricks",
+  "classes": {
+   "databricks:index/knowledgePage:KnowledgePage": "KnowledgePage"
+  }
+ },
+ {
+  "pkg": "databricks",
   "mod": "index/lakehouseMonitor",
   "fqn": "pulumi_databricks",
   "classes": {
    "databricks:index/lakehouseMonitor:LakehouseMonitor": "LakehouseMonitor"
+  }
+ },
+ {
+  "pkg": "databricks",
+  "mod": "index/lakewatchAlertConfig",
+  "fqn": "pulumi_databricks",
+  "classes": {
+   "databricks:index/lakewatchAlertConfig:LakewatchAlertConfig": "LakewatchAlertConfig"
+  }
+ },
+ {
+  "pkg": "databricks",
+  "mod": "index/lakewatchCommonConfig",
+  "fqn": "pulumi_databricks",
+  "classes": {
+   "databricks:index/lakewatchCommonConfig:LakewatchCommonConfig": "LakewatchCommonConfig"
+  }
+ },
+ {
+  "pkg": "databricks",
+  "mod": "index/lakewatchDatasource",
+  "fqn": "pulumi_databricks",
+  "classes": {
+   "databricks:index/lakewatchDatasource:LakewatchDatasource": "LakewatchDatasource"
+  }
+ },
+ {
+  "pkg": "databricks",
+  "mod": "index/lakewatchDatasourceConfig",
+  "fqn": "pulumi_databricks",
+  "classes": {
+   "databricks:index/lakewatchDatasourceConfig:LakewatchDatasourceConfig": "LakewatchDatasourceConfig"
+  }
+ },
+ {
+  "pkg": "databricks",
+  "mod": "index/lakewatchParser",
+  "fqn": "pulumi_databricks",
+  "classes": {
+   "databricks:index/lakewatchParser:LakewatchParser": "LakewatchParser"
+  }
+ },
+ {
+  "pkg": "databricks",
+  "mod": "index/lakewatchParserVersion",
+  "fqn": "pulumi_databricks",
+  "classes": {
+   "databricks:index/lakewatchParserVersion:LakewatchParserVersion": "LakewatchParserVersion"
+  }
+ },
+ {
+  "pkg": "databricks",
+  "mod": "index/lakewatchRule",
+  "fqn": "pulumi_databricks",
+  "classes": {
+   "databricks:index/lakewatchRule:LakewatchRule": "LakewatchRule"
+  }
+ },
+ {
+  "pkg": "databricks",
+  "mod": "index/lakewatchRuleConfig",
+  "fqn": "pulumi_databricks",
+  "classes": {
+   "databricks:index/lakewatchRuleConfig:LakewatchRuleConfig": "LakewatchRuleConfig"
   }
  },
  {
@@ -1824,6 +1952,22 @@ _utilities.register(
   "fqn": "pulumi_databricks",
   "classes": {
    "databricks:index/workspaceSettingV2:WorkspaceSettingV2": "WorkspaceSettingV2"
+  }
+ },
+ {
+  "pkg": "databricks",
+  "mod": "index/zeroOpsAgent",
+  "fqn": "pulumi_databricks",
+  "classes": {
+   "databricks:index/zeroOpsAgent:ZeroOpsAgent": "ZeroOpsAgent"
+  }
+ },
+ {
+  "pkg": "databricks",
+  "mod": "index/zeroOpsAgentNotificationSubscription",
+  "fqn": "pulumi_databricks",
+  "classes": {
+   "databricks:index/zeroOpsAgentNotificationSubscription:ZeroOpsAgentNotificationSubscription": "ZeroOpsAgentNotificationSubscription"
   }
  }
 ]

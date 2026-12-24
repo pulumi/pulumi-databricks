@@ -54,7 +54,8 @@ public final class AppSpaceArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     @Import(name="name")
@@ -62,7 +63,8 @@ public final class AppSpaceArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
      * 
      */
     public Optional<Output<String>> name() {
@@ -115,14 +117,16 @@ public final class AppSpaceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * OAuth scopes for apps in the space
+     * API scopes that apps in the space can request for user authorization. See
+     * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
      * 
      */
     @Import(name="userApiScopes")
     private @Nullable Output<List<String>> userApiScopes;
 
     /**
-     * @return OAuth scopes for apps in the space
+     * @return API scopes that apps in the space can request for user authorization. See
+     * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
      * 
      */
     public Optional<Output<List<String>>> userApiScopes() {
@@ -207,7 +211,8 @@ public final class AppSpaceArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param name The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-         * It must be unique within the workspace
+         * It must be unique within the workspace.
+         * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
          * 
          * @return builder
          * 
@@ -219,7 +224,8 @@ public final class AppSpaceArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param name The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-         * It must be unique within the workspace
+         * It must be unique within the workspace.
+         * It can&#39;t start or end with a hyphen, and it can&#39;t be changed after the space is created
          * 
          * @return builder
          * 
@@ -302,7 +308,8 @@ public final class AppSpaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userApiScopes OAuth scopes for apps in the space
+         * @param userApiScopes API scopes that apps in the space can request for user authorization. See
+         * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
          * 
          * @return builder
          * 
@@ -313,7 +320,8 @@ public final class AppSpaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userApiScopes OAuth scopes for apps in the space
+         * @param userApiScopes API scopes that apps in the space can request for user authorization. See
+         * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
          * 
          * @return builder
          * 
@@ -323,7 +331,8 @@ public final class AppSpaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userApiScopes OAuth scopes for apps in the space
+         * @param userApiScopes API scopes that apps in the space can request for user authorization. See
+         * https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
          * 
          * @return builder
          * 

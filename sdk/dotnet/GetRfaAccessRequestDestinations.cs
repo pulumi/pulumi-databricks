@@ -109,7 +109,7 @@ namespace Pulumi.Databricks
     public sealed class GetRfaAccessRequestDestinationsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+        /// The full name of the securable, repeated from **securable**
         /// </summary>
         [Input("fullName", required: true)]
         public string FullName { get; set; } = null!;
@@ -121,7 +121,7 @@ namespace Pulumi.Databricks
         public Inputs.GetRfaAccessRequestDestinationsProviderConfigArgs? ProviderConfig { get; set; }
 
         /// <summary>
-        /// The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+        /// The type of the securable, repeated from **securable** as a plain string
         /// </summary>
         [Input("securableType", required: true)]
         public string SecurableType { get; set; } = null!;
@@ -135,7 +135,7 @@ namespace Pulumi.Databricks
     public sealed class GetRfaAccessRequestDestinationsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+        /// The full name of the securable, repeated from **securable**
         /// </summary>
         [Input("fullName", required: true)]
         public Input<string> FullName { get; set; } = null!;
@@ -147,7 +147,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.GetRfaAccessRequestDestinationsProviderConfigInputArgs>? ProviderConfig { get; set; }
 
         /// <summary>
-        /// The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+        /// The type of the securable, repeated from **securable** as a plain string
         /// </summary>
         [Input("securableType", required: true)]
         public Input<string> SecurableType { get; set; } = null!;
@@ -187,9 +187,15 @@ namespace Pulumi.Databricks
         /// </summary>
         public readonly Outputs.GetRfaAccessRequestDestinationsSecurableResult Securable;
         /// <summary>
-        /// (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+        /// (string) - The type of the securable, repeated from **securable** as a plain string
         /// </summary>
         public readonly string SecurableType;
+        /// <summary>
+        /// (UrlConfiguration) - The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+        /// These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+        /// default owner email destination, and they take precedence over metastore destinations.
+        /// </summary>
+        public readonly Outputs.GetRfaAccessRequestDestinationsUrlConfigurationResult UrlConfiguration;
 
         [OutputConstructor]
         private GetRfaAccessRequestDestinationsResult(
@@ -205,7 +211,9 @@ namespace Pulumi.Databricks
 
             Outputs.GetRfaAccessRequestDestinationsSecurableResult securable,
 
-            string securableType)
+            string securableType,
+
+            Outputs.GetRfaAccessRequestDestinationsUrlConfigurationResult urlConfiguration)
         {
             AreAnyDestinationsHidden = areAnyDestinationsHidden;
             DestinationSourceSecurable = destinationSourceSecurable;
@@ -214,6 +222,7 @@ namespace Pulumi.Databricks
             ProviderConfig = providerConfig;
             Securable = securable;
             SecurableType = securableType;
+            UrlConfiguration = urlConfiguration;
         }
     }
 }

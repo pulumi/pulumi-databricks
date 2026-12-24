@@ -22,17 +22,13 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGenieAgentDefinitionInstructionsJoinSpecResult> JoinSpecs;
         /// <summary>
-        /// (list of GenieAgentSqlFunction) - Unity Catalog SQL functions the generated SQL may call
-        /// </summary>
-        public readonly ImmutableArray<Outputs.GetGenieAgentDefinitionInstructionsSqlFunctionResult> SqlFunctions;
-        /// <summary>
         /// (GenieAgentSqlSnippets) - Reusable SQL filters, expressions, and measures
         /// </summary>
         public readonly Outputs.GetGenieAgentDefinitionInstructionsSqlSnippetsResult? SqlSnippets;
         /// <summary>
-        /// (list of GenieAgentTextInstruction) - General text instructions. At most one text instruction is supported
+        /// (GenieAgentTextInstruction) - The general text instruction
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetGenieAgentDefinitionInstructionsTextInstructionResult> TextInstructions;
+        public readonly Outputs.GetGenieAgentDefinitionInstructionsTextInstructionResult? TextInstruction;
 
         [OutputConstructor]
         private GetGenieAgentDefinitionInstructionsResult(
@@ -40,17 +36,14 @@ namespace Pulumi.Databricks.Outputs
 
             ImmutableArray<Outputs.GetGenieAgentDefinitionInstructionsJoinSpecResult> joinSpecs,
 
-            ImmutableArray<Outputs.GetGenieAgentDefinitionInstructionsSqlFunctionResult> sqlFunctions,
-
             Outputs.GetGenieAgentDefinitionInstructionsSqlSnippetsResult? sqlSnippets,
 
-            ImmutableArray<Outputs.GetGenieAgentDefinitionInstructionsTextInstructionResult> textInstructions)
+            Outputs.GetGenieAgentDefinitionInstructionsTextInstructionResult? textInstruction)
         {
             ExampleQuestionSqls = exampleQuestionSqls;
             JoinSpecs = joinSpecs;
-            SqlFunctions = sqlFunctions;
             SqlSnippets = sqlSnippets;
-            TextInstructions = textInstructions;
+            TextInstruction = textInstruction;
         }
     }
 }

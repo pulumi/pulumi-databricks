@@ -16,7 +16,7 @@ import (
 //
 // This resource allows you to generically manage [access control](https://docs.databricks.com/security/access-control/index.html) in Databricks workspaces. It ensures that only _admins_, _authenticated principal_ and those declared within `accessControl` blocks would have specified access. It is not possible to remove management rights from _admins_ group.
 //
-// > This resource can only be used with a workspace-level provider!
+// > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
 //
 // > This resource is _authoritative_ for permissions on objects. Configuring this resource for an object will **OVERWRITE** any existing permissions of the same type unless imported, and changes made outside of Pulumi will be reset.
 //
@@ -1685,6 +1685,104 @@ import (
 //
 // ```
 //
+// ## Serverless compute usage
+//
+// [Serverless compute](https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute) access controls decide who can run serverless workloads. Serverless computes and compute policies have two possible permissions: `CAN_USE` and `CAN_MANAGE`.
+//
+// Every workspace has a Default Interactive Compute, for notebooks and Databricks Connect, and a Default Automated Compute, for jobs and pipelines. Interactive computes use the `serverless-compute` permissions object. Automated computes are managed as compute policies and use the `compute-policy` permissions object. Use `defaultServerlessCompute` and `defaultComputePolicy` to manage the two defaults by type, so that the same configuration works in every workspace without looking up their IDs:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-databricks/sdk/go/databricks"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			ds, err := databricks.NewGroup(ctx, "ds", &databricks.GroupArgs{
+//				DisplayName: pulumi.String("Data Science"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Only Data Science can run serverless notebooks.
+//			_, err = databricks.NewPermissions(ctx, "serverless_interactive", &databricks.PermissionsArgs{
+//				DefaultServerlessCompute: pulumi.String("INTERACTIVE"),
+//				AccessControls: databricks.PermissionsAccessControlArray{
+//					&databricks.PermissionsAccessControlArgs{
+//						GroupName:       ds.DisplayName,
+//						PermissionLevel: pulumi.String("CAN_USE"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Every workspace user can run serverless jobs and pipelines.
+//			_, err = databricks.NewPermissions(ctx, "serverless_automated", &databricks.PermissionsArgs{
+//				DefaultComputePolicy: pulumi.String("AUTOMATED"),
+//				AccessControls: databricks.PermissionsAccessControlArray{
+//					&databricks.PermissionsAccessControlArgs{
+//						GroupName:       pulumi.String("users"),
+//						PermissionLevel: pulumi.String("CAN_USE"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// Use `computePolicyId` to manage a custom automated compute by its ID, or `serverlessComputeId` to manage an interactive compute by its ID:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-databricks/sdk/go/databricks"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := databricks.NewPermissions(ctx, "team_compute", &databricks.PermissionsArgs{
+//				ComputePolicyId: pulumi.String("00000000-0000-0000-0000-000000000000"),
+//				AccessControls: databricks.PermissionsAccessControlArray{
+//					&databricks.PermissionsAccessControlArgs{
+//						GroupName:       pulumi.Any(ds.DisplayName),
+//						PermissionLevel: pulumi.String("CAN_USE"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// > By default, the `users` group has `CAN_USE` on both default computes. This resource replaces the whole access control list, so leave out `users` to restrict access, or include it to keep serverless open to everyone. Workspace admins always keep `CAN_MANAGE`.
+//
+// > Destroying a `Permissions` resource for serverless compute leaves only workspace admins and the applying user with access, so other users can no longer run serverless workloads on that compute. To return a default compute to all-users access, apply `groupName = "users"` with `CAN_USE` before removing the resource.
+//
+// > Manage each compute with only one `Permissions` resource. A compute's `serverless-compute` and `compute-policy` permissions are the same access control list, so two resources for the same compute overwrite each other on every apply. For example, don't set `serverlessComputeId` in one resource and `computePolicyId` with the same ID in another, or manage the Default Automated Compute with both `defaultComputePolicy` and its ID.
+//
+// `defaultServerlessCompute` and `defaultComputePolicy` find the default computes through the serverless compute and compute policy list APIs. These APIs are in Private Preview and only work in workspaces enrolled in the serverless compute preview, so the lookups fail in other workspaces, while `serverlessComputeId` and `computePolicyId` still work. The lists also only return computes the caller can use or manage, so a lookup can fail for a user who has no access to the default compute.
+//
+// You don't need to import a default compute's permissions before managing them, because applying the resource replaces the existing access control list. If you do import, configure the resource with `serverlessComputeId` or `computePolicyId` and import `/serverless-compute/<id>` or `/compute-policy/<id>`. Importing into a resource configured with `defaultServerlessCompute` or `defaultComputePolicy` makes Pulumi replace the resource on the next apply, which briefly removes access for everyone except admins.
+//
 // ## Instance Profiles
 //
 // Instance Profiles are not managed by General Permissions API and therefore GroupInstanceProfile and UserInstanceProfile should be used to allow usage of specific AWS EC2 IAM roles to users or groups.
@@ -1711,23 +1809,26 @@ import (
 type Permissions struct {
 	pulumi.CustomResourceState
 
-	AccessControls       PermissionsAccessControlArrayOutput `pulumi:"accessControls"`
-	AlertV2Id            pulumi.StringPtrOutput              `pulumi:"alertV2Id"`
-	AppName              pulumi.StringPtrOutput              `pulumi:"appName"`
-	Authorization        pulumi.StringPtrOutput              `pulumi:"authorization"`
-	ClusterId            pulumi.StringPtrOutput              `pulumi:"clusterId"`
-	ClusterPolicyId      pulumi.StringPtrOutput              `pulumi:"clusterPolicyId"`
-	DashboardId          pulumi.StringPtrOutput              `pulumi:"dashboardId"`
-	DatabaseInstanceName pulumi.StringPtrOutput              `pulumi:"databaseInstanceName"`
-	DatabaseProjectName  pulumi.StringPtrOutput              `pulumi:"databaseProjectName"`
-	DirectoryId          pulumi.StringPtrOutput              `pulumi:"directoryId"`
-	DirectoryPath        pulumi.StringPtrOutput              `pulumi:"directoryPath"`
-	ExperimentId         pulumi.StringPtrOutput              `pulumi:"experimentId"`
-	InstancePoolId       pulumi.StringPtrOutput              `pulumi:"instancePoolId"`
-	JobId                pulumi.StringPtrOutput              `pulumi:"jobId"`
-	KnowledgeAssistantId pulumi.StringPtrOutput              `pulumi:"knowledgeAssistantId"`
-	NotebookId           pulumi.StringPtrOutput              `pulumi:"notebookId"`
-	NotebookPath         pulumi.StringPtrOutput              `pulumi:"notebookPath"`
+	AccessControls           PermissionsAccessControlArrayOutput `pulumi:"accessControls"`
+	AlertV2Id                pulumi.StringPtrOutput              `pulumi:"alertV2Id"`
+	AppName                  pulumi.StringPtrOutput              `pulumi:"appName"`
+	Authorization            pulumi.StringPtrOutput              `pulumi:"authorization"`
+	ClusterId                pulumi.StringPtrOutput              `pulumi:"clusterId"`
+	ClusterPolicyId          pulumi.StringPtrOutput              `pulumi:"clusterPolicyId"`
+	ComputePolicyId          pulumi.StringPtrOutput              `pulumi:"computePolicyId"`
+	DashboardId              pulumi.StringPtrOutput              `pulumi:"dashboardId"`
+	DatabaseInstanceName     pulumi.StringPtrOutput              `pulumi:"databaseInstanceName"`
+	DatabaseProjectName      pulumi.StringPtrOutput              `pulumi:"databaseProjectName"`
+	DefaultComputePolicy     pulumi.StringPtrOutput              `pulumi:"defaultComputePolicy"`
+	DefaultServerlessCompute pulumi.StringPtrOutput              `pulumi:"defaultServerlessCompute"`
+	DirectoryId              pulumi.StringPtrOutput              `pulumi:"directoryId"`
+	DirectoryPath            pulumi.StringPtrOutput              `pulumi:"directoryPath"`
+	ExperimentId             pulumi.StringPtrOutput              `pulumi:"experimentId"`
+	InstancePoolId           pulumi.StringPtrOutput              `pulumi:"instancePoolId"`
+	JobId                    pulumi.StringPtrOutput              `pulumi:"jobId"`
+	KnowledgeAssistantId     pulumi.StringPtrOutput              `pulumi:"knowledgeAssistantId"`
+	NotebookId               pulumi.StringPtrOutput              `pulumi:"notebookId"`
+	NotebookPath             pulumi.StringPtrOutput              `pulumi:"notebookPath"`
 	// type of permissions.
 	ObjectType             pulumi.StringOutput             `pulumi:"objectType"`
 	PipelineId             pulumi.StringPtrOutput          `pulumi:"pipelineId"`
@@ -1735,6 +1836,7 @@ type Permissions struct {
 	RegisteredModelId      pulumi.StringPtrOutput          `pulumi:"registeredModelId"`
 	RepoId                 pulumi.StringPtrOutput          `pulumi:"repoId"`
 	RepoPath               pulumi.StringPtrOutput          `pulumi:"repoPath"`
+	ServerlessComputeId    pulumi.StringPtrOutput          `pulumi:"serverlessComputeId"`
 	ServingEndpointId      pulumi.StringPtrOutput          `pulumi:"servingEndpointId"`
 	SqlAlertId             pulumi.StringPtrOutput          `pulumi:"sqlAlertId"`
 	SqlDashboardId         pulumi.StringPtrOutput          `pulumi:"sqlDashboardId"`
@@ -1779,23 +1881,26 @@ func GetPermissions(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Permissions resources.
 type permissionsState struct {
-	AccessControls       []PermissionsAccessControl `pulumi:"accessControls"`
-	AlertV2Id            *string                    `pulumi:"alertV2Id"`
-	AppName              *string                    `pulumi:"appName"`
-	Authorization        *string                    `pulumi:"authorization"`
-	ClusterId            *string                    `pulumi:"clusterId"`
-	ClusterPolicyId      *string                    `pulumi:"clusterPolicyId"`
-	DashboardId          *string                    `pulumi:"dashboardId"`
-	DatabaseInstanceName *string                    `pulumi:"databaseInstanceName"`
-	DatabaseProjectName  *string                    `pulumi:"databaseProjectName"`
-	DirectoryId          *string                    `pulumi:"directoryId"`
-	DirectoryPath        *string                    `pulumi:"directoryPath"`
-	ExperimentId         *string                    `pulumi:"experimentId"`
-	InstancePoolId       *string                    `pulumi:"instancePoolId"`
-	JobId                *string                    `pulumi:"jobId"`
-	KnowledgeAssistantId *string                    `pulumi:"knowledgeAssistantId"`
-	NotebookId           *string                    `pulumi:"notebookId"`
-	NotebookPath         *string                    `pulumi:"notebookPath"`
+	AccessControls           []PermissionsAccessControl `pulumi:"accessControls"`
+	AlertV2Id                *string                    `pulumi:"alertV2Id"`
+	AppName                  *string                    `pulumi:"appName"`
+	Authorization            *string                    `pulumi:"authorization"`
+	ClusterId                *string                    `pulumi:"clusterId"`
+	ClusterPolicyId          *string                    `pulumi:"clusterPolicyId"`
+	ComputePolicyId          *string                    `pulumi:"computePolicyId"`
+	DashboardId              *string                    `pulumi:"dashboardId"`
+	DatabaseInstanceName     *string                    `pulumi:"databaseInstanceName"`
+	DatabaseProjectName      *string                    `pulumi:"databaseProjectName"`
+	DefaultComputePolicy     *string                    `pulumi:"defaultComputePolicy"`
+	DefaultServerlessCompute *string                    `pulumi:"defaultServerlessCompute"`
+	DirectoryId              *string                    `pulumi:"directoryId"`
+	DirectoryPath            *string                    `pulumi:"directoryPath"`
+	ExperimentId             *string                    `pulumi:"experimentId"`
+	InstancePoolId           *string                    `pulumi:"instancePoolId"`
+	JobId                    *string                    `pulumi:"jobId"`
+	KnowledgeAssistantId     *string                    `pulumi:"knowledgeAssistantId"`
+	NotebookId               *string                    `pulumi:"notebookId"`
+	NotebookPath             *string                    `pulumi:"notebookPath"`
 	// type of permissions.
 	ObjectType             *string                    `pulumi:"objectType"`
 	PipelineId             *string                    `pulumi:"pipelineId"`
@@ -1803,6 +1908,7 @@ type permissionsState struct {
 	RegisteredModelId      *string                    `pulumi:"registeredModelId"`
 	RepoId                 *string                    `pulumi:"repoId"`
 	RepoPath               *string                    `pulumi:"repoPath"`
+	ServerlessComputeId    *string                    `pulumi:"serverlessComputeId"`
 	ServingEndpointId      *string                    `pulumi:"servingEndpointId"`
 	SqlAlertId             *string                    `pulumi:"sqlAlertId"`
 	SqlDashboardId         *string                    `pulumi:"sqlDashboardId"`
@@ -1815,23 +1921,26 @@ type permissionsState struct {
 }
 
 type PermissionsState struct {
-	AccessControls       PermissionsAccessControlArrayInput
-	AlertV2Id            pulumi.StringPtrInput
-	AppName              pulumi.StringPtrInput
-	Authorization        pulumi.StringPtrInput
-	ClusterId            pulumi.StringPtrInput
-	ClusterPolicyId      pulumi.StringPtrInput
-	DashboardId          pulumi.StringPtrInput
-	DatabaseInstanceName pulumi.StringPtrInput
-	DatabaseProjectName  pulumi.StringPtrInput
-	DirectoryId          pulumi.StringPtrInput
-	DirectoryPath        pulumi.StringPtrInput
-	ExperimentId         pulumi.StringPtrInput
-	InstancePoolId       pulumi.StringPtrInput
-	JobId                pulumi.StringPtrInput
-	KnowledgeAssistantId pulumi.StringPtrInput
-	NotebookId           pulumi.StringPtrInput
-	NotebookPath         pulumi.StringPtrInput
+	AccessControls           PermissionsAccessControlArrayInput
+	AlertV2Id                pulumi.StringPtrInput
+	AppName                  pulumi.StringPtrInput
+	Authorization            pulumi.StringPtrInput
+	ClusterId                pulumi.StringPtrInput
+	ClusterPolicyId          pulumi.StringPtrInput
+	ComputePolicyId          pulumi.StringPtrInput
+	DashboardId              pulumi.StringPtrInput
+	DatabaseInstanceName     pulumi.StringPtrInput
+	DatabaseProjectName      pulumi.StringPtrInput
+	DefaultComputePolicy     pulumi.StringPtrInput
+	DefaultServerlessCompute pulumi.StringPtrInput
+	DirectoryId              pulumi.StringPtrInput
+	DirectoryPath            pulumi.StringPtrInput
+	ExperimentId             pulumi.StringPtrInput
+	InstancePoolId           pulumi.StringPtrInput
+	JobId                    pulumi.StringPtrInput
+	KnowledgeAssistantId     pulumi.StringPtrInput
+	NotebookId               pulumi.StringPtrInput
+	NotebookPath             pulumi.StringPtrInput
 	// type of permissions.
 	ObjectType             pulumi.StringPtrInput
 	PipelineId             pulumi.StringPtrInput
@@ -1839,6 +1948,7 @@ type PermissionsState struct {
 	RegisteredModelId      pulumi.StringPtrInput
 	RepoId                 pulumi.StringPtrInput
 	RepoPath               pulumi.StringPtrInput
+	ServerlessComputeId    pulumi.StringPtrInput
 	ServingEndpointId      pulumi.StringPtrInput
 	SqlAlertId             pulumi.StringPtrInput
 	SqlDashboardId         pulumi.StringPtrInput
@@ -1861,23 +1971,26 @@ func PermissionsExists(ctx *pulumi.Context,
 }
 
 type permissionsArgs struct {
-	AccessControls       []PermissionsAccessControl `pulumi:"accessControls"`
-	AlertV2Id            *string                    `pulumi:"alertV2Id"`
-	AppName              *string                    `pulumi:"appName"`
-	Authorization        *string                    `pulumi:"authorization"`
-	ClusterId            *string                    `pulumi:"clusterId"`
-	ClusterPolicyId      *string                    `pulumi:"clusterPolicyId"`
-	DashboardId          *string                    `pulumi:"dashboardId"`
-	DatabaseInstanceName *string                    `pulumi:"databaseInstanceName"`
-	DatabaseProjectName  *string                    `pulumi:"databaseProjectName"`
-	DirectoryId          *string                    `pulumi:"directoryId"`
-	DirectoryPath        *string                    `pulumi:"directoryPath"`
-	ExperimentId         *string                    `pulumi:"experimentId"`
-	InstancePoolId       *string                    `pulumi:"instancePoolId"`
-	JobId                *string                    `pulumi:"jobId"`
-	KnowledgeAssistantId *string                    `pulumi:"knowledgeAssistantId"`
-	NotebookId           *string                    `pulumi:"notebookId"`
-	NotebookPath         *string                    `pulumi:"notebookPath"`
+	AccessControls           []PermissionsAccessControl `pulumi:"accessControls"`
+	AlertV2Id                *string                    `pulumi:"alertV2Id"`
+	AppName                  *string                    `pulumi:"appName"`
+	Authorization            *string                    `pulumi:"authorization"`
+	ClusterId                *string                    `pulumi:"clusterId"`
+	ClusterPolicyId          *string                    `pulumi:"clusterPolicyId"`
+	ComputePolicyId          *string                    `pulumi:"computePolicyId"`
+	DashboardId              *string                    `pulumi:"dashboardId"`
+	DatabaseInstanceName     *string                    `pulumi:"databaseInstanceName"`
+	DatabaseProjectName      *string                    `pulumi:"databaseProjectName"`
+	DefaultComputePolicy     *string                    `pulumi:"defaultComputePolicy"`
+	DefaultServerlessCompute *string                    `pulumi:"defaultServerlessCompute"`
+	DirectoryId              *string                    `pulumi:"directoryId"`
+	DirectoryPath            *string                    `pulumi:"directoryPath"`
+	ExperimentId             *string                    `pulumi:"experimentId"`
+	InstancePoolId           *string                    `pulumi:"instancePoolId"`
+	JobId                    *string                    `pulumi:"jobId"`
+	KnowledgeAssistantId     *string                    `pulumi:"knowledgeAssistantId"`
+	NotebookId               *string                    `pulumi:"notebookId"`
+	NotebookPath             *string                    `pulumi:"notebookPath"`
 	// type of permissions.
 	ObjectType             *string                    `pulumi:"objectType"`
 	PipelineId             *string                    `pulumi:"pipelineId"`
@@ -1885,6 +1998,7 @@ type permissionsArgs struct {
 	RegisteredModelId      *string                    `pulumi:"registeredModelId"`
 	RepoId                 *string                    `pulumi:"repoId"`
 	RepoPath               *string                    `pulumi:"repoPath"`
+	ServerlessComputeId    *string                    `pulumi:"serverlessComputeId"`
 	ServingEndpointId      *string                    `pulumi:"servingEndpointId"`
 	SqlAlertId             *string                    `pulumi:"sqlAlertId"`
 	SqlDashboardId         *string                    `pulumi:"sqlDashboardId"`
@@ -1898,23 +2012,26 @@ type permissionsArgs struct {
 
 // The set of arguments for constructing a Permissions resource.
 type PermissionsArgs struct {
-	AccessControls       PermissionsAccessControlArrayInput
-	AlertV2Id            pulumi.StringPtrInput
-	AppName              pulumi.StringPtrInput
-	Authorization        pulumi.StringPtrInput
-	ClusterId            pulumi.StringPtrInput
-	ClusterPolicyId      pulumi.StringPtrInput
-	DashboardId          pulumi.StringPtrInput
-	DatabaseInstanceName pulumi.StringPtrInput
-	DatabaseProjectName  pulumi.StringPtrInput
-	DirectoryId          pulumi.StringPtrInput
-	DirectoryPath        pulumi.StringPtrInput
-	ExperimentId         pulumi.StringPtrInput
-	InstancePoolId       pulumi.StringPtrInput
-	JobId                pulumi.StringPtrInput
-	KnowledgeAssistantId pulumi.StringPtrInput
-	NotebookId           pulumi.StringPtrInput
-	NotebookPath         pulumi.StringPtrInput
+	AccessControls           PermissionsAccessControlArrayInput
+	AlertV2Id                pulumi.StringPtrInput
+	AppName                  pulumi.StringPtrInput
+	Authorization            pulumi.StringPtrInput
+	ClusterId                pulumi.StringPtrInput
+	ClusterPolicyId          pulumi.StringPtrInput
+	ComputePolicyId          pulumi.StringPtrInput
+	DashboardId              pulumi.StringPtrInput
+	DatabaseInstanceName     pulumi.StringPtrInput
+	DatabaseProjectName      pulumi.StringPtrInput
+	DefaultComputePolicy     pulumi.StringPtrInput
+	DefaultServerlessCompute pulumi.StringPtrInput
+	DirectoryId              pulumi.StringPtrInput
+	DirectoryPath            pulumi.StringPtrInput
+	ExperimentId             pulumi.StringPtrInput
+	InstancePoolId           pulumi.StringPtrInput
+	JobId                    pulumi.StringPtrInput
+	KnowledgeAssistantId     pulumi.StringPtrInput
+	NotebookId               pulumi.StringPtrInput
+	NotebookPath             pulumi.StringPtrInput
 	// type of permissions.
 	ObjectType             pulumi.StringPtrInput
 	PipelineId             pulumi.StringPtrInput
@@ -1922,6 +2039,7 @@ type PermissionsArgs struct {
 	RegisteredModelId      pulumi.StringPtrInput
 	RepoId                 pulumi.StringPtrInput
 	RepoPath               pulumi.StringPtrInput
+	ServerlessComputeId    pulumi.StringPtrInput
 	ServingEndpointId      pulumi.StringPtrInput
 	SqlAlertId             pulumi.StringPtrInput
 	SqlDashboardId         pulumi.StringPtrInput
@@ -2044,6 +2162,10 @@ func (o PermissionsOutput) ClusterPolicyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Permissions) pulumi.StringPtrOutput { return v.ClusterPolicyId }).(pulumi.StringPtrOutput)
 }
 
+func (o PermissionsOutput) ComputePolicyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Permissions) pulumi.StringPtrOutput { return v.ComputePolicyId }).(pulumi.StringPtrOutput)
+}
+
 func (o PermissionsOutput) DashboardId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Permissions) pulumi.StringPtrOutput { return v.DashboardId }).(pulumi.StringPtrOutput)
 }
@@ -2054,6 +2176,14 @@ func (o PermissionsOutput) DatabaseInstanceName() pulumi.StringPtrOutput {
 
 func (o PermissionsOutput) DatabaseProjectName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Permissions) pulumi.StringPtrOutput { return v.DatabaseProjectName }).(pulumi.StringPtrOutput)
+}
+
+func (o PermissionsOutput) DefaultComputePolicy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Permissions) pulumi.StringPtrOutput { return v.DefaultComputePolicy }).(pulumi.StringPtrOutput)
+}
+
+func (o PermissionsOutput) DefaultServerlessCompute() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Permissions) pulumi.StringPtrOutput { return v.DefaultServerlessCompute }).(pulumi.StringPtrOutput)
 }
 
 func (o PermissionsOutput) DirectoryId() pulumi.StringPtrOutput {
@@ -2111,6 +2241,10 @@ func (o PermissionsOutput) RepoId() pulumi.StringPtrOutput {
 
 func (o PermissionsOutput) RepoPath() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Permissions) pulumi.StringPtrOutput { return v.RepoPath }).(pulumi.StringPtrOutput)
+}
+
+func (o PermissionsOutput) ServerlessComputeId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Permissions) pulumi.StringPtrOutput { return v.ServerlessComputeId }).(pulumi.StringPtrOutput)
 }
 
 func (o PermissionsOutput) ServingEndpointId() pulumi.StringPtrOutput {

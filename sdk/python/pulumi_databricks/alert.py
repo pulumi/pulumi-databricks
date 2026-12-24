@@ -39,7 +39,7 @@ class AlertArgs:
         :param pulumi.Input[_builtins.str] query_id: ID of the query evaluated by the alert.
         :param pulumi.Input[_builtins.str] custom_body: Custom body of alert notification, if it exists. See [Alerts API reference](https://docs.databricks.com/en/sql/user/alerts/index.html) for custom templating instructions.
         :param pulumi.Input[_builtins.str] custom_subject: Custom subject of alert notification, if it exists. This includes email subject, Slack notification header, etc. See [Alerts API reference](https://docs.databricks.com/en/sql/user/alerts/index.html) for custom templating instructions.
-        :param pulumi.Input[_builtins.bool] notify_on_ok: Whether to notify alert subscribers when alert returns back to normal.
+        :param pulumi.Input[_builtins.bool] notify_on_ok: Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
         :param pulumi.Input[_builtins.str] owner_user_name: Alert owner's username.
         :param pulumi.Input[_builtins.str] parent_path: The path to a workspace folder containing the alert. The default is the user's home folder.  If changed, the alert will be recreated.
         :param pulumi.Input['AlertProviderConfigArgs'] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
@@ -127,7 +127,7 @@ class AlertArgs:
     @pulumi.getter(name="notifyOnOk")
     def notify_on_ok(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to notify alert subscribers when alert returns back to normal.
+        Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
         """
         return pulumi.get(self, "notify_on_ok")
 
@@ -211,7 +211,7 @@ class _AlertState:
         :param pulumi.Input[_builtins.str] custom_subject: Custom subject of alert notification, if it exists. This includes email subject, Slack notification header, etc. See [Alerts API reference](https://docs.databricks.com/en/sql/user/alerts/index.html) for custom templating instructions.
         :param pulumi.Input[_builtins.str] display_name: Name of the alert.
         :param pulumi.Input[_builtins.str] lifecycle_state: The workspace state of the alert. Used for tracking trashed status. (Possible values are `ACTIVE` or `TRASHED`).
-        :param pulumi.Input[_builtins.bool] notify_on_ok: Whether to notify alert subscribers when alert returns back to normal.
+        :param pulumi.Input[_builtins.bool] notify_on_ok: Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
         :param pulumi.Input[_builtins.str] owner_user_name: Alert owner's username.
         :param pulumi.Input[_builtins.str] parent_path: The path to a workspace folder containing the alert. The default is the user's home folder.  If changed, the alert will be recreated.
         :param pulumi.Input['AlertProviderConfigArgs'] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
@@ -328,7 +328,7 @@ class _AlertState:
     @pulumi.getter(name="notifyOnOk")
     def notify_on_ok(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to notify alert subscribers when alert returns back to normal.
+        Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
         """
         return pulumi.get(self, "notify_on_ok")
 
@@ -455,7 +455,7 @@ class Alert(pulumi.CustomResource):
 
         This resource allows you to manage [Databricks SQL Alerts](https://docs.databricks.com/en/sql/user/alerts/index.html).  It supersedes SqlAlert resource - see migration guide below for more details.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         ## Example Usage
 
@@ -597,7 +597,7 @@ class Alert(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] custom_body: Custom body of alert notification, if it exists. See [Alerts API reference](https://docs.databricks.com/en/sql/user/alerts/index.html) for custom templating instructions.
         :param pulumi.Input[_builtins.str] custom_subject: Custom subject of alert notification, if it exists. This includes email subject, Slack notification header, etc. See [Alerts API reference](https://docs.databricks.com/en/sql/user/alerts/index.html) for custom templating instructions.
         :param pulumi.Input[_builtins.str] display_name: Name of the alert.
-        :param pulumi.Input[_builtins.bool] notify_on_ok: Whether to notify alert subscribers when alert returns back to normal.
+        :param pulumi.Input[_builtins.bool] notify_on_ok: Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
         :param pulumi.Input[_builtins.str] owner_user_name: Alert owner's username.
         :param pulumi.Input[_builtins.str] parent_path: The path to a workspace folder containing the alert. The default is the user's home folder.  If changed, the alert will be recreated.
         :param pulumi.Input[Union['AlertProviderConfigArgs', 'AlertProviderConfigArgsDict', 'outputs.AlertProviderConfig']] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
@@ -615,7 +615,7 @@ class Alert(pulumi.CustomResource):
 
         This resource allows you to manage [Databricks SQL Alerts](https://docs.databricks.com/en/sql/user/alerts/index.html).  It supersedes SqlAlert resource - see migration guide below for more details.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         ## Example Usage
 
@@ -844,7 +844,7 @@ class Alert(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] custom_subject: Custom subject of alert notification, if it exists. This includes email subject, Slack notification header, etc. See [Alerts API reference](https://docs.databricks.com/en/sql/user/alerts/index.html) for custom templating instructions.
         :param pulumi.Input[_builtins.str] display_name: Name of the alert.
         :param pulumi.Input[_builtins.str] lifecycle_state: The workspace state of the alert. Used for tracking trashed status. (Possible values are `ACTIVE` or `TRASHED`).
-        :param pulumi.Input[_builtins.bool] notify_on_ok: Whether to notify alert subscribers when alert returns back to normal.
+        :param pulumi.Input[_builtins.bool] notify_on_ok: Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
         :param pulumi.Input[_builtins.str] owner_user_name: Alert owner's username.
         :param pulumi.Input[_builtins.str] parent_path: The path to a workspace folder containing the alert. The default is the user's home folder.  If changed, the alert will be recreated.
         :param pulumi.Input[Union['AlertProviderConfigArgs', 'AlertProviderConfigArgsDict', 'outputs.AlertProviderConfig']] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
@@ -963,7 +963,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="notifyOnOk")
     def notify_on_ok(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to notify alert subscribers when alert returns back to normal.
+        Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
         """
         return pulumi.get(self, "notify_on_ok")
 

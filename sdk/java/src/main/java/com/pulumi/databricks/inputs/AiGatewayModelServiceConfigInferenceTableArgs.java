@@ -18,6 +18,25 @@ public final class AiGatewayModelServiceConfigInferenceTableArgs extends com.pul
     public static final AiGatewayModelServiceConfigInferenceTableArgs Empty = new AiGatewayModelServiceConfigInferenceTableArgs();
 
     /**
+     * Whether payload logging is disabled. Logging is enabled by default. Set
+     * this to `true` to pause logging without deleting the inference table or its
+     * configuration. `parent` remains required when logging is disabled
+     * 
+     */
+    @Import(name="disabled")
+    private @Nullable Output<Boolean> disabled;
+
+    /**
+     * @return Whether payload logging is disabled. Logging is enabled by default. Set
+     * this to `true` to pause logging without deleting the inference table or its
+     * configuration. `parent` remains required when logging is disabled
+     * 
+     */
+    public Optional<Output<Boolean>> disabled() {
+        return Optional.ofNullable(this.disabled);
+    }
+
+    /**
      * (boolean) - Whether the destination&#39;s backing model or model provider service has
      * been deleted. The destination remains visible so you can identify the
      * broken dependency. Requests cannot use this destination until the backing
@@ -58,7 +77,7 @@ public final class AiGatewayModelServiceConfigInferenceTableArgs extends com.pul
     }
 
     /**
-     * (string) - Resolved UC table for payload logs.
+     * (string) - Resource name of the Unity Catalog table that receives the payload logs.
      * Format: `tables/{catalog}.{schema}.{table}`
      * 
      */
@@ -66,7 +85,7 @@ public final class AiGatewayModelServiceConfigInferenceTableArgs extends com.pul
     private @Nullable Output<String> table;
 
     /**
-     * @return (string) - Resolved UC table for payload logs.
+     * @return (string) - Resource name of the Unity Catalog table that receives the payload logs.
      * Format: `tables/{catalog}.{schema}.{table}`
      * 
      */
@@ -100,6 +119,7 @@ public final class AiGatewayModelServiceConfigInferenceTableArgs extends com.pul
     private AiGatewayModelServiceConfigInferenceTableArgs() {}
 
     private AiGatewayModelServiceConfigInferenceTableArgs(AiGatewayModelServiceConfigInferenceTableArgs $) {
+        this.disabled = $.disabled;
         this.isDeleted = $.isDeleted;
         this.parent = $.parent;
         this.table = $.table;
@@ -122,6 +142,31 @@ public final class AiGatewayModelServiceConfigInferenceTableArgs extends com.pul
 
         public Builder(AiGatewayModelServiceConfigInferenceTableArgs defaults) {
             $ = new AiGatewayModelServiceConfigInferenceTableArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param disabled Whether payload logging is disabled. Logging is enabled by default. Set
+         * this to `true` to pause logging without deleting the inference table or its
+         * configuration. `parent` remains required when logging is disabled
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disabled(@Nullable Output<Boolean> disabled) {
+            $.disabled = disabled;
+            return this;
+        }
+
+        /**
+         * @param disabled Whether payload logging is disabled. Logging is enabled by default. Set
+         * this to `true` to pause logging without deleting the inference table or its
+         * configuration. `parent` remains required when logging is disabled
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disabled(Boolean disabled) {
+            return disabled(Output.of(disabled));
         }
 
         /**
@@ -177,7 +222,7 @@ public final class AiGatewayModelServiceConfigInferenceTableArgs extends com.pul
         }
 
         /**
-         * @param table (string) - Resolved UC table for payload logs.
+         * @param table (string) - Resource name of the Unity Catalog table that receives the payload logs.
          * Format: `tables/{catalog}.{schema}.{table}`
          * 
          * @return builder
@@ -189,7 +234,7 @@ public final class AiGatewayModelServiceConfigInferenceTableArgs extends com.pul
         }
 
         /**
-         * @param table (string) - Resolved UC table for payload logs.
+         * @param table (string) - Resource name of the Unity Catalog table that receives the payload logs.
          * Format: `tables/{catalog}.{schema}.{table}`
          * 
          * @return builder
