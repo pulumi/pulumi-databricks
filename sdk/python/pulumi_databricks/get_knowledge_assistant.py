@@ -223,7 +223,7 @@ def get_knowledge_assistant(name: Optional[_builtins.str] = None,
         provider_config=pulumi.get(__ret__, 'provider_config'),
         state=pulumi.get(__ret__, 'state'))
 def get_knowledge_assistant_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                   provider_config: pulumi.Input[Optional[Optional[Union['GetKnowledgeAssistantProviderConfigArgs', 'GetKnowledgeAssistantProviderConfigArgsDict', 'outputs.GetKnowledgeAssistantProviderConfigResult']]]] = None,
+                                   provider_config: pulumi.Input[Optional[Union['GetKnowledgeAssistantProviderConfigArgs', 'GetKnowledgeAssistantProviderConfigArgsDict', 'outputs.GetKnowledgeAssistantProviderConfigResult']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKnowledgeAssistantResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

@@ -110,7 +110,7 @@ def get_account_iam_direct_group_members_v2(page_size: Optional[_builtins.int] =
         direct_group_members=pulumi.get(__ret__, 'direct_group_members'),
         page_size=pulumi.get(__ret__, 'page_size'),
         parent=pulumi.get(__ret__, 'parent'))
-def get_account_iam_direct_group_members_v2_output(page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_account_iam_direct_group_members_v2_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
                                                    parent: pulumi.Input[Optional[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountIamDirectGroupMembersV2Result]:
     """

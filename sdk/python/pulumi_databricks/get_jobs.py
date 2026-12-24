@@ -176,10 +176,10 @@ def get_jobs(ids: Optional[Mapping[str, _builtins.str]] = None,
         job_name_contains=pulumi.get(__ret__, 'job_name_contains'),
         key=pulumi.get(__ret__, 'key'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
-def get_jobs_output(ids: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                    job_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    provider_config: pulumi.Input[Optional[Optional[Union['GetJobsProviderConfigArgs', 'GetJobsProviderConfigArgsDict', 'outputs.GetJobsProviderConfigResult']]]] = None,
+def get_jobs_output(ids: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                    job_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                    key: pulumi.Input[Optional[_builtins.str]] = None,
+                    provider_config: pulumi.Input[Optional[Union['GetJobsProviderConfigArgs', 'GetJobsProviderConfigArgsDict', 'outputs.GetJobsProviderConfigResult']]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetJobsResult]:
     """
     Retrieves a list of Job ids, that were created by Pulumi or manually, so that special handling could be applied.

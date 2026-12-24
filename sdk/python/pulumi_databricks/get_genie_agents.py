@@ -115,9 +115,9 @@ def get_genie_agents(page_size: Optional[_builtins.int] = None,
         page_size=pulumi.get(__ret__, 'page_size'),
         provider_config=pulumi.get(__ret__, 'provider_config'),
         view=pulumi.get(__ret__, 'view'))
-def get_genie_agents_output(page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                            provider_config: pulumi.Input[Optional[Optional[Union['GetGenieAgentsProviderConfigArgs', 'GetGenieAgentsProviderConfigArgsDict', 'outputs.GetGenieAgentsProviderConfigResult']]]] = None,
-                            view: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_genie_agents_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                            provider_config: pulumi.Input[Optional[Union['GetGenieAgentsProviderConfigArgs', 'GetGenieAgentsProviderConfigArgsDict', 'outputs.GetGenieAgentsProviderConfigResult']]] = None,
+                            view: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenieAgentsResult]:
     """
     [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)

@@ -174,7 +174,7 @@ def get_sandbox(name: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         update_time=pulumi.get(__ret__, 'update_time'))
 def get_sandbox_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                       provider_config: pulumi.Input[Optional[Optional[Union['GetSandboxProviderConfigArgs', 'GetSandboxProviderConfigArgsDict', 'outputs.GetSandboxProviderConfigResult']]]] = None,
+                       provider_config: pulumi.Input[Optional[Union['GetSandboxProviderConfigArgs', 'GetSandboxProviderConfigArgsDict', 'outputs.GetSandboxProviderConfigResult']]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSandboxResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

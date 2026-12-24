@@ -20,7 +20,7 @@ import * as utilities from "./utilities";
  * export = async () => {
  *     const all = await databricks.getDashboards({});
  *     const dashboardsPermissions: databricks.Permissions[] = [];
- *     for (const range of all.dashboards.map(__item => __item.dashboardId).map((v, k) => ({key: k, value: v}))) {
+ *     for (const range of all.dashboards!.map(__item => __item.dashboardId).map((v, k) => ({key: k, value: v}))) {
  *         dashboardsPermissions.push(new databricks.Permissions(`dashboards_permissions-${range.key}`, {
  *             depends: [all],
  *             dashboardId: range.value,
@@ -78,7 +78,7 @@ export interface GetDashboardsResult {
  * export = async () => {
  *     const all = await databricks.getDashboards({});
  *     const dashboardsPermissions: databricks.Permissions[] = [];
- *     for (const range of all.dashboards.map(__item => __item.dashboardId).map((v, k) => ({key: k, value: v}))) {
+ *     for (const range of all.dashboards!.map(__item => __item.dashboardId).map((v, k) => ({key: k, value: v}))) {
  *         dashboardsPermissions.push(new databricks.Permissions(`dashboards_permissions-${range.key}`, {
  *             depends: [all],
  *             dashboardId: range.value,

@@ -189,7 +189,7 @@ def get_agent_kit_session(name: Optional[_builtins.str] = None,
         session_id=pulumi.get(__ret__, 'session_id'),
         update_time=pulumi.get(__ret__, 'update_time'))
 def get_agent_kit_session_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                 provider_config: pulumi.Input[Optional[Optional[Union['GetAgentKitSessionProviderConfigArgs', 'GetAgentKitSessionProviderConfigArgsDict', 'outputs.GetAgentKitSessionProviderConfigResult']]]] = None,
+                                 provider_config: pulumi.Input[Optional[Union['GetAgentKitSessionProviderConfigArgs', 'GetAgentKitSessionProviderConfigArgsDict', 'outputs.GetAgentKitSessionProviderConfigResult']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentKitSessionResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

@@ -150,7 +150,7 @@ def get_workspace_entity_tag_assignment(entity_id: Optional[_builtins.str] = Non
         tag_value=pulumi.get(__ret__, 'tag_value'))
 def get_workspace_entity_tag_assignment_output(entity_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                entity_type: pulumi.Input[Optional[_builtins.str]] = None,
-                                               provider_config: pulumi.Input[Optional[Optional[Union['GetWorkspaceEntityTagAssignmentProviderConfigArgs', 'GetWorkspaceEntityTagAssignmentProviderConfigArgsDict', 'outputs.GetWorkspaceEntityTagAssignmentProviderConfigResult']]]] = None,
+                                               provider_config: pulumi.Input[Optional[Union['GetWorkspaceEntityTagAssignmentProviderConfigArgs', 'GetWorkspaceEntityTagAssignmentProviderConfigArgsDict', 'outputs.GetWorkspaceEntityTagAssignmentProviderConfigResult']]] = None,
                                                tag_key: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceEntityTagAssignmentResult]:
     """

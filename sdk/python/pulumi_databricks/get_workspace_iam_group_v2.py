@@ -167,7 +167,7 @@ def get_workspace_iam_group_v2(name: Optional[_builtins.str] = None,
         parent=pulumi.get(__ret__, 'parent'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
 def get_workspace_iam_group_v2_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                      provider_config: pulumi.Input[Optional[Optional[Union['GetWorkspaceIamGroupV2ProviderConfigArgs', 'GetWorkspaceIamGroupV2ProviderConfigArgsDict', 'outputs.GetWorkspaceIamGroupV2ProviderConfigResult']]]] = None,
+                                      provider_config: pulumi.Input[Optional[Union['GetWorkspaceIamGroupV2ProviderConfigArgs', 'GetWorkspaceIamGroupV2ProviderConfigArgsDict', 'outputs.GetWorkspaceIamGroupV2ProviderConfigResult']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceIamGroupV2Result]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

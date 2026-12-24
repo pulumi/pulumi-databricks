@@ -266,7 +266,7 @@ def get_external_metadata(name: Optional[_builtins.str] = None,
         updated_by=pulumi.get(__ret__, 'updated_by'),
         url=pulumi.get(__ret__, 'url'))
 def get_external_metadata_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                 provider_config: pulumi.Input[Optional[Optional[Union['GetExternalMetadataProviderConfigArgs', 'GetExternalMetadataProviderConfigArgsDict', 'outputs.GetExternalMetadataProviderConfigResult']]]] = None,
+                                 provider_config: pulumi.Input[Optional[Union['GetExternalMetadataProviderConfigArgs', 'GetExternalMetadataProviderConfigArgsDict', 'outputs.GetExternalMetadataProviderConfigResult']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExternalMetadataResult]:
     """
     [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)

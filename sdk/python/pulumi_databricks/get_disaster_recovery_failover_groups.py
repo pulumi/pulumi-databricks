@@ -107,7 +107,7 @@ def get_disaster_recovery_failover_groups(page_size: Optional[_builtins.int] = N
         failover_groups=pulumi.get(__ret__, 'failover_groups'),
         page_size=pulumi.get(__ret__, 'page_size'),
         parent=pulumi.get(__ret__, 'parent'))
-def get_disaster_recovery_failover_groups_output(page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_disaster_recovery_failover_groups_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
                                                  parent: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDisasterRecoveryFailoverGroupsResult]:
     """

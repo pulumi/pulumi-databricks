@@ -192,7 +192,7 @@ def get_agent_kit_managed_memory_entry(name: Optional[_builtins.str] = None,
         source_type=pulumi.get(__ret__, 'source_type'),
         update_time=pulumi.get(__ret__, 'update_time'))
 def get_agent_kit_managed_memory_entry_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                              provider_config: pulumi.Input[Optional[Optional[Union['GetAgentKitManagedMemoryEntryProviderConfigArgs', 'GetAgentKitManagedMemoryEntryProviderConfigArgsDict', 'outputs.GetAgentKitManagedMemoryEntryProviderConfigResult']]]] = None,
+                                              provider_config: pulumi.Input[Optional[Union['GetAgentKitManagedMemoryEntryProviderConfigArgs', 'GetAgentKitManagedMemoryEntryProviderConfigArgsDict', 'outputs.GetAgentKitManagedMemoryEntryProviderConfigResult']]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentKitManagedMemoryEntryResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

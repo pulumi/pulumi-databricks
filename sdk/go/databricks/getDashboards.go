@@ -35,7 +35,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			var splat0 []*string
+//			splat0 := []interface{}{}
 //			for _, val0 := range all.Dashboards {
 //				splat0 = append(splat0, val0.DashboardId)
 //			}

@@ -118,8 +118,8 @@ def get_mws_credentials(ids: Optional[Mapping[str, _builtins.str]] = None,
         id=pulumi.get(__ret__, 'id'),
         ids=pulumi.get(__ret__, 'ids'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
-def get_mws_credentials_output(ids: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                               provider_config: pulumi.Input[Optional[Optional[Union['GetMwsCredentialsProviderConfigArgs', 'GetMwsCredentialsProviderConfigArgsDict', 'outputs.GetMwsCredentialsProviderConfigResult']]]] = None,
+def get_mws_credentials_output(ids: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                               provider_config: pulumi.Input[Optional[Union['GetMwsCredentialsProviderConfigArgs', 'GetMwsCredentialsProviderConfigArgsDict', 'outputs.GetMwsCredentialsProviderConfigResult']]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMwsCredentialsResult]:
     """
     Lists all MwsCredentials in Databricks Account.

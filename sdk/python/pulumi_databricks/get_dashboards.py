@@ -83,10 +83,11 @@ def get_dashboards(dashboard_name_contains: Optional[_builtins.str] = None,
     import pulumi
     from typing import Any
     import pulumi_databricks as databricks
+    import typing
 
     all = databricks.get_dashboards()
     dashboards_permissions: list[databricks.Permissions] = []
-    for dashboards_permissions_range in [{"key": k, "value": v} for [k, v] in enumerate([__item.dashboard_id for __item in all.dashboards])]:
+    for dashboards_permissions_range in [{"key": k, "value": v} for [k, v] in enumerate([__item.dashboard_id for __item in typing.cast(typing.Iterable, all.dashboards)])]:
         dashboards_permissions.append(databricks.Permissions(f"dashboards_permissions-{dashboards_permissions_range['key']}",
             depends=[all],
             dashboard_id=dashboards_permissions_range["value"],
@@ -109,8 +110,8 @@ def get_dashboards(dashboard_name_contains: Optional[_builtins.str] = None,
         dashboard_name_contains=pulumi.get(__ret__, 'dashboard_name_contains'),
         dashboards=pulumi.get(__ret__, 'dashboards'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
-def get_dashboards_output(dashboard_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          provider_config: pulumi.Input[Optional[Optional[Union['GetDashboardsProviderConfigArgs', 'GetDashboardsProviderConfigArgsDict', 'outputs.GetDashboardsProviderConfigResult']]]] = None,
+def get_dashboards_output(dashboard_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                          provider_config: pulumi.Input[Optional[Union['GetDashboardsProviderConfigArgs', 'GetDashboardsProviderConfigArgsDict', 'outputs.GetDashboardsProviderConfigResult']]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDashboardsResult]:
     """
     This data source allows you to retrieve information about Databricks [Dashboards](https://docs.databricks.com/en/dashboards/index.html).
@@ -123,10 +124,11 @@ def get_dashboards_output(dashboard_name_contains: pulumi.Input[Optional[Optiona
     import pulumi
     from typing import Any
     import pulumi_databricks as databricks
+    import typing
 
     all = databricks.get_dashboards()
     dashboards_permissions: list[databricks.Permissions] = []
-    for dashboards_permissions_range in [{"key": k, "value": v} for [k, v] in enumerate([__item.dashboard_id for __item in all.dashboards])]:
+    for dashboards_permissions_range in [{"key": k, "value": v} for [k, v] in enumerate([__item.dashboard_id for __item in typing.cast(typing.Iterable, all.dashboards)])]:
         dashboards_permissions.append(databricks.Permissions(f"dashboards_permissions-{dashboards_permissions_range['key']}",
             depends=[all],
             dashboard_id=dashboards_permissions_range["value"],

@@ -225,7 +225,7 @@ def get_ai_gateway_model_provider_service(name: Optional[_builtins.str] = None,
         update_time=pulumi.get(__ret__, 'update_time'),
         updated_by=pulumi.get(__ret__, 'updated_by'))
 def get_ai_gateway_model_provider_service_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 provider_config: pulumi.Input[Optional[Optional[Union['GetAiGatewayModelProviderServiceProviderConfigArgs', 'GetAiGatewayModelProviderServiceProviderConfigArgsDict', 'outputs.GetAiGatewayModelProviderServiceProviderConfigResult']]]] = None,
+                                                 provider_config: pulumi.Input[Optional[Union['GetAiGatewayModelProviderServiceProviderConfigArgs', 'GetAiGatewayModelProviderServiceProviderConfigArgsDict', 'outputs.GetAiGatewayModelProviderServiceProviderConfigResult']]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiGatewayModelProviderServiceResult]:
     """
     [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)

@@ -168,11 +168,11 @@ def get_service_principals(api: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         provider_config=pulumi.get(__ret__, 'provider_config'),
         service_principals=pulumi.get(__ret__, 'service_principals'))
-def get_service_principals_output(api: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  application_ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                  display_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  provider_config: pulumi.Input[Optional[Optional[Union['GetServicePrincipalsProviderConfigArgs', 'GetServicePrincipalsProviderConfigArgsDict', 'outputs.GetServicePrincipalsProviderConfigResult']]]] = None,
-                                  service_principals: pulumi.Input[Optional[Optional[Sequence[Union['GetServicePrincipalsServicePrincipalArgs', 'GetServicePrincipalsServicePrincipalArgsDict', 'outputs.GetServicePrincipalsServicePrincipalResult']]]]] = None,
+def get_service_principals_output(api: pulumi.Input[Optional[_builtins.str]] = None,
+                                  application_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                  display_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                  provider_config: pulumi.Input[Optional[Union['GetServicePrincipalsProviderConfigArgs', 'GetServicePrincipalsProviderConfigArgsDict', 'outputs.GetServicePrincipalsProviderConfigResult']]] = None,
+                                  service_principals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServicePrincipalsServicePrincipalArgs', 'GetServicePrincipalsServicePrincipalArgsDict', 'outputs.GetServicePrincipalsServicePrincipalResult']]]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServicePrincipalsResult]:
     """
     Retrieves `application_ids` of all ServicePrincipal based on their `display_name`

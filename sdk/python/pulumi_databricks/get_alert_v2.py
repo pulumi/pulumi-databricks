@@ -331,7 +331,7 @@ def get_alert_v2(id: Optional[_builtins.str] = None,
         update_time=pulumi.get(__ret__, 'update_time'),
         warehouse_id=pulumi.get(__ret__, 'warehouse_id'))
 def get_alert_v2_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                        provider_config: pulumi.Input[Optional[Optional[Union['GetAlertV2ProviderConfigArgs', 'GetAlertV2ProviderConfigArgsDict', 'outputs.GetAlertV2ProviderConfigResult']]]] = None,
+                        provider_config: pulumi.Input[Optional[Union['GetAlertV2ProviderConfigArgs', 'GetAlertV2ProviderConfigArgsDict', 'outputs.GetAlertV2ProviderConfigResult']]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAlertV2Result]:
     """
     [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)

@@ -248,7 +248,7 @@ def get_environments_workspace_base_environment(name: Optional[_builtins.str] = 
         status=pulumi.get(__ret__, 'status'),
         update_time=pulumi.get(__ret__, 'update_time'))
 def get_environments_workspace_base_environment_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                                       provider_config: pulumi.Input[Optional[Optional[Union['GetEnvironmentsWorkspaceBaseEnvironmentProviderConfigArgs', 'GetEnvironmentsWorkspaceBaseEnvironmentProviderConfigArgsDict', 'outputs.GetEnvironmentsWorkspaceBaseEnvironmentProviderConfigResult']]]] = None,
+                                                       provider_config: pulumi.Input[Optional[Union['GetEnvironmentsWorkspaceBaseEnvironmentProviderConfigArgs', 'GetEnvironmentsWorkspaceBaseEnvironmentProviderConfigArgsDict', 'outputs.GetEnvironmentsWorkspaceBaseEnvironmentProviderConfigResult']]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEnvironmentsWorkspaceBaseEnvironmentResult]:
     """
     [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)

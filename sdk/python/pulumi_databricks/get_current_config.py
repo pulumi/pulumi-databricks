@@ -215,14 +215,14 @@ def get_current_config(account_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         is_account=pulumi.get(__ret__, 'is_account'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
-def get_current_config_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              api: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              auth_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              cloud: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              cloud_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              host: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              is_account: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                              provider_config: pulumi.Input[Optional[Optional[Union['GetCurrentConfigProviderConfigArgs', 'GetCurrentConfigProviderConfigArgsDict', 'outputs.GetCurrentConfigProviderConfigResult']]]] = None,
+def get_current_config_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              api: pulumi.Input[Optional[_builtins.str]] = None,
+                              auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+                              cloud: pulumi.Input[Optional[_builtins.str]] = None,
+                              cloud_type: pulumi.Input[Optional[_builtins.str]] = None,
+                              host: pulumi.Input[Optional[_builtins.str]] = None,
+                              is_account: pulumi.Input[Optional[_builtins.bool]] = None,
+                              provider_config: pulumi.Input[Optional[Union['GetCurrentConfigProviderConfigArgs', 'GetCurrentConfigProviderConfigArgsDict', 'outputs.GetCurrentConfigProviderConfigResult']]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCurrentConfigResult]:
     """
     Retrieves information about the currently configured provider to make a decision, for example, add a dynamic block based on the specific cloud.

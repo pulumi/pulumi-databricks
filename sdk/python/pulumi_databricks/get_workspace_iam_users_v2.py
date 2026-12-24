@@ -135,10 +135,10 @@ def get_workspace_iam_users_v2(filter: Optional[_builtins.str] = None,
         parent=pulumi.get(__ret__, 'parent'),
         provider_config=pulumi.get(__ret__, 'provider_config'),
         users=pulumi.get(__ret__, 'users'))
-def get_workspace_iam_users_v2_output(filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                      parent: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      provider_config: pulumi.Input[Optional[Optional[Union['GetWorkspaceIamUsersV2ProviderConfigArgs', 'GetWorkspaceIamUsersV2ProviderConfigArgsDict', 'outputs.GetWorkspaceIamUsersV2ProviderConfigResult']]]] = None,
+def get_workspace_iam_users_v2_output(filter: pulumi.Input[Optional[_builtins.str]] = None,
+                                      page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                                      parent: pulumi.Input[Optional[_builtins.str]] = None,
+                                      provider_config: pulumi.Input[Optional[Union['GetWorkspaceIamUsersV2ProviderConfigArgs', 'GetWorkspaceIamUsersV2ProviderConfigArgsDict', 'outputs.GetWorkspaceIamUsersV2ProviderConfigResult']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceIamUsersV2Result]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

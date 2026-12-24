@@ -374,7 +374,7 @@ def get_policy_info(name: Optional[_builtins.str] = None,
 def get_policy_info_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                            on_securable_fullname: pulumi.Input[Optional[_builtins.str]] = None,
                            on_securable_type: pulumi.Input[Optional[_builtins.str]] = None,
-                           provider_config: pulumi.Input[Optional[Optional[Union['GetPolicyInfoProviderConfigArgs', 'GetPolicyInfoProviderConfigArgsDict', 'outputs.GetPolicyInfoProviderConfigResult']]]] = None,
+                           provider_config: pulumi.Input[Optional[Union['GetPolicyInfoProviderConfigArgs', 'GetPolicyInfoProviderConfigArgsDict', 'outputs.GetPolicyInfoProviderConfigResult']]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPolicyInfoResult]:
     """
     [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)

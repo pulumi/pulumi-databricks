@@ -117,9 +117,9 @@ def get_ai_search_indexes(page_size: Optional[_builtins.int] = None,
         page_size=pulumi.get(__ret__, 'page_size'),
         parent=pulumi.get(__ret__, 'parent'),
         provider_config=pulumi.get(__ret__, 'provider_config'))
-def get_ai_search_indexes_output(page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_ai_search_indexes_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
                                  parent: pulumi.Input[Optional[_builtins.str]] = None,
-                                 provider_config: pulumi.Input[Optional[Optional[Union['GetAiSearchIndexesProviderConfigArgs', 'GetAiSearchIndexesProviderConfigArgsDict', 'outputs.GetAiSearchIndexesProviderConfigResult']]]] = None,
+                                 provider_config: pulumi.Input[Optional[Union['GetAiSearchIndexesProviderConfigArgs', 'GetAiSearchIndexesProviderConfigArgsDict', 'outputs.GetAiSearchIndexesProviderConfigResult']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiSearchIndexesResult]:
     """
     [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)

@@ -287,7 +287,7 @@ def get_feature_engineering_feature(full_name: Optional[_builtins.str] = None,
         time_window=pulumi.get(__ret__, 'time_window'),
         timeseries_column=pulumi.get(__ret__, 'timeseries_column'))
 def get_feature_engineering_feature_output(full_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                           provider_config: pulumi.Input[Optional[Optional[Union['GetFeatureEngineeringFeatureProviderConfigArgs', 'GetFeatureEngineeringFeatureProviderConfigArgsDict', 'outputs.GetFeatureEngineeringFeatureProviderConfigResult']]]] = None,
+                                           provider_config: pulumi.Input[Optional[Union['GetFeatureEngineeringFeatureProviderConfigArgs', 'GetFeatureEngineeringFeatureProviderConfigArgsDict', 'outputs.GetFeatureEngineeringFeatureProviderConfigResult']]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFeatureEngineeringFeatureResult]:
     """
     [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)

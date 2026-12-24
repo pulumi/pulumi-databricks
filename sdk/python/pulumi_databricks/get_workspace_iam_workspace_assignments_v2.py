@@ -111,9 +111,9 @@ def get_workspace_iam_workspace_assignments_v2(page_size: Optional[_builtins.int
         parent=pulumi.get(__ret__, 'parent'),
         provider_config=pulumi.get(__ret__, 'provider_config'),
         workspace_assignments=pulumi.get(__ret__, 'workspace_assignments'))
-def get_workspace_iam_workspace_assignments_v2_output(page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                      parent: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                      provider_config: pulumi.Input[Optional[Optional[Union['GetWorkspaceIamWorkspaceAssignmentsV2ProviderConfigArgs', 'GetWorkspaceIamWorkspaceAssignmentsV2ProviderConfigArgsDict', 'outputs.GetWorkspaceIamWorkspaceAssignmentsV2ProviderConfigResult']]]] = None,
+def get_workspace_iam_workspace_assignments_v2_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                                                      parent: pulumi.Input[Optional[_builtins.str]] = None,
+                                                      provider_config: pulumi.Input[Optional[Union['GetWorkspaceIamWorkspaceAssignmentsV2ProviderConfigArgs', 'GetWorkspaceIamWorkspaceAssignmentsV2ProviderConfigArgsDict', 'outputs.GetWorkspaceIamWorkspaceAssignmentsV2ProviderConfigResult']]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceIamWorkspaceAssignmentsV2Result]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

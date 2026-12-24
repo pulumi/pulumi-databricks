@@ -306,7 +306,7 @@ def get_app_space(name: Optional[_builtins.str] = None,
         usage_policy_id=pulumi.get(__ret__, 'usage_policy_id'),
         user_api_scopes=pulumi.get(__ret__, 'user_api_scopes'))
 def get_app_space_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                         provider_config: pulumi.Input[Optional[Optional[Union['GetAppSpaceProviderConfigArgs', 'GetAppSpaceProviderConfigArgsDict', 'outputs.GetAppSpaceProviderConfigResult']]]] = None,
+                         provider_config: pulumi.Input[Optional[Union['GetAppSpaceProviderConfigArgs', 'GetAppSpaceProviderConfigArgsDict', 'outputs.GetAppSpaceProviderConfigResult']]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppSpaceResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)

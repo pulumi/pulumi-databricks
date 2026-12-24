@@ -107,7 +107,7 @@ def get_disaster_recovery_stable_urls(page_size: Optional[_builtins.int] = None,
         page_size=pulumi.get(__ret__, 'page_size'),
         parent=pulumi.get(__ret__, 'parent'),
         stable_urls=pulumi.get(__ret__, 'stable_urls'))
-def get_disaster_recovery_stable_urls_output(page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_disaster_recovery_stable_urls_output(page_size: pulumi.Input[Optional[_builtins.int]] = None,
                                              parent: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDisasterRecoveryStableUrlsResult]:
     """

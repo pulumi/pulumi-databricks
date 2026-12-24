@@ -409,7 +409,7 @@ def get_workspace_setting_v2(name: Optional[_builtins.str] = None,
         string_val=pulumi.get(__ret__, 'string_val'),
         workspace_label=pulumi.get(__ret__, 'workspace_label'))
 def get_workspace_setting_v2_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                    provider_config: pulumi.Input[Optional[Optional[Union['GetWorkspaceSettingV2ProviderConfigArgs', 'GetWorkspaceSettingV2ProviderConfigArgsDict', 'outputs.GetWorkspaceSettingV2ProviderConfigResult']]]] = None,
+                                    provider_config: pulumi.Input[Optional[Union['GetWorkspaceSettingV2ProviderConfigArgs', 'GetWorkspaceSettingV2ProviderConfigArgsDict', 'outputs.GetWorkspaceSettingV2ProviderConfigResult']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceSettingV2Result]:
     """
     [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)

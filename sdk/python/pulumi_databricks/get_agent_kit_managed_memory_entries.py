@@ -164,12 +164,12 @@ def get_agent_kit_managed_memory_entries(actor_id: Optional[_builtins.str] = Non
         session_id=pulumi.get(__ret__, 'session_id'),
         view=pulumi.get(__ret__, 'view'))
 def get_agent_kit_managed_memory_entries_output(actor_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                page_size: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                                page_size: pulumi.Input[Optional[_builtins.int]] = None,
                                                 parent: pulumi.Input[Optional[_builtins.str]] = None,
-                                                path_prefix: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                provider_config: pulumi.Input[Optional[Optional[Union['GetAgentKitManagedMemoryEntriesProviderConfigArgs', 'GetAgentKitManagedMemoryEntriesProviderConfigArgsDict', 'outputs.GetAgentKitManagedMemoryEntriesProviderConfigResult']]]] = None,
-                                                session_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                view: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                path_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                                                provider_config: pulumi.Input[Optional[Union['GetAgentKitManagedMemoryEntriesProviderConfigArgs', 'GetAgentKitManagedMemoryEntriesProviderConfigArgsDict', 'outputs.GetAgentKitManagedMemoryEntriesProviderConfigResult']]] = None,
+                                                session_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                view: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentKitManagedMemoryEntriesResult]:
     """
     [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
