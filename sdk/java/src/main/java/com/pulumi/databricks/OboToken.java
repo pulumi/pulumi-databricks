@@ -11,6 +11,7 @@ import com.pulumi.databricks.OboTokenArgs;
 import com.pulumi.databricks.Utilities;
 import com.pulumi.databricks.inputs.OboTokenState;
 import com.pulumi.databricks.outputs.OboTokenProviderConfig;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -22,7 +23,7 @@ import javax.annotation.Nullable;
  * 
  * This resource creates [On-Behalf-Of tokens](https://docs.databricks.com/administration-guide/users-groups/service-principals.html#manage-personal-access-tokens-for-a-service-principal) for a databricks.ServicePrincipal in Databricks workspaces on AWS and GCP.  In general it&#39;s best to use OAuth authentication using client ID and secret, and use this resource mostly for integrations that doesn&#39;t support OAuth.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  * &gt; To create On-Behalf-Of token for Azure Service Principal, configure Pulumi provider to use Azure service principal&#39;s client ID and secret, and use `databricks.Token` resource to create a personal access token.
  * 
@@ -76,6 +77,9 @@ import javax.annotation.Nullable;
  *             .applicationId(this_.applicationId())
  *             .comment(this_.displayName().applyValue(_displayName -> String.format("PAT on behalf of %s", _displayName)))
  *             .lifetimeSeconds(3600)
+ *             .scopes(            
+ *                 "clusters",
+ *                 "sql")
  *             .build(), CustomResourceOptions.builder()
  *                 .dependsOn(tokenUsage)
  *                 .build());
@@ -143,6 +147,40 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * Autoscoping lets the workspace reduce unused token scopes. To request a token without autoscoping, set `disableAutoscoping` to `true` and omit `scopes`:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.databricks.OboToken;
+ * import com.pulumi.databricks.OboTokenArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var withoutAutoscoping = new OboToken("withoutAutoscoping", OboTokenArgs.builder()
+ *             .applicationId(this_.get("applicationId"))
+ *             .disableAutoscoping(true)
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Related Resources
  * 
  * The following resources are often used in the same context:
@@ -190,6 +228,34 @@ public class OboToken extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.comment);
     }
     /**
+     * When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+     * 
+     */
+    @Export(name="disableAutoscoping", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> disableAutoscoping;
+
+    /**
+     * @return When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+     * 
+     */
+    public Output<Optional<Boolean>> disableAutoscoping() {
+        return Codegen.optional(this.disableAutoscoping);
+    }
+    /**
+     * The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effectiveScopes` alone never replaces the token.
+     * 
+     */
+    @Export(name="effectiveScopes", refs={List.class,String.class}, tree="[0,1]")
+    private Output<List<String>> effectiveScopes;
+
+    /**
+     * @return The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effectiveScopes` alone never replaces the token.
+     * 
+     */
+    public Output<List<String>> effectiveScopes() {
+        return this.effectiveScopes;
+    }
+    /**
      * The number of seconds before the token expires. Token resource is re-created when it expires. If no lifetime is specified, the token remains valid indefinitely.
      * 
      */
@@ -216,6 +282,20 @@ public class OboToken extends com.pulumi.resources.CustomResource {
      */
     public Output<OboTokenProviderConfig> providerConfig() {
         return this.providerConfig;
+    }
+    /**
+     * The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { createBeforeDestroy = true }`.
+     * 
+     */
+    @Export(name="scopes", refs={List.class,String.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<String>> scopes;
+
+    /**
+     * @return The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { createBeforeDestroy = true }`.
+     * 
+     */
+    public Output<Optional<List<String>>> scopes() {
+        return Codegen.optional(this.scopes);
     }
     /**
      * **Sensitive** value of the newly-created token.

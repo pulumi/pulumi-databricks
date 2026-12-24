@@ -5,7 +5,7 @@ go 1.26.10
 replace github.com/databricks/terraform-provider-databricks => ../upstream
 
 require (
-	github.com/databricks/databricks-sdk-go v0.192.0
+	github.com/databricks/databricks-sdk-go v0.216.0
 	github.com/databricks/terraform-provider-databricks v1.58.0
 	github.com/pulumi/providertest v0.9.0
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.146.0

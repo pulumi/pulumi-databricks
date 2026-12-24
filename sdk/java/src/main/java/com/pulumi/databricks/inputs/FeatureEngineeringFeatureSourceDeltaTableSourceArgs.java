@@ -5,6 +5,7 @@ package com.pulumi.databricks.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.databricks.inputs.FeatureEngineeringFeatureSourceDeltaTableSourceDatePartitionArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.List;
@@ -22,6 +23,13 @@ public final class FeatureEngineeringFeatureSourceDeltaTableSourceArgs extends c
 
     public Optional<Output<String>> dataframeSchema() {
         return Optional.ofNullable(this.dataframeSchema);
+    }
+
+    @Import(name="datePartition")
+    private @Nullable Output<FeatureEngineeringFeatureSourceDeltaTableSourceDatePartitionArgs> datePartition;
+
+    public Optional<Output<FeatureEngineeringFeatureSourceDeltaTableSourceDatePartitionArgs>> datePartition() {
+        return Optional.ofNullable(this.datePartition);
     }
 
     @Import(name="entityColumns")
@@ -83,6 +91,7 @@ public final class FeatureEngineeringFeatureSourceDeltaTableSourceArgs extends c
 
     private FeatureEngineeringFeatureSourceDeltaTableSourceArgs(FeatureEngineeringFeatureSourceDeltaTableSourceArgs $) {
         this.dataframeSchema = $.dataframeSchema;
+        this.datePartition = $.datePartition;
         this.entityColumns = $.entityColumns;
         this.filterCondition = $.filterCondition;
         this.fullName = $.fullName;
@@ -115,6 +124,15 @@ public final class FeatureEngineeringFeatureSourceDeltaTableSourceArgs extends c
 
         public Builder dataframeSchema(String dataframeSchema) {
             return dataframeSchema(Output.of(dataframeSchema));
+        }
+
+        public Builder datePartition(@Nullable Output<FeatureEngineeringFeatureSourceDeltaTableSourceDatePartitionArgs> datePartition) {
+            $.datePartition = datePartition;
+            return this;
+        }
+
+        public Builder datePartition(FeatureEngineeringFeatureSourceDeltaTableSourceDatePartitionArgs datePartition) {
+            return datePartition(Output.of(datePartition));
         }
 
         public Builder entityColumns(@Nullable Output<List<String>> entityColumns) {

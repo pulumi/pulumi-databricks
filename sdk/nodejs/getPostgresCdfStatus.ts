@@ -60,11 +60,13 @@ export interface GetPostgresCdfStatusResult {
      */
     readonly committedLsn: string;
     /**
-     * (string) - When replication for this table was first established
+     * (string) - When replication for this table was first established. Omitted when no
+     * Unity Catalog mapping is available to the caller
      */
     readonly createTime: string;
     /**
-     * (string) - The last time changes for this table were written to Delta Lake
+     * (string) - The last time changes for this table were written to Delta Lake. Omitted
+     * until the table has a recorded write
      */
     readonly lastSyncTime: string;
     /**
@@ -88,7 +90,8 @@ export interface GetPostgresCdfStatusResult {
      */
     readonly statusDetail: string;
     /**
-     * (string) - The Unity Catalog table receiving replicated data
+     * (string) - The Unity Catalog table receiving replicated data. Omitted when no Unity
+     * Catalog mapping is available to the caller
      */
     readonly ucTable: string;
 }

@@ -17,16 +17,18 @@ public final class GetSupervisorAgentPlainArgs extends com.pulumi.resources.Invo
     public static final GetSupervisorAgentPlainArgs Empty = new GetSupervisorAgentPlainArgs();
 
     /**
-     * The resource name of the SupervisorAgent.
+     * The resource name of the Supervisor Agent.
      * Format: supervisor-agents/{supervisor_agent_id}
+     * The server assigns the name when the agent is created
      * 
      */
     @Import(name="name", required=true)
     private String name;
 
     /**
-     * @return The resource name of the SupervisorAgent.
+     * @return The resource name of the Supervisor Agent.
      * Format: supervisor-agents/{supervisor_agent_id}
+     * The server assigns the name when the agent is created
      * 
      */
     public String name() {
@@ -74,8 +76,9 @@ public final class GetSupervisorAgentPlainArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param name The resource name of the SupervisorAgent.
+         * @param name The resource name of the Supervisor Agent.
          * Format: supervisor-agents/{supervisor_agent_id}
+         * The server assigns the name when the agent is created
          * 
          * @return builder
          * 

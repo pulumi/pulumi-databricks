@@ -14,7 +14,7 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetSupervisorAgentToolsToolUcConnectionResult
     {
         /// <summary>
-        /// (string) - Full uc volume name
+        /// (string) - The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
         /// </summary>
         public readonly string Name;
 

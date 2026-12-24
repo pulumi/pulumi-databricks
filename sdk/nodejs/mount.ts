@@ -160,7 +160,7 @@ import * as utilities from "./utilities";
  * * `containerName` - (Required) (String) ADLS gen2 container name. (Could be omitted if `resourceId` is provided)
  * * `storageAccountName` - (Required) (String) The name of the storage resource in which the data is. (Could be omitted if `resourceId` is provided)
  * * `directory` - (Computed) (String) This is optional if you don't want to add an additional directory that you wish to mount. This must start with a "/".
- * * `initializeFileSystem` - (Required) (Bool) either or not initialize FS for the first use
+ * * `initializeFileSystem` - (Required) (Bool) If `true`, the container is created when it doesn't exist: the provider sets `fs.azure.createRemoteFileSystemDuringInitialization` to `true` for the mount, and the identity in `clientId` needs permission to create containers in the storage account. Set it to `false` if the mount should never create a container.
  *
  * ### Creating mount for ADLS Gen2 using abfs block
  *
@@ -210,13 +210,6 @@ import * as utilities from "./utilities";
  *     },
  * });
  * ```
- *
- * ## gs block
- *
- * This block allows specifying parameters for mounting of the Google Cloud Storage. The following arguments are required inside the `gs` block:
- *
- * * `serviceAccount` - (Optional) (String) email of registered [Google Service Account](https://docs.gcp.databricks.com/data/data-sources/google/gcs.html#step-1-set-up-google-cloud-service-account-using-google-cloud-console) for data access.  If it's not specified, then the `clusterId` should be provided, and the cluster should have a Google service account attached to it.
- * * `bucketName` - (Required) (String) GCS bucket name to be mounted.
  *
  * ### Example mounting Google Cloud Storage
  *

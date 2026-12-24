@@ -84,9 +84,271 @@ export interface AccountFederationPolicyOidcPolicy {
     subjectClaim?: pulumi.Input<string | undefined>;
 }
 
+export interface AccountIamIdentityVisibilityFilterV2Exact {
+    /**
+     * The ID of the group in your IdP, not its Databricks ID. It's matched exactly, including case
+     */
+    externalId: pulumi.Input<string>;
+}
+
+export interface AccountIamIdentityVisibilityFilterV2Prefix {
+    /**
+     * The prefix to match. It must contain at least one non-whitespace character. Leading and
+     * trailing spaces are kept
+     */
+    displayNamePrefix: pulumi.Input<string>;
+}
+
+export interface AccountIamIdentityVisibilityFilterV2Regex {
+    /**
+     * The RE2 regular expression to match against the whole display name. At most 255 characters
+     */
+    displayNameRegex: pulumi.Input<string>;
+}
+
 export interface AccountIamUserV2FullName {
+    /**
+     * The user's family (last) name
+     */
     familyName?: pulumi.Input<string | undefined>;
+    /**
+     * The user's given (first) name
+     */
     givenName?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicy {
+    allowRules?: pulumi.Input<pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRule>[] | undefined>;
+    denyRules?: pulumi.Input<pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRule>[] | undefined>;
+    restrictionMode?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRule {
+    authentication?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRuleAuthentication | undefined>;
+    /**
+     * API constraint, evaluated only at ingress
+     */
+    destinationScope?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScope | undefined>;
+    /**
+     * Destination workspaces to which the rule applies
+     */
+    destinationWorkspaces?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationWorkspaces | undefined>;
+    label?: pulumi.Input<string | undefined>;
+    /**
+     * Source workspaces to which the rule applies
+     */
+    sourceWorkspaces?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRuleSourceWorkspaces | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRuleAuthentication {
+    /**
+     * Valid only when IdentityType is IDENTITY_TYPE_SELECTED_IDENTITIES
+     */
+    identities?: pulumi.Input<pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRuleAuthenticationIdentity>[] | undefined>;
+    /**
+     * Possible values are: `IDENTITY_TYPE_ALL_SERVICE_PRINCIPALS`, `IDENTITY_TYPE_ALL_USERS`, `IDENTITY_TYPE_SELECTED_IDENTITIES`
+     */
+    identityType?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRuleAuthenticationIdentity {
+    principalId?: pulumi.Input<string | undefined>;
+    /**
+     * Possible values are: `PRINCIPAL_TYPE_SERVICE_PRINCIPAL`, `PRINCIPAL_TYPE_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScope {
+    /**
+     * Matches requests to account-level APIs.
+     * Can only be used in the account-level network policy
+     */
+    accountApi?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScopeAccountApi | undefined>;
+    /**
+     * Account DatabricksOne destination is not supported
+     */
+    accountDatabricksOne?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScopeAccountDatabricksOne | undefined>;
+    /**
+     * Matches requests to the account console UI.
+     * Can only be used in the account-level network policy
+     */
+    accountUi?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScopeAccountUi | undefined>;
+    allDestinations?: pulumi.Input<boolean | undefined>;
+    appsRuntime?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScopeAppsRuntime | undefined>;
+    lakebaseRuntime?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScopeLakebaseRuntime | undefined>;
+    workspaceApi?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScopeWorkspaceApi | undefined>;
+    workspaceUi?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScopeWorkspaceUi | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScopeAccountApi {
+    scopeQualifier?: pulumi.Input<string | undefined>;
+    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScopeAccountDatabricksOne {
+    allDestinations?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScopeAccountUi {
+    allDestinations?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScopeAppsRuntime {
+    allDestinations?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScopeLakebaseRuntime {
+    allDestinations?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScopeWorkspaceApi {
+    /**
+     * Inverse of `scopes`: matches every API scope EXCEPT those listed here
+     * ("allow all except"). Mutually exclusive with `scopes` — a single
+     * destination may set at most one of the two
+     */
+    excludedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    scopeQualifier?: pulumi.Input<string | undefined>;
+    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationScopeWorkspaceUi {
+    allDestinations?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationWorkspaces {
+    allWorkspaces?: pulumi.Input<boolean | undefined>;
+    attachedWorkspaces?: pulumi.Input<boolean | undefined>;
+    selectedWorkspaces?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationWorkspacesSelectedWorkspaces | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRuleDestinationWorkspacesSelectedWorkspaces {
+    workspaceIds?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRuleSourceWorkspaces {
+    allWorkspaces?: pulumi.Input<boolean | undefined>;
+    attachedWorkspaces?: pulumi.Input<boolean | undefined>;
+    selectedWorkspaces?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyAllowRuleSourceWorkspacesSelectedWorkspaces | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyAllowRuleSourceWorkspacesSelectedWorkspaces {
+    workspaceIds?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRule {
+    authentication?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRuleAuthentication | undefined>;
+    /**
+     * API constraint, evaluated only at ingress
+     */
+    destinationScope?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScope | undefined>;
+    /**
+     * Destination workspaces to which the rule applies
+     */
+    destinationWorkspaces?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationWorkspaces | undefined>;
+    label?: pulumi.Input<string | undefined>;
+    /**
+     * Source workspaces to which the rule applies
+     */
+    sourceWorkspaces?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRuleSourceWorkspaces | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRuleAuthentication {
+    /**
+     * Valid only when IdentityType is IDENTITY_TYPE_SELECTED_IDENTITIES
+     */
+    identities?: pulumi.Input<pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRuleAuthenticationIdentity>[] | undefined>;
+    /**
+     * Possible values are: `IDENTITY_TYPE_ALL_SERVICE_PRINCIPALS`, `IDENTITY_TYPE_ALL_USERS`, `IDENTITY_TYPE_SELECTED_IDENTITIES`
+     */
+    identityType?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRuleAuthenticationIdentity {
+    principalId?: pulumi.Input<string | undefined>;
+    /**
+     * Possible values are: `PRINCIPAL_TYPE_SERVICE_PRINCIPAL`, `PRINCIPAL_TYPE_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScope {
+    /**
+     * Matches requests to account-level APIs.
+     * Can only be used in the account-level network policy
+     */
+    accountApi?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScopeAccountApi | undefined>;
+    /**
+     * Account DatabricksOne destination is not supported
+     */
+    accountDatabricksOne?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScopeAccountDatabricksOne | undefined>;
+    /**
+     * Matches requests to the account console UI.
+     * Can only be used in the account-level network policy
+     */
+    accountUi?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScopeAccountUi | undefined>;
+    allDestinations?: pulumi.Input<boolean | undefined>;
+    appsRuntime?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScopeAppsRuntime | undefined>;
+    lakebaseRuntime?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScopeLakebaseRuntime | undefined>;
+    workspaceApi?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScopeWorkspaceApi | undefined>;
+    workspaceUi?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScopeWorkspaceUi | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScopeAccountApi {
+    scopeQualifier?: pulumi.Input<string | undefined>;
+    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScopeAccountDatabricksOne {
+    allDestinations?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScopeAccountUi {
+    allDestinations?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScopeAppsRuntime {
+    allDestinations?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScopeLakebaseRuntime {
+    allDestinations?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScopeWorkspaceApi {
+    /**
+     * Inverse of `scopes`: matches every API scope EXCEPT those listed here
+     * ("allow all except"). Mutually exclusive with `scopes` — a single
+     * destination may set at most one of the two
+     */
+    excludedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    scopeQualifier?: pulumi.Input<string | undefined>;
+    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationScopeWorkspaceUi {
+    allDestinations?: pulumi.Input<boolean | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationWorkspaces {
+    allWorkspaces?: pulumi.Input<boolean | undefined>;
+    attachedWorkspaces?: pulumi.Input<boolean | undefined>;
+    selectedWorkspaces?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationWorkspacesSelectedWorkspaces | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRuleDestinationWorkspacesSelectedWorkspaces {
+    workspaceIds?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRuleSourceWorkspaces {
+    allWorkspaces?: pulumi.Input<boolean | undefined>;
+    attachedWorkspaces?: pulumi.Input<boolean | undefined>;
+    selectedWorkspaces?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicyDenyRuleSourceWorkspacesSelectedWorkspaces | undefined>;
+}
+
+export interface AccountNetworkPolicyCrossWorkspacePolicyDenyRuleSourceWorkspacesSelectedWorkspaces {
+    workspaceIds?: pulumi.Input<pulumi.Input<number>[] | undefined>;
 }
 
 export interface AccountNetworkPolicyEgress {
@@ -287,9 +549,6 @@ export interface AccountNetworkPolicyIngressCrossWorkspaceAccessAllowRuleOrigin 
      * Matches all source workspaces
      */
     allSourceWorkspaces?: pulumi.Input<boolean | undefined>;
-    /**
-     * Specific source workspace IDs to match
-     */
     selectedWorkspaces?: pulumi.Input<inputs.AccountNetworkPolicyIngressCrossWorkspaceAccessAllowRuleOriginSelectedWorkspaces | undefined>;
 }
 
@@ -386,9 +645,6 @@ export interface AccountNetworkPolicyIngressCrossWorkspaceAccessDenyRuleOrigin {
      * Matches all source workspaces
      */
     allSourceWorkspaces?: pulumi.Input<boolean | undefined>;
-    /**
-     * Specific source workspace IDs to match
-     */
     selectedWorkspaces?: pulumi.Input<inputs.AccountNetworkPolicyIngressCrossWorkspaceAccessDenyRuleOriginSelectedWorkspaces | undefined>;
 }
 
@@ -509,9 +765,6 @@ export interface AccountNetworkPolicyIngressDryRunCrossWorkspaceAccessAllowRuleO
      * Matches all source workspaces
      */
     allSourceWorkspaces?: pulumi.Input<boolean | undefined>;
-    /**
-     * Specific source workspace IDs to match
-     */
     selectedWorkspaces?: pulumi.Input<inputs.AccountNetworkPolicyIngressDryRunCrossWorkspaceAccessAllowRuleOriginSelectedWorkspaces | undefined>;
 }
 
@@ -608,9 +861,6 @@ export interface AccountNetworkPolicyIngressDryRunCrossWorkspaceAccessDenyRuleOr
      * Matches all source workspaces
      */
     allSourceWorkspaces?: pulumi.Input<boolean | undefined>;
-    /**
-     * Specific source workspace IDs to match
-     */
     selectedWorkspaces?: pulumi.Input<inputs.AccountNetworkPolicyIngressDryRunCrossWorkspaceAccessDenyRuleOriginSelectedWorkspaces | undefined>;
 }
 
@@ -959,6 +1209,14 @@ export interface AccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOrigin {
      * Will not allow IP ranges with private IPs
      */
     includedIpRanges?: pulumi.Input<inputs.AccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginIncludedIpRanges | undefined>;
+    /**
+     * A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+     * OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+     * and are supported in workspace-attached policies only. IP-based partners are matched by
+     * their published ranges and are supported in both workspace-attached policies and the
+     * account-policy. Supported in allow rules only
+     */
+    managedClientApplication?: pulumi.Input<inputs.AccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginManagedClientApplication | undefined>;
 }
 
 export interface AccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginExcludedIpRanges {
@@ -973,6 +1231,21 @@ export interface AccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginInc
      * We only support IPv4 and IPv4 CIDR notation for now
      */
     ipRanges?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface AccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginManagedClientApplication {
+    /**
+     * Name of the partner platform. Examples include "databricks-slack-app" and "powerbi"
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * Partner regions to allow, e.g., ["EastUS", "WestEurope"]. Only supported for partners that
+     * connect from published IP ranges; must be empty for partners that connect through a
+     * Databricks-hosted integration, such as Slack and Microsoft Teams. Each region must belong
+     * to the partner named in `name`. Region casing matches the partner's source, so values are
+     * stored verbatim, not lowercased
+     */
+    regions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface AccountNetworkPolicyIngressDryRunPublicAccessDenyRule {
@@ -1072,6 +1345,14 @@ export interface AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOrigin {
      * Will not allow IP ranges with private IPs
      */
     includedIpRanges?: pulumi.Input<inputs.AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginIncludedIpRanges | undefined>;
+    /**
+     * A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+     * OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+     * and are supported in workspace-attached policies only. IP-based partners are matched by
+     * their published ranges and are supported in both workspace-attached policies and the
+     * account-policy. Supported in allow rules only
+     */
+    managedClientApplication?: pulumi.Input<inputs.AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginManagedClientApplication | undefined>;
 }
 
 export interface AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginExcludedIpRanges {
@@ -1086,6 +1367,21 @@ export interface AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginIncl
      * We only support IPv4 and IPv4 CIDR notation for now
      */
     ipRanges?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginManagedClientApplication {
+    /**
+     * Name of the partner platform. Examples include "databricks-slack-app" and "powerbi"
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * Partner regions to allow, e.g., ["EastUS", "WestEurope"]. Only supported for partners that
+     * connect from published IP ranges; must be empty for partners that connect through a
+     * Databricks-hosted integration, such as Slack and Microsoft Teams. Each region must belong
+     * to the partner named in `name`. Region casing matches the partner's source, so values are
+     * stored verbatim, not lowercased
+     */
+    regions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface AccountNetworkPolicyIngressPrivateAccess {
@@ -1429,6 +1725,14 @@ export interface AccountNetworkPolicyIngressPublicAccessAllowRuleOrigin {
      * Will not allow IP ranges with private IPs
      */
     includedIpRanges?: pulumi.Input<inputs.AccountNetworkPolicyIngressPublicAccessAllowRuleOriginIncludedIpRanges | undefined>;
+    /**
+     * A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+     * OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+     * and are supported in workspace-attached policies only. IP-based partners are matched by
+     * their published ranges and are supported in both workspace-attached policies and the
+     * account-policy. Supported in allow rules only
+     */
+    managedClientApplication?: pulumi.Input<inputs.AccountNetworkPolicyIngressPublicAccessAllowRuleOriginManagedClientApplication | undefined>;
 }
 
 export interface AccountNetworkPolicyIngressPublicAccessAllowRuleOriginExcludedIpRanges {
@@ -1443,6 +1747,21 @@ export interface AccountNetworkPolicyIngressPublicAccessAllowRuleOriginIncludedI
      * We only support IPv4 and IPv4 CIDR notation for now
      */
     ipRanges?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface AccountNetworkPolicyIngressPublicAccessAllowRuleOriginManagedClientApplication {
+    /**
+     * Name of the partner platform. Examples include "databricks-slack-app" and "powerbi"
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * Partner regions to allow, e.g., ["EastUS", "WestEurope"]. Only supported for partners that
+     * connect from published IP ranges; must be empty for partners that connect through a
+     * Databricks-hosted integration, such as Slack and Microsoft Teams. Each region must belong
+     * to the partner named in `name`. Region casing matches the partner's source, so values are
+     * stored verbatim, not lowercased
+     */
+    regions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface AccountNetworkPolicyIngressPublicAccessDenyRule {
@@ -1542,6 +1861,14 @@ export interface AccountNetworkPolicyIngressPublicAccessDenyRuleOrigin {
      * Will not allow IP ranges with private IPs
      */
     includedIpRanges?: pulumi.Input<inputs.AccountNetworkPolicyIngressPublicAccessDenyRuleOriginIncludedIpRanges | undefined>;
+    /**
+     * A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+     * OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+     * and are supported in workspace-attached policies only. IP-based partners are matched by
+     * their published ranges and are supported in both workspace-attached policies and the
+     * account-policy. Supported in allow rules only
+     */
+    managedClientApplication?: pulumi.Input<inputs.AccountNetworkPolicyIngressPublicAccessDenyRuleOriginManagedClientApplication | undefined>;
 }
 
 export interface AccountNetworkPolicyIngressPublicAccessDenyRuleOriginExcludedIpRanges {
@@ -1556,6 +1883,21 @@ export interface AccountNetworkPolicyIngressPublicAccessDenyRuleOriginIncludedIp
      * We only support IPv4 and IPv4 CIDR notation for now
      */
     ipRanges?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface AccountNetworkPolicyIngressPublicAccessDenyRuleOriginManagedClientApplication {
+    /**
+     * Name of the partner platform. Examples include "databricks-slack-app" and "powerbi"
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * Partner regions to allow, e.g., ["EastUS", "WestEurope"]. Only supported for partners that
+     * connect from published IP ranges; must be empty for partners that connect through a
+     * Databricks-hosted integration, such as Slack and Microsoft Teams. Each region must belong
+     * to the partner named in `name`. Region casing matches the partner's source, so values are
+     * stored verbatim, not lowercased
+     */
+    regions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface AccountSettingUserPreferenceV2BooleanVal {
@@ -1576,24 +1918,57 @@ export interface AccountSettingUserPreferenceV2StringVal {
 
 export interface AccountSettingV2AibiDashboardEmbeddingAccessPolicy {
     /**
-     * Possible values are: `ALLOW_ALL_DOMAINS`, `ALLOW_APPROVED_DOMAINS`, `DENY_ALL_DOMAINS`
+     * Where AI/BI dashboards can be embedded: in any domain (ALLOW_ALL_DOMAINS), only in the approved
+     * domains configured for the workspace (ALLOW_APPROVED_DOMAINS), or nowhere (DENY_ALL_DOMAINS).
+     * Defaults to ALLOW_APPROVED_DOMAINS. Possible values are: `ALLOW_ALL_DOMAINS`, `ALLOW_APPROVED_DOMAINS`, `DENY_ALL_DOMAINS`
      */
     accessPolicyType: pulumi.Input<string>;
 }
 
 export interface AccountSettingV2AibiDashboardEmbeddingApprovedDomains {
+    /**
+     * Domains allowed to host embedded AI/BI dashboards. A leading wildcard allows every subdomain of a
+     * domain. The list applies, and can only be changed, while the embedding access policy is
+     * ALLOW_APPROVED_DOMAINS
+     */
     approvedDomains?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface AccountSettingV2AllowedAppsUserApiScopes {
+    /**
+     * OAuth scopes that app developers can request when an app acts on behalf of a user. A list with
+     * the single entry * allows every supported scope and cannot be combined with other scopes. An
+     * empty list disables user authorization for apps
+     */
     allowedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface AccountSettingV2AutomaticClusterUpdateWorkspace {
+    /**
+     * Whether the workspace can change the enabled state. Databricks computes this value: it is false
+     * when the compliance security profile forces the feature on or when the workspace lacks the
+     * Enhanced Security and Compliance entitlement. A value sent in an update request has no effect
+     */
     canToggle?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether automatic cluster update is enabled for the workspace. The effective value is always
+     * true while the compliance security profile is enabled on the workspace
+     */
     enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Why the feature is forced on or unavailable. Databricks sets these details for information only;
+     * they do not determine whether the feature is enabled
+     */
     enablementDetails?: pulumi.Input<inputs.AccountSettingV2AutomaticClusterUpdateWorkspaceEnablementDetails | undefined>;
+    /**
+     * When the maintenance window runs. When unset, it defaults to the first Sunday of every month at
+     * 01:00 UTC
+     */
     maintenanceWindow?: pulumi.Input<inputs.AccountSettingV2AutomaticClusterUpdateWorkspaceMaintenanceWindow | undefined>;
+    /**
+     * Whether compute resources restart during every maintenance window even when no update is
+     * available. When false, they restart only when an update is available
+     */
     restartEvenIfNoUpdatesAvailable?: pulumi.Input<boolean | undefined>;
 }
 
@@ -1603,7 +1978,8 @@ export interface AccountSettingV2AutomaticClusterUpdateWorkspaceEnablementDetail
      */
     forcedForComplianceMode?: pulumi.Input<boolean | undefined>;
     /**
-     * The feature is unavailable if the corresponding entitlement disabled (see getShieldEntitlementEnable)
+     * The feature is unavailable because the workspace does not have the Enhanced Security and
+     * Compliance entitlement
      */
     unavailableForDisabledEntitlement?: pulumi.Input<boolean | undefined>;
     /**
@@ -1613,23 +1989,36 @@ export interface AccountSettingV2AutomaticClusterUpdateWorkspaceEnablementDetail
 }
 
 export interface AccountSettingV2AutomaticClusterUpdateWorkspaceMaintenanceWindow {
+    /**
+     * Schedule anchored to a day of the week, either every week or on given weeks of the month
+     */
     weekDayBasedSchedule?: pulumi.Input<inputs.AccountSettingV2AutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedSchedule | undefined>;
 }
 
 export interface AccountSettingV2AutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedSchedule {
     /**
-     * Possible values are: `FRIDAY`, `MONDAY`, `SATURDAY`, `SUNDAY`, `THURSDAY`, `TUESDAY`, `WEDNESDAY`
+     * Day of the week on which the maintenance window starts. Possible values are: `FRIDAY`, `MONDAY`, `SATURDAY`, `SUNDAY`, `THURSDAY`, `TUESDAY`, `WEDNESDAY`
      */
     dayOfWeek?: pulumi.Input<string | undefined>;
     /**
-     * Possible values are: `EVERY_WEEK`, `FIRST_AND_THIRD_OF_MONTH`, `FIRST_OF_MONTH`, `FOURTH_OF_MONTH`, `SECOND_AND_FOURTH_OF_MONTH`, `SECOND_OF_MONTH`, `THIRD_OF_MONTH`
+     * How often the maintenance window occurs: every week, or only on the listed occurrences of
+     * the day of the week within each month. Possible values are: `EVERY_WEEK`, `FIRST_AND_THIRD_OF_MONTH`, `FIRST_OF_MONTH`, `FOURTH_OF_MONTH`, `SECOND_AND_FOURTH_OF_MONTH`, `SECOND_OF_MONTH`, `THIRD_OF_MONTH`
      */
     frequency?: pulumi.Input<string | undefined>;
+    /**
+     * Time of day, in UTC, at which the maintenance window starts
+     */
     windowStartTime?: pulumi.Input<inputs.AccountSettingV2AutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedScheduleWindowStartTime | undefined>;
 }
 
 export interface AccountSettingV2AutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedScheduleWindowStartTime {
+    /**
+     * Hour of the day on a 24-hour clock
+     */
     hours?: pulumi.Input<number | undefined>;
+    /**
+     * Minute of the hour
+     */
     minutes?: pulumi.Input<number | undefined>;
 }
 
@@ -1646,24 +2035,57 @@ export interface AccountSettingV2CollaborationPlatformConnectivity {
 
 export interface AccountSettingV2EffectiveAibiDashboardEmbeddingAccessPolicy {
     /**
-     * Possible values are: `ALLOW_ALL_DOMAINS`, `ALLOW_APPROVED_DOMAINS`, `DENY_ALL_DOMAINS`
+     * Where AI/BI dashboards can be embedded: in any domain (ALLOW_ALL_DOMAINS), only in the approved
+     * domains configured for the workspace (ALLOW_APPROVED_DOMAINS), or nowhere (DENY_ALL_DOMAINS).
+     * Defaults to ALLOW_APPROVED_DOMAINS. Possible values are: `ALLOW_ALL_DOMAINS`, `ALLOW_APPROVED_DOMAINS`, `DENY_ALL_DOMAINS`
      */
     accessPolicyType: pulumi.Input<string>;
 }
 
 export interface AccountSettingV2EffectiveAibiDashboardEmbeddingApprovedDomains {
+    /**
+     * Domains allowed to host embedded AI/BI dashboards. A leading wildcard allows every subdomain of a
+     * domain. The list applies, and can only be changed, while the embedding access policy is
+     * ALLOW_APPROVED_DOMAINS
+     */
     approvedDomains?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface AccountSettingV2EffectiveAllowedAppsUserApiScopes {
+    /**
+     * OAuth scopes that app developers can request when an app acts on behalf of a user. A list with
+     * the single entry * allows every supported scope and cannot be combined with other scopes. An
+     * empty list disables user authorization for apps
+     */
     allowedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface AccountSettingV2EffectiveAutomaticClusterUpdateWorkspace {
+    /**
+     * Whether the workspace can change the enabled state. Databricks computes this value: it is false
+     * when the compliance security profile forces the feature on or when the workspace lacks the
+     * Enhanced Security and Compliance entitlement. A value sent in an update request has no effect
+     */
     canToggle?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether automatic cluster update is enabled for the workspace. The effective value is always
+     * true while the compliance security profile is enabled on the workspace
+     */
     enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Why the feature is forced on or unavailable. Databricks sets these details for information only;
+     * they do not determine whether the feature is enabled
+     */
     enablementDetails?: pulumi.Input<inputs.AccountSettingV2EffectiveAutomaticClusterUpdateWorkspaceEnablementDetails | undefined>;
+    /**
+     * When the maintenance window runs. When unset, it defaults to the first Sunday of every month at
+     * 01:00 UTC
+     */
     maintenanceWindow?: pulumi.Input<inputs.AccountSettingV2EffectiveAutomaticClusterUpdateWorkspaceMaintenanceWindow | undefined>;
+    /**
+     * Whether compute resources restart during every maintenance window even when no update is
+     * available. When false, they restart only when an update is available
+     */
     restartEvenIfNoUpdatesAvailable?: pulumi.Input<boolean | undefined>;
 }
 
@@ -1673,7 +2095,8 @@ export interface AccountSettingV2EffectiveAutomaticClusterUpdateWorkspaceEnablem
      */
     forcedForComplianceMode?: pulumi.Input<boolean | undefined>;
     /**
-     * The feature is unavailable if the corresponding entitlement disabled (see getShieldEntitlementEnable)
+     * The feature is unavailable because the workspace does not have the Enhanced Security and
+     * Compliance entitlement
      */
     unavailableForDisabledEntitlement?: pulumi.Input<boolean | undefined>;
     /**
@@ -1683,23 +2106,36 @@ export interface AccountSettingV2EffectiveAutomaticClusterUpdateWorkspaceEnablem
 }
 
 export interface AccountSettingV2EffectiveAutomaticClusterUpdateWorkspaceMaintenanceWindow {
+    /**
+     * Schedule anchored to a day of the week, either every week or on given weeks of the month
+     */
     weekDayBasedSchedule?: pulumi.Input<inputs.AccountSettingV2EffectiveAutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedSchedule | undefined>;
 }
 
 export interface AccountSettingV2EffectiveAutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedSchedule {
     /**
-     * Possible values are: `FRIDAY`, `MONDAY`, `SATURDAY`, `SUNDAY`, `THURSDAY`, `TUESDAY`, `WEDNESDAY`
+     * Day of the week on which the maintenance window starts. Possible values are: `FRIDAY`, `MONDAY`, `SATURDAY`, `SUNDAY`, `THURSDAY`, `TUESDAY`, `WEDNESDAY`
      */
     dayOfWeek?: pulumi.Input<string | undefined>;
     /**
-     * Possible values are: `EVERY_WEEK`, `FIRST_AND_THIRD_OF_MONTH`, `FIRST_OF_MONTH`, `FOURTH_OF_MONTH`, `SECOND_AND_FOURTH_OF_MONTH`, `SECOND_OF_MONTH`, `THIRD_OF_MONTH`
+     * How often the maintenance window occurs: every week, or only on the listed occurrences of
+     * the day of the week within each month. Possible values are: `EVERY_WEEK`, `FIRST_AND_THIRD_OF_MONTH`, `FIRST_OF_MONTH`, `FOURTH_OF_MONTH`, `SECOND_AND_FOURTH_OF_MONTH`, `SECOND_OF_MONTH`, `THIRD_OF_MONTH`
      */
     frequency?: pulumi.Input<string | undefined>;
+    /**
+     * Time of day, in UTC, at which the maintenance window starts
+     */
     windowStartTime?: pulumi.Input<inputs.AccountSettingV2EffectiveAutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedScheduleWindowStartTime | undefined>;
 }
 
 export interface AccountSettingV2EffectiveAutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedScheduleWindowStartTime {
+    /**
+     * Hour of the day on a 24-hour clock
+     */
     hours?: pulumi.Input<number | undefined>;
+    /**
+     * Minute of the hour
+     */
     minutes?: pulumi.Input<number | undefined>;
 }
 
@@ -1719,6 +2155,11 @@ export interface AccountSettingV2EffectiveIntegerVal {
 }
 
 export interface AccountSettingV2EffectiveOperationalEmailCustomRecipient {
+    /**
+     * Email address that receives this workspace's operational emails in addition to the workspace
+     * admins. Use a distribution list address to reach several people. An empty string clears the
+     * additional recipient
+     */
     email?: pulumi.Input<string | undefined>;
 }
 
@@ -1726,14 +2167,32 @@ export interface AccountSettingV2EffectivePersonalCompute {
     value?: pulumi.Input<string | undefined>;
 }
 
+export interface AccountSettingV2EffectiveRepoAllowlistPermission {
+    /**
+     * Possible values are: `ALLOWLISTED_CLONE_COMMIT_PUSH`, `ALLOWLISTED_COMMIT_PUSH`, `ALL_REPOS`
+     */
+    permission: pulumi.Input<string>;
+}
+
 export interface AccountSettingV2EffectiveRestrictWorkspaceAdmins {
+    /**
+     * When true, workspace admins cannot create discovery domains.
+     * ALLOW_ALL status does not override this; they are independent
+     */
+    disableDomainCreation?: pulumi.Input<boolean | undefined>;
     /**
      * When true, workspace admins cannot create governance tags.
      * ALLOW_ALL status does not override this; they are independent
      */
     disableGovTagCreation?: pulumi.Input<boolean | undefined>;
     /**
-     * Possible values are: `ALLOW_ALL`, `RESTRICT_TOKENS_AND_JOB_RUN_AS`
+     * Controls what workspace admins can do with service principal tokens and job identities. With
+     * ALLOW_ALL, workspace admins can create personal access tokens on behalf of any service principal
+     * in the workspace, change a job owner to any workspace user, and set a job's runAs identity to
+     * any workspace user or to a service principal they have the Service Principal User role on. With
+     * RESTRICT_TOKENS_AND_JOB_RUN_AS, they can only create tokens for service principals they have the
+     * Service Principal User role on, change a job owner to themselves, and set runAs to themselves
+     * or to a service principal they have that role on. Possible values are: `ALLOW_ALL`, `RESTRICT_TOKENS_AND_JOB_RUN_AS`
      */
     status: pulumi.Input<string>;
 }
@@ -1742,8 +2201,682 @@ export interface AccountSettingV2EffectiveStringVal {
     value?: pulumi.Input<string | undefined>;
 }
 
+export interface AccountSettingV2EffectiveWorkspaceDashboardTheme {
+    /**
+     * Color of the zero-value grid line, making it visually distinct from other grid lines
+     */
+    axisLineColor?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeAxisLineColor | undefined>;
+    /**
+     * The background color of the dashboard canvas
+     */
+    canvasBackgroundColor?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeCanvasBackgroundColor | undefined>;
+    /**
+     * The continuous gradient configuration for the dashboard
+     */
+    continuousGradient?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradient | undefined>;
+    fontColor?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The per-category typography overrides for the dashboard
+     */
+    fontSettings?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettings | undefined>;
+    /**
+     * Color of chart grid lines in visualizations (horizontal and vertical guide lines)
+     */
+    gridLineColor?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeGridLineColor | undefined>;
+    /**
+     * The corner radius in pixels for rectangular marks in visualizations (bars, columns, histogram bins, etc.)
+     */
+    markCornerRadius?: pulumi.Input<number | undefined>;
+    /**
+     * The highlight color for selected elements in widgets
+     */
+    selectionColor?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeSelectionColor | undefined>;
+    /**
+     * The sentiment color palette for the dashboard
+     */
+    sentimentColors?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeSentimentColors | undefined>;
+    /**
+     * The default vertical alignment for all text box widgets in the dashboard.
+     * Individual text box widgets can override this. Possible values are: `VERTICAL_ALIGN_BOTTOM`, `VERTICAL_ALIGN_CENTER`, `VERTICAL_ALIGN_TOP`
+     */
+    textBoxVerticalAlign?: pulumi.Input<string | undefined>;
+    /**
+     * Color palette for visualizations. Colors are applied in order (visualization_color_01, visualization_color_02, etc.).
+     * Invalid color values are preserved but ignored during rendering
+     */
+    visualizationColor01?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 2 in the visualization color palette
+     */
+    visualizationColor02?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 3 in the visualization color palette
+     */
+    visualizationColor03?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 4 in the visualization color palette
+     */
+    visualizationColor04?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 5 in the visualization color palette
+     */
+    visualizationColor05?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 6 in the visualization color palette
+     */
+    visualizationColor06?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 7 in the visualization color palette
+     */
+    visualizationColor07?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 8 in the visualization color palette
+     */
+    visualizationColor08?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 9 in the visualization color palette
+     */
+    visualizationColor09?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 10 in the visualization color palette
+     */
+    visualizationColor10?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 11 in the visualization color palette
+     */
+    visualizationColor11?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 12 in the visualization color palette
+     */
+    visualizationColor12?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 13 in the visualization color palette
+     */
+    visualizationColor13?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 14 in the visualization color palette
+     */
+    visualizationColor14?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 15 in the visualization color palette
+     */
+    visualizationColor15?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 16 in the visualization color palette
+     */
+    visualizationColor16?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 17 in the visualization color palette
+     */
+    visualizationColor17?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 18 in the visualization color palette
+     */
+    visualizationColor18?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 19 in the visualization color palette
+     */
+    visualizationColor19?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 20 in the visualization color palette
+     */
+    visualizationColor20?: pulumi.Input<string | undefined>;
+    /**
+     * The background color of widgets
+     */
+    widgetBackgroundColor?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeWidgetBackgroundColor | undefined>;
+    /**
+     * The border color of widgets
+     */
+    widgetBorderColor?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeWidgetBorderColor | undefined>;
+    /**
+     * The widget border radius in pixels
+     */
+    widgetCornerRadius?: pulumi.Input<number | undefined>;
+    /**
+     * Alignment setting for all widget titles and descriptions at the dashboard level. Possible values are: `CENTER`, `LEFT`, `RIGHT`
+     */
+    widgetHeaderAlignment?: pulumi.Input<string | undefined>;
+    /**
+     * The gap between widgets in pixels
+     */
+    widgetMargin?: pulumi.Input<number | undefined>;
+    /**
+     * The content padding inside each widget in pixels
+     */
+    widgetPadding?: pulumi.Input<number | undefined>;
+    /**
+     * The shadow intensity level applied to widgets (0 = no shadow, 100 = maximum).
+     * The actual CSS box-shadow is computed at render time from this value, factoring in
+     * background colors and color mode
+     */
+    widgetShadow?: pulumi.Input<number | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeAxisLineColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeCanvasBackgroundColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradient {
+    /**
+     * Gradient value used when the dashboard is rendered in dark mode
+     */
+    darkMode?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkMode | undefined>;
+    /**
+     * Gradient value used when the dashboard is rendered in light mode
+     */
+    lightMode?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightMode | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkMode {
+    color?: pulumi.Input<string | undefined>;
+    /**
+     * A named color scheme (for example, 'blues', 'viridis', 'spectral')
+     */
+    colorScheme?: pulumi.Input<string | undefined>;
+    /**
+     * A custom three-stop diverging gradient
+     */
+    customDiverging?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDiverging | undefined>;
+    /**
+     * A custom two-stop sequential gradient
+     */
+    customSequential?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomSequential | undefined>;
+    /**
+     * A 0-based index into the visualization color palette, where 0 is visualization_color_01. Valid values are 0 to 19
+     */
+    fromCategoricalIndex?: pulumi.Input<number | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDiverging {
+    end?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingEnd | undefined>;
+    /**
+     * The color at the midpoint of the gradient
+     */
+    mid?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingMid | undefined>;
+    start?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingStart | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingMid {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomSequential {
+    end?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialEnd | undefined>;
+    start?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialStart | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightMode {
+    color?: pulumi.Input<string | undefined>;
+    /**
+     * A named color scheme (for example, 'blues', 'viridis', 'spectral')
+     */
+    colorScheme?: pulumi.Input<string | undefined>;
+    /**
+     * A custom three-stop diverging gradient
+     */
+    customDiverging?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDiverging | undefined>;
+    /**
+     * A custom two-stop sequential gradient
+     */
+    customSequential?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomSequential | undefined>;
+    /**
+     * A 0-based index into the visualization color palette, where 0 is visualization_color_01. Valid values are 0 to 19
+     */
+    fromCategoricalIndex?: pulumi.Input<number | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDiverging {
+    end?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingEnd | undefined>;
+    /**
+     * The color at the midpoint of the gradient
+     */
+    mid?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingMid | undefined>;
+    start?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingStart | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingMid {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomSequential {
+    end?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialEnd | undefined>;
+    start?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialStart | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettings {
+    /**
+     * The default font config applied to all text unless overridden by a more specific category
+     */
+    base?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsBase | undefined>;
+    /**
+     * The font config applied to field titles (for example, axis titles, table heading titles)
+     */
+    fieldTitle?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldTitle | undefined>;
+    /**
+     * The font config applied to field values (for example, axis tick labels, table cell values, tooltip values)
+     */
+    fieldValue?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldValue | undefined>;
+    /**
+     * The font config applied to widget descriptions
+     */
+    widgetDescription?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetDescription | undefined>;
+    /**
+     * The font config applied to widget titles
+     */
+    widgetTitle?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetTitle | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsBase {
+    fontColor?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsBaseFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsBaseFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldTitle {
+    fontColor?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldTitleFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldTitleFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldValue {
+    fontColor?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldValueFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldValueFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetDescription {
+    fontColor?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetDescriptionFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetDescriptionFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetTitle {
+    fontColor?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetTitleFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetTitleFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeGridLineColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeSelectionColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeSentimentColors {
+    /**
+     * The color applied to negative sentiment values
+     */
+    negative?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeSentimentColorsNegative | undefined>;
+    /**
+     * The color applied to neutral sentiment values
+     */
+    neutral?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeSentimentColorsNeutral | undefined>;
+    /**
+     * The color applied to positive sentiment values
+     */
+    positive?: pulumi.Input<inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeSentimentColorsPositive | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeSentimentColorsNegative {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeSentimentColorsNeutral {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeSentimentColorsPositive {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeWidgetBackgroundColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2EffectiveWorkspaceDashboardThemeWidgetBorderColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
 export interface AccountSettingV2EffectiveWorkspaceLabel {
     color?: pulumi.Input<string | undefined>;
+    /**
+     * Text of the label shown next to the workspace name in the top navigation bar. An empty string
+     * means no label is set
+     */
     label?: pulumi.Input<string | undefined>;
 }
 
@@ -1752,6 +2885,11 @@ export interface AccountSettingV2IntegerVal {
 }
 
 export interface AccountSettingV2OperationalEmailCustomRecipient {
+    /**
+     * Email address that receives this workspace's operational emails in addition to the workspace
+     * admins. Use a distribution list address to reach several people. An empty string clears the
+     * additional recipient
+     */
     email?: pulumi.Input<string | undefined>;
 }
 
@@ -1759,14 +2897,32 @@ export interface AccountSettingV2PersonalCompute {
     value?: pulumi.Input<string | undefined>;
 }
 
+export interface AccountSettingV2RepoAllowlistPermission {
+    /**
+     * Possible values are: `ALLOWLISTED_CLONE_COMMIT_PUSH`, `ALLOWLISTED_COMMIT_PUSH`, `ALL_REPOS`
+     */
+    permission: pulumi.Input<string>;
+}
+
 export interface AccountSettingV2RestrictWorkspaceAdmins {
+    /**
+     * When true, workspace admins cannot create discovery domains.
+     * ALLOW_ALL status does not override this; they are independent
+     */
+    disableDomainCreation?: pulumi.Input<boolean | undefined>;
     /**
      * When true, workspace admins cannot create governance tags.
      * ALLOW_ALL status does not override this; they are independent
      */
     disableGovTagCreation?: pulumi.Input<boolean | undefined>;
     /**
-     * Possible values are: `ALLOW_ALL`, `RESTRICT_TOKENS_AND_JOB_RUN_AS`
+     * Controls what workspace admins can do with service principal tokens and job identities. With
+     * ALLOW_ALL, workspace admins can create personal access tokens on behalf of any service principal
+     * in the workspace, change a job owner to any workspace user, and set a job's runAs identity to
+     * any workspace user or to a service principal they have the Service Principal User role on. With
+     * RESTRICT_TOKENS_AND_JOB_RUN_AS, they can only create tokens for service principals they have the
+     * Service Principal User role on, change a job owner to themselves, and set runAs to themselves
+     * or to a service principal they have that role on. Possible values are: `ALLOW_ALL`, `RESTRICT_TOKENS_AND_JOB_RUN_AS`
      */
     status: pulumi.Input<string>;
 }
@@ -1775,8 +2931,682 @@ export interface AccountSettingV2StringVal {
     value?: pulumi.Input<string | undefined>;
 }
 
+export interface AccountSettingV2WorkspaceDashboardTheme {
+    /**
+     * Color of the zero-value grid line, making it visually distinct from other grid lines
+     */
+    axisLineColor?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeAxisLineColor | undefined>;
+    /**
+     * The background color of the dashboard canvas
+     */
+    canvasBackgroundColor?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeCanvasBackgroundColor | undefined>;
+    /**
+     * The continuous gradient configuration for the dashboard
+     */
+    continuousGradient?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradient | undefined>;
+    fontColor?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The per-category typography overrides for the dashboard
+     */
+    fontSettings?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeFontSettings | undefined>;
+    /**
+     * Color of chart grid lines in visualizations (horizontal and vertical guide lines)
+     */
+    gridLineColor?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeGridLineColor | undefined>;
+    /**
+     * The corner radius in pixels for rectangular marks in visualizations (bars, columns, histogram bins, etc.)
+     */
+    markCornerRadius?: pulumi.Input<number | undefined>;
+    /**
+     * The highlight color for selected elements in widgets
+     */
+    selectionColor?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeSelectionColor | undefined>;
+    /**
+     * The sentiment color palette for the dashboard
+     */
+    sentimentColors?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeSentimentColors | undefined>;
+    /**
+     * The default vertical alignment for all text box widgets in the dashboard.
+     * Individual text box widgets can override this. Possible values are: `VERTICAL_ALIGN_BOTTOM`, `VERTICAL_ALIGN_CENTER`, `VERTICAL_ALIGN_TOP`
+     */
+    textBoxVerticalAlign?: pulumi.Input<string | undefined>;
+    /**
+     * Color palette for visualizations. Colors are applied in order (visualization_color_01, visualization_color_02, etc.).
+     * Invalid color values are preserved but ignored during rendering
+     */
+    visualizationColor01?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 2 in the visualization color palette
+     */
+    visualizationColor02?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 3 in the visualization color palette
+     */
+    visualizationColor03?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 4 in the visualization color palette
+     */
+    visualizationColor04?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 5 in the visualization color palette
+     */
+    visualizationColor05?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 6 in the visualization color palette
+     */
+    visualizationColor06?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 7 in the visualization color palette
+     */
+    visualizationColor07?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 8 in the visualization color palette
+     */
+    visualizationColor08?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 9 in the visualization color palette
+     */
+    visualizationColor09?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 10 in the visualization color palette
+     */
+    visualizationColor10?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 11 in the visualization color palette
+     */
+    visualizationColor11?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 12 in the visualization color palette
+     */
+    visualizationColor12?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 13 in the visualization color palette
+     */
+    visualizationColor13?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 14 in the visualization color palette
+     */
+    visualizationColor14?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 15 in the visualization color palette
+     */
+    visualizationColor15?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 16 in the visualization color palette
+     */
+    visualizationColor16?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 17 in the visualization color palette
+     */
+    visualizationColor17?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 18 in the visualization color palette
+     */
+    visualizationColor18?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 19 in the visualization color palette
+     */
+    visualizationColor19?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 20 in the visualization color palette
+     */
+    visualizationColor20?: pulumi.Input<string | undefined>;
+    /**
+     * The background color of widgets
+     */
+    widgetBackgroundColor?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeWidgetBackgroundColor | undefined>;
+    /**
+     * The border color of widgets
+     */
+    widgetBorderColor?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeWidgetBorderColor | undefined>;
+    /**
+     * The widget border radius in pixels
+     */
+    widgetCornerRadius?: pulumi.Input<number | undefined>;
+    /**
+     * Alignment setting for all widget titles and descriptions at the dashboard level. Possible values are: `CENTER`, `LEFT`, `RIGHT`
+     */
+    widgetHeaderAlignment?: pulumi.Input<string | undefined>;
+    /**
+     * The gap between widgets in pixels
+     */
+    widgetMargin?: pulumi.Input<number | undefined>;
+    /**
+     * The content padding inside each widget in pixels
+     */
+    widgetPadding?: pulumi.Input<number | undefined>;
+    /**
+     * The shadow intensity level applied to widgets (0 = no shadow, 100 = maximum).
+     * The actual CSS box-shadow is computed at render time from this value, factoring in
+     * background colors and color mode
+     */
+    widgetShadow?: pulumi.Input<number | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeAxisLineColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeCanvasBackgroundColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradient {
+    /**
+     * Gradient value used when the dashboard is rendered in dark mode
+     */
+    darkMode?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkMode | undefined>;
+    /**
+     * Gradient value used when the dashboard is rendered in light mode
+     */
+    lightMode?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightMode | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkMode {
+    color?: pulumi.Input<string | undefined>;
+    /**
+     * A named color scheme (for example, 'blues', 'viridis', 'spectral')
+     */
+    colorScheme?: pulumi.Input<string | undefined>;
+    /**
+     * A custom three-stop diverging gradient
+     */
+    customDiverging?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDiverging | undefined>;
+    /**
+     * A custom two-stop sequential gradient
+     */
+    customSequential?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomSequential | undefined>;
+    /**
+     * A 0-based index into the visualization color palette, where 0 is visualization_color_01. Valid values are 0 to 19
+     */
+    fromCategoricalIndex?: pulumi.Input<number | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDiverging {
+    end?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingEnd | undefined>;
+    /**
+     * The color at the midpoint of the gradient
+     */
+    mid?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingMid | undefined>;
+    start?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingStart | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingMid {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomSequential {
+    end?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialEnd | undefined>;
+    start?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialStart | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightMode {
+    color?: pulumi.Input<string | undefined>;
+    /**
+     * A named color scheme (for example, 'blues', 'viridis', 'spectral')
+     */
+    colorScheme?: pulumi.Input<string | undefined>;
+    /**
+     * A custom three-stop diverging gradient
+     */
+    customDiverging?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDiverging | undefined>;
+    /**
+     * A custom two-stop sequential gradient
+     */
+    customSequential?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomSequential | undefined>;
+    /**
+     * A 0-based index into the visualization color palette, where 0 is visualization_color_01. Valid values are 0 to 19
+     */
+    fromCategoricalIndex?: pulumi.Input<number | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDiverging {
+    end?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingEnd | undefined>;
+    /**
+     * The color at the midpoint of the gradient
+     */
+    mid?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingMid | undefined>;
+    start?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingStart | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingMid {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomSequential {
+    end?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialEnd | undefined>;
+    start?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialStart | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeFontSettings {
+    /**
+     * The default font config applied to all text unless overridden by a more specific category
+     */
+    base?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeFontSettingsBase | undefined>;
+    /**
+     * The font config applied to field titles (for example, axis titles, table heading titles)
+     */
+    fieldTitle?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeFontSettingsFieldTitle | undefined>;
+    /**
+     * The font config applied to field values (for example, axis tick labels, table cell values, tooltip values)
+     */
+    fieldValue?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeFontSettingsFieldValue | undefined>;
+    /**
+     * The font config applied to widget descriptions
+     */
+    widgetDescription?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeFontSettingsWidgetDescription | undefined>;
+    /**
+     * The font config applied to widget titles
+     */
+    widgetTitle?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeFontSettingsWidgetTitle | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeFontSettingsBase {
+    fontColor?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeFontSettingsBaseFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeFontSettingsBaseFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeFontSettingsFieldTitle {
+    fontColor?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeFontSettingsFieldTitleFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeFontSettingsFieldTitleFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeFontSettingsFieldValue {
+    fontColor?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeFontSettingsFieldValueFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeFontSettingsFieldValueFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeFontSettingsWidgetDescription {
+    fontColor?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeFontSettingsWidgetDescriptionFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeFontSettingsWidgetDescriptionFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeFontSettingsWidgetTitle {
+    fontColor?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeFontSettingsWidgetTitleFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeFontSettingsWidgetTitleFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeGridLineColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeSelectionColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeSentimentColors {
+    /**
+     * The color applied to negative sentiment values
+     */
+    negative?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeSentimentColorsNegative | undefined>;
+    /**
+     * The color applied to neutral sentiment values
+     */
+    neutral?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeSentimentColorsNeutral | undefined>;
+    /**
+     * The color applied to positive sentiment values
+     */
+    positive?: pulumi.Input<inputs.AccountSettingV2WorkspaceDashboardThemeSentimentColorsPositive | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeSentimentColorsNegative {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeSentimentColorsNeutral {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeSentimentColorsPositive {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeWidgetBackgroundColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface AccountSettingV2WorkspaceDashboardThemeWidgetBorderColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
 export interface AccountSettingV2WorkspaceLabel {
     color?: pulumi.Input<string | undefined>;
+    /**
+     * Text of the label shown next to the workspace name in the top navigation bar. An empty string
+     * means no label is set
+     */
     label?: pulumi.Input<string | undefined>;
 }
 
@@ -1796,7 +3626,9 @@ export interface AgentKitManagedMemoryStoreProviderConfig {
 
 export interface AgentKitManagedMemoryStoreStorageBackend {
     /**
-     * (string) - Backend-specific identifier. For Lakebase, this is the project ID
+     * (string) - Backend-specific identifier. For Lakebase, this is the resource name of the database that
+     * holds the store's entries, in the form
+     * `projects/{project_id}/branches/{branch_id}/databases/{database_id}`
      */
     backendId?: pulumi.Input<string | undefined>;
     /**
@@ -1852,7 +3684,7 @@ export interface AiGatewayMcpServiceConfigRateLimit {
      */
     principal?: pulumi.Input<string | undefined>;
     /**
-     * Renewal period. Possible values are: `RATE_LIMIT_RENEWAL_PERIOD_HOUR`, `RATE_LIMIT_RENEWAL_PERIOD_MINUTE`
+     * Interval after which the request and token counters reset. Possible values are: `RATE_LIMIT_RENEWAL_PERIOD_HOUR`, `RATE_LIMIT_RENEWAL_PERIOD_MINUTE`
      */
     renewalPeriod: pulumi.Input<string>;
     /**
@@ -1878,15 +3710,17 @@ export interface AiGatewayMcpServiceConfigSourceConnection {
      * (string) - Resource name of the MCP service.
      * Format: `mcp-services/{catalog}.{schema}.{mcp_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `mcpServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `mcpServiceId`; it is required and immutable on Update,
+     * Get, and Delete
      */
     name: pulumi.Input<string>;
     /**
-     * (object) - Options needed to build the U2M authorize request, returned as a flat map. When set, it
-     * includes: `authorizationEndpoint` (OAuth authorize URL), `tokenEndpoint` (token-exchange
-     * URL), `oauthScope` (space-separated scopes to request), `clientId` (OAuth client id), and
-     * `oauthProvider` (the OAuth provider)
+     * (object) - Read-only, non-secret connection options returned as a flat map. May include
+     * `authorizationEndpoint` (OAuth authorize URL), `tokenEndpoint` (token-exchange
+     * URL), `oauthScope` (space-separated scopes), `clientId` (OAuth client ID), and
+     * `oauthProvider` (the OAuth provider) for the U2M authorize request.
+     * Enterprise-managed authorization (EMA) also uses these keys:
      */
     options?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -1906,10 +3740,31 @@ export interface AiGatewayModelProviderServiceConfig {
      * catalog and must leave this false and list their models in `targets`
      */
     allowAllTargets?: pulumi.Input<boolean | undefined>;
+    /**
+     * Configuration for Amazon Bedrock. Set this field when `providerType` is
+     * `EXTERNAL_MODEL_PROVIDER_TYPE_AMAZON_BEDROCK`
+     */
     amazonBedrock?: pulumi.Input<inputs.AiGatewayModelProviderServiceConfigAmazonBedrock | undefined>;
+    /**
+     * Configuration for Anthropic. Set this field when `providerType` is
+     * `EXTERNAL_MODEL_PROVIDER_TYPE_ANTHROPIC`
+     */
     anthropic?: pulumi.Input<inputs.AiGatewayModelProviderServiceConfigAnthropic | undefined>;
+    /**
+     * Configuration for Azure OpenAI. Set this field when `providerType` is
+     * `EXTERNAL_MODEL_PROVIDER_TYPE_AZURE_OPENAI`
+     */
     azureOpenai?: pulumi.Input<inputs.AiGatewayModelProviderServiceConfigAzureOpenai | undefined>;
+    /**
+     * Configuration for Amazon Bedrock Mantle, with the same fields as
+     * `amazonBedrock`. Set this field when `providerType` is
+     * `EXTERNAL_MODEL_PROVIDER_TYPE_BEDROCK_MANTLE`
+     */
     bedrockMantle?: pulumi.Input<inputs.AiGatewayModelProviderServiceConfigBedrockMantle | undefined>;
+    /**
+     * Configuration for a custom OpenAI-compatible provider. Set this field when
+     * `providerType` is `EXTERNAL_MODEL_PROVIDER_TYPE_CUSTOM`
+     */
     custom?: pulumi.Input<inputs.AiGatewayModelProviderServiceConfigCustom | undefined>;
     /**
      * Whether to forward incoming HTTP headers to the upstream provider. Defaults
@@ -1934,6 +3789,10 @@ export interface AiGatewayModelProviderServiceConfig {
      * rejected whenever Service Policies are attached to this securable
      */
     forwardUnmanagedPaths?: pulumi.Input<boolean | undefined>;
+    /**
+     * Configuration for Google Gemini Enterprise. Set this field when
+     * `providerType` is `EXTERNAL_MODEL_PROVIDER_TYPE_GEMINI_ENTERPRISE`
+     */
     geminiEnterprise?: pulumi.Input<inputs.AiGatewayModelProviderServiceConfigGeminiEnterprise | undefined>;
     /**
      * Payload logging configuration for requests sent directly to this provider
@@ -1941,7 +3800,15 @@ export interface AiGatewayModelProviderServiceConfig {
      * service's inference table instead
      */
     inferenceTable?: pulumi.Input<inputs.AiGatewayModelProviderServiceConfigInferenceTable | undefined>;
+    /**
+     * Configuration for Microsoft Foundry. Set this field when
+     * `providerType` is `EXTERNAL_MODEL_PROVIDER_TYPE_MICROSOFT_FOUNDRY`
+     */
     microsoftFoundry?: pulumi.Input<inputs.AiGatewayModelProviderServiceConfigMicrosoftFoundry | undefined>;
+    /**
+     * Configuration for OpenAI. Set this field when `providerType` is
+     * `EXTERNAL_MODEL_PROVIDER_TYPE_OPENAI`
+     */
     openai?: pulumi.Input<inputs.AiGatewayModelProviderServiceConfigOpenai | undefined>;
     /**
      * Pricing configuration for this provider service. An explicitly empty
@@ -2003,9 +3870,10 @@ export interface AiGatewayModelProviderServiceConfigAmazonBedrockDirectAwsAccess
 
 export interface AiGatewayModelProviderServiceConfigAmazonBedrockDirectAwsAccessKeySecretAccessKey {
     /**
-     * Inline plaintext credential. INPUT_ONLY: the value never round-trips on
-     * reads. Get and List responses omit `plaintext`; the enclosing secret
-     * object remains present to indicate that a secret is configured
+     * Inline plaintext credential. The value is write-only and never
+     * round-trips on reads. Get and List responses omit `plaintext`; the
+     * enclosing secret object remains present to indicate that a secret is
+     * configured
      */
     plaintext?: pulumi.Input<string | undefined>;
     /**
@@ -2024,8 +3892,9 @@ export interface AiGatewayModelProviderServiceConfigAmazonBedrockDirectAwsAccess
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2035,8 +3904,9 @@ export interface AiGatewayModelProviderServiceConfigAmazonBedrockDirectServiceCr
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2057,9 +3927,10 @@ export interface AiGatewayModelProviderServiceConfigAnthropicDirect {
 
 export interface AiGatewayModelProviderServiceConfigAnthropicDirectApiKey {
     /**
-     * Inline plaintext credential. INPUT_ONLY: the value never round-trips on
-     * reads. Get and List responses omit `plaintext`; the enclosing secret
-     * object remains present to indicate that a secret is configured
+     * Inline plaintext credential. The value is write-only and never
+     * round-trips on reads. Get and List responses omit `plaintext`; the
+     * enclosing secret object remains present to indicate that a secret is
+     * configured
      */
     plaintext?: pulumi.Input<string | undefined>;
     /**
@@ -2078,8 +3949,9 @@ export interface AiGatewayModelProviderServiceConfigAnthropicDirectApiKeySecretR
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2100,9 +3972,10 @@ export interface AiGatewayModelProviderServiceConfigAzureOpenaiDirect {
 
 export interface AiGatewayModelProviderServiceConfigAzureOpenaiDirectApiKey {
     /**
-     * Inline plaintext credential. INPUT_ONLY: the value never round-trips on
-     * reads. Get and List responses omit `plaintext`; the enclosing secret
-     * object remains present to indicate that a secret is configured
+     * Inline plaintext credential. The value is write-only and never
+     * round-trips on reads. Get and List responses omit `plaintext`; the
+     * enclosing secret object remains present to indicate that a secret is
+     * configured
      */
     plaintext?: pulumi.Input<string | undefined>;
     /**
@@ -2121,8 +3994,9 @@ export interface AiGatewayModelProviderServiceConfigAzureOpenaiDirectApiKeySecre
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2144,9 +4018,10 @@ export interface AiGatewayModelProviderServiceConfigAzureOpenaiDirectEntraServic
 
 export interface AiGatewayModelProviderServiceConfigAzureOpenaiDirectEntraServicePrincipalClientSecret {
     /**
-     * Inline plaintext credential. INPUT_ONLY: the value never round-trips on
-     * reads. Get and List responses omit `plaintext`; the enclosing secret
-     * object remains present to indicate that a secret is configured
+     * Inline plaintext credential. The value is write-only and never
+     * round-trips on reads. Get and List responses omit `plaintext`; the
+     * enclosing secret object remains present to indicate that a secret is
+     * configured
      */
     plaintext?: pulumi.Input<string | undefined>;
     /**
@@ -2165,8 +4040,9 @@ export interface AiGatewayModelProviderServiceConfigAzureOpenaiDirectEntraServic
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2176,8 +4052,9 @@ export interface AiGatewayModelProviderServiceConfigAzureOpenaiDirectServiceCred
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2214,9 +4091,10 @@ export interface AiGatewayModelProviderServiceConfigBedrockMantleDirectAwsAccess
 
 export interface AiGatewayModelProviderServiceConfigBedrockMantleDirectAwsAccessKeySecretAccessKey {
     /**
-     * Inline plaintext credential. INPUT_ONLY: the value never round-trips on
-     * reads. Get and List responses omit `plaintext`; the enclosing secret
-     * object remains present to indicate that a secret is configured
+     * Inline plaintext credential. The value is write-only and never
+     * round-trips on reads. Get and List responses omit `plaintext`; the
+     * enclosing secret object remains present to indicate that a secret is
+     * configured
      */
     plaintext?: pulumi.Input<string | undefined>;
     /**
@@ -2235,8 +4113,9 @@ export interface AiGatewayModelProviderServiceConfigBedrockMantleDirectAwsAccess
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2246,8 +4125,9 @@ export interface AiGatewayModelProviderServiceConfigBedrockMantleDirectServiceCr
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2269,9 +4149,10 @@ export interface AiGatewayModelProviderServiceConfigCustomDirect {
 
 export interface AiGatewayModelProviderServiceConfigCustomDirectApiKey {
     /**
-     * Inline plaintext credential. INPUT_ONLY: the value never round-trips on
-     * reads. Get and List responses omit `plaintext`; the enclosing secret
-     * object remains present to indicate that a secret is configured
+     * Inline plaintext credential. The value is write-only and never
+     * round-trips on reads. Get and List responses omit `plaintext`; the
+     * enclosing secret object remains present to indicate that a secret is
+     * configured
      */
     plaintext?: pulumi.Input<string | undefined>;
     /**
@@ -2290,8 +4171,9 @@ export interface AiGatewayModelProviderServiceConfigCustomDirectApiKeySecretRefe
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2305,16 +4187,17 @@ export interface AiGatewayModelProviderServiceConfigCustomDirectHeaderAuth {
     apiKeyName?: pulumi.Input<string | undefined>;
     /**
      * Secret value forwarded under the `apiKeyName` header on outbound
-     * requests. Supplied as inline plaintext via `ProviderSecret.plaintext`
+     * requests. Supply the value in `api_key_value.plaintext`
      */
     apiKeyValue?: pulumi.Input<inputs.AiGatewayModelProviderServiceConfigCustomDirectHeaderAuthApiKeyValue | undefined>;
 }
 
 export interface AiGatewayModelProviderServiceConfigCustomDirectHeaderAuthApiKeyValue {
     /**
-     * Inline plaintext credential. INPUT_ONLY: the value never round-trips on
-     * reads. Get and List responses omit `plaintext`; the enclosing secret
-     * object remains present to indicate that a secret is configured
+     * Inline plaintext credential. The value is write-only and never
+     * round-trips on reads. Get and List responses omit `plaintext`; the
+     * enclosing secret object remains present to indicate that a secret is
+     * configured
      */
     plaintext?: pulumi.Input<string | undefined>;
     /**
@@ -2333,8 +4216,9 @@ export interface AiGatewayModelProviderServiceConfigCustomDirectHeaderAuthApiKey
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2355,9 +4239,10 @@ export interface AiGatewayModelProviderServiceConfigGeminiEnterpriseDirect {
 
 export interface AiGatewayModelProviderServiceConfigGeminiEnterpriseDirectApiKey {
     /**
-     * Inline plaintext credential. INPUT_ONLY: the value never round-trips on
-     * reads. Get and List responses omit `plaintext`; the enclosing secret
-     * object remains present to indicate that a secret is configured
+     * Inline plaintext credential. The value is write-only and never
+     * round-trips on reads. Get and List responses omit `plaintext`; the
+     * enclosing secret object remains present to indicate that a secret is
+     * configured
      */
     plaintext?: pulumi.Input<string | undefined>;
     /**
@@ -2376,8 +4261,9 @@ export interface AiGatewayModelProviderServiceConfigGeminiEnterpriseDirectApiKey
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2387,13 +4273,20 @@ export interface AiGatewayModelProviderServiceConfigGeminiEnterpriseDirectServic
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
 
 export interface AiGatewayModelProviderServiceConfigInferenceTable {
+    /**
+     * Whether payload logging is disabled. Logging is enabled by default. Set
+     * this to `true` to pause logging without deleting the inference table or its
+     * configuration. `parent` remains required when logging is disabled
+     */
+    disabled?: pulumi.Input<boolean | undefined>;
     /**
      * (boolean) - Whether the referenced inference table has been deleted. The configuration
      * remains visible so you can identify the broken dependency. Payload logging
@@ -2407,7 +4300,7 @@ export interface AiGatewayModelProviderServiceConfigInferenceTable {
      */
     parent: pulumi.Input<string>;
     /**
-     * (string) - Resolved UC table for payload logs.
+     * (string) - Resource name of the Unity Catalog table that receives the payload logs.
      * Format: `tables/{catalog}.{schema}.{table}`
      */
     table?: pulumi.Input<string | undefined>;
@@ -2434,9 +4327,10 @@ export interface AiGatewayModelProviderServiceConfigMicrosoftFoundryDirect {
 
 export interface AiGatewayModelProviderServiceConfigMicrosoftFoundryDirectApiKey {
     /**
-     * Inline plaintext credential. INPUT_ONLY: the value never round-trips on
-     * reads. Get and List responses omit `plaintext`; the enclosing secret
-     * object remains present to indicate that a secret is configured
+     * Inline plaintext credential. The value is write-only and never
+     * round-trips on reads. Get and List responses omit `plaintext`; the
+     * enclosing secret object remains present to indicate that a secret is
+     * configured
      */
     plaintext?: pulumi.Input<string | undefined>;
     /**
@@ -2455,8 +4349,9 @@ export interface AiGatewayModelProviderServiceConfigMicrosoftFoundryDirectApiKey
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2478,9 +4373,10 @@ export interface AiGatewayModelProviderServiceConfigMicrosoftFoundryDirectEntraS
 
 export interface AiGatewayModelProviderServiceConfigMicrosoftFoundryDirectEntraServicePrincipalClientSecret {
     /**
-     * Inline plaintext credential. INPUT_ONLY: the value never round-trips on
-     * reads. Get and List responses omit `plaintext`; the enclosing secret
-     * object remains present to indicate that a secret is configured
+     * Inline plaintext credential. The value is write-only and never
+     * round-trips on reads. Get and List responses omit `plaintext`; the
+     * enclosing secret object remains present to indicate that a secret is
+     * configured
      */
     plaintext?: pulumi.Input<string | undefined>;
     /**
@@ -2499,8 +4395,9 @@ export interface AiGatewayModelProviderServiceConfigMicrosoftFoundryDirectEntraS
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2510,8 +4407,9 @@ export interface AiGatewayModelProviderServiceConfigMicrosoftFoundryDirectServic
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2532,9 +4430,10 @@ export interface AiGatewayModelProviderServiceConfigOpenaiDirect {
 
 export interface AiGatewayModelProviderServiceConfigOpenaiDirectApiKey {
     /**
-     * Inline plaintext credential. INPUT_ONLY: the value never round-trips on
-     * reads. Get and List responses omit `plaintext`; the enclosing secret
-     * object remains present to indicate that a secret is configured
+     * Inline plaintext credential. The value is write-only and never
+     * round-trips on reads. Get and List responses omit `plaintext`; the
+     * enclosing secret object remains present to indicate that a secret is
+     * configured
      */
     plaintext?: pulumi.Input<string | undefined>;
     /**
@@ -2553,8 +4452,9 @@ export interface AiGatewayModelProviderServiceConfigOpenaiDirectApiKeySecretRefe
      * (string) - Resource name of the provider service.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelProviderServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelProviderServiceId`; it is required and immutable on
+     * Update, Get, and Delete
      */
     name: pulumi.Input<string>;
 }
@@ -2582,7 +4482,7 @@ export interface AiGatewayModelProviderServiceConfigRateLimit {
      */
     principal?: pulumi.Input<string | undefined>;
     /**
-     * Renewal period. Possible values are: `RATE_LIMIT_RENEWAL_PERIOD_HOUR`, `RATE_LIMIT_RENEWAL_PERIOD_MINUTE`
+     * Interval after which the request and token counters reset. Possible values are: `RATE_LIMIT_RENEWAL_PERIOD_HOUR`, `RATE_LIMIT_RENEWAL_PERIOD_MINUTE`
      */
     renewalPeriod: pulumi.Input<string>;
     /**
@@ -2632,7 +4532,8 @@ export interface AiGatewayModelProviderServiceProviderConfig {
 
 export interface AiGatewayModelServiceConfig {
     /**
-     * Inference table configuration for payload logging
+     * Configuration for logging request and response payloads to a Unity
+     * Catalog inference table. Omit this field to leave payload logging off
      */
     inferenceTable?: pulumi.Input<inputs.AiGatewayModelServiceConfigInferenceTable | undefined>;
     /**
@@ -2640,12 +4541,19 @@ export interface AiGatewayModelServiceConfig {
      */
     rateLimits?: pulumi.Input<pulumi.Input<inputs.AiGatewayModelServiceConfigRateLimit>[] | undefined>;
     /**
-     * Routing configuration: destinations and fallback
+     * Routing configuration: the primary destinations that receive traffic and
+     * the fallback destinations tried when a primary destination fails
      */
     routing?: pulumi.Input<inputs.AiGatewayModelServiceConfigRouting | undefined>;
 }
 
 export interface AiGatewayModelServiceConfigInferenceTable {
+    /**
+     * Whether payload logging is disabled. Logging is enabled by default. Set
+     * this to `true` to pause logging without deleting the inference table or its
+     * configuration. `parent` remains required when logging is disabled
+     */
+    disabled?: pulumi.Input<boolean | undefined>;
     /**
      * (boolean) - Whether the destination's backing model or model provider service has
      * been deleted. The destination remains visible so you can identify the
@@ -2660,7 +4568,7 @@ export interface AiGatewayModelServiceConfigInferenceTable {
      */
     parent: pulumi.Input<string>;
     /**
-     * (string) - Resolved UC table for payload logs.
+     * (string) - Resource name of the Unity Catalog table that receives the payload logs.
      * Format: `tables/{catalog}.{schema}.{table}`
      */
     table?: pulumi.Input<string | undefined>;
@@ -2687,7 +4595,7 @@ export interface AiGatewayModelServiceConfigRateLimit {
      */
     principal?: pulumi.Input<string | undefined>;
     /**
-     * Renewal period. Possible values are: `RATE_LIMIT_RENEWAL_PERIOD_HOUR`, `RATE_LIMIT_RENEWAL_PERIOD_MINUTE`
+     * Interval after which the request and token counters reset. Possible values are: `RATE_LIMIT_RENEWAL_PERIOD_HOUR`, `RATE_LIMIT_RENEWAL_PERIOD_MINUTE`
      */
     renewalPeriod: pulumi.Input<string>;
     /**
@@ -2732,8 +4640,9 @@ export interface AiGatewayModelServiceConfigRoutingDestination {
      * (string) - Resource name of the model service.
      * Format: `model-services/{catalog}.{schema}.{model_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelServiceId`; it is required and immutable on Update,
+     * Get, and Delete
      */
     name: pulumi.Input<string>;
     /**
@@ -2756,9 +4665,7 @@ export interface AiGatewayModelServiceConfigRoutingDestination {
 export interface AiGatewayModelServiceConfigRoutingDestinationExternalModelConfig {
     /**
      * Resource name of the governed ModelProviderService that owns provider
-     * auth and provider-specific configuration. The referenced
-     * ModelProviderService also carries the provider type, so this message
-     * does not surface it directly.
+     * auth and provider-specific configuration.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually
      */
@@ -2781,9 +4688,9 @@ export interface AiGatewayModelServiceConfigRoutingDestinationExternalModelConfi
      */
     endpointRoute?: pulumi.Input<string | undefined>;
     /**
-     * (string) - UC model FQN of the model served by the backing endpoint (e.g.,
-     * `system.ai.databricks-claude-opus-4-6`). Resolved from Model Serving at
-     * Create/Update time
+     * (string) - Resource name of the Unity Catalog model served by the backing endpoint,
+     * in the form `models/{catalog}.{schema}.{model}`. Resolved from Model
+     * Serving when the model service is created or updated
      */
     model: pulumi.Input<string>;
     /**
@@ -2799,18 +4706,18 @@ export interface AiGatewayModelServiceConfigRoutingDestinationExternalModelConfi
 
 export interface AiGatewayModelServiceConfigRoutingDestinationPayPerTokenConfig {
     /**
-     * (string) - UC model FQN of the model served by the backing endpoint (e.g.,
-     * `system.ai.databricks-claude-opus-4-6`). Resolved from Model Serving at
-     * Create/Update time
+     * (string) - Resource name of the Unity Catalog model served by the backing endpoint,
+     * in the form `models/{catalog}.{schema}.{model}`. Resolved from Model
+     * Serving when the model service is created or updated
      */
     model: pulumi.Input<string>;
 }
 
 export interface AiGatewayModelServiceConfigRoutingDestinationProvisionedThroughputConfig {
     /**
-     * (string) - UC model FQN of the model served by the backing endpoint (e.g.,
-     * `system.ai.databricks-claude-opus-4-6`). Resolved from Model Serving at
-     * Create/Update time
+     * (string) - Resource name of the Unity Catalog model served by the backing endpoint,
+     * in the form `models/{catalog}.{schema}.{model}`. Resolved from Model
+     * Serving when the model service is created or updated
      */
     model?: pulumi.Input<string | undefined>;
     /**
@@ -2849,8 +4756,9 @@ export interface AiGatewayModelServiceConfigRoutingFallbackDestination {
      * (string) - Resource name of the model service.
      * Format: `model-services/{catalog}.{schema}.{model_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `modelServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `modelServiceId`; it is required and immutable on Update,
+     * Get, and Delete
      */
     name: pulumi.Input<string>;
     /**
@@ -2873,9 +4781,7 @@ export interface AiGatewayModelServiceConfigRoutingFallbackDestination {
 export interface AiGatewayModelServiceConfigRoutingFallbackDestinationExternalModelConfig {
     /**
      * Resource name of the governed ModelProviderService that owns provider
-     * auth and provider-specific configuration. The referenced
-     * ModelProviderService also carries the provider type, so this message
-     * does not surface it directly.
+     * auth and provider-specific configuration.
      * Format: `model-provider-services/{catalog}.{schema}.{model_provider_service}`.
      * Each `{...}` component is capped at 255 characters individually
      */
@@ -2898,9 +4804,9 @@ export interface AiGatewayModelServiceConfigRoutingFallbackDestinationExternalMo
      */
     endpointRoute?: pulumi.Input<string | undefined>;
     /**
-     * (string) - UC model FQN of the model served by the backing endpoint (e.g.,
-     * `system.ai.databricks-claude-opus-4-6`). Resolved from Model Serving at
-     * Create/Update time
+     * (string) - Resource name of the Unity Catalog model served by the backing endpoint,
+     * in the form `models/{catalog}.{schema}.{model}`. Resolved from Model
+     * Serving when the model service is created or updated
      */
     model: pulumi.Input<string>;
     /**
@@ -2916,18 +4822,18 @@ export interface AiGatewayModelServiceConfigRoutingFallbackDestinationExternalMo
 
 export interface AiGatewayModelServiceConfigRoutingFallbackDestinationPayPerTokenConfig {
     /**
-     * (string) - UC model FQN of the model served by the backing endpoint (e.g.,
-     * `system.ai.databricks-claude-opus-4-6`). Resolved from Model Serving at
-     * Create/Update time
+     * (string) - Resource name of the Unity Catalog model served by the backing endpoint,
+     * in the form `models/{catalog}.{schema}.{model}`. Resolved from Model
+     * Serving when the model service is created or updated
      */
     model: pulumi.Input<string>;
 }
 
 export interface AiGatewayModelServiceConfigRoutingFallbackDestinationProvisionedThroughputConfig {
     /**
-     * (string) - UC model FQN of the model served by the backing endpoint (e.g.,
-     * `system.ai.databricks-claude-opus-4-6`). Resolved from Model Serving at
-     * Create/Update time
+     * (string) - Resource name of the Unity Catalog model served by the backing endpoint,
+     * in the form `models/{catalog}.{schema}.{model}`. Resolved from Model
+     * Serving when the model service is created or updated
      */
     model?: pulumi.Input<string | undefined>;
     /**
@@ -2970,6 +4876,78 @@ export interface AiSearchEndpointEndpointStatus {
     state?: pulumi.Input<string | undefined>;
 }
 
+export interface AiSearchEndpointGuidance {
+    /**
+     * (list of string) - Guidance types that can apply to this endpoint's type. Empty for Storage Optimized endpoints.
+     * When the endpoint's Target QPS can't be read, the Target QPS types (`TARGET_QPS_NOT_SET`,
+     * `RAISE_TARGET_QPS`, `REDUCE_TARGET_QPS` and `NEAR_TARGET_QPS`) are left out
+     */
+    applicableTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * (TargetQpsIncreaseRecommendation) - A higher or starting Target QPS for the endpoint's recent query traffic. Set only when the
+     * request sets `includeTargetQpsRecommendation`; best effort, so it can be unset even then
+     */
+    targetQpsIncrease?: pulumi.Input<inputs.AiSearchEndpointGuidanceTargetQpsIncrease | undefined>;
+    /**
+     * (TargetQpsRecommendation) - A lower Target QPS that would still serve the endpoint's recent peak query traffic. Set only
+     * when the request sets `includeTargetQpsRecommendation`; best effort, so it can be unset
+     * even then
+     */
+    targetQpsRecommendation?: pulumi.Input<inputs.AiSearchEndpointGuidanceTargetQpsRecommendation | undefined>;
+    /**
+     * (string) - When Target QPS was last changed. Unset when it has never been changed or the time is not
+     * available
+     */
+    targetQpsUpdateTime?: pulumi.Input<string | undefined>;
+}
+
+export interface AiSearchEndpointGuidanceTargetQpsIncrease {
+    /**
+     * (string) - Guidance type this recommendation backs. Possible values are: `EDUCATION`, `EMBEDDING_BOTTLENECK`, `EXPENSIVE_QUERY_SHAPE`, `NEAR_TARGET_QPS`, `PAT_AUTH`, `RAISE_TARGET_QPS`, `REDUCE_TARGET_QPS`, `TARGET_QPS_NOT_SET`, `WORKSPACE_ROUTE_LIMIT`
+     */
+    guidanceType?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Why the suggestion is limited. Possible values are: `AT_MAX_TARGET_QPS`, `CAPACITY_LIMIT`, `MAX_TARGET_QPS`, `STEP_LIMIT`
+     */
+    limit?: pulumi.Input<string | undefined>;
+    /**
+     * (number) - Highest hourly served plus capacity-rejected query rate in the evaluation window, in queries
+     * per second. For `NEAR_TARGET_QPS`, the served query rate only
+     */
+    peakDemandQps?: pulumi.Input<number | undefined>;
+    /**
+     * (number) - Highest hourly endpoint utilization percentage over the last 7 days
+     */
+    peakUtilizationPercent?: pulumi.Input<number | undefined>;
+    /**
+     * (integer) - Capacity-rejected queries in the evaluation window
+     */
+    rejectedQueryCount?: pulumi.Input<number | undefined>;
+    /**
+     * (integer) - Suggested Target QPS
+     */
+    suggestedTargetQps?: pulumi.Input<number | undefined>;
+}
+
+export interface AiSearchEndpointGuidanceTargetQpsRecommendation {
+    /**
+     * (string) - Severity of this recommendation. Possible values are: `INFO`, `WARNING`
+     */
+    level?: pulumi.Input<string | undefined>;
+    /**
+     * (number) - Highest hourly query rate over the last 7 days, in queries per second
+     */
+    peakQps?: pulumi.Input<number | undefined>;
+    /**
+     * (number) - Highest hourly endpoint utilization percentage over the last 7 days
+     */
+    peakUtilizationPercent?: pulumi.Input<number | undefined>;
+    /**
+     * (integer) - Suggested Target QPS
+     */
+    suggestedTargetQps?: pulumi.Input<number | undefined>;
+}
+
 export interface AiSearchEndpointProviderConfig {
     /**
      * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
@@ -2979,6 +4957,27 @@ export interface AiSearchEndpointProviderConfig {
 
 export interface AiSearchEndpointScalingInfo {
     /**
+     * (string) - Reason the in-progress scaling change is delayed. When set, `estimatedCompletionTime` is
+     * unset. Unset when the change is not delayed or no scaling change is in progress. Possible values are: `CAPACITY_UNAVAILABLE`, `SCALE_DOWN_BLOCKED`, `TAKING_LONGER_THAN_EXPECTED`
+     */
+    delayedReason?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Estimated time at which the in-progress scaling change will complete. The estimate may
+     * change as the scaling change progresses. Unset when no scaling change is in progress,
+     * when no current estimate is available, or when the change is delayed (see `delayedReason`)
+     */
+    estimatedCompletionTime?: pulumi.Input<string | undefined>;
+    /**
+     * (integer) - Percentage of index initialization completed, from 0 to 100. Set only during the
+     * `INITIALIZING_INDEX` phase; unset in other phases or when progress is not available
+     */
+    indexInitializationPercentage?: pulumi.Input<number | undefined>;
+    /**
+     * (string) - Current phase of the in-progress scaling change. Unset when no scaling change is in
+     * progress or the phase is not available. Possible values are: `ADJUSTING_CAPACITY`, `ESTIMATING`, `FINALIZING`, `INITIALIZING_INDEX`
+     */
+    phase?: pulumi.Input<string | undefined>;
+    /**
      * The requested QPS target for the endpoint. Best-effort; the system does not
      * guarantee this QPS will be achieved
      */
@@ -2987,6 +4986,12 @@ export interface AiSearchEndpointScalingInfo {
      * (string) - Current lifecycle state of the endpoint. See `State` for the meaning of each value. Possible values are: `DELETED`, `OFFLINE`, `ONLINE`, `PROVISIONING`, `RED_STATE`, `STARTING`, `STOPPED`, `STOPPING`, `YELLOW_STATE`
      */
     state?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Earliest time a new Target QPS change is accepted. Set only while a scaling change is in
+     * progress, the change lock is on, and the endpoint has a recorded last throughput change; may
+     * be in the past once the lock has expired
+     */
+    targetQpsChangeAllowedAfterTime?: pulumi.Input<string | undefined>;
 }
 
 export interface AiSearchEndpointThroughputInfo {
@@ -3028,17 +5033,34 @@ export interface AiSearchEndpointThroughputInfo {
     requestedNumReplicas?: pulumi.Input<number | undefined>;
 }
 
+export interface AiSearchEndpointWarning {
+    /**
+     * Full names of the indexes the warning applies to, limited to indexes the caller can access
+     */
+    indexNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * (string) - Human-readable detail about the endpoint's current state or the reason for a state transition
+     */
+    message?: pulumi.Input<string | undefined>;
+    /**
+     * Status code categorizing the warning. Possible values are: `ENDPOINT_HAS_INDEX_WITHOUT_OPTIMIZED_ROUTE`, `ENDPOINT_HAS_MANAGED_INDEX`
+     */
+    statusCode?: pulumi.Input<string | undefined>;
+}
+
 export interface AiSearchIndexDeltaSyncIndexSpec {
     /**
-     * [Optional] Select the columns to sync with the index. If left blank, all columns
-     * from the source table are synced. The primary key column and embedding source or
-     * vector column are always synced
+     * Columns of the source table to include in the index. When empty, all columns are synced. The
+     * primary key and the embedding source or vector column are always synced. Only synced columns
+     * can be returned in query results or used in filters
      */
     columnsToSyncs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     embeddingSourceColumns?: pulumi.Input<pulumi.Input<inputs.AiSearchIndexDeltaSyncIndexSpecEmbeddingSourceColumn>[] | undefined>;
     embeddingVectorColumns?: pulumi.Input<pulumi.Input<inputs.AiSearchIndexDeltaSyncIndexSpecEmbeddingVectorColumn>[] | undefined>;
     /**
-     * [Optional] Name of the Delta table to sync the index contents and computed embeddings to
+     * Three-level name of a Delta table to write the synced rows and computed embeddings to. It
+     * applies only when embeddings are computed from `embeddingSourceColumns`, and the table must
+     * not already exist
      */
     embeddingWritebackTable?: pulumi.Input<string | undefined>;
     /**
@@ -3046,15 +5068,13 @@ export interface AiSearchIndexDeltaSyncIndexSpec {
      */
     pipelineId?: pulumi.Input<string | undefined>;
     /**
-     * Pipeline execution mode. Required on create — the backend rejects an unset value.
-     * Storage Optimized endpoints accept only `TRIGGERED`; Standard endpoints accept both.
-     * No explicit `stage` — a REQUIRED field staged below its service would be dropped from
-     * combined specs while remaining in `required`, tripping the OpenAPI required-vs-properties
-     * consistency check. The field inherits the service's launch stage. Possible values are: `CONTINUOUS`, `TRIGGERED`
+     * Sync mode of the pipeline that keeps the index up to date. `TRIGGERED` syncs at creation and
+     * then each time SyncIndex is called; `CONTINUOUS` processes source changes as they arrive.
+     * Storage Optimized endpoints accept only `TRIGGERED`, and an unset value is rejected. Possible values are: `CONTINUOUS`, `TRIGGERED`
      */
     pipelineType: pulumi.Input<string>;
     /**
-     * The full name of the source Delta table
+     * Three-level Unity Catalog name of the source Delta table, in the form `catalog.schema.table`
      */
     sourceTable?: pulumi.Input<string | undefined>;
 }
@@ -3080,7 +5100,7 @@ export interface AiSearchIndexDeltaSyncIndexSpecEmbeddingSourceColumn {
 
 export interface AiSearchIndexDeltaSyncIndexSpecEmbeddingVectorColumn {
     /**
-     * Dimension of the embedding vector
+     * Number of elements in each embedding vector. It must be positive
      */
     embeddingDimension?: pulumi.Input<number | undefined>;
     /**
@@ -3097,9 +5117,10 @@ export interface AiSearchIndexDirectAccessIndexSpec {
     embeddingSourceColumns?: pulumi.Input<pulumi.Input<inputs.AiSearchIndexDirectAccessIndexSpecEmbeddingSourceColumn>[] | undefined>;
     embeddingVectorColumns?: pulumi.Input<pulumi.Input<inputs.AiSearchIndexDirectAccessIndexSpecEmbeddingVectorColumn>[] | undefined>;
     /**
-     * The schema of the index in JSON format. Supported types are `integer`, `long`,
-     * `float`, `double`, `boolean`, `string`, `date`, `timestamp`. Supported types for
-     * vector columns: `array<float>`, `array<double>`
+     * The schema of the index in JSON format, mapping each column name to its type. Supported
+     * types are `integer`, `long`, `float`, `double`, `boolean`, `string`, `date`, `timestamp`.
+     * Supported types for vector columns: `array<float>`, `array<double>`. The schema must include
+     * the primary key column and the embedding vector column
      */
     schemaJson?: pulumi.Input<string | undefined>;
 }
@@ -3125,7 +5146,7 @@ export interface AiSearchIndexDirectAccessIndexSpecEmbeddingSourceColumn {
 
 export interface AiSearchIndexDirectAccessIndexSpecEmbeddingVectorColumn {
     /**
-     * Dimension of the embedding vector
+     * Number of elements in each embedding vector. It must be positive
      */
     embeddingDimension?: pulumi.Input<number | undefined>;
     /**
@@ -3147,6 +5168,10 @@ export interface AiSearchIndexProviderConfig {
 
 export interface AiSearchIndexStatus {
     /**
+     * (string) - Lifecycle and ingestion state. An online index can still have a failed update. Possible values are: `DOWNLOADING`, `OFFLINE`, `OFFLINE_FAILED`, `ONLINE`, `ONLINE_CONTINUOUS_UPDATE`, `ONLINE_DIRECT_ACCESS`, `ONLINE_NO_PENDING_UPDATE`, `ONLINE_PIPELINE_FAILED`, `ONLINE_TRIGGERED_UPDATE`, `ONLINE_UPDATING_PIPELINE_RESOURCES`, `PROVISIONING`, `PROVISIONING_ENDPOINT`, `PROVISIONING_INDEX`, `PROVISIONING_INITIAL_SNAPSHOT`, `PROVISIONING_PIPELINE_RESOURCES`
+     */
+    detailedState?: pulumi.Input<string | undefined>;
+    /**
      * (string) - Index API URL used to perform operations on the index
      */
     indexUrl?: pulumi.Input<string | undefined>;
@@ -3159,7 +5184,8 @@ export interface AiSearchIndexStatus {
      */
     message?: pulumi.Input<string | undefined>;
     /**
-     * (boolean) - Whether the index is ready for search
+     * (boolean) - Whether the index can serve queries. After CreateIndex, poll GetIndex until true; message describes progress.
+     * This does not guarantee freshness or update success; check detailedState for update failures
      */
     ready?: pulumi.Input<boolean | undefined>;
 }
@@ -3267,11 +5293,11 @@ export interface AlertV2EffectiveRunAs {
 
 export interface AlertV2Evaluation {
     /**
-     * Operator used for comparison in alert evaluation. Possible values are: `EQUAL`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `IS_NOT_NULL`, `IS_NULL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `NOT_EQUAL`
+     * Operator used for comparison in alert evaluation. The alert is triggered when the comparison of the source value with the threshold is true. `IS_NULL` and `IS_NOT_NULL` take no threshold. Possible values are: `EQUAL`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `IS_NOT_NULL`, `IS_NULL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `NOT_EQUAL`
      */
     comparisonOperator: pulumi.Input<string>;
     /**
-     * Alert state if result is empty. Please avoid setting this field to be `UNKNOWN` because `UNKNOWN` state is planned to be deprecated. Possible values are: `ERROR`, `OK`, `TRIGGERED`, `UNKNOWN`
+     * Alert state if result is empty. If not set, an empty result sets the state to `ERROR`. Please avoid setting this field to be `UNKNOWN` because `UNKNOWN` state is planned to be deprecated. Possible values are: `ERROR`, `OK`, `TRIGGERED`, `UNKNOWN`
      */
     emptyResultState?: pulumi.Input<string | undefined>;
     /**
@@ -3287,11 +5313,11 @@ export interface AlertV2Evaluation {
      */
     source: pulumi.Input<inputs.AlertV2EvaluationSource>;
     /**
-     * (string) - Latest state of alert evaluation. Possible values are: `ERROR`, `OK`, `TRIGGERED`, `UNKNOWN`
+     * (string) - Latest state of alert evaluation: `TRIGGERED` when the condition was met, `OK` when it was not, and `ERROR` when the evaluation failed. Possible values are: `ERROR`, `OK`, `TRIGGERED`, `UNKNOWN`
      */
     state?: pulumi.Input<string | undefined>;
     /**
-     * Threshold to user for alert evaluation, can be a column or a value
+     * Threshold to compare the source column against, either another column or a fixed value. Not needed when `comparisonOperator` is `IS_NULL` or `IS_NOT_NULL`
      */
     threshold?: pulumi.Input<inputs.AlertV2EvaluationThreshold | undefined>;
 }
@@ -3309,40 +5335,69 @@ export interface AlertV2EvaluationNotification {
      * Setting this value to 1 allows the alert to send a notification on every evaluation where the condition is met, effectively making it always retrigger for notification purposes
      */
     retriggerSeconds?: pulumi.Input<number | undefined>;
+    /**
+     * Users and notification destinations that receive notifications
+     */
     subscriptions?: pulumi.Input<pulumi.Input<inputs.AlertV2EvaluationNotificationSubscription>[] | undefined>;
 }
 
 export interface AlertV2EvaluationNotificationSubscription {
+    /**
+     * ID of the notification destination to notify, as returned by the Notification Destinations API
+     */
     destinationId?: pulumi.Input<string | undefined>;
+    /**
+     * Email address of the workspace user to notify
+     */
     userEmail?: pulumi.Input<string | undefined>;
 }
 
 export interface AlertV2EvaluationSource {
     /**
-     * If not set, the behavior is equivalent to using `First row` in the UI. Possible values are: `AVG`, `COUNT`, `COUNT_DISTINCT`, `MAX`, `MEDIAN`, `MIN`, `STDDEV`, `SUM`
+     * Aggregation applied to the column across all rows of the query result: `SUM`, `COUNT`, `COUNT_DISTINCT`, `AVG`, `MEDIAN`, `MIN`, `MAX` or `STDDEV`.
+     * If not set, the value in the first row is used, which is equivalent to using `First row` in the UI. Possible values are: `AVG`, `COUNT`, `COUNT_DISTINCT`, `MAX`, `MEDIAN`, `MIN`, `STDDEV`, `SUM`
      */
     aggregation?: pulumi.Input<string | undefined>;
+    /**
+     * Label for the column in notifications. Defaults to `name`
+     */
     display?: pulumi.Input<string | undefined>;
     name: pulumi.Input<string>;
 }
 
 export interface AlertV2EvaluationThreshold {
+    /**
+     * Compare the source against another column of the query result
+     */
     column?: pulumi.Input<inputs.AlertV2EvaluationThresholdColumn | undefined>;
     value?: pulumi.Input<inputs.AlertV2EvaluationThresholdValue | undefined>;
 }
 
 export interface AlertV2EvaluationThresholdColumn {
     /**
-     * If not set, the behavior is equivalent to using `First row` in the UI. Possible values are: `AVG`, `COUNT`, `COUNT_DISTINCT`, `MAX`, `MEDIAN`, `MIN`, `STDDEV`, `SUM`
+     * Aggregation applied to the column across all rows of the query result: `SUM`, `COUNT`, `COUNT_DISTINCT`, `AVG`, `MEDIAN`, `MIN`, `MAX` or `STDDEV`.
+     * If not set, the value in the first row is used, which is equivalent to using `First row` in the UI. Possible values are: `AVG`, `COUNT`, `COUNT_DISTINCT`, `MAX`, `MEDIAN`, `MIN`, `STDDEV`, `SUM`
      */
     aggregation?: pulumi.Input<string | undefined>;
+    /**
+     * Label for the column in notifications. Defaults to `name`
+     */
     display?: pulumi.Input<string | undefined>;
     name: pulumi.Input<string>;
 }
 
 export interface AlertV2EvaluationThresholdValue {
+    /**
+     * Boolean threshold, for boolean columns
+     */
     boolValue?: pulumi.Input<boolean | undefined>;
+    /**
+     * Numeric threshold, for numeric columns
+     */
     doubleValue?: pulumi.Input<number | undefined>;
+    /**
+     * String threshold, for string or timestamp columns
+     */
     stringValue?: pulumi.Input<string | undefined>;
 }
 
@@ -3376,11 +5431,11 @@ export interface AlertV2RunAs {
 
 export interface AlertV2Schedule {
     /**
-     * Indicate whether this schedule is paused or not. Possible values are: `PAUSED`, `UNPAUSED`
+     * Indicates whether this schedule is paused. While paused, the alert is not evaluated. Possible values are: `PAUSED`, `UNPAUSED`
      */
     pauseStatus?: pulumi.Input<string | undefined>;
     /**
-     * A cron expression using quartz syntax that specifies the schedule for this pipeline.
+     * A cron expression using quartz syntax that specifies the schedule for this alert.
      * Should use the quartz format described here: http://www.quartz-scheduler.org/documentation/quartz-2.1.7/tutorials/tutorial-lesson-06.html
      */
     quartzCronSchedule: pulumi.Input<string>;
@@ -3420,6 +5475,12 @@ export interface AppActiveDeployment {
      * The deployment mode (`AUTO_SYNC` or `SNAPSHOT`).
      */
     mode?: pulumi.Input<string | undefined>;
+    scanIntegrityProtected?: pulumi.Input<boolean | undefined>;
+    scanOmittedCountIsLowerBound?: pulumi.Input<boolean | undefined>;
+    scanOmittedFindingsCount?: pulumi.Input<number | undefined>;
+    scanStatus?: pulumi.Input<string | undefined>;
+    scanSuppressedFindingsCount?: pulumi.Input<number | undefined>;
+    scanVulnerabilityDbUpdateTime?: pulumi.Input<string | undefined>;
     /**
      * Workspace filesystem path of the source code to deploy from, as an alternative to Git-based deployment (`gitRepository`/`gitSource`). This value is not returned by the service; the workspace path of the last active deployment is exported as `defaultSourceCodePath`.
      */
@@ -3573,6 +5634,149 @@ export interface AppDefaultGitSourceGitRepository {
     url: pulumi.Input<string>;
 }
 
+export interface AppEffectiveResource {
+    /**
+     * attribute - reference to another Databricks App.
+     */
+    app?: pulumi.Input<inputs.AppEffectiveResourceApp | undefined>;
+    database?: pulumi.Input<inputs.AppEffectiveResourceDatabase | undefined>;
+    /**
+     * The description of the app.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * attribute
+     */
+    experiment?: pulumi.Input<inputs.AppEffectiveResourceExperiment | undefined>;
+    /**
+     * attribute
+     */
+    genieSpace?: pulumi.Input<inputs.AppEffectiveResourceGenieSpace | undefined>;
+    /**
+     * attribute
+     */
+    job?: pulumi.Input<inputs.AppEffectiveResourceJob | undefined>;
+    /**
+     * The name of the app. The name must contain only lowercase alphanumeric characters and hyphens. It must be unique within the workspace.
+     */
+    name: pulumi.Input<string>;
+    /**
+     * attribute
+     */
+    postgres?: pulumi.Input<inputs.AppEffectiveResourcePostgres | undefined>;
+    /**
+     * attribute
+     */
+    secret?: pulumi.Input<inputs.AppEffectiveResourceSecret | undefined>;
+    /**
+     * attribute
+     */
+    servingEndpoint?: pulumi.Input<inputs.AppEffectiveResourceServingEndpoint | undefined>;
+    /**
+     * attribute
+     */
+    sqlWarehouse?: pulumi.Input<inputs.AppEffectiveResourceSqlWarehouse | undefined>;
+    /**
+     * attribute (see the [API docs](https://docs.databricks.com/api/workspace/apps/create#resources-uc_securable) for full list of supported UC objects)
+     */
+    ucSecurable?: pulumi.Input<inputs.AppEffectiveResourceUcSecurable | undefined>;
+}
+
+export interface AppEffectiveResourceApp {
+    /**
+     * The name of the app. The name must contain only lowercase alphanumeric characters and hyphens. It must be unique within the workspace.
+     */
+    name?: pulumi.Input<string | undefined>;
+    permission?: pulumi.Input<string | undefined>;
+}
+
+export interface AppEffectiveResourceDatabase {
+    /**
+     * The name of database.
+     */
+    databaseName: pulumi.Input<string>;
+    /**
+     * The name of database instance.
+     */
+    instanceName: pulumi.Input<string>;
+    permission: pulumi.Input<string>;
+}
+
+export interface AppEffectiveResourceExperiment {
+    /**
+     * The ID of the MLflow experiment to grant permission on.
+     */
+    experimentId: pulumi.Input<string>;
+    permission: pulumi.Input<string>;
+}
+
+export interface AppEffectiveResourceGenieSpace {
+    /**
+     * The name of the app. The name must contain only lowercase alphanumeric characters and hyphens. It must be unique within the workspace.
+     */
+    name: pulumi.Input<string>;
+    permission: pulumi.Input<string>;
+    /**
+     * The unique ID of Genie Space.
+     */
+    spaceId: pulumi.Input<string>;
+}
+
+export interface AppEffectiveResourceJob {
+    /**
+     * The unique identifier of the app.
+     */
+    id: pulumi.Input<string>;
+    permission: pulumi.Input<string>;
+}
+
+export interface AppEffectiveResourcePostgres {
+    branch?: pulumi.Input<string | undefined>;
+    database?: pulumi.Input<string | undefined>;
+    permission?: pulumi.Input<string | undefined>;
+}
+
+export interface AppEffectiveResourceSecret {
+    /**
+     * Key of the secret to grant permission on.
+     */
+    key: pulumi.Input<string>;
+    permission: pulumi.Input<string>;
+    /**
+     * Scope of the secret to grant permission on.
+     */
+    scope: pulumi.Input<string>;
+}
+
+export interface AppEffectiveResourceServingEndpoint {
+    /**
+     * The name of the app. The name must contain only lowercase alphanumeric characters and hyphens. It must be unique within the workspace.
+     */
+    name: pulumi.Input<string>;
+    permission: pulumi.Input<string>;
+}
+
+export interface AppEffectiveResourceSqlWarehouse {
+    /**
+     * The unique identifier of the app.
+     */
+    id: pulumi.Input<string>;
+    permission: pulumi.Input<string>;
+}
+
+export interface AppEffectiveResourceUcSecurable {
+    permission: pulumi.Input<string>;
+    /**
+     * The full name of UC securable, i.e. `my-catalog.my-schema.my-volume`.
+     */
+    securableFullName: pulumi.Input<string>;
+    securableKind?: pulumi.Input<string | undefined>;
+    /**
+     * The type of UC securable. Supported values are `CONNECTION`, `FUNCTION`, `TABLE`, `VOLUME`.
+     */
+    securableType: pulumi.Input<string>;
+}
+
 export interface AppGitRepository {
     /**
      * When `true`, the app is automatically redeployed on push events to the branch configured in `gitSource`. This requires `gitSource` to specify a `branch`; a `tag` or `commit` cannot be used, because automatic deployment is triggered by pushes to a branch. Automatic deployment is currently supported only for the `gitHub` and `azureDevOpsServices` providers.
@@ -3663,6 +5867,12 @@ export interface AppPendingDeployment {
      * The deployment mode (`AUTO_SYNC` or `SNAPSHOT`).
      */
     mode?: pulumi.Input<string | undefined>;
+    scanIntegrityProtected?: pulumi.Input<boolean | undefined>;
+    scanOmittedCountIsLowerBound?: pulumi.Input<boolean | undefined>;
+    scanOmittedFindingsCount?: pulumi.Input<number | undefined>;
+    scanStatus?: pulumi.Input<string | undefined>;
+    scanSuppressedFindingsCount?: pulumi.Input<number | undefined>;
+    scanVulnerabilityDbUpdateTime?: pulumi.Input<string | undefined>;
     /**
      * Workspace filesystem path of the source code to deploy from, as an alternative to Git-based deployment (`gitRepository`/`gitSource`). This value is not returned by the service; the workspace path of the last active deployment is exported as `defaultSourceCodePath`.
      */
@@ -3753,6 +5963,11 @@ export interface AppPendingDeploymentStatus {
 }
 
 export interface AppProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with. To use the workspace of the provider (its `workspaceId` for an account-level provider), omit the whole `providerConfig`. When the workspace the app resolves to changes, including through the provider's `workspaceId` while `providerConfig` is omitted, Pulumi plans to replace the app.
+     *
+     * > Updates apply the whole configuration: an argument removed from the configuration is cleared or reset to its default, even if it was set outside Pulumi. Enabling or disabling horizontal scaling (`computeMinInstances`/`computeMaxInstances`) cannot be combined with a change to `computeSize` or `gitRepository` in the same apply.
+     */
     workspaceId?: pulumi.Input<string | undefined>;
 }
 
@@ -3948,43 +6163,82 @@ export interface AppSpaceProviderConfig {
 }
 
 export interface AppSpaceResource {
+    /**
+     * Another app in the workspace that this app is granted access to
+     */
     app?: pulumi.Input<inputs.AppSpaceResourceApp | undefined>;
     database?: pulumi.Input<inputs.AppSpaceResourceDatabase | undefined>;
     /**
      * The description of the app space
      */
     description?: pulumi.Input<string | undefined>;
+    /**
+     * MLflow experiment the app is granted access to
+     */
     experiment?: pulumi.Input<inputs.AppSpaceResourceExperiment | undefined>;
+    /**
+     * Genie space the app is granted access to
+     */
     genieSpace?: pulumi.Input<inputs.AppSpaceResourceGenieSpace | undefined>;
+    /**
+     * Lakeflow job the app is granted access to
+     */
     job?: pulumi.Input<inputs.AppSpaceResourceJob | undefined>;
     /**
      * The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can't start or end with a hyphen, and it can't be changed after the space is created
      */
     name: pulumi.Input<string>;
+    /**
+     * Lakebase Autoscaling Postgres database the app is granted access to
+     */
     postgres?: pulumi.Input<inputs.AppSpaceResourcePostgres | undefined>;
+    /**
+     * Secret the app is granted access to
+     */
     secret?: pulumi.Input<inputs.AppSpaceResourceSecret | undefined>;
+    /**
+     * Model serving endpoint the app is granted access to
+     */
     servingEndpoint?: pulumi.Input<inputs.AppSpaceResourceServingEndpoint | undefined>;
+    /**
+     * SQL warehouse the app is granted access to
+     */
     sqlWarehouse?: pulumi.Input<inputs.AppSpaceResourceSqlWarehouse | undefined>;
+    /**
+     * Unity Catalog securable (volume, table, function, connection or model service) the app is
+     * granted a privilege on
+     */
     ucSecurable?: pulumi.Input<inputs.AppSpaceResourceUcSecurable | undefined>;
 }
 
 export interface AppSpaceResourceApp {
     /**
      * The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can't start or end with a hyphen, and it can't be changed after the space is created
      */
     name?: pulumi.Input<string | undefined>;
     permission?: pulumi.Input<string | undefined>;
 }
 
 export interface AppSpaceResourceDatabase {
+    /**
+     * Name of the database within the instance
+     */
     databaseName: pulumi.Input<string>;
+    /**
+     * Name of the Lakebase database instance
+     */
     instanceName: pulumi.Input<string>;
     permission: pulumi.Input<string>;
 }
 
 export interface AppSpaceResourceExperiment {
+    /**
+     * ID of the MLflow experiment
+     */
     experimentId: pulumi.Input<string>;
     permission: pulumi.Input<string>;
 }
@@ -3992,10 +6246,14 @@ export interface AppSpaceResourceExperiment {
 export interface AppSpaceResourceGenieSpace {
     /**
      * The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can't start or end with a hyphen, and it can't be changed after the space is created
      */
     name: pulumi.Input<string>;
     permission: pulumi.Input<string>;
+    /**
+     * ID of the Genie space
+     */
     spaceId: pulumi.Input<string>;
 }
 
@@ -4008,6 +6266,10 @@ export interface AppSpaceResourceJob {
 }
 
 export interface AppSpaceResourcePostgres {
+    /**
+     * Resource name of the Lakebase Autoscaling branch, in the form
+     * `projects/{project}/branches/{branch}`
+     */
     branch?: pulumi.Input<string | undefined>;
     database?: pulumi.Input<string | undefined>;
     permission?: pulumi.Input<string | undefined>;
@@ -4028,7 +6290,8 @@ export interface AppSpaceResourceSecret {
 export interface AppSpaceResourceServingEndpoint {
     /**
      * The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-     * It must be unique within the workspace
+     * It must be unique within the workspace.
+     * It can't start or end with a hyphen, and it can't be changed after the space is created
      */
     name: pulumi.Input<string>;
     permission: pulumi.Input<string>;
@@ -4044,6 +6307,10 @@ export interface AppSpaceResourceSqlWarehouse {
 
 export interface AppSpaceResourceUcSecurable {
     permission: pulumi.Input<string>;
+    /**
+     * Full name of the Unity Catalog securable. For volumes, tables and functions this is the
+     * three-level catalog.schema.object name
+     */
     securableFullName: pulumi.Input<string>;
     /**
      * (string) - The securable kind from Unity Catalog.
@@ -4051,7 +6318,7 @@ export interface AppSpaceResourceUcSecurable {
      */
     securableKind?: pulumi.Input<string | undefined>;
     /**
-     * Possible values are: `CONNECTION`, `FUNCTION`, `MODEL_SERVICE`, `TABLE`, `VOLUME`
+     * Kind of Unity Catalog securable that `securableFullName` refers to. Possible values are: `CONNECTION`, `FUNCTION`, `MODEL_SERVICE`, `TABLE`, `VOLUME`
      */
     securableType: pulumi.Input<string>;
 }
@@ -4166,11 +6433,20 @@ export interface ArtifactAllowlistArtifactMatcher {
     artifact: pulumi.Input<string>;
     /**
      * The pattern matching type of the artifact. Only `PREFIX_MATCH` is supported.
+     *
+     * The following arguments are optional:
      */
     matchType: pulumi.Input<string>;
 }
 
 export interface ArtifactAllowlistProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface AssumeGroupRestrictedSharingGroupProviderConfig {
     /**
      * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
      */
@@ -4899,6 +7175,9 @@ export interface ConnectionProvisioningInfo {
 }
 
 export interface CredentialAwsIamRole {
+    /**
+     * The external ID used in role assumption to prevent the confused deputy problem. Reference it as `databricks_credential.this.aws_iam_role[0].external_id`.
+     */
     externalId?: pulumi.Input<string | undefined>;
     /**
      * The Amazon Resource Name (ARN) of the AWS IAM role you want to use to setup the trust policy, of the form `arn:aws:iam::1234567890:role/MyRole-AJJHDSKSDF`
@@ -4906,6 +7185,9 @@ export interface CredentialAwsIamRole {
      * `azureManagedIdentity` optional configuration block for using managed identity as credential details for Azure (recommended over `azureServicePrincipal`):
      */
     roleArn?: pulumi.Input<string | undefined>;
+    /**
+     * The Amazon Resource Name (ARN) of the AWS IAM user managed by Databricks. This is the identity that is going to assume the AWS IAM role.
+     */
     unityCatalogIamArn?: pulumi.Input<string | undefined>;
 }
 
@@ -4915,7 +7197,7 @@ export interface CredentialAzureManagedIdentity {
      */
     accessConnectorId: pulumi.Input<string>;
     /**
-     * Unique ID of the credential.
+     * The Databricks internal ID that represents this service account.
      */
     credentialId?: pulumi.Input<string | undefined>;
     /**
@@ -4945,13 +7227,16 @@ export interface CredentialAzureServicePrincipal {
 
 export interface CredentialDatabricksGcpServiceAccount {
     /**
-     * Unique ID of the credential.
+     * The Databricks internal ID that represents this service account.
      */
     credentialId?: pulumi.Input<string | undefined>;
     /**
      * The email of the GCP service account created, to be granted access to relevant buckets.
      */
     email?: pulumi.Input<string | undefined>;
+    /**
+     * The ID that represents the private key for this service account.
+     */
     privateKeyId?: pulumi.Input<string | undefined>;
 }
 
@@ -4988,8 +7273,10 @@ export interface DataClassificationCatalogConfigAutoTagConfig {
      */
     autoTaggingMode: pulumi.Input<string>;
     /**
-     * The Classification Tag. For built-in classes this is a system tag (e.g., "class.name",
-     * "class.location"); for custom classes it is a user-defined governance tag key
+     * The tag key that auto-tagging applies. A built-in class uses its system tag (e.g.,
+     * "class.name", "class.location") unless its classifier sets another key; a custom class uses a
+     * governance tag key. The built-in tags are listed at
+     * https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-classification-tags
      */
     classificationTag: pulumi.Input<string>;
 }
@@ -5017,7 +7304,7 @@ export interface DataClassificationCatalogConfigProviderConfig {
 
 export interface DataQualityMonitorAnomalyDetectionConfig {
     /**
-     * List of fully qualified table names to exclude from anomaly detection
+     * List of fully qualified table names to exclude from anomaly detection. Format: `catalog.schema.table_name`
      */
     excludedTableFullNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     notificationSettings?: pulumi.Input<inputs.DataQualityMonitorAnomalyDetectionConfigNotificationSettings | undefined>;
@@ -5025,7 +7312,8 @@ export interface DataQualityMonitorAnomalyDetectionConfig {
 
 export interface DataQualityMonitorAnomalyDetectionConfigNotificationSettings {
     /**
-     * Destinations to send notifications on failure/timeout
+     * Recipients to notify when a refresh of the monitor fails or times out. Only supported on table
+     * monitors, via `dataProfilingConfig`, and only `emailAddresses` is accepted there
      */
     onFailure?: pulumi.Input<inputs.DataQualityMonitorAnomalyDetectionConfigNotificationSettingsOnFailure | undefined>;
     /**
@@ -5038,9 +7326,9 @@ export interface DataQualityMonitorAnomalyDetectionConfigNotificationSettings {
 
 export interface DataQualityMonitorAnomalyDetectionConfigNotificationSettingsOnFailure {
     /**
-     * The notification-destination IDs (Slack / Teams / webhook) to send the notification to. The
-     * destinations must already exist in the workspace; a workspace admin creates them. A maximum of
-     * 25 destination IDs is supported.
+     * The notification-destination IDs (Slack / Teams / webhook / Asana / ServiceNow / AWS
+     * EventBridge) to send the notification to. The destinations must already exist in the
+     * workspace; a workspace admin creates them. A maximum of 25 destination IDs is supported.
      * Only supported on schema monitors, via `anomalyDetectionConfig`; rejected on table monitors
      */
     destinationIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -5050,16 +7338,17 @@ export interface DataQualityMonitorAnomalyDetectionConfigNotificationSettingsOnF
      */
     destinationUserIds?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
-     * The list of email addresses to send the notification to. A maximum of 5 email addresses is supported
+     * The list of email addresses to send the notification to. A maximum of 5 email addresses is supported.
+     * Only supported on table monitors, via `dataProfilingConfig`; rejected on schema monitors
      */
     emailAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface DataQualityMonitorAnomalyDetectionConfigNotificationSettingsOnUnhealthyTable {
     /**
-     * The notification-destination IDs (Slack / Teams / webhook) to send the notification to. The
-     * destinations must already exist in the workspace; a workspace admin creates them. A maximum of
-     * 25 destination IDs is supported.
+     * The notification-destination IDs (Slack / Teams / webhook / Asana / ServiceNow / AWS
+     * EventBridge) to send the notification to. The destinations must already exist in the
+     * workspace; a workspace admin creates them. A maximum of 25 destination IDs is supported.
      * Only supported on schema monitors, via `anomalyDetectionConfig`; rejected on table monitors
      */
     destinationIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -5069,32 +7358,35 @@ export interface DataQualityMonitorAnomalyDetectionConfigNotificationSettingsOnU
      */
     destinationUserIds?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
-     * The list of email addresses to send the notification to. A maximum of 5 email addresses is supported
+     * The list of email addresses to send the notification to. A maximum of 5 email addresses is supported.
+     * Only supported on table monitors, via `dataProfilingConfig`; rejected on schema monitors
      */
     emailAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface DataQualityMonitorDataProfilingConfig {
     /**
-     * Field for specifying the absolute path to a custom directory to store data-monitoring
-     * assets. Normally prepopulated to a default user location via UI and Python APIs
+     * The absolute workspace path of the directory where the monitor's assets, such as
+     * the dashboard, are stored. The UI and the Python APIs normally prepopulate a default user location
      */
     assetsDir?: pulumi.Input<string | undefined>;
     /**
-     * Baseline table name.
-     * Baseline data is used to compute drift from the data in the monitored `tableName`.
-     * The baseline table and the monitored table shall have the same schema
+     * The fully qualified name of a baseline table. Format: `catalog.schema.table_name`.
+     * Drift metrics compare the monitored table against the baseline data, so the two tables must have the same
+     * schema
      */
     baselineTableName?: pulumi.Input<string | undefined>;
     /**
-     * Custom metrics
+     * Custom metrics to compute in addition to the built-in ones. See
+     * [custom metrics](https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/custom-metrics)
      */
     customMetrics?: pulumi.Input<pulumi.Input<inputs.DataQualityMonitorDataProfilingConfigCustomMetric>[] | undefined>;
     dashboardId?: pulumi.Input<string | undefined>;
     driftMetricsTableName?: pulumi.Input<string | undefined>;
     effectiveWarehouseId?: pulumi.Input<string | undefined>;
     /**
-     * `Analysis Configuration` for monitoring inference log tables
+     * Profiles an inference log table, which stores the requests and predictions of a model. Metrics are
+     * computed per time window and include model quality metrics
      */
     inferenceLog?: pulumi.Input<inputs.DataQualityMonitorDataProfilingConfigInferenceLog | undefined>;
     latestMonitorFailureMessage?: pulumi.Input<string | undefined>;
@@ -5102,12 +7394,14 @@ export interface DataQualityMonitorDataProfilingConfig {
     monitoredTableName?: pulumi.Input<string | undefined>;
     notificationSettings?: pulumi.Input<inputs.DataQualityMonitorDataProfilingConfigNotificationSettings | undefined>;
     /**
-     * ID of the schema where output tables are created
+     * The UUID of the Unity Catalog schema where the profile and drift metrics tables
+     * are created
      */
     outputSchemaId: pulumi.Input<string>;
     profileMetricsTableName?: pulumi.Input<string | undefined>;
     /**
-     * The cron schedule
+     * The schedule on which the monitor refreshes its metrics. Refreshes can also be
+     * triggered on demand through the Refresh resource
      */
     schedule?: pulumi.Input<inputs.DataQualityMonitorDataProfilingConfigSchedule | undefined>;
     /**
@@ -5117,24 +7411,25 @@ export interface DataQualityMonitorDataProfilingConfig {
     /**
      * List of column expressions to slice data with for targeted analysis. The data is grouped by
      * each expression independently, resulting in a separate slice for each predicate and its
-     * complements. For example `slicing_exprs=[“col_1”, “col_2 > 10”]` will generate the following
+     * complements. For example `slicing_exprs=["col1", "col2 " pulumi-lang-dotnet="> 10"]` will generate the following
      * slices: two slices for `col2 > 10` (True and False), and one slice per unique value in
      * `col1`. For high-cardinality columns, only the top 100 unique values by frequency will
      * generate slices
      */
     slicingExprs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * `Analysis Configuration` for monitoring snapshot tables
+     * Profiles the full contents of the table. Metrics are computed over all rows at each refresh
      */
     snapshot?: pulumi.Input<inputs.DataQualityMonitorDataProfilingConfigSnapshot | undefined>;
     status?: pulumi.Input<string | undefined>;
     /**
-     * `Analysis Configuration` for monitoring time series tables
+     * Profiles a time series table. Metrics are computed per time window, as defined by `timestampColumn`
+     * and `granularities`
      */
     timeSeries?: pulumi.Input<inputs.DataQualityMonitorDataProfilingConfigTimeSeries | undefined>;
     /**
-     * Optional argument to specify the warehouse for dashboard creation. If not specified, the first running
-     * warehouse will be used
+     * The ID of the SQL warehouse used to create the dashboard. If not specified, the first running warehouse the
+     * caller can access is used
      */
     warehouseId?: pulumi.Input<string | undefined>;
 }
@@ -5146,7 +7441,7 @@ export interface DataQualityMonitorDataProfilingConfigCustomMetric {
     definition: pulumi.Input<string>;
     /**
      * A list of column names in the input table the metric should be computed for.
-     * Can use ``":table"`` to indicate that the metric needs information from multiple columns
+     * Can use `":table"` to indicate that the metric needs information from multiple columns
      */
     inputColumns: pulumi.Input<pulumi.Input<string>[]>;
     /**
@@ -5154,11 +7449,15 @@ export interface DataQualityMonitorDataProfilingConfigCustomMetric {
      */
     name: pulumi.Input<string>;
     /**
-     * The output type of the custom metric
+     * Specifies the Spark SQL data type of the metric value, either as a plain type name or as a JSON-encoded
+     * StructField
      */
     outputDataType: pulumi.Input<string>;
     /**
-     * The type of the custom metric. Possible values are: `DATA_PROFILING_CUSTOM_METRIC_TYPE_AGGREGATE`, `DATA_PROFILING_CUSTOM_METRIC_TYPE_DERIVED`, `DATA_PROFILING_CUSTOM_METRIC_TYPE_DRIFT`
+     * The type of the custom metric. `DATA_PROFILING_CUSTOM_METRIC_TYPE_AGGREGATE` metrics depend only on the
+     * columns of the input table, `DATA_PROFILING_CUSTOM_METRIC_TYPE_DERIVED` metrics depend only on previously
+     * computed aggregate metrics, and `DATA_PROFILING_CUSTOM_METRIC_TYPE_DRIFT` metrics depend on previously computed
+     * aggregate or derived metrics. Possible values are: `DATA_PROFILING_CUSTOM_METRIC_TYPE_AGGREGATE`, `DATA_PROFILING_CUSTOM_METRIC_TYPE_DERIVED`, `DATA_PROFILING_CUSTOM_METRIC_TYPE_DRIFT`
      */
     type: pulumi.Input<string>;
 }
@@ -5166,19 +7465,20 @@ export interface DataQualityMonitorDataProfilingConfigCustomMetric {
 export interface DataQualityMonitorDataProfilingConfigInferenceLog {
     granularities: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * Column for the label
+     * Column containing the ground truth for the model's predictions
      */
     labelColumn?: pulumi.Input<string | undefined>;
     /**
-     * Column for the model identifier
+     * Column containing the ID of the model that produced each prediction. A slice is created automatically for
+     * each distinct model ID
      */
     modelIdColumn: pulumi.Input<string>;
     /**
-     * Column for the prediction
+     * Column containing the model's predicted values
      */
     predictionColumn: pulumi.Input<string>;
     /**
-     * Problem type the model aims to solve. Possible values are: `INFERENCE_PROBLEM_TYPE_CLASSIFICATION`, `INFERENCE_PROBLEM_TYPE_REGRESSION`
+     * The type of problem the model solves. It determines which model quality metrics are computed. Possible values are: `INFERENCE_PROBLEM_TYPE_CLASSIFICATION`, `INFERENCE_PROBLEM_TYPE_REGRESSION`
      */
     problemType: pulumi.Input<string>;
     timestampColumn: pulumi.Input<string>;
@@ -5186,7 +7486,8 @@ export interface DataQualityMonitorDataProfilingConfigInferenceLog {
 
 export interface DataQualityMonitorDataProfilingConfigNotificationSettings {
     /**
-     * Destinations to send notifications on failure/timeout
+     * Recipients to notify when a refresh of the monitor fails or times out. Only supported on table
+     * monitors, via `dataProfilingConfig`, and only `emailAddresses` is accepted there
      */
     onFailure?: pulumi.Input<inputs.DataQualityMonitorDataProfilingConfigNotificationSettingsOnFailure | undefined>;
     /**
@@ -5199,9 +7500,9 @@ export interface DataQualityMonitorDataProfilingConfigNotificationSettings {
 
 export interface DataQualityMonitorDataProfilingConfigNotificationSettingsOnFailure {
     /**
-     * The notification-destination IDs (Slack / Teams / webhook) to send the notification to. The
-     * destinations must already exist in the workspace; a workspace admin creates them. A maximum of
-     * 25 destination IDs is supported.
+     * The notification-destination IDs (Slack / Teams / webhook / Asana / ServiceNow / AWS
+     * EventBridge) to send the notification to. The destinations must already exist in the
+     * workspace; a workspace admin creates them. A maximum of 25 destination IDs is supported.
      * Only supported on schema monitors, via `anomalyDetectionConfig`; rejected on table monitors
      */
     destinationIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -5211,16 +7512,17 @@ export interface DataQualityMonitorDataProfilingConfigNotificationSettingsOnFail
      */
     destinationUserIds?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
-     * The list of email addresses to send the notification to. A maximum of 5 email addresses is supported
+     * The list of email addresses to send the notification to. A maximum of 5 email addresses is supported.
+     * Only supported on table monitors, via `dataProfilingConfig`; rejected on schema monitors
      */
     emailAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface DataQualityMonitorDataProfilingConfigNotificationSettingsOnUnhealthyTable {
     /**
-     * The notification-destination IDs (Slack / Teams / webhook) to send the notification to. The
-     * destinations must already exist in the workspace; a workspace admin creates them. A maximum of
-     * 25 destination IDs is supported.
+     * The notification-destination IDs (Slack / Teams / webhook / Asana / ServiceNow / AWS
+     * EventBridge) to send the notification to. The destinations must already exist in the
+     * workspace; a workspace admin creates them. A maximum of 25 destination IDs is supported.
      * Only supported on schema monitors, via `anomalyDetectionConfig`; rejected on table monitors
      */
     destinationIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -5230,7 +7532,8 @@ export interface DataQualityMonitorDataProfilingConfigNotificationSettingsOnUnhe
      */
     destinationUserIds?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
-     * The list of email addresses to send the notification to. A maximum of 5 email addresses is supported
+     * The list of email addresses to send the notification to. A maximum of 5 email addresses is supported.
+     * Only supported on table monitors, via `dataProfilingConfig`; rejected on schema monitors
      */
     emailAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
@@ -5242,9 +7545,8 @@ export interface DataQualityMonitorDataProfilingConfigSchedule {
      */
     quartzCronExpression: pulumi.Input<string>;
     /**
-     * A Java timezone id. The schedule for a job will be resolved with respect to this timezone.
-     * See `Java TimeZone <http://docs.oracle.com/javase/7/docs/api/java/util/TimeZone.html>`_ for details.
-     * The timezone id (e.g., ``America/Los_Angeles``) in which to evaluate the quartz expression
+     * The Java timezone ID in which the cron expression is evaluated. See
+     * [Java TimeZone](https://docs.oracle.com/javase/8/docs/api/java/util/TimeZone.html) for the supported IDs
      */
     timezoneId: pulumi.Input<string>;
 }
@@ -5306,7 +7608,9 @@ export interface DatabaseInstanceChildInstanceRef {
      */
     lsn?: pulumi.Input<string | undefined>;
     /**
-     * The name of the instance. This is the unique identifier for the instance
+     * The name of the instance. This is the unique identifier for the instance. Must be 1 to 63
+     * characters long, contain only letters, digits and hyphens, start with a letter, and not contain
+     * consecutive hyphens
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -5365,7 +7669,9 @@ export interface DatabaseInstanceParentInstanceRef {
      */
     lsn?: pulumi.Input<string | undefined>;
     /**
-     * The name of the instance. This is the unique identifier for the instance
+     * The name of the instance. This is the unique identifier for the instance. Must be 1 to 63
+     * characters long, contain only letters, digits and hyphens, start with a letter, and not contain
+     * consecutive hyphens
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -5382,11 +7688,19 @@ export interface DatabaseInstanceProviderConfig {
 }
 
 export interface DatabaseSyncedDatabaseTableDataSynchronizationStatus {
+    /**
+     * Provides detailed status for an online table with the CONTINUOUS scheduling policy. It is populated when
+     * detailedState is SYNCED_TABLE_ONLINE_CONTINUOUS_UPDATE or SYNCED_TABLE_ONLINE_UPDATING_PIPELINE_RESOURCES
+     */
     continuousUpdateStatus?: pulumi.Input<inputs.DatabaseSyncedDatabaseTableDataSynchronizationStatusContinuousUpdateStatus | undefined>;
     /**
      * (string) - The state of the synced table. Possible values are: `SYNCED_TABLED_OFFLINE`, `SYNCED_TABLE_OFFLINE_FAILED`, `SYNCED_TABLE_ONLINE`, `SYNCED_TABLE_ONLINE_CONTINUOUS_UPDATE`, `SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE`, `SYNCED_TABLE_ONLINE_PIPELINE_FAILED`, `SYNCED_TABLE_ONLINE_TRIGGERED_UPDATE`, `SYNCED_TABLE_ONLINE_UPDATING_PIPELINE_RESOURCES`, `SYNCED_TABLE_PROVISIONING`, `SYNCED_TABLE_PROVISIONING_INITIAL_SNAPSHOT`, `SYNCED_TABLE_PROVISIONING_PIPELINE_RESOURCES`
      */
     detailedState?: pulumi.Input<string | undefined>;
+    /**
+     * Provides detailed status for a table whose data synchronization pipeline has failed. It is populated when
+     * detailedState is SYNCED_TABLE_OFFLINE_FAILED or SYNCED_TABLE_ONLINE_PIPELINE_FAILED
+     */
     failedStatus?: pulumi.Input<inputs.DatabaseSyncedDatabaseTableDataSynchronizationStatusFailedStatus | undefined>;
     /**
      * (SyncedTablePosition) - Summary of the last successful synchronization from source to destination.
@@ -5401,7 +7715,16 @@ export interface DatabaseSyncedDatabaseTableDataSynchronizationStatus {
      * (in the case of bin packing), or generated by the server (when creating a new pipeline)
      */
     pipelineId?: pulumi.Input<string | undefined>;
+    /**
+     * Provides detailed status while the table is being provisioned. It is populated when detailedState is
+     * SYNCED_TABLE_PROVISIONING_PIPELINE_RESOURCES or SYNCED_TABLE_PROVISIONING_INITIAL_SNAPSHOT
+     */
     provisioningStatus?: pulumi.Input<inputs.DatabaseSyncedDatabaseTableDataSynchronizationStatusProvisioningStatus | undefined>;
+    /**
+     * Provides detailed status for an online table with the TRIGGERED or SNAPSHOT scheduling policy. It is
+     * populated when detailedState is SYNCED_TABLE_ONLINE_TRIGGERED_UPDATE, SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE
+     * or SYNCED_TABLE_ONLINE_UPDATING_PIPELINE_RESOURCES
+     */
     triggeredUpdateStatus?: pulumi.Input<inputs.DatabaseSyncedDatabaseTableDataSynchronizationStatusTriggeredUpdateStatus | undefined>;
 }
 
@@ -5464,7 +7787,7 @@ export interface DatabaseSyncedDatabaseTableDataSynchronizationStatusFailedStatu
 
 export interface DatabaseSyncedDatabaseTableDataSynchronizationStatusLastSync {
     /**
-     * (DeltaTableSyncInfo)
+     * (DeltaTableSyncInfo) - Identifies the position in the source Delta table at the time of the last successful sync
      */
     deltaTableSyncInfo?: pulumi.Input<inputs.DatabaseSyncedDatabaseTableDataSynchronizationStatusLastSyncDeltaTableSyncInfo | undefined>;
     /**
@@ -5589,7 +7912,8 @@ export interface DatabaseSyncedDatabaseTableSpec {
     acceleratedSync?: pulumi.Input<boolean | undefined>;
     /**
      * If true, the synced table's logical database and schema resources in PG
-     * will be created if they do not already exist
+     * will be created if they do not already exist. The request fails if this is false and the database
+     * or schema does not exist
      */
     createDatabaseObjectsIfMissing?: pulumi.Input<boolean | undefined>;
     /**
@@ -5610,11 +7934,17 @@ export interface DatabaseSyncedDatabaseTableSpec {
      */
     newPipelineSpec?: pulumi.Input<inputs.DatabaseSyncedDatabaseTableSpecNewPipelineSpec | undefined>;
     /**
-     * Primary Key columns to be used for data insert/update in the destination
+     * The primary key columns are used to insert and update rows in the destination table. At least one
+     * column is required. Rows whose primary key columns contain null values are not synced, and the primary
+     * key cannot be changed after the table is created
      */
     primaryKeyColumns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Scheduling policy of the underlying pipeline. Possible values are: `CONTINUOUS`, `SNAPSHOT`, `TRIGGERED`
+     * Specifies the scheduling policy of the underlying pipeline. With CONTINUOUS, the pipeline keeps running and
+     * applies source changes as they happen. With TRIGGERED and SNAPSHOT, the pipeline stops after the
+     * initial load and syncs again only when it is run (manually, on a schedule or from a job); TRIGGERED
+     * applies source changes incrementally, while SNAPSHOT copies the full source table on every run.
+     * CONTINUOUS and TRIGGERED require the source table to provide a change data feed. Possible values are: `CONTINUOUS`, `SNAPSHOT`, `TRIGGERED`
      */
     schedulingPolicy?: pulumi.Input<string | undefined>;
     /**
@@ -5622,7 +7952,9 @@ export interface DatabaseSyncedDatabaseTableSpec {
      */
     sourceTableFullName?: pulumi.Input<string | undefined>;
     /**
-     * Time series key to deduplicate (tie-break) rows with the same primary key
+     * The time series key deduplicates (tie-breaks) rows with the same primary key. When primary key values
+     * can repeat in the source table, the synced table keeps only the row with the latest value of this
+     * column for each primary key. The key cannot be changed after the table is created
      */
     timeseriesKey?: pulumi.Input<string | undefined>;
     /**
@@ -5741,23 +8073,28 @@ export interface DisableLegacyFeaturesSettingProviderConfig {
 
 export interface DisasterRecoveryFailoverGroupInitialReplicationProgress {
     /**
-     * (integer) - Percent complete, 0-100
+     * (integer) - Percentage of in-scope assets replicated so far, from 0 to 100. Stays below 100 while
+     * errors block the first replication point
      */
     completed?: pulumi.Input<number | undefined>;
 }
 
 export interface DisasterRecoveryFailoverGroupUnityCatalogAssets {
     /**
-     * UC catalogs to replicate
+     * Unity Catalog catalogs to replicate, including their metadata and managed table data.
+     * Adding a catalog to an existing failover group returns the group to INITIAL_REPLICATION
+     * until the catalog has been replicated
      */
     catalogs: pulumi.Input<pulumi.Input<inputs.DisasterRecoveryFailoverGroupUnityCatalogAssetsCatalog>[]>;
     /**
-     * The workspace set whose workspaces will be used for data replication
-     * of all UC catalogs' underlying storage
+     * Name of the workspace set whose workspaces run the data replication for the catalogs'
+     * underlying storage. Must match the name of a workspace set in this failover group
      */
     dataReplicationWorkspaceSet: pulumi.Input<string>;
     /**
-     * Location mappings - storage URI per region for each location
+     * Storage location mappings. Each mapping pairs a storage path used by the replicated
+     * catalogs in one region with the corresponding path in the other region, so that
+     * replicated data is written to the matching storage in the secondary region
      */
     locationMappings?: pulumi.Input<pulumi.Input<inputs.DisasterRecoveryFailoverGroupUnityCatalogAssetsLocationMapping>[] | undefined>;
 }
@@ -5777,18 +8114,20 @@ export interface DisasterRecoveryFailoverGroupUnityCatalogAssetsLocationMapping 
      */
     name: pulumi.Input<string>;
     /**
-     * URI for each region. Each entry maps a region name to a storage URI
+     * The storage URI of this location in each region, with exactly one entry per region of the
+     * failover group
      */
     uriByRegions: pulumi.Input<pulumi.Input<inputs.DisasterRecoveryFailoverGroupUnityCatalogAssetsLocationMappingUriByRegion>[]>;
 }
 
 export interface DisasterRecoveryFailoverGroupUnityCatalogAssetsLocationMappingUriByRegion {
     /**
-     * The region name
+     * Cloud region this URI applies to. Must be one of the failover group's regions
      */
     region: pulumi.Input<string>;
     /**
-     * The storage URI for this region
+     * Cloud storage URI of the location in this region. End the URI with `/*` to map every path
+     * under it as a prefix; within one mapping, either all URIs or none carry the `/*` suffix
      */
     uri: pulumi.Input<string>;
 }
@@ -5800,19 +8139,24 @@ export interface DisasterRecoveryFailoverGroupWorkspaceSet {
      */
     name: pulumi.Input<string>;
     /**
-     * Whether to enable control plane DR (notebooks, jobs, clusters, etc.) for this set.
-     * Defaults to false
+     * Whether to replicate workspace assets (notebooks, jobs, clusters, SQL warehouses and so
+     * on) and their ACLs for this set. Defaults to false. Can be turned on or off with
+     * UpdateFailoverGroup
      */
     replicateWorkspaceAssets?: pulumi.Input<boolean | undefined>;
     /**
      * Resource names of stable URLs associated with this workspace set.
      * Format: accounts/{account_id}/stable-urls/{stable_url_id}.
-     * The referenced stable URLs must already exist (via CreateStableUrl)
+     * The referenced stable URLs must already exist (via CreateStableUrl), and the list can only
+     * be set when replicateWorkspaceAssets is true. While workspace asset replication stays
+     * enabled, an update can attach or detach one stable URL at a time
      */
     stableUrlNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Workspace IDs in this set. The system derives and validates regions.
-     * All workspaces must be in the Mission Critical tier
+     * IDs of the two workspaces in this set, one in each of the failover group's regions. The
+     * system derives and validates each workspace's region. Both workspaces must belong to the
+     * account and have the Mission Critical add-on enabled, and they cannot be changed after
+     * creation
      */
     workspaceIds: pulumi.Input<pulumi.Input<string>[]>;
 }
@@ -6183,6 +8527,14 @@ export interface FeatureEngineeringFeatureFunction {
      * Possible values are: `APPROX_COUNT_DISTINCT`, `APPROX_PERCENTILE`, `AVG`, `COUNT`, `FIRST`, `FUNCTION_TYPE_UNSPECIFIED`, `LAST`, `MAX`, `MIN`, `STDDEV_POP`, `STDDEV_SAMP`, `SUM`, `VAR_POP`, `VAR_SAMP`
      */
     functionType?: pulumi.Input<string | undefined>;
+    /**
+     * Looks up an upstream Feature using entity values from other Features or the request
+     */
+    lookup?: pulumi.Input<inputs.FeatureEngineeringFeatureFunctionLookup | undefined>;
+    /**
+     * Selects the secondary key values an upstream Feature has stored for the request's entity
+     */
+    secondaryKeys?: pulumi.Input<inputs.FeatureEngineeringFeatureFunctionSecondaryKeys | undefined>;
 }
 
 export interface FeatureEngineeringFeatureFunctionAggregationFunction {
@@ -6242,29 +8594,35 @@ export interface FeatureEngineeringFeatureFunctionAggregationFunctionCountFuncti
 }
 
 export interface FeatureEngineeringFeatureFunctionAggregationFunctionFirst {
+    ignoreNulls?: pulumi.Input<boolean | undefined>;
     input: pulumi.Input<string>;
 }
 
 export interface FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinct {
+    ignoreNulls?: pulumi.Input<boolean | undefined>;
     input: pulumi.Input<string>;
     n: pulumi.Input<number>;
 }
 
 export interface FeatureEngineeringFeatureFunctionAggregationFunctionFirstN {
+    ignoreNulls?: pulumi.Input<boolean | undefined>;
     input: pulumi.Input<string>;
     n: pulumi.Input<number>;
 }
 
 export interface FeatureEngineeringFeatureFunctionAggregationFunctionLast {
+    ignoreNulls?: pulumi.Input<boolean | undefined>;
     input: pulumi.Input<string>;
 }
 
 export interface FeatureEngineeringFeatureFunctionAggregationFunctionLastDistinct {
+    ignoreNulls?: pulumi.Input<boolean | undefined>;
     input: pulumi.Input<string>;
     n: pulumi.Input<number>;
 }
 
 export interface FeatureEngineeringFeatureFunctionAggregationFunctionLastN {
+    ignoreNulls?: pulumi.Input<boolean | undefined>;
     input: pulumi.Input<string>;
     n: pulumi.Input<number>;
 }
@@ -6324,6 +8682,27 @@ export interface FeatureEngineeringFeatureFunctionAggregationFunctionTimeWindowR
 
 export interface FeatureEngineeringFeatureFunctionAggregationFunctionTimeWindowSawtooth {
     delay?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - The step in use, resolved when the feature was created. Always populated on read. Features
+     * created before this field existed report their step_duration, or 24 hours when that is unset
+     */
+    effectiveStepDuration?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - When serving switches to a step's batch value, relative to the start of that step; before then
+     * it serves the previous step's. Resolved from effectiveStepDuration on every read: 18 hours
+     * for a 24-hour step. Training sets use it to match serving
+     */
+    refreshCutoffOffset?: pulumi.Input<string | undefined>;
+    /**
+     * How often the batch-computed part of the window refreshes. The served window covers between
+     * windowDuration - stepDuration and windowDuration of data. Must be one of 1h, 2h, 3h, 4h,
+     * 6h, 8h, 12h or 24h, and windowDuration must be more than twice the step. Defaults to 24h
+     */
+    stepDuration?: pulumi.Input<string | undefined>;
+    /**
+     * How the step is chosen. The value is returned exactly as it was sent at creation. Possible values are: `AUTO`
+     */
+    stepPolicy?: pulumi.Input<string | undefined>;
     windowDuration?: pulumi.Input<string | undefined>;
 }
 
@@ -6376,14 +8755,57 @@ export interface FeatureEngineeringFeatureFunctionCustomUdfInputBinding {
 }
 
 export interface FeatureEngineeringFeatureFunctionExtraParameter {
-    /**
-     * The name of the parameter
-     */
     key: pulumi.Input<string>;
     /**
      * The value of the parameter
      */
     value: pulumi.Input<string>;
+}
+
+export interface FeatureEngineeringFeatureFunctionLookup {
+    /**
+     * One binding per entity column of the upstream Feature. Every entity column must be
+     * bound exactly once
+     */
+    entities: pulumi.Input<pulumi.Input<inputs.FeatureEngineeringFeatureFunctionLookupEntity>[]>;
+    /**
+     * The upstream Feature to look up
+     */
+    feature: pulumi.Input<inputs.FeatureEngineeringFeatureFunctionLookupFeature>;
+}
+
+export interface FeatureEngineeringFeatureFunctionLookupEntity {
+    /**
+     * Specifies the entity column of the upstream Feature
+     */
+    entity: pulumi.Input<string>;
+    input: pulumi.Input<inputs.FeatureEngineeringFeatureFunctionLookupEntityInput>;
+}
+
+export interface FeatureEngineeringFeatureFunctionLookupEntityInput {
+    feature?: pulumi.Input<inputs.FeatureEngineeringFeatureFunctionLookupEntityInputFeature | undefined>;
+}
+
+export interface FeatureEngineeringFeatureFunctionLookupEntityInputFeature {
+    feature: pulumi.Input<string>;
+}
+
+export interface FeatureEngineeringFeatureFunctionLookupFeature {
+    feature: pulumi.Input<string>;
+}
+
+export interface FeatureEngineeringFeatureFunctionSecondaryKeys {
+    feature: pulumi.Input<inputs.FeatureEngineeringFeatureFunctionSecondaryKeysFeature>;
+    key: pulumi.Input<string>;
+    /**
+     * Maximum number of keys to return per entity, in primary key order. Must not exceed the
+     * workspace limit
+     */
+    maxKeys: pulumi.Input<number>;
+}
+
+export interface FeatureEngineeringFeatureFunctionSecondaryKeysFeature {
+    feature: pulumi.Input<string>;
 }
 
 export interface FeatureEngineeringFeatureLineageContext {
@@ -6425,6 +8847,10 @@ export interface FeatureEngineeringFeatureSource {
      */
     featureViewSource?: pulumi.Input<inputs.FeatureEngineeringFeatureSourceFeatureViewSource | undefined>;
     /**
+     * A Unity Catalog managed or foreign Iceberg table source
+     */
+    icebergTableSource?: pulumi.Input<inputs.FeatureEngineeringFeatureSourceIcebergTableSource | undefined>;
+    /**
      * A Kafka stream data source
      */
     kafkaSource?: pulumi.Input<inputs.FeatureEngineeringFeatureSourceKafkaSource | undefined>;
@@ -6449,6 +8875,7 @@ export interface FeatureEngineeringFeatureSource {
 
 export interface FeatureEngineeringFeatureSourceDeltaTableSource {
     dataframeSchema?: pulumi.Input<string | undefined>;
+    datePartition?: pulumi.Input<inputs.FeatureEngineeringFeatureSourceDeltaTableSourceDatePartition | undefined>;
     entityColumns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     filterCondition?: pulumi.Input<string | undefined>;
     /**
@@ -6464,6 +8891,17 @@ export interface FeatureEngineeringFeatureSourceDeltaTableSource {
     transformationSql?: pulumi.Input<string | undefined>;
 }
 
+export interface FeatureEngineeringFeatureSourceDeltaTableSourceDatePartition {
+    column: pulumi.Input<string>;
+    /**
+     * Spark datetime pattern. Required for STRING columns; omit for DATE, TIMESTAMP, and
+     * TIMESTAMP_NTZ columns. Pruning uses a single contiguous range of partition values.
+     * For formats with recurring values, such as MM-dd, this range may include additional
+     * partitions or retain all partitions. Exact event-time filters still apply
+     */
+    sparkDatetimeFormat?: pulumi.Input<string | undefined>;
+}
+
 export interface FeatureEngineeringFeatureSourceFeatureViewSource {
     /**
      * The upstream Features this source reads. Must include at least one feature
@@ -6472,10 +8910,29 @@ export interface FeatureEngineeringFeatureSourceFeatureViewSource {
 }
 
 export interface FeatureEngineeringFeatureSourceFeatureViewSourceFeatureReference {
-    /**
-     * The three-part full name of the upstream Feature
-     */
     feature: pulumi.Input<string>;
+}
+
+export interface FeatureEngineeringFeatureSourceIcebergTableSource {
+    dataframeSchema?: pulumi.Input<string | undefined>;
+    datePartition?: pulumi.Input<inputs.FeatureEngineeringFeatureSourceIcebergTableSourceDatePartition | undefined>;
+    filterCondition?: pulumi.Input<string | undefined>;
+    /**
+     * The full three-part name (catalog, schema, name) of the feature
+     */
+    fullName: pulumi.Input<string>;
+    transformationSql?: pulumi.Input<string | undefined>;
+}
+
+export interface FeatureEngineeringFeatureSourceIcebergTableSourceDatePartition {
+    column: pulumi.Input<string>;
+    /**
+     * Spark datetime pattern. Required for STRING columns; omit for DATE, TIMESTAMP, and
+     * TIMESTAMP_NTZ columns. Pruning uses a single contiguous range of partition values.
+     * For formats with recurring values, such as MM-dd, this range may include additional
+     * partitions or retain all partitions. Exact event-time filters still apply
+     */
+    sparkDatetimeFormat?: pulumi.Input<string | undefined>;
 }
 
 export interface FeatureEngineeringFeatureSourceKafkaSource {
@@ -6540,12 +8997,13 @@ export interface FeatureEngineeringFeatureSourceRequestSourceFlatSchemaField {
 
 export interface FeatureEngineeringFeatureSourceSdpSource {
     dataframeSchema?: pulumi.Input<string | undefined>;
+    datePartition?: pulumi.Input<inputs.FeatureEngineeringFeatureSourceSdpSourceDatePartition | undefined>;
     filterCondition?: pulumi.Input<string | undefined>;
     /**
      * The full three-part names of the tables the pipeline reads from. Required to materialize this
      * feature with a TableTrigger, which starts a run when these tables update. Each table must exist
      * when the feature is created. Feature Store doesn't confirm that the pipeline reads from these
-     * tables. At most 100 tables
+     * tables. At most 25 tables
      */
     inputTables?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -6569,14 +9027,37 @@ export interface FeatureEngineeringFeatureSourceSdpSource {
     transformationSql?: pulumi.Input<string | undefined>;
 }
 
+export interface FeatureEngineeringFeatureSourceSdpSourceDatePartition {
+    column: pulumi.Input<string>;
+    /**
+     * Spark datetime pattern. Required for STRING columns; omit for DATE, TIMESTAMP, and
+     * TIMESTAMP_NTZ columns. Pruning uses a single contiguous range of partition values.
+     * For formats with recurring values, such as MM-dd, this range may include additional
+     * partitions or retain all partitions. Exact event-time filters still apply
+     */
+    sparkDatetimeFormat?: pulumi.Input<string | undefined>;
+}
+
 export interface FeatureEngineeringFeatureSourceStreamSource {
     dataframeSchema?: pulumi.Input<string | undefined>;
+    datePartition?: pulumi.Input<inputs.FeatureEngineeringFeatureSourceStreamSourceDatePartition | undefined>;
     filterCondition?: pulumi.Input<string | undefined>;
     /**
      * The full three-part name (catalog, schema, name) of the feature
      */
     fullName: pulumi.Input<string>;
     transformationSql?: pulumi.Input<string | undefined>;
+}
+
+export interface FeatureEngineeringFeatureSourceStreamSourceDatePartition {
+    column: pulumi.Input<string>;
+    /**
+     * Spark datetime pattern. Required for STRING columns; omit for DATE, TIMESTAMP, and
+     * TIMESTAMP_NTZ columns. Pruning uses a single contiguous range of partition values.
+     * For formats with recurring values, such as MM-dd, this range may include additional
+     * partitions or retain all partitions. Exact event-time filters still apply
+     */
+    sparkDatetimeFormat?: pulumi.Input<string | undefined>;
 }
 
 export interface FeatureEngineeringFeatureTimeWindow {
@@ -6614,6 +9095,27 @@ export interface FeatureEngineeringFeatureTimeWindowRolling {
 
 export interface FeatureEngineeringFeatureTimeWindowSawtooth {
     delay?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - The step in use, resolved when the feature was created. Always populated on read. Features
+     * created before this field existed report their step_duration, or 24 hours when that is unset
+     */
+    effectiveStepDuration?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - When serving switches to a step's batch value, relative to the start of that step; before then
+     * it serves the previous step's. Resolved from effectiveStepDuration on every read: 18 hours
+     * for a 24-hour step. Training sets use it to match serving
+     */
+    refreshCutoffOffset?: pulumi.Input<string | undefined>;
+    /**
+     * How often the batch-computed part of the window refreshes. The served window covers between
+     * windowDuration - stepDuration and windowDuration of data. Must be one of 1h, 2h, 3h, 4h,
+     * 6h, 8h, 12h or 24h, and windowDuration must be more than twice the step. Defaults to 24h
+     */
+    stepDuration?: pulumi.Input<string | undefined>;
+    /**
+     * How the step is chosen. The value is returned exactly as it was sent at creation. Possible values are: `AUTO`
+     */
+    stepPolicy?: pulumi.Input<string | undefined>;
     windowDuration?: pulumi.Input<string | undefined>;
 }
 
@@ -6657,13 +9159,13 @@ export interface GenieAgentDefinition {
      */
     config?: pulumi.Input<inputs.GenieAgentDefinitionConfig | undefined>;
     /**
-     * The data the Genie Agent can access
-     */
-    dataSources?: pulumi.Input<inputs.GenieAgentDefinitionDataSources | undefined>;
-    /**
      * Instructions and SQL that guide how the Genie Agent answers questions
      */
     instructions?: pulumi.Input<inputs.GenieAgentDefinitionInstructions | undefined>;
+    /**
+     * The resources the Genie Agent can use: data, SQL functions, connections, and sub-agents
+     */
+    resources?: pulumi.Input<inputs.GenieAgentDefinitionResources | undefined>;
 }
 
 export interface GenieAgentDefinitionBenchmarks {
@@ -6707,94 +9209,6 @@ export interface GenieAgentDefinitionConfigSampleQuestion {
     question: pulumi.Input<string>;
 }
 
-export interface GenieAgentDefinitionDataSources {
-    /**
-     * Unity Catalog MCP connections, sorted by `mcpConnection`
-     */
-    mcpConnections?: pulumi.Input<pulumi.Input<inputs.GenieAgentDefinitionDataSourcesMcpConnection>[] | undefined>;
-    /**
-     * Unity Catalog tables, views, and metric views, in the order they were added
-     */
-    tables?: pulumi.Input<pulumi.Input<inputs.GenieAgentDefinitionDataSourcesTable>[] | undefined>;
-    /**
-     * Unity Catalog volumes, in the order they were added
-     */
-    volumes?: pulumi.Input<pulumi.Input<inputs.GenieAgentDefinitionDataSourcesVolume>[] | undefined>;
-}
-
-export interface GenieAgentDefinitionDataSourcesMcpConnection {
-    /**
-     * The name of the Unity Catalog connection, for example `system.ai.google_calendar`
-     */
-    mcpConnection: pulumi.Input<string>;
-}
-
-export interface GenieAgentDefinitionDataSourcesTable {
-    /**
-     * Column settings for the table, sorted by `column`
-     */
-    columnConfigs?: pulumi.Input<pulumi.Input<inputs.GenieAgentDefinitionDataSourcesTableColumnConfig>[] | undefined>;
-    /**
-     * Description of the Genie Agent.
-     *
-     * The maximum length is 4,096 characters. Requests with a longer value are rejected with
-     * INVALID_PARAMETER_VALUE
-     */
-    description?: pulumi.Input<string | undefined>;
-    identifier: pulumi.Input<string>;
-}
-
-export interface GenieAgentDefinitionDataSourcesTableColumnConfig {
-    /**
-     * The name of the column. Must exist in the table or metric view
-     */
-    column: pulumi.Input<string>;
-    /**
-     * Description of the Genie Agent.
-     *
-     * The maximum length is 4,096 characters. Requests with a longer value are rejected with
-     * INVALID_PARAMETER_VALUE
-     */
-    description?: pulumi.Input<string | undefined>;
-    /**
-     * Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
-     * create, rename, or move that would collide with an existing Genie Agent's name in the target
-     * folder is rejected with ALREADY_EXISTS.
-     *
-     * The maximum length is 63 characters. Requests with a longer value are rejected with
-     * INVALID_PARAMETER_VALUE
-     */
-    displayName?: pulumi.Input<string | undefined>;
-    /**
-     * Whether the Genie Agent indexes the column's values to match them in questions
-     */
-    enableEntityMatching?: pulumi.Input<boolean | undefined>;
-    /**
-     * Whether the Genie Agent samples example values from the column to learn its format
-     */
-    enableFormatAssistance?: pulumi.Input<boolean | undefined>;
-    /**
-     * Whether the column is hidden from the Genie Agent
-     */
-    exclude?: pulumi.Input<boolean | undefined>;
-    synonyms?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-}
-
-export interface GenieAgentDefinitionDataSourcesVolume {
-    /**
-     * Description of the Genie Agent.
-     *
-     * The maximum length is 4,096 characters. Requests with a longer value are rejected with
-     * INVALID_PARAMETER_VALUE
-     */
-    description?: pulumi.Input<string | undefined>;
-    /**
-     * The volume path, for example `/Volumes/catalog/schema/volume`. May name a directory or file
-     * within the volume
-     */
-    path: pulumi.Input<string>;
-}
-
 export interface GenieAgentDefinitionInstructions {
     /**
      * Example questions paired with the SQL that answers them
@@ -6805,17 +9219,13 @@ export interface GenieAgentDefinitionInstructions {
      */
     joinSpecs?: pulumi.Input<pulumi.Input<inputs.GenieAgentDefinitionInstructionsJoinSpec>[] | undefined>;
     /**
-     * Unity Catalog SQL functions the generated SQL may call
-     */
-    sqlFunctions?: pulumi.Input<pulumi.Input<inputs.GenieAgentDefinitionInstructionsSqlFunction>[] | undefined>;
-    /**
      * Reusable SQL filters, expressions, and measures
      */
     sqlSnippets?: pulumi.Input<inputs.GenieAgentDefinitionInstructionsSqlSnippets | undefined>;
     /**
-     * General text instructions. At most one text instruction is supported
+     * The general text instruction
      */
-    textInstructions?: pulumi.Input<pulumi.Input<inputs.GenieAgentDefinitionInstructionsTextInstruction>[] | undefined>;
+    textInstruction?: pulumi.Input<inputs.GenieAgentDefinitionInstructionsTextInstruction | undefined>;
 }
 
 export interface GenieAgentDefinitionInstructionsExampleQuestionSql {
@@ -6908,11 +9318,6 @@ export interface GenieAgentDefinitionInstructionsJoinSpecRight {
     identifier: pulumi.Input<string>;
 }
 
-export interface GenieAgentDefinitionInstructionsSqlFunction {
-    id: pulumi.Input<string>;
-    identifier: pulumi.Input<string>;
-}
-
 export interface GenieAgentDefinitionInstructionsSqlSnippets {
     /**
      * Non-aggregated expressions (dimensions), such as `price * units`
@@ -6931,7 +9336,7 @@ export interface GenieAgentDefinitionInstructionsSqlSnippets {
 export interface GenieAgentDefinitionInstructionsSqlSnippetsExpression {
     alias?: pulumi.Input<string | undefined>;
     /**
-     * Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+     * Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
      * create, rename, or move that would collide with an existing Genie Agent's name in the target
      * folder is rejected with ALREADY_EXISTS.
      *
@@ -6947,7 +9352,7 @@ export interface GenieAgentDefinitionInstructionsSqlSnippetsExpression {
 
 export interface GenieAgentDefinitionInstructionsSqlSnippetsFilter {
     /**
-     * Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+     * Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
      * create, rename, or move that would collide with an existing Genie Agent's name in the target
      * folder is rejected with ALREADY_EXISTS.
      *
@@ -6964,7 +9369,7 @@ export interface GenieAgentDefinitionInstructionsSqlSnippetsFilter {
 export interface GenieAgentDefinitionInstructionsSqlSnippetsMeasure {
     alias?: pulumi.Input<string | undefined>;
     /**
-     * Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+     * Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
      * create, rename, or move that would collide with an existing Genie Agent's name in the target
      * folder is rejected with ALREADY_EXISTS.
      *
@@ -6981,6 +9386,103 @@ export interface GenieAgentDefinitionInstructionsSqlSnippetsMeasure {
 export interface GenieAgentDefinitionInstructionsTextInstruction {
     content: pulumi.Input<string>;
     id: pulumi.Input<string>;
+}
+
+export interface GenieAgentDefinitionResources {
+    /**
+     * Unity Catalog MCP connections, sorted by `mcpConnection`
+     */
+    mcpConnections?: pulumi.Input<pulumi.Input<inputs.GenieAgentDefinitionResourcesMcpConnection>[] | undefined>;
+    /**
+     * Unity Catalog SQL functions the generated SQL may call, sorted by `id`, then `identifier`
+     */
+    sqlFunctions?: pulumi.Input<pulumi.Input<inputs.GenieAgentDefinitionResourcesSqlFunction>[] | undefined>;
+    /**
+     * Unity Catalog tables, views, and metric views, sorted by `identifier`
+     */
+    tables?: pulumi.Input<pulumi.Input<inputs.GenieAgentDefinitionResourcesTable>[] | undefined>;
+    /**
+     * Unity Catalog volumes, sorted by `path`
+     */
+    volumes?: pulumi.Input<pulumi.Input<inputs.GenieAgentDefinitionResourcesVolume>[] | undefined>;
+}
+
+export interface GenieAgentDefinitionResourcesMcpConnection {
+    /**
+     * The name of the Unity Catalog connection, for example `system.ai.google_calendar`
+     */
+    mcpConnection: pulumi.Input<string>;
+}
+
+export interface GenieAgentDefinitionResourcesSqlFunction {
+    id: pulumi.Input<string>;
+    identifier: pulumi.Input<string>;
+}
+
+export interface GenieAgentDefinitionResourcesTable {
+    /**
+     * Column settings for the table, sorted by `column`
+     */
+    columnConfigs?: pulumi.Input<pulumi.Input<inputs.GenieAgentDefinitionResourcesTableColumnConfig>[] | undefined>;
+    /**
+     * Description of the Genie Agent.
+     *
+     * The maximum length is 4,096 characters. Requests with a longer value are rejected with
+     * INVALID_PARAMETER_VALUE
+     */
+    description?: pulumi.Input<string | undefined>;
+    identifier: pulumi.Input<string>;
+}
+
+export interface GenieAgentDefinitionResourcesTableColumnConfig {
+    /**
+     * The name of the column. Must exist in the table or metric view
+     */
+    column: pulumi.Input<string>;
+    /**
+     * Description of the Genie Agent.
+     *
+     * The maximum length is 4,096 characters. Requests with a longer value are rejected with
+     * INVALID_PARAMETER_VALUE
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
+     * create, rename, or move that would collide with an existing Genie Agent's name in the target
+     * folder is rejected with ALREADY_EXISTS.
+     *
+     * The maximum length is 63 characters. Requests with a longer value are rejected with
+     * INVALID_PARAMETER_VALUE
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the Genie Agent indexes the column's values to match them in questions
+     */
+    enableEntityMatching?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether the Genie Agent samples example values from the column to learn its format
+     */
+    enableFormatAssistance?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether the column is hidden from the Genie Agent
+     */
+    exclude?: pulumi.Input<boolean | undefined>;
+    synonyms?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GenieAgentDefinitionResourcesVolume {
+    /**
+     * Description of the Genie Agent.
+     *
+     * The maximum length is 4,096 characters. Requests with a longer value are rejected with
+     * INVALID_PARAMETER_VALUE
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * The volume path, for example `/Volumes/catalog/schema/volume`. May name a directory or file
+     * within the volume
+     */
+    path: pulumi.Input<string>;
 }
 
 export interface GenieAgentProviderConfig {
@@ -7342,10 +9844,37 @@ export interface GetAppsSettingsCustomTemplatesProviderConfigArgs {
     workspaceId?: pulumi.Input<string | undefined>;
 }
 
+export interface GetAssumeGroupRestrictedSharingGroupProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetAssumeGroupRestrictedSharingGroupProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAssumeGroupRestrictedSharingGroupsProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetAssumeGroupRestrictedSharingGroupsProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
 export interface GetBudgetPoliciesFilterBy {
     /**
-     * The policy creator user id to be filtered on.
-     * If unspecified, all policies will be returned
+     * Deprecated: This field is ignored. Creator filtering will be removed in a future version
      */
     creatorUserId?: number;
     /**
@@ -7366,8 +9895,7 @@ export interface GetBudgetPoliciesFilterBy {
 
 export interface GetBudgetPoliciesFilterByArgs {
     /**
-     * The policy creator user id to be filtered on.
-     * If unspecified, all policies will be returned
+     * Deprecated: This field is ignored. Creator filtering will be removed in a future version
      */
     creatorUserId?: pulumi.Input<number | undefined>;
     /**
@@ -7392,7 +9920,7 @@ export interface GetBudgetPoliciesSortSpec {
      */
     descending?: boolean;
     /**
-     * The filed to sort by. Possible values are: `POLICY_NAME`
+     * The field to sort by. If unspecified, policies are sorted by name. Possible values are: `POLICY_NAME`
      */
     field?: string;
 }
@@ -7403,7 +9931,7 @@ export interface GetBudgetPoliciesSortSpecArgs {
      */
     descending?: pulumi.Input<boolean | undefined>;
     /**
-     * The filed to sort by. Possible values are: `POLICY_NAME`
+     * The field to sort by. If unspecified, policies are sorted by name. Possible values are: `POLICY_NAME`
      */
     field?: pulumi.Input<string | undefined>;
 }
@@ -8931,6 +11459,7 @@ export interface GetCurrentConfigProviderConfigArgs {
 }
 
 export interface GetCurrentMetastoreMetastoreInfo {
+    cleanRoomSecureConnectEnablement?: string;
     cloud?: string;
     /**
      * Timestamp (in milliseconds) when the current metastore was created.
@@ -8956,6 +11485,7 @@ export interface GetCurrentMetastoreMetastoreInfo {
      * Used to enable delta sharing on the metastore. Valid values: INTERNAL, INTERNAL_AND_EXTERNAL. INTERNAL only allows sharing within the same account, and INTERNAL_AND_EXTERNAL allows cross account sharing and token based sharing.
      */
     deltaSharingScope?: string;
+    deltaSharingSecureConnectEnablement?: string;
     externalAccessEnabled?: boolean;
     /**
      * Identifier in form of `<cloud>:<region>:<metastore_id>` for use in Databricks to Databricks Delta Sharing.
@@ -9004,6 +11534,7 @@ export interface GetCurrentMetastoreMetastoreInfo {
 }
 
 export interface GetCurrentMetastoreMetastoreInfoArgs {
+    cleanRoomSecureConnectEnablement?: pulumi.Input<string | undefined>;
     cloud?: pulumi.Input<string | undefined>;
     /**
      * Timestamp (in milliseconds) when the current metastore was created.
@@ -9029,6 +11560,7 @@ export interface GetCurrentMetastoreMetastoreInfoArgs {
      * Used to enable delta sharing on the metastore. Valid values: INTERNAL, INTERNAL_AND_EXTERNAL. INTERNAL only allows sharing within the same account, and INTERNAL_AND_EXTERNAL allows cross account sharing and token based sharing.
      */
     deltaSharingScope?: pulumi.Input<string | undefined>;
+    deltaSharingSecureConnectEnablement?: pulumi.Input<string | undefined>;
     externalAccessEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * Identifier in form of `<cloud>:<region>:<metastore_id>` for use in Databricks to Databricks Delta Sharing.
@@ -10835,6 +13367,7 @@ export interface GetJobJobSettingsSettingsEnvironmentSpec {
     client?: string;
     dependencies?: string[];
     environmentVersion?: string;
+    imageUri?: string;
     javaDependencies?: string[];
     projectEnvironment?: string;
 }
@@ -10844,6 +13377,7 @@ export interface GetJobJobSettingsSettingsEnvironmentSpecArgs {
     client?: pulumi.Input<string | undefined>;
     dependencies?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     environmentVersion?: pulumi.Input<string | undefined>;
+    imageUri?: pulumi.Input<string | undefined>;
     javaDependencies?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     projectEnvironment?: pulumi.Input<string | undefined>;
 }
@@ -12634,6 +15168,7 @@ export interface GetJobJobSettingsSettingsTaskForEachTaskTaskPipelineTaskArgs {
 
 export interface GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask {
     connectionResourceName?: string;
+    incrementalRefreshConfig?: inputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig;
     powerBiModel?: inputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskPowerBiModel;
     refreshAfterUpdate?: boolean;
     tables?: inputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskTable[];
@@ -12642,10 +15177,31 @@ export interface GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask {
 
 export interface GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskArgs {
     connectionResourceName?: pulumi.Input<string | undefined>;
+    incrementalRefreshConfig?: pulumi.Input<inputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfigArgs | undefined>;
     powerBiModel?: pulumi.Input<inputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskPowerBiModelArgs | undefined>;
     refreshAfterUpdate?: pulumi.Input<boolean | undefined>;
     tables?: pulumi.Input<pulumi.Input<inputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskTableArgs>[] | undefined>;
     warehouseId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig {
+    archiveWindowGranularity?: string;
+    archiveWindowPeriods?: number;
+    detectDataChanges?: boolean;
+    mode?: string;
+    onlyRefreshCompletePeriods?: boolean;
+    refreshWindowGranularity?: string;
+    refreshWindowPeriods?: number;
+}
+
+export interface GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfigArgs {
+    archiveWindowGranularity?: pulumi.Input<string | undefined>;
+    archiveWindowPeriods?: pulumi.Input<number | undefined>;
+    detectDataChanges?: pulumi.Input<boolean | undefined>;
+    mode?: pulumi.Input<string | undefined>;
+    onlyRefreshCompletePeriods?: pulumi.Input<boolean | undefined>;
+    refreshWindowGranularity?: pulumi.Input<string | undefined>;
+    refreshWindowPeriods?: pulumi.Input<number | undefined>;
 }
 
 export interface GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskPowerBiModel {
@@ -12666,6 +15222,8 @@ export interface GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskPowerBiM
 
 export interface GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskTable {
     catalog?: string;
+    detectDataChangesColumn?: string;
+    incrementalRefreshDatetimeColumn?: string;
     /**
      * the job name of databricks.Job if the resource was matched by id.
      */
@@ -12676,6 +15234,8 @@ export interface GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskTable {
 
 export interface GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskTableArgs {
     catalog?: pulumi.Input<string | undefined>;
+    detectDataChangesColumn?: pulumi.Input<string | undefined>;
+    incrementalRefreshDatetimeColumn?: pulumi.Input<string | undefined>;
     /**
      * the job name of databricks.Job if the resource was matched by id.
      */
@@ -13392,6 +15952,7 @@ export interface GetJobJobSettingsSettingsTaskPipelineTaskArgs {
 
 export interface GetJobJobSettingsSettingsTaskPowerBiTask {
     connectionResourceName?: string;
+    incrementalRefreshConfig?: inputs.GetJobJobSettingsSettingsTaskPowerBiTaskIncrementalRefreshConfig;
     powerBiModel?: inputs.GetJobJobSettingsSettingsTaskPowerBiTaskPowerBiModel;
     refreshAfterUpdate?: boolean;
     tables?: inputs.GetJobJobSettingsSettingsTaskPowerBiTaskTable[];
@@ -13400,10 +15961,31 @@ export interface GetJobJobSettingsSettingsTaskPowerBiTask {
 
 export interface GetJobJobSettingsSettingsTaskPowerBiTaskArgs {
     connectionResourceName?: pulumi.Input<string | undefined>;
+    incrementalRefreshConfig?: pulumi.Input<inputs.GetJobJobSettingsSettingsTaskPowerBiTaskIncrementalRefreshConfigArgs | undefined>;
     powerBiModel?: pulumi.Input<inputs.GetJobJobSettingsSettingsTaskPowerBiTaskPowerBiModelArgs | undefined>;
     refreshAfterUpdate?: pulumi.Input<boolean | undefined>;
     tables?: pulumi.Input<pulumi.Input<inputs.GetJobJobSettingsSettingsTaskPowerBiTaskTableArgs>[] | undefined>;
     warehouseId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetJobJobSettingsSettingsTaskPowerBiTaskIncrementalRefreshConfig {
+    archiveWindowGranularity?: string;
+    archiveWindowPeriods?: number;
+    detectDataChanges?: boolean;
+    mode?: string;
+    onlyRefreshCompletePeriods?: boolean;
+    refreshWindowGranularity?: string;
+    refreshWindowPeriods?: number;
+}
+
+export interface GetJobJobSettingsSettingsTaskPowerBiTaskIncrementalRefreshConfigArgs {
+    archiveWindowGranularity?: pulumi.Input<string | undefined>;
+    archiveWindowPeriods?: pulumi.Input<number | undefined>;
+    detectDataChanges?: pulumi.Input<boolean | undefined>;
+    mode?: pulumi.Input<string | undefined>;
+    onlyRefreshCompletePeriods?: pulumi.Input<boolean | undefined>;
+    refreshWindowGranularity?: pulumi.Input<string | undefined>;
+    refreshWindowPeriods?: pulumi.Input<number | undefined>;
 }
 
 export interface GetJobJobSettingsSettingsTaskPowerBiTaskPowerBiModel {
@@ -13424,6 +16006,8 @@ export interface GetJobJobSettingsSettingsTaskPowerBiTaskPowerBiModelArgs {
 
 export interface GetJobJobSettingsSettingsTaskPowerBiTaskTable {
     catalog?: string;
+    detectDataChangesColumn?: string;
+    incrementalRefreshDatetimeColumn?: string;
     /**
      * the job name of databricks.Job if the resource was matched by id.
      */
@@ -13434,6 +16018,8 @@ export interface GetJobJobSettingsSettingsTaskPowerBiTaskTable {
 
 export interface GetJobJobSettingsSettingsTaskPowerBiTaskTableArgs {
     catalog?: pulumi.Input<string | undefined>;
+    detectDataChangesColumn?: pulumi.Input<string | undefined>;
+    incrementalRefreshDatetimeColumn?: pulumi.Input<string | undefined>;
     /**
      * the job name of databricks.Job if the resource was matched by id.
      */
@@ -13950,6 +16536,288 @@ export interface GetKnowledgeAssistantsProviderConfigArgs {
     workspaceId?: pulumi.Input<string | undefined>;
 }
 
+export interface GetKnowledgePageProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetKnowledgePageProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetKnowledgePagesProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetKnowledgePagesProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchAlertConfigProviderConfig {
+    /**
+     * (string) - Deprecated and ignored: exports always egress through the request's own
+     * workspace. Kept so configs stored by older builds still round-trip
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchAlertConfigProviderConfigArgs {
+    /**
+     * (string) - Deprecated and ignored: exports always egress through the request's own
+     * workspace. Kept so configs stored by older builds still round-trip
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchBuiltinParserProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchBuiltinParserProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchBuiltinParserVersionProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchBuiltinParserVersionProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchBuiltinParserVersionsProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchBuiltinParserVersionsProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchBuiltinParsersProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchBuiltinParsersProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchCommonConfigProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchCommonConfigProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchContentLibraryRuleProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchContentLibraryRuleProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchContentLibraryRulesProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchContentLibraryRulesProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchDatasourceConfigProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchDatasourceConfigProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchDatasourceProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchDatasourceProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchDatasourcesProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchDatasourcesProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchParserProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchParserProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchParserVersionProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchParserVersionProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchParserVersionsProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchParserVersionsProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchParsersProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchParsersProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchRuleConfigProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchRuleConfigProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchRuleProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchRuleProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetLakewatchRulesProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetLakewatchRulesProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
 export interface GetMaterializedFeaturesFeatureTagProviderConfig {
     /**
      * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
@@ -13979,6 +16847,7 @@ export interface GetMaterializedFeaturesFeatureTagsProviderConfigArgs {
 }
 
 export interface GetMetastoreMetastoreInfo {
+    cleanRoomSecureConnectEnablement?: string;
     /**
      * Cloud vendor of the metastore home shard (e.g., `aws`, `azure`, `gcp`).
      */
@@ -14007,6 +16876,7 @@ export interface GetMetastoreMetastoreInfo {
      * Used to enable delta sharing on the metastore. Valid values: INTERNAL, INTERNAL_AND_EXTERNAL. INTERNAL only allows sharing within the same account, and INTERNAL_AND_EXTERNAL allows cross account sharing and token based sharing.
      */
     deltaSharingScope?: string;
+    deltaSharingSecureConnectEnablement?: string;
     /**
      * Whether to allow non-DBR clients to directly access entities under the metastore.
      */
@@ -14058,6 +16928,7 @@ export interface GetMetastoreMetastoreInfo {
 }
 
 export interface GetMetastoreMetastoreInfoArgs {
+    cleanRoomSecureConnectEnablement?: pulumi.Input<string | undefined>;
     /**
      * Cloud vendor of the metastore home shard (e.g., `aws`, `azure`, `gcp`).
      */
@@ -14086,6 +16957,7 @@ export interface GetMetastoreMetastoreInfoArgs {
      * Used to enable delta sharing on the metastore. Valid values: INTERNAL, INTERNAL_AND_EXTERNAL. INTERNAL only allows sharing within the same account, and INTERNAL_AND_EXTERNAL allows cross account sharing and token based sharing.
      */
     deltaSharingScope?: pulumi.Input<string | undefined>;
+    deltaSharingSecureConnectEnablement?: pulumi.Input<string | undefined>;
     /**
      * Whether to allow non-DBR clients to directly access entities under the metastore.
      */
@@ -15572,6 +18444,7 @@ export interface GetSchemaSchemaInfo {
      * the unique identifier of the schema
      */
     schemaId?: string;
+    secretStorage?: inputs.GetSchemaSchemaInfoSecretStorage;
     /**
      * the storage location on the cloud.
      */
@@ -15648,6 +18521,7 @@ export interface GetSchemaSchemaInfoArgs {
      * the unique identifier of the schema
      */
     schemaId?: pulumi.Input<string | undefined>;
+    secretStorage?: pulumi.Input<inputs.GetSchemaSchemaInfoSecretStorageArgs | undefined>;
     /**
      * the storage location on the cloud.
      */
@@ -15676,6 +18550,16 @@ export interface GetSchemaSchemaInfoEffectivePredictiveOptimizationFlagArgs {
     inheritedFromName?: pulumi.Input<string | undefined>;
     inheritedFromType?: pulumi.Input<string | undefined>;
     value: pulumi.Input<string>;
+}
+
+export interface GetSchemaSchemaInfoSecretStorage {
+    connectionName?: string;
+    storageType?: string;
+}
+
+export interface GetSchemaSchemaInfoSecretStorageArgs {
+    connectionName?: pulumi.Input<string | undefined>;
+    storageType?: pulumi.Input<string | undefined>;
 }
 
 export interface GetSchemasProviderConfig {
@@ -17972,28 +20856,28 @@ export interface GetWorkspaceIamUsersV2ProviderConfigArgs {
 
 export interface GetWorkspaceIamWorkspaceAssignmentV2ProviderConfig {
     /**
-     * (integer) - The workspace ID where the principal is assigned
+     * (integer) - The ID of the workspace
      */
     workspaceId?: string;
 }
 
 export interface GetWorkspaceIamWorkspaceAssignmentV2ProviderConfigArgs {
     /**
-     * (integer) - The workspace ID where the principal is assigned
+     * (integer) - The ID of the workspace
      */
     workspaceId?: pulumi.Input<string | undefined>;
 }
 
 export interface GetWorkspaceIamWorkspaceAssignmentsV2ProviderConfig {
     /**
-     * (integer) - The workspace ID where the principal is assigned
+     * (integer) - The ID of the workspace
      */
     workspaceId?: string;
 }
 
 export interface GetWorkspaceIamWorkspaceAssignmentsV2ProviderConfigArgs {
     /**
-     * (integer) - The workspace ID where the principal is assigned
+     * (integer) - The ID of the workspace
      */
     workspaceId?: pulumi.Input<string | undefined>;
 }
@@ -18020,6 +20904,48 @@ export interface GetWorkspaceSettingV2ProviderConfig {
 }
 
 export interface GetWorkspaceSettingV2ProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetZeroOpsAgentNotificationSubscriptionProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetZeroOpsAgentNotificationSubscriptionProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetZeroOpsAgentProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetZeroOpsAgentProviderConfigArgs {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface GetZeroOpsAgentsProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: string;
+}
+
+export interface GetZeroOpsAgentsProviderConfigArgs {
     /**
      * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
      */
@@ -18348,6 +21274,7 @@ export interface JobEnvironmentSpec {
      * client version used by the environment. Each version comes with a specific Python version and a set of Python packages.
      */
     environmentVersion?: pulumi.Input<string | undefined>;
+    imageUri?: pulumi.Input<string | undefined>;
     javaDependencies?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     projectEnvironment?: pulumi.Input<string | undefined>;
 }
@@ -18407,7 +21334,7 @@ export interface JobGitSourceSparseCheckout {
 
 export interface JobHealth {
     /**
-     * list of rules that are represented as objects with the following attributes:
+     * A block that defines one health rule. Repeat the `rules` block to define more than one rule. `rules` is a nested block, not an argument, so write `rules { ... }` rather than `rules = [ ... ]`. Each `rules` block has the following arguments:
      */
     rules: pulumi.Input<pulumi.Input<inputs.JobHealthRule>[]>;
 }
@@ -18423,6 +21350,26 @@ export interface JobHealthRule {
     op: pulumi.Input<string>;
     /**
      * integer value used to compare to the given metric.
+     *
+     * The following example notifies the given address when a run takes longer than one hour:
+     *
+     * ```typescript
+     * import * as pulumi from "@pulumi/pulumi";
+     * import * as databricks from "@pulumi/databricks";
+     *
+     * const _this = new databricks.Job("this", {
+     *     health: {
+     *         rules: [{
+     *             metric: "RUN_DURATION_SECONDS",
+     *             op: "GREATER_THAN",
+     *             value: 3600,
+     *         }],
+     *     },
+     *     emailNotifications: {
+     *         onDurationWarningThresholdExceededs: ["user@example.com"],
+     *     },
+     * });
+     * ```
      */
     value: pulumi.Input<number>;
 }
@@ -19140,9 +22087,67 @@ export interface JobSchedule {
 }
 
 export interface JobScheduleSqlCondition {
-    sqlQueryId: pulumi.Input<string>;
+    /**
+     * block consisting of single string fields:
+     */
+    file?: pulumi.Input<inputs.JobScheduleSqlConditionFile | undefined>;
+    sqlQueryId?: pulumi.Input<string | undefined>;
     triggerMode?: pulumi.Input<string | undefined>;
     warehouseId: pulumi.Input<string>;
+}
+
+export interface JobScheduleSqlConditionFile {
+    /**
+     * If `source` is `GIT`: Relative path to the file in the repository specified in the `gitSource` block with SQL commands to execute. If `source` is `WORKSPACE`: Absolute path to the file in the workspace with SQL commands to execute.
+     *
+     * Example
+     *
+     * ```typescript
+     * import * as pulumi from "@pulumi/pulumi";
+     * import * as databricks from "@pulumi/databricks";
+     *
+     * const sqlAggregationJob = new databricks.Job("sql_aggregation_job", {
+     *     name: "Example SQL Job",
+     *     tasks: [
+     *         {
+     *             taskKey: "run_agg_query",
+     *             sqlTask: {
+     *                 warehouseId: sqlJobWarehouse.id,
+     *                 query: {
+     *                     queryId: aggQuery.id,
+     *                 },
+     *             },
+     *         },
+     *         {
+     *             taskKey: "run_dashboard",
+     *             sqlTask: {
+     *                 warehouseId: sqlJobWarehouse.id,
+     *                 dashboard: {
+     *                     dashboardId: dash.id,
+     *                     subscriptions: [{
+     *                         userName: "user@domain.com",
+     *                     }],
+     *                 },
+     *             },
+     *         },
+     *         {
+     *             taskKey: "run_alert",
+     *             sqlTask: {
+     *                 warehouseId: sqlJobWarehouse.id,
+     *                 alert: {
+     *                     alertId: alert.id,
+     *                     subscriptions: [{
+     *                         userName: "user@domain.com",
+     *                     }],
+     *                 },
+     *             },
+     *         },
+     *     ],
+     * });
+     * ```
+     */
+    path: pulumi.Input<string>;
+    source?: pulumi.Input<string | undefined>;
 }
 
 export interface JobSparkJarTask {
@@ -19382,6 +22387,7 @@ export interface JobTaskAiRuntimeTaskDeployment {
 
 export interface JobTaskAiRuntimeTaskDeploymentCompute {
     acceleratorCount: pulumi.Input<number>;
+    acceleratorPoolId?: pulumi.Input<string | undefined>;
     acceleratorType: pulumi.Input<string>;
     provisionedCapacityId?: pulumi.Input<string | undefined>;
 }
@@ -19428,6 +22434,7 @@ export interface JobTaskCleanRoomsNotebookTask {
 }
 
 export interface JobTaskCompute {
+    acceleratorPoolId?: pulumi.Input<string | undefined>;
     /**
      * Hardware accelerator configuration for Serverless GPU workloads. Supported values are:
      * * `GPU_1xA10`: GPU_1xA10: Single A10 GPU configuration.
@@ -19827,6 +22834,7 @@ export interface JobTaskForEachTaskTaskAiRuntimeTaskDeployment {
 
 export interface JobTaskForEachTaskTaskAiRuntimeTaskDeploymentCompute {
     acceleratorCount: pulumi.Input<number>;
+    acceleratorPoolId?: pulumi.Input<string | undefined>;
     acceleratorType: pulumi.Input<string>;
     provisionedCapacityId?: pulumi.Input<string | undefined>;
 }
@@ -19873,6 +22881,7 @@ export interface JobTaskForEachTaskTaskCleanRoomsNotebookTask {
 }
 
 export interface JobTaskForEachTaskTaskCompute {
+    acceleratorPoolId?: pulumi.Input<string | undefined>;
     /**
      * Hardware accelerator configuration for Serverless GPU workloads. Supported values are:
      * * `GPU_1xA10`: GPU_1xA10: Single A10 GPU configuration.
@@ -20081,7 +23090,7 @@ export interface JobTaskForEachTaskTaskGenAiComputeTaskCompute {
 
 export interface JobTaskForEachTaskTaskHealth {
     /**
-     * list of rules that are represented as objects with the following attributes:
+     * A block that defines one health rule. Repeat the `rules` block to define more than one rule. `rules` is a nested block, not an argument, so write `rules { ... }` rather than `rules = [ ... ]`. Each `rules` block has the following arguments:
      */
     rules: pulumi.Input<pulumi.Input<inputs.JobTaskForEachTaskTaskHealthRule>[]>;
 }
@@ -20097,6 +23106,26 @@ export interface JobTaskForEachTaskTaskHealthRule {
     op: pulumi.Input<string>;
     /**
      * integer value used to compare to the given metric.
+     *
+     * The following example notifies the given address when a run takes longer than one hour:
+     *
+     * ```typescript
+     * import * as pulumi from "@pulumi/pulumi";
+     * import * as databricks from "@pulumi/databricks";
+     *
+     * const _this = new databricks.Job("this", {
+     *     health: {
+     *         rules: [{
+     *             metric: "RUN_DURATION_SECONDS",
+     *             op: "GREATER_THAN",
+     *             value: 3600,
+     *         }],
+     *     },
+     *     emailNotifications: {
+     *         onDurationWarningThresholdExceededs: ["user@example.com"],
+     *     },
+     * });
+     * ```
      */
     value: pulumi.Input<number>;
 }
@@ -20457,6 +23486,7 @@ export interface JobTaskForEachTaskTaskPowerBiTask {
      * The resource name of the UC connection to authenticate from Databricks to Power BI
      */
     connectionResourceName?: pulumi.Input<string | undefined>;
+    incrementalRefreshConfig?: pulumi.Input<inputs.JobTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig | undefined>;
     /**
      * The semantic model to update. Block consists of following fields:
      */
@@ -20473,6 +23503,16 @@ export interface JobTaskForEachTaskTaskPowerBiTask {
      * The SQL warehouse ID to use as the Power BI data source
      */
     warehouseId?: pulumi.Input<string | undefined>;
+}
+
+export interface JobTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig {
+    archiveWindowGranularity?: pulumi.Input<string | undefined>;
+    archiveWindowPeriods?: pulumi.Input<number | undefined>;
+    detectDataChanges?: pulumi.Input<boolean | undefined>;
+    mode?: pulumi.Input<string | undefined>;
+    onlyRefreshCompletePeriods?: pulumi.Input<boolean | undefined>;
+    refreshWindowGranularity?: pulumi.Input<string | undefined>;
+    refreshWindowPeriods?: pulumi.Input<number | undefined>;
 }
 
 export interface JobTaskForEachTaskTaskPowerBiTaskPowerBiModel {
@@ -20503,6 +23543,8 @@ export interface JobTaskForEachTaskTaskPowerBiTaskTable {
      * The catalog name in Databricks
      */
     catalog?: pulumi.Input<string | undefined>;
+    detectDataChangesColumn?: pulumi.Input<string | undefined>;
+    incrementalRefreshDatetimeColumn?: pulumi.Input<string | undefined>;
     /**
      * The table name in Databricks. If empty, all tables under the schema are selected.
      */
@@ -20529,6 +23571,26 @@ export interface JobTaskForEachTaskTaskPythonOperatorTaskParameter {
     name?: pulumi.Input<string | undefined>;
     /**
      * integer value used to compare to the given metric.
+     *
+     * The following example notifies the given address when a run takes longer than one hour:
+     *
+     * ```typescript
+     * import * as pulumi from "@pulumi/pulumi";
+     * import * as databricks from "@pulumi/databricks";
+     *
+     * const _this = new databricks.Job("this", {
+     *     health: {
+     *         rules: [{
+     *             metric: "RUN_DURATION_SECONDS",
+     *             op: "GREATER_THAN",
+     *             value: 3600,
+     *         }],
+     *     },
+     *     emailNotifications: {
+     *         onDurationWarningThresholdExceededs: ["user@example.com"],
+     *     },
+     * });
+     * ```
      */
     value?: pulumi.Input<string | undefined>;
 }
@@ -20861,7 +23923,7 @@ export interface JobTaskGenAiComputeTaskCompute {
 
 export interface JobTaskHealth {
     /**
-     * list of rules that are represented as objects with the following attributes:
+     * A block that defines one health rule. Repeat the `rules` block to define more than one rule. `rules` is a nested block, not an argument, so write `rules { ... }` rather than `rules = [ ... ]`. Each `rules` block has the following arguments:
      */
     rules: pulumi.Input<pulumi.Input<inputs.JobTaskHealthRule>[]>;
 }
@@ -20877,6 +23939,26 @@ export interface JobTaskHealthRule {
     op: pulumi.Input<string>;
     /**
      * integer value used to compare to the given metric.
+     *
+     * The following example notifies the given address when a run takes longer than one hour:
+     *
+     * ```typescript
+     * import * as pulumi from "@pulumi/pulumi";
+     * import * as databricks from "@pulumi/databricks";
+     *
+     * const _this = new databricks.Job("this", {
+     *     health: {
+     *         rules: [{
+     *             metric: "RUN_DURATION_SECONDS",
+     *             op: "GREATER_THAN",
+     *             value: 3600,
+     *         }],
+     *     },
+     *     emailNotifications: {
+     *         onDurationWarningThresholdExceededs: ["user@example.com"],
+     *     },
+     * });
+     * ```
      */
     value: pulumi.Input<number>;
 }
@@ -21237,6 +24319,7 @@ export interface JobTaskPowerBiTask {
      * The resource name of the UC connection to authenticate from Databricks to Power BI
      */
     connectionResourceName?: pulumi.Input<string | undefined>;
+    incrementalRefreshConfig?: pulumi.Input<inputs.JobTaskPowerBiTaskIncrementalRefreshConfig | undefined>;
     /**
      * The semantic model to update. Block consists of following fields:
      */
@@ -21253,6 +24336,16 @@ export interface JobTaskPowerBiTask {
      * The SQL warehouse ID to use as the Power BI data source
      */
     warehouseId?: pulumi.Input<string | undefined>;
+}
+
+export interface JobTaskPowerBiTaskIncrementalRefreshConfig {
+    archiveWindowGranularity?: pulumi.Input<string | undefined>;
+    archiveWindowPeriods?: pulumi.Input<number | undefined>;
+    detectDataChanges?: pulumi.Input<boolean | undefined>;
+    mode?: pulumi.Input<string | undefined>;
+    onlyRefreshCompletePeriods?: pulumi.Input<boolean | undefined>;
+    refreshWindowGranularity?: pulumi.Input<string | undefined>;
+    refreshWindowPeriods?: pulumi.Input<number | undefined>;
 }
 
 export interface JobTaskPowerBiTaskPowerBiModel {
@@ -21283,6 +24376,8 @@ export interface JobTaskPowerBiTaskTable {
      * The catalog name in Databricks
      */
     catalog?: pulumi.Input<string | undefined>;
+    detectDataChangesColumn?: pulumi.Input<string | undefined>;
+    incrementalRefreshDatetimeColumn?: pulumi.Input<string | undefined>;
     /**
      * The table name in Databricks. If empty, all tables under the schema are selected.
      */
@@ -21309,6 +24404,26 @@ export interface JobTaskPythonOperatorTaskParameter {
     name?: pulumi.Input<string | undefined>;
     /**
      * integer value used to compare to the given metric.
+     *
+     * The following example notifies the given address when a run takes longer than one hour:
+     *
+     * ```typescript
+     * import * as pulumi from "@pulumi/pulumi";
+     * import * as databricks from "@pulumi/databricks";
+     *
+     * const _this = new databricks.Job("this", {
+     *     health: {
+     *         rules: [{
+     *             metric: "RUN_DURATION_SECONDS",
+     *             op: "GREATER_THAN",
+     *             value: 3600,
+     *         }],
+     *     },
+     *     emailNotifications: {
+     *         onDurationWarningThresholdExceededs: ["user@example.com"],
+     *     },
+     * });
+     * ```
      */
     value?: pulumi.Input<string | undefined>;
 }
@@ -21628,6 +24743,10 @@ export interface JobTrigger {
     fileArrival?: pulumi.Input<inputs.JobTriggerFileArrival | undefined>;
     jobCompletion?: pulumi.Input<inputs.JobTriggerJobCompletion | undefined>;
     model?: pulumi.Input<inputs.JobTriggerModel | undefined>;
+    /**
+     * Settings for runs started by this trigger.
+     */
+    overrides?: pulumi.Input<inputs.JobTriggerOverrides | undefined>;
     pauseStatus?: pulumi.Input<string | undefined>;
     /**
      * configuration block to define a trigger for Periodic Triggers consisting of the following attributes:
@@ -21681,7 +24800,7 @@ export interface JobTriggerJobCompletionJob {
     /**
      * (String) ID of the job
      */
-    jobId: pulumi.Input<string>;
+    jobId?: pulumi.Input<string | undefined>;
     /**
      * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
      */
@@ -21697,6 +24816,15 @@ export interface JobTriggerModel {
     minTimeBetweenTriggersSeconds?: pulumi.Input<number | undefined>;
     securableName?: pulumi.Input<string | undefined>;
     waitAfterLastChangeSeconds?: pulumi.Input<number | undefined>;
+}
+
+export interface JobTriggerOverrides {
+    /**
+     * Map of job parameter names to override values. Define every key in a job-level `parameter` block. Omitted keys inherit their job defaults. An empty string overrides the job default with an empty value. Values can use the dynamic value references supported by the trigger. A dynamic value reference is a `{{...}}` placeholder that Jobs resolves at run time. For example, `{{job.run_id}}` resolves to the job run ID.
+     *
+     * For a new `continuous` trigger, omit `overrides`. For an existing `continuous` trigger with saved overrides, you can keep the saved values or remove them.
+     */
+    jobParameters?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
 
 export interface JobTriggerPeriodic {
@@ -21722,9 +24850,67 @@ export interface JobTriggerSchedule {
 }
 
 export interface JobTriggerSqlCondition {
-    sqlQueryId: pulumi.Input<string>;
+    /**
+     * block consisting of single string fields:
+     */
+    file?: pulumi.Input<inputs.JobTriggerSqlConditionFile | undefined>;
+    sqlQueryId?: pulumi.Input<string | undefined>;
     triggerMode?: pulumi.Input<string | undefined>;
     warehouseId: pulumi.Input<string>;
+}
+
+export interface JobTriggerSqlConditionFile {
+    /**
+     * If `source` is `GIT`: Relative path to the file in the repository specified in the `gitSource` block with SQL commands to execute. If `source` is `WORKSPACE`: Absolute path to the file in the workspace with SQL commands to execute.
+     *
+     * Example
+     *
+     * ```typescript
+     * import * as pulumi from "@pulumi/pulumi";
+     * import * as databricks from "@pulumi/databricks";
+     *
+     * const sqlAggregationJob = new databricks.Job("sql_aggregation_job", {
+     *     name: "Example SQL Job",
+     *     tasks: [
+     *         {
+     *             taskKey: "run_agg_query",
+     *             sqlTask: {
+     *                 warehouseId: sqlJobWarehouse.id,
+     *                 query: {
+     *                     queryId: aggQuery.id,
+     *                 },
+     *             },
+     *         },
+     *         {
+     *             taskKey: "run_dashboard",
+     *             sqlTask: {
+     *                 warehouseId: sqlJobWarehouse.id,
+     *                 dashboard: {
+     *                     dashboardId: dash.id,
+     *                     subscriptions: [{
+     *                         userName: "user@domain.com",
+     *                     }],
+     *                 },
+     *             },
+     *         },
+     *         {
+     *             taskKey: "run_alert",
+     *             sqlTask: {
+     *                 warehouseId: sqlJobWarehouse.id,
+     *                 alert: {
+     *                     alertId: alert.id,
+     *                     subscriptions: [{
+     *                         userName: "user@domain.com",
+     *                     }],
+     *                 },
+     *             },
+     *         },
+     *     ],
+     * });
+     * ```
+     */
+    path: pulumi.Input<string>;
+    source?: pulumi.Input<string | undefined>;
 }
 
 export interface JobTriggerTableUpdate {
@@ -21865,6 +25051,13 @@ export interface KnowledgeAssistantProviderConfig {
     workspaceId?: pulumi.Input<string | undefined>;
 }
 
+export interface KnowledgePageProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
 export interface LakehouseMonitorCustomMetric {
     /**
      * [create metric definition](https://docs.databricks.com/en/lakehouse-monitoring/custom-metrics.html#create-definition)
@@ -21973,6 +25166,1273 @@ export interface LakehouseMonitorTimeSeries {
      * Column of the timestamp of predictions
      */
     timestampCol: pulumi.Input<string>;
+}
+
+export interface LakewatchAlertConfigProviderConfig {
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchAlertConfigSecurityAlertExportConfig {
+    /**
+     * Whether export is currently active
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    jira?: pulumi.Input<inputs.LakewatchAlertConfigSecurityAlertExportConfigJira | undefined>;
+    serviceNow?: pulumi.Input<inputs.LakewatchAlertConfigSecurityAlertExportConfigServiceNow | undefined>;
+    tines?: pulumi.Input<inputs.LakewatchAlertConfigSecurityAlertExportConfigTines | undefined>;
+    webhook?: pulumi.Input<inputs.LakewatchAlertConfigSecurityAlertExportConfigWebhook | undefined>;
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchAlertConfigSecurityAlertExportConfigJira {
+    /**
+     * Three-level Unity Catalog name (`catalog.schema.secret`) of the secret holding
+     * the Jira API token, paired with `userEmail` as the Jira Cloud basic-auth
+     * credential (`email:token`). Only the name is stored; the token is read when an
+     * alert is exported, so rotating the secret takes effect without editing this config
+     */
+    apiTokenUcSecret: pulumi.Input<string>;
+    /**
+     * Default issue type for created tickets (e.g. `Task`, `Incident`). Jira issue creation
+     * requires an issue type, so it is validated at config-save time rather than failing the
+     * export at Jira later
+     */
+    defaultIssueType: pulumi.Input<string>;
+    /**
+     * Jira instance URL (e.g. `https://acme.atlassian.net`)
+     */
+    instanceUrl: pulumi.Input<string>;
+    /**
+     * Jira project key the exported issues are created under
+     */
+    projectKey: pulumi.Input<string>;
+    /**
+     * User email paired with the API token for Jira Cloud basic auth
+     */
+    userEmail: pulumi.Input<string>;
+}
+
+export interface LakewatchAlertConfigSecurityAlertExportConfigServiceNow {
+    /**
+     * OAuth client ID of the registered ServiceNow application. An identifier rather
+     * than secret material — ServiceNow shows it on the application record — so it
+     * is stored and read back verbatim
+     */
+    clientId: pulumi.Input<string>;
+    /**
+     * Three-level Unity Catalog name (`catalog.schema.secret`) of the secret holding
+     * the OAuth client secret. Only the name is stored; the secret is read when an alert
+     * is exported, so rotating it takes effect without editing this config
+     */
+    clientSecretUcSecret: pulumi.Input<string>;
+    /**
+     * ServiceNow instance ID — the host label only, not the full URL. For an
+     * instance reachable at `https://acme.service-now.com`, this is `acme`
+     */
+    instanceId: pulumi.Input<string>;
+}
+
+export interface LakewatchAlertConfigSecurityAlertExportConfigTines {
+    exportUpdates?: pulumi.Input<boolean | undefined>;
+    /**
+     * Three-level Unity Catalog name (`catalog.schema.secret`) of the secret holding the Tines
+     * webhook secret. Only the name is stored; the secret is read when an alert is exported, so
+     * rotating it takes effect without editing this config. Required: without it the destination
+     * would be an unauthenticated endpoint
+     */
+    webhookSecretUcSecret: pulumi.Input<string>;
+    /**
+     * Tines webhook action URL, typically of the form
+     * `https://<tenant>.tines.com/webhook/<path>`. Any HTTPS host is accepted, so
+     * that a Tines tenant on a custom domain works.
+     *
+     * The secret is sent as a header, so it must not be embedded in the URL: a
+     * trailing secret path segment (`/webhook/<path>/<secret>`) and a `secret`
+     * query parameter are both rejected. API-path-prefix URLs (`/api/public/...`)
+     * are not supported
+     */
+    webhookUri: pulumi.Input<string>;
+}
+
+export interface LakewatchAlertConfigSecurityAlertExportConfigWebhook {
+    exportUpdates?: pulumi.Input<boolean | undefined>;
+    /**
+     * Webhook destination the server POSTs payloads to, in plaintext. Userinfo
+     * (`user:password@`) is sent as HTTP Basic auth, but anyone who can read this config sees it:
+     * prefer `basicAuthUcSecret`. Userinfo is refused when `basicAuthUcSecret` is set, and may be
+     * refused in a workspace that no longer accepts it
+     */
+    url?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchAlertConfigSystemAlertExportConfig {
+    /**
+     * Whether export is currently active
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    jira?: pulumi.Input<inputs.LakewatchAlertConfigSystemAlertExportConfigJira | undefined>;
+    serviceNow?: pulumi.Input<inputs.LakewatchAlertConfigSystemAlertExportConfigServiceNow | undefined>;
+    tines?: pulumi.Input<inputs.LakewatchAlertConfigSystemAlertExportConfigTines | undefined>;
+    webhook?: pulumi.Input<inputs.LakewatchAlertConfigSystemAlertExportConfigWebhook | undefined>;
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchAlertConfigSystemAlertExportConfigJira {
+    /**
+     * Three-level Unity Catalog name (`catalog.schema.secret`) of the secret holding
+     * the Jira API token, paired with `userEmail` as the Jira Cloud basic-auth
+     * credential (`email:token`). Only the name is stored; the token is read when an
+     * alert is exported, so rotating the secret takes effect without editing this config
+     */
+    apiTokenUcSecret: pulumi.Input<string>;
+    /**
+     * Default issue type for created tickets (e.g. `Task`, `Incident`). Jira issue creation
+     * requires an issue type, so it is validated at config-save time rather than failing the
+     * export at Jira later
+     */
+    defaultIssueType: pulumi.Input<string>;
+    /**
+     * Jira instance URL (e.g. `https://acme.atlassian.net`)
+     */
+    instanceUrl: pulumi.Input<string>;
+    /**
+     * Jira project key the exported issues are created under
+     */
+    projectKey: pulumi.Input<string>;
+    /**
+     * User email paired with the API token for Jira Cloud basic auth
+     */
+    userEmail: pulumi.Input<string>;
+}
+
+export interface LakewatchAlertConfigSystemAlertExportConfigServiceNow {
+    /**
+     * OAuth client ID of the registered ServiceNow application. An identifier rather
+     * than secret material — ServiceNow shows it on the application record — so it
+     * is stored and read back verbatim
+     */
+    clientId: pulumi.Input<string>;
+    /**
+     * Three-level Unity Catalog name (`catalog.schema.secret`) of the secret holding
+     * the OAuth client secret. Only the name is stored; the secret is read when an alert
+     * is exported, so rotating it takes effect without editing this config
+     */
+    clientSecretUcSecret: pulumi.Input<string>;
+    /**
+     * ServiceNow instance ID — the host label only, not the full URL. For an
+     * instance reachable at `https://acme.service-now.com`, this is `acme`
+     */
+    instanceId: pulumi.Input<string>;
+}
+
+export interface LakewatchAlertConfigSystemAlertExportConfigTines {
+    exportUpdates?: pulumi.Input<boolean | undefined>;
+    /**
+     * Three-level Unity Catalog name (`catalog.schema.secret`) of the secret holding the Tines
+     * webhook secret. Only the name is stored; the secret is read when an alert is exported, so
+     * rotating it takes effect without editing this config. Required: without it the destination
+     * would be an unauthenticated endpoint
+     */
+    webhookSecretUcSecret: pulumi.Input<string>;
+    /**
+     * Tines webhook action URL, typically of the form
+     * `https://<tenant>.tines.com/webhook/<path>`. Any HTTPS host is accepted, so
+     * that a Tines tenant on a custom domain works.
+     *
+     * The secret is sent as a header, so it must not be embedded in the URL: a
+     * trailing secret path segment (`/webhook/<path>/<secret>`) and a `secret`
+     * query parameter are both rejected. API-path-prefix URLs (`/api/public/...`)
+     * are not supported
+     */
+    webhookUri: pulumi.Input<string>;
+}
+
+export interface LakewatchAlertConfigSystemAlertExportConfigWebhook {
+    exportUpdates?: pulumi.Input<boolean | undefined>;
+    /**
+     * Webhook destination the server POSTs payloads to, in plaintext. Userinfo
+     * (`user:password@`) is sent as HTTP Basic auth, but anyone who can read this config sees it:
+     * prefer `basicAuthUcSecret`. Userinfo is refused when `basicAuthUcSecret` is set, and may be
+     * refused in a workspace that no longer accepts it
+     */
+    url?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchAlertConfigUpdatedBy {
+    /**
+     * Display name (user or SP name)
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Email (regular users only)
+     */
+    email?: pulumi.Input<string | undefined>;
+    /**
+     * User / service-principal ID
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this principal is a regular user, service principal, or system principal. Possible values are: `REGULAR_USER`, `SERVICE_PRINCIPAL`, `SYSTEM_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchCommonConfigProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchCommonConfigUpdatedBy {
+    /**
+     * Display name (user or SP name)
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Email (regular users only)
+     */
+    email?: pulumi.Input<string | undefined>;
+    /**
+     * User / service-principal ID
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this principal is a regular user, service principal, or system principal. Possible values are: `REGULAR_USER`, `SERVICE_PRINCIPAL`, `SYSTEM_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceAutoloader {
+    /**
+     * Name of the workspace secret scope that holds the AWS access key ID and secret access key,
+     * under the keys `awsAccessKeyId` and `awsSecretAccessKey`
+     */
+    awsSecretScope?: pulumi.Input<string | undefined>;
+    /**
+     * (boolean) - Whether ingestion started with the files already present at `location`. Populated on get,
+     * create, and update responses
+     */
+    effectiveIncludeExistingFiles?: pulumi.Input<boolean | undefined>;
+    /**
+     * (TableName) - The table that the raw data is written to: `rawTable` in the datasource's catalog and
+     * schema, under their current Unity Catalog names. Populated on get, create, and update
+     * responses
+     */
+    effectiveRawTable?: pulumi.Input<inputs.LakewatchDatasourceAutoloaderEffectiveRawTable | undefined>;
+    /**
+     * How to unwrap a transport envelope around the source records before parsing. Supported only
+     * for the JSON and JSONL formats. If unset, each source record is treated as one event
+     */
+    envelope?: pulumi.Input<inputs.LakewatchDatasourceAutoloaderEnvelope | undefined>;
+    /**
+     * File format of the source files. Required. Possible values are: `AUTOLOADER_FORMAT_CSV`, `AUTOLOADER_FORMAT_JSON`, `AUTOLOADER_FORMAT_JSONL`, `AUTOLOADER_FORMAT_PARQUET`, `AUTOLOADER_FORMAT_XML`
+     */
+    format: pulumi.Input<string>;
+    /**
+     * Format-specific parsing options, passed to Auto Loader. Supported for the CSV, JSON, JSONL,
+     * and XML formats, each of which accepts a fixed set of options. The XML format requires the
+     * `rowTag` option
+     */
+    formatOptions?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Whether to ingest the files already present at `location` when ingestion
+     * first starts. Set true to ingest the existing files and then every new file.
+     * Set false, or leave unset, to ingest only files that arrive after the
+     * datasource starts. Defaults to false. Cannot be changed after creation.
+     * Reads return the value as supplied; the setting in effect is reported in
+     * `effectiveIncludeExistingFiles`
+     */
+    includeExistingFiles?: pulumi.Input<boolean | undefined>;
+    /**
+     * URI of the source files: a path in a Unity Catalog volume or external location, or a
+     * cloud storage URL such as an Amazon S3 path. Required, including when new files are
+     * discovered through `queueUrl`. Cannot be changed after creation
+     */
+    location: pulumi.Input<string>;
+    /**
+     * Hive-style partition columns to derive from the source file paths. If unset, no partition
+     * columns are derived
+     */
+    overridePartitionColumns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * URL of a customer-managed Amazon SQS queue that receives file-arrival notifications. Set it
+     * to discover new files through the queue. If unset, new files are discovered through the
+     * file events of the source's Unity Catalog external location when it has them configured,
+     * and by directory listing otherwise. Cannot be changed after creation
+     */
+    queueUrl?: pulumi.Input<string | undefined>;
+    /**
+     * Table that stores the raw data before parsers schematize it. Lakewatch manages this table. Do
+     * not write to it or alter it. When `status.ingestion_pipeline` is set, this is the pipeline's
+     * streaming table. Every Auto Loader datasource writes its raw rows to this table before any
+     * parser reads them. The table must be in the datasource's catalog and schema; an omitted
+     * `catalogName` or `schemaName` defaults to them. Cannot be changed after creation. Reads
+     * return the value as supplied; the table the data is written to is reported in
+     * `effectiveRawTable`
+     */
+    rawTable: pulumi.Input<inputs.LakewatchDatasourceAutoloaderRawTable>;
+    /**
+     * Name of the Unity Catalog service credential to use
+     */
+    serviceCredentials?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceAutoloaderEffectiveRawTable {
+    /**
+     * Name of the Unity Catalog catalog that contains the datasource. Required on create and
+     * cannot be changed afterward. Reads return the value as supplied; the catalog's current name
+     * is reported in `effectiveCatalogName`
+     */
+    catalogName?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the Unity Catalog schema that contains the datasource. Required on create and
+     * cannot be changed afterward. Reads return the value as supplied; the schema's current name
+     * is reported in `effectiveSchemaName`
+     */
+    schemaName?: pulumi.Input<string | undefined>;
+    /**
+     * Unity Catalog table name
+     */
+    tableName: pulumi.Input<string>;
+}
+
+export interface LakewatchDatasourceAutoloaderEnvelope {
+    cloudWatchLogs?: pulumi.Input<inputs.LakewatchDatasourceAutoloaderEnvelopeCloudWatchLogs | undefined>;
+    cribl?: pulumi.Input<inputs.LakewatchDatasourceAutoloaderEnvelopeCribl | undefined>;
+    jsonArray?: pulumi.Input<inputs.LakewatchDatasourceAutoloaderEnvelopeJsonArray | undefined>;
+}
+
+export interface LakewatchDatasourceAutoloaderEnvelopeCloudWatchLogs {
+    headerRetention?: pulumi.Input<boolean | undefined>;
+}
+
+export interface LakewatchDatasourceAutoloaderEnvelopeCribl {
+    headerRetention?: pulumi.Input<boolean | undefined>;
+    /**
+     * Format-specific configuration for `_raw`. Must be specified explicitly
+     */
+    inputFormat: pulumi.Input<inputs.LakewatchDatasourceAutoloaderEnvelopeCriblInputFormat>;
+}
+
+export interface LakewatchDatasourceAutoloaderEnvelopeCriblInputFormat {
+    /**
+     * `_raw` is a single CSV row with fromCsv options
+     */
+    csv?: pulumi.Input<inputs.LakewatchDatasourceAutoloaderEnvelopeCriblInputFormatCsv | undefined>;
+    /**
+     * `_raw` is already a JSON object
+     */
+    jsonObject?: pulumi.Input<inputs.LakewatchDatasourceAutoloaderEnvelopeCriblInputFormatJsonObject | undefined>;
+    /**
+     * `_raw` is a string containing an encoded JSON object
+     */
+    jsonString?: pulumi.Input<inputs.LakewatchDatasourceAutoloaderEnvelopeCriblInputFormatJsonString | undefined>;
+    /**
+     * `_raw` is a single XML event with XML-specific options
+     */
+    xml?: pulumi.Input<inputs.LakewatchDatasourceAutoloaderEnvelopeCriblInputFormatXml | undefined>;
+}
+
+export interface LakewatchDatasourceAutoloaderEnvelopeCriblInputFormatCsv {
+    options?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+}
+
+export interface LakewatchDatasourceAutoloaderEnvelopeCriblInputFormatJsonObject {
+}
+
+export interface LakewatchDatasourceAutoloaderEnvelopeCriblInputFormatJsonString {
+}
+
+export interface LakewatchDatasourceAutoloaderEnvelopeCriblInputFormatXml {
+    options?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+}
+
+export interface LakewatchDatasourceAutoloaderEnvelopeJsonArray {
+    /**
+     * Name of the root-level key that holds the array of events, for example
+     * `Records`. Leave empty or omit when the document itself is a JSON array.
+     * Nested paths are not supported
+     */
+    path?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceAutoloaderRawTable {
+    /**
+     * Name of the Unity Catalog catalog that contains the datasource. Required on create and
+     * cannot be changed afterward. Reads return the value as supplied; the catalog's current name
+     * is reported in `effectiveCatalogName`
+     */
+    catalogName?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the Unity Catalog schema that contains the datasource. Required on create and
+     * cannot be changed afterward. Reads return the value as supplied; the schema's current name
+     * is reported in `effectiveSchemaName`
+     */
+    schemaName?: pulumi.Input<string | undefined>;
+    /**
+     * Unity Catalog table name
+     */
+    tableName: pulumi.Input<string>;
+}
+
+export interface LakewatchDatasourceConfigProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceConfigUpdatedBy {
+    /**
+     * Display name (user or SP name)
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Email (regular users only)
+     */
+    email?: pulumi.Input<string | undefined>;
+    /**
+     * User / service-principal ID
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this principal is a regular user, service principal, or system principal. Possible values are: `REGULAR_USER`, `SERVICE_PRINCIPAL`, `SYSTEM_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceCreatedBy {
+    /**
+     * Display name (user or SP name)
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Email (regular users only)
+     */
+    email?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this principal is a regular user, service principal, or system principal. Possible values are: `REGULAR_USER`, `SERVICE_PRINCIPAL`, `SYSTEM_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceEffectiveEventRecoveryQueue {
+    /**
+     * (boolean) - Whether event recovery is in effect for the datasource. False when event recovery is turned
+     * off or off by default for the datasource, or when the datasource does not support it. True
+     * for a datasource with no parsers even when it retains nothing, as described for
+     * `EventRecoveryQueue.enabled`
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * (TableName) - Recovery table, assigned when event recovery is first enabled. The table and its records
+     * are retained when event recovery is disabled or the datasource is deleted. Turning event
+     * recovery on again writes to this table while the datasource stays in the same schema.
+     * Renaming the datasource does not change this table's name. Get, create and update report its
+     * catalog and schema under their current names, so they follow renames of the datasource's
+     * catalog and schema; list reports the names stored when the table was assigned
+     */
+    table?: pulumi.Input<inputs.LakewatchDatasourceEffectiveEventRecoveryQueueTable | undefined>;
+}
+
+export interface LakewatchDatasourceEffectiveEventRecoveryQueueTable {
+    /**
+     * Name of the Unity Catalog catalog that contains the datasource. Required on create and
+     * cannot be changed afterward. Reads return the value as supplied; the catalog's current name
+     * is reported in `effectiveCatalogName`
+     */
+    catalogName?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the Unity Catalog schema that contains the datasource. Required on create and
+     * cannot be changed afterward. Reads return the value as supplied; the schema's current name
+     * is reported in `effectiveSchemaName`
+     */
+    schemaName?: pulumi.Input<string | undefined>;
+    /**
+     * Unity Catalog table name
+     */
+    tableName: pulumi.Input<string>;
+}
+
+export interface LakewatchDatasourceEffectiveHealthChecks {
+    /**
+     * (DatasourceEffectiveNoDataCheck) - The no-data check settings in effect, with defaults filled in for any value
+     * `health_checks.no_data_check` leaves unset
+     */
+    noDataCheck?: pulumi.Input<inputs.LakewatchDatasourceEffectiveHealthChecksNoDataCheck | undefined>;
+}
+
+export interface LakewatchDatasourceEffectiveHealthChecksNoDataCheck {
+    /**
+     * (boolean) - Whether event recovery is in effect for the datasource. False when event recovery is turned
+     * off or off by default for the datasource, or when the datasource does not support it. True
+     * for a datasource with no parsers even when it retains nothing, as described for
+     * `EventRecoveryQueue.enabled`
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * (string) - How long the datasource can go without new data before the check reports it: the requested
+     * `health_checks.no_data_check.threshold`, or 24 hours if none was requested. Always a whole
+     * number of hours
+     */
+    threshold?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceEventRecoveryQueue {
+    /**
+     * (boolean) - Whether event recovery is in effect for the datasource. False when event recovery is turned
+     * off or off by default for the datasource, or when the datasource does not support it. True
+     * for a datasource with no parsers even when it retains nothing, as described for
+     * `EventRecoveryQueue.enabled`
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+}
+
+export interface LakewatchDatasourceExistingTable {
+    /**
+     * Name of the catalog the existing table lives in. Optional on create and
+     * defaults to the datasource's own catalog. Cannot be changed. Reads return
+     * the value as supplied; the catalog in use is reported in `effectiveCatalog`
+     */
+    catalog?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Current Unity Catalog catalog name of the source table, resolved from its
+     * stable table ID, so a rename of the source table is reported here without
+     * changing `catalog`
+     */
+    effectiveCatalog?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Current Unity Catalog name of the source table, resolved from its stable
+     * table ID
+     */
+    effectiveName?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Current Unity Catalog schema name of the source table, resolved from its
+     * stable table ID
+     */
+    effectiveSchema?: pulumi.Input<string | undefined>;
+    /**
+     * Whether to ingest the rows already present in the source table when
+     * ingestion first starts. Set true to ingest the existing rows and then every
+     * new commit. Set false, or leave unset, to ingest only rows written after the
+     * datasource starts. Defaults to false, and must be true for a Delta Sharing
+     * source table. Takes effect only at first start and cannot be changed. Reads
+     * return the value as supplied
+     */
+    includeExistingRows?: pulumi.Input<boolean | undefined>;
+    /**
+     * (string) - Resource name of the datasource, in the format `datasources/{datasource_id}`. Unlike the
+     * datasource's Unity Catalog location (`catalogName`, `schemaName`, and `datasourceName`),
+     * the name does not change when the datasource or its catalog or schema is renamed in Unity
+     * Catalog
+     */
+    name: pulumi.Input<string>;
+    /**
+     * Name of the schema the existing table lives in. Optional, but required when
+     * `catalog` is set; supplying `catalog` without `schema` is rejected. Defaults
+     * to the datasource's own schema. Cannot be changed. Reads return the value as
+     * supplied; the schema in use is reported in `effectiveSchema`
+     */
+    schema?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceHealthChecks {
+    /**
+     * (DatasourceEffectiveNoDataCheck) - The no-data check settings in effect, with defaults filled in for any value
+     * `health_checks.no_data_check` leaves unset
+     */
+    noDataCheck?: pulumi.Input<inputs.LakewatchDatasourceHealthChecksNoDataCheck | undefined>;
+}
+
+export interface LakewatchDatasourceHealthChecksNoDataCheck {
+    /**
+     * (boolean) - Whether event recovery is in effect for the datasource. False when event recovery is turned
+     * off or off by default for the datasource, or when the datasource does not support it. True
+     * for a datasource with no parsers even when it retains nothing, as described for
+     * `EventRecoveryQueue.enabled`
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * (string) - How long the datasource can go without new data before the check reports it: the requested
+     * `health_checks.no_data_check.threshold`, or 24 hours if none was requested. Always a whole
+     * number of hours
+     */
+    threshold?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceOwner {
+    /**
+     * Display name (user or SP name)
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Email (regular users only)
+     */
+    email?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this principal is a regular user, service principal, or system principal. Possible values are: `REGULAR_USER`, `SERVICE_PRINCIPAL`, `SYSTEM_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceParser {
+    /**
+     * (TableName) - The table this parser's data is written to: `targetTable` when supplied, otherwise the
+     * table derived from the datasource's catalog and schema and the parser name. Fixed once
+     * resolved, so a later parser rename does not move it. Populated on get, create, and update
+     * responses with the resolved table
+     */
+    effectiveTargetTable?: pulumi.Input<inputs.LakewatchDatasourceParserEffectiveTargetTable | undefined>;
+    id: pulumi.Input<string>;
+    /**
+     * Table that this parser's data is written to. The table must be in the datasource's catalog
+     * and schema. If unset, the table name is derived from the parser name. Reads return the value
+     * as supplied; the table the data is written to is reported in `effectiveTargetTable`
+     */
+    targetTable?: pulumi.Input<inputs.LakewatchDatasourceParserTargetTable | undefined>;
+    /**
+     * (integer) - Version number of the datasource, incremented on each update. Informational only; use
+     * `etag` for optimistic concurrency control
+     */
+    version: pulumi.Input<string>;
+}
+
+export interface LakewatchDatasourceParserEffectiveTargetTable {
+    /**
+     * Name of the Unity Catalog catalog that contains the datasource. Required on create and
+     * cannot be changed afterward. Reads return the value as supplied; the catalog's current name
+     * is reported in `effectiveCatalogName`
+     */
+    catalogName?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the Unity Catalog schema that contains the datasource. Required on create and
+     * cannot be changed afterward. Reads return the value as supplied; the schema's current name
+     * is reported in `effectiveSchemaName`
+     */
+    schemaName?: pulumi.Input<string | undefined>;
+    /**
+     * Unity Catalog table name
+     */
+    tableName: pulumi.Input<string>;
+}
+
+export interface LakewatchDatasourceParserTargetTable {
+    /**
+     * Name of the Unity Catalog catalog that contains the datasource. Required on create and
+     * cannot be changed afterward. Reads return the value as supplied; the catalog's current name
+     * is reported in `effectiveCatalogName`
+     */
+    catalogName?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the Unity Catalog schema that contains the datasource. Required on create and
+     * cannot be changed afterward. Reads return the value as supplied; the schema's current name
+     * is reported in `effectiveSchemaName`
+     */
+    schemaName?: pulumi.Input<string | undefined>;
+    /**
+     * Unity Catalog table name
+     */
+    tableName: pulumi.Input<string>;
+}
+
+export interface LakewatchDatasourceProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceSchedule {
+    /**
+     * Duration string defining the minimum cadence. May contain components
+     * for days, hours, minutes, seconds (e.g. `5d`, `5d3h`, `3d2h5m12s`,
+     * `12m16s`)
+     */
+    atLeastEvery?: pulumi.Input<string | undefined>;
+    /**
+     * `dedicated`, `inherited`, `automatic`, or a custom group name. Reads return
+     * the value as supplied. A rule whose schedule omits it runs on `dedicated`
+     */
+    computeGroup?: pulumi.Input<string | undefined>;
+    /**
+     * Run continuously (sentinel — must be `true` when set in this branch)
+     */
+    continuous?: pulumi.Input<boolean | undefined>;
+    /**
+     * Quartz cron expression
+     */
+    cronExpression?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the job is scheduled to run. Defaults to true
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Run when new files arrive at the datasource's location. Only Auto Loader datasource
+     * schedules accept this timing. The source must be a Unity Catalog volume or external location.
+     * The request is rejected when Lakewatch finds file events unavailable on that external
+     * location. A successful request doesn't prove that file events are delivered. It cannot be
+     * combined with `autoloader.queue_url` or `autoloader.aws_secret_scope`. If file events stop
+     * working later, the Jobs file arrival trigger lists the folder to decide when to start a run,
+     * and Lakewatch raises an alert on the datasource. Exceeding the folder's listing limit fails
+     * the check, so no run starts until a check succeeds. Auto Loader keeps discovering files as it
+     * did when the datasource was saved, so a run that reads file events can fail until they work
+     * again
+     */
+    fileArrival?: pulumi.Input<inputs.LakewatchDatasourceScheduleFileArrival | undefined>;
+}
+
+export interface LakewatchDatasourceScheduleFileArrival {
+    /**
+     * Minimum time since the trigger last fired before it starts another run, as a duration string
+     * (e.g. `10m`). Must be at least `1m`
+     */
+    minTimeBetweenTriggers: pulumi.Input<string>;
+    /**
+     * How long no new files must arrive before a run starts, as a duration string (e.g. `5m`).
+     * Each new file restarts the wait. Must be at least `1m` when set; unset means no wait
+     */
+    waitAfterLastChange?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceStatus {
+    /**
+     * (ResourceStatus) - Status of the datasource's ingestion job. It can be a `SYSTEM_MANAGED` Job. In that case, the
+     * datasource's creator and the identity it runs as (`effectiveRunAsPrincipal`) have
+     * view-only access, and the default Jobs list doesn't show it. Lakewatch can replace this Job,
+     * so its `jobId` can change
+     */
+    ingestionJob?: pulumi.Input<inputs.LakewatchDatasourceStatusIngestionJob | undefined>;
+    /**
+     * (ResourceStatus) - Recorded status of the pipeline that runs the datasource, set once that pipeline exists.
+     * `pipelineId` identifies it, and `lifecycleState` and `runState` report its state.
+     * `runState` can be the state of the Job run that starts the pipeline, so it can be `FAILED`
+     * for a run that failed before any pipeline update started
+     */
+    ingestionPipeline?: pulumi.Input<inputs.LakewatchDatasourceStatusIngestionPipeline | undefined>;
+}
+
+export interface LakewatchDatasourceStatusIngestionJob {
+    /**
+     * (string)
+     */
+    createTime?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - ID of the Databricks Job behind this status. When `pipelineId` is also set, this is the Job
+     * that starts the pipeline
+     */
+    jobId?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - When the most recent run completed. Pairs with `runState = SUCCEEDED`
+     */
+    lastCompleteTime?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Most recent error message or inactive event recovery capture diagnostic, if any.
+     * A capture diagnostic does not change the job or pipeline's `runState`
+     */
+    lastErrorMessage?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - When the most recent run started. Pairs with `runState = RUNNING`
+     */
+    lastStartTime?: pulumi.Input<string | undefined>;
+    /**
+     * (string)
+     */
+    lastStatusChangeTime?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Scheduling lifecycle of the resource's underlying job/pipeline: whether it
+     * is unscheduled, scheduled, stopped, or deleted. Distinct from `runState`,
+     * which reports the outcome of the most recent run. Possible values are: `DELETED`, `SCHEDULED`, `STOPPED`, `UNSCHEDULED`
+     */
+    lifecycleState?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - ID of the pipeline behind this status. Unset when only a Job backs it
+     */
+    pipelineId?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Possible values are: `CANCELED`, `FAILED`, `RUNNING`, `SUCCEEDED`
+     */
+    runState?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceStatusIngestionPipeline {
+    /**
+     * (string)
+     */
+    createTime?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - ID of the Databricks Job behind this status. When `pipelineId` is also set, this is the Job
+     * that starts the pipeline
+     */
+    jobId?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - When the most recent run completed. Pairs with `runState = SUCCEEDED`
+     */
+    lastCompleteTime?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Most recent error message or inactive event recovery capture diagnostic, if any.
+     * A capture diagnostic does not change the job or pipeline's `runState`
+     */
+    lastErrorMessage?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - When the most recent run started. Pairs with `runState = RUNNING`
+     */
+    lastStartTime?: pulumi.Input<string | undefined>;
+    /**
+     * (string)
+     */
+    lastStatusChangeTime?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Scheduling lifecycle of the resource's underlying job/pipeline: whether it
+     * is unscheduled, scheduled, stopped, or deleted. Distinct from `runState`,
+     * which reports the outcome of the most recent run. Possible values are: `DELETED`, `SCHEDULED`, `STOPPED`, `UNSCHEDULED`
+     */
+    lifecycleState?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - ID of the pipeline behind this status. Unset when only a Job backs it
+     */
+    pipelineId?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Possible values are: `CANCELED`, `FAILED`, `RUNNING`, `SUCCEEDED`
+     */
+    runState?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceUnityCatalogConnection {
+    /**
+     * Free-form key-value configuration for the managed ingestion pipeline
+     */
+    configuration?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Name of the Unity Catalog connection to ingest through
+     */
+    connectionName: pulumi.Input<string>;
+    /**
+     * (string) - Connector type of the connection, such as `SLACK_AUDIT_LOGS`. Resolved by the server from
+     * `connectionName` through Unity Catalog; not accepted as input
+     */
+    connector?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - The start time ingestion uses: the supplied `startTime`, or the creation time when it was
+     * omitted. Always populated
+     */
+    effectiveStartTime?: pulumi.Input<string | undefined>;
+    /**
+     * Whether to ingest retained history, supported by `boxAuditLogs` and
+     * `crowdstrikeEventStream`. New datasources default to false and start at first ingestion;
+     * true backfills retained events. Existing datasources without a stored choice keep the
+     * connector's default. Cannot be changed after creation
+     */
+    ingestHistoricalData?: pulumi.Input<boolean | undefined>;
+    /**
+     * Earliest source event time to ingest. Leave unset to start at creation time, with no
+     * history backfilled. Rejected if in the future, beyond the connector's history window, or
+     * for a connector without start-time support. Takes effect only at first start and cannot
+     * be changed. Reads return the value as supplied; the start time ingestion uses is reported
+     * in `effectiveStartTime`
+     */
+    startTime?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchDatasourceUpdatedBy {
+    /**
+     * Display name (user or SP name)
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Email (regular users only)
+     */
+    email?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this principal is a regular user, service principal, or system principal. Possible values are: `REGULAR_USER`, `SERVICE_PRINCIPAL`, `SYSTEM_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchParserCreatedBy {
+    /**
+     * Display name (user or SP name)
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Email (regular users only)
+     */
+    email?: pulumi.Input<string | undefined>;
+    /**
+     * User / service-principal ID
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this principal is a regular user, service principal, or system principal. Possible values are: `REGULAR_USER`, `SERVICE_PRINCIPAL`, `SYSTEM_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchParserOwner {
+    /**
+     * Display name (user or SP name)
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Email (regular users only)
+     */
+    email?: pulumi.Input<string | undefined>;
+    /**
+     * User / service-principal ID
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this principal is a regular user, service principal, or system principal. Possible values are: `REGULAR_USER`, `SERVICE_PRINCIPAL`, `SYSTEM_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchParserProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchParserVersionCreatedBy {
+    /**
+     * Display name (user or SP name)
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Email (regular users only)
+     */
+    email?: pulumi.Input<string | undefined>;
+    /**
+     * User / service-principal ID
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this principal is a regular user, service principal, or system principal. Possible values are: `REGULAR_USER`, `SERVICE_PRINCIPAL`, `SYSTEM_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchParserVersionProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchRuleBatch {
+    /**
+     * Custom-notebook user function. The output is used as input data for the
+     * rule
+     */
+    custom?: pulumi.Input<inputs.LakewatchRuleBatchCustom | undefined>;
+    /**
+     * SQL query evaluated as the rule input
+     */
+    sql?: pulumi.Input<inputs.LakewatchRuleBatchSql | undefined>;
+    /**
+     * SQL warehouse that runs this scheduled detection
+     */
+    warehouseId?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchRuleBatchCustom {
+    /**
+     * Fully-qualified notebook path, or a path relative to the configured base
+     * notebook directory
+     */
+    notebook: pulumi.Input<string>;
+    /**
+     * Optional arguments supplied when invoking the custom function
+     */
+    options?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+}
+
+export interface LakewatchRuleBatchSql {
+    /**
+     * Default catalog used to resolve unqualified identifiers in `query`. If
+     * unset, the rule's `catalogName` is used
+     */
+    defaultCatalogName?: pulumi.Input<string | undefined>;
+    /**
+     * Default schema used to resolve unqualified identifiers in `query`. If
+     * unset, the rule's `schemaName` is used
+     */
+    defaultSchemaName?: pulumi.Input<string | undefined>;
+    /**
+     * SQL query evaluated as the rule input
+     */
+    query: pulumi.Input<string>;
+}
+
+export interface LakewatchRuleConfigDefaultSchedule {
+    /**
+     * Defines the minimum cadence as a duration string. It may contain components
+     * for days, hours, minutes, and seconds (e.g. `5d`, `5d3h`, `3d2h5m12s`,
+     * `12m16s`)
+     */
+    atLeastEvery?: pulumi.Input<string | undefined>;
+    /**
+     * Defines the schedule using a Quartz cron expression
+     */
+    cronExpression?: pulumi.Input<string | undefined>;
+    /**
+     * Deprecated: use the rule's top-level `enabled`. Whether the rule is active; defaults to true.
+     * While both are accepted, the two always hold the same value
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+}
+
+export interface LakewatchRuleConfigProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchRuleConfigUpdatedBy {
+    /**
+     * Display name (user or SP name)
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Email (regular users only)
+     */
+    email?: pulumi.Input<string | undefined>;
+    /**
+     * User / service-principal ID
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this principal is a regular user, service principal, or system principal. Possible values are: `REGULAR_USER`, `SERVICE_PRINCIPAL`, `SYSTEM_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchRuleCreatedBy {
+    /**
+     * Display name (user or SP name)
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Email (regular users only)
+     */
+    email?: pulumi.Input<string | undefined>;
+    /**
+     * User / service-principal ID
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this principal is a regular user, service principal, or system principal. Possible values are: `REGULAR_USER`, `SERVICE_PRINCIPAL`, `SYSTEM_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchRuleMitre {
+    /**
+     * Human-readable MITRE sub-technique name
+     */
+    subTechnique?: pulumi.Input<string | undefined>;
+    /**
+     * MITRE sub-technique ID, such as `T1078.001`
+     */
+    subTechniqueId?: pulumi.Input<string | undefined>;
+    /**
+     * Adversary objective during this attack, such as `Command and Control`
+     */
+    tactic?: pulumi.Input<string | undefined>;
+    /**
+     * Structured framework that organizes adversary behaviors, such as
+     * `mitre-attack`
+     */
+    taxonomy?: pulumi.Input<string | undefined>;
+    /**
+     * Human-readable MITRE technique name
+     */
+    technique?: pulumi.Input<string | undefined>;
+    /**
+     * MITRE technique ID, such as `T1078`
+     */
+    techniqueId?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchRuleOriginalContentPack {
+    /**
+     * (string) - UUID of the content pack
+     */
+    uuid?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Pack version the resource was installed from
+     */
+    version?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchRuleOutput {
+    /**
+     * Key/value context to record from the input row. Values may contain SQL
+     * expressions in braces
+     */
+    context?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * If true, also record every column of the triggering input row. Custom
+     * context wins on key collision
+     */
+    defaultContext?: pulumi.Input<boolean | undefined>;
+    /**
+     * Column in the rule output that holds the event timestamp
+     */
+    eventTimeColumn?: pulumi.Input<string | undefined>;
+    /**
+     * Signal summary. May contain SQL expressions in braces that the
+     * server substitutes from the input row
+     */
+    summary?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchRuleOwner {
+    /**
+     * Display name (user or SP name)
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Email (regular users only)
+     */
+    email?: pulumi.Input<string | undefined>;
+    /**
+     * User / service-principal ID
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this principal is a regular user, service principal, or system principal. Possible values are: `REGULAR_USER`, `SERVICE_PRINCIPAL`, `SYSTEM_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchRuleProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchRuleSchedule {
+    /**
+     * Defines the minimum cadence as a duration string. It may contain components
+     * for days, hours, minutes, and seconds (e.g. `5d`, `5d3h`, `3d2h5m12s`,
+     * `12m16s`)
+     */
+    atLeastEvery?: pulumi.Input<string | undefined>;
+    /**
+     * Defines the schedule using a Quartz cron expression
+     */
+    cronExpression?: pulumi.Input<string | undefined>;
+    /**
+     * Deprecated: use the rule's top-level `enabled`. Whether the rule is active; defaults to true.
+     * While both are accepted, the two always hold the same value
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+}
+
+export interface LakewatchRuleStatus {
+    /**
+     * (string)
+     */
+    createTime?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - ID of the Databricks Job behind this status. When `pipelineId` is also set, this is the Job
+     * that starts the pipeline
+     */
+    jobId?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - When the most recent run completed. Pairs with `runState = SUCCEEDED`
+     */
+    lastCompleteTime?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Most recent error message or inactive event recovery capture diagnostic, if any.
+     * A capture diagnostic does not change the job or pipeline's `runState`
+     */
+    lastErrorMessage?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - When the most recent run started. Pairs with `runState = RUNNING`
+     */
+    lastStartTime?: pulumi.Input<string | undefined>;
+    /**
+     * (string)
+     */
+    lastStatusChangeTime?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Scheduling lifecycle of the resource's underlying job/pipeline: whether it
+     * is unscheduled, scheduled, stopped, or deleted. Distinct from `runState`,
+     * which reports the outcome of the most recent run. Possible values are: `DELETED`, `SCHEDULED`, `STOPPED`, `UNSCHEDULED`
+     */
+    lifecycleState?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - ID of the pipeline behind this status. Unset when only a Job backs it
+     */
+    pipelineId?: pulumi.Input<string | undefined>;
+    /**
+     * (string) - Possible values are: `CANCELED`, `FAILED`, `RUNNING`, `SUCCEEDED`
+     */
+    runState?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchRuleStreaming {
+    /**
+     * Row predicate that selects matching rows
+     */
+    predicate: pulumi.Input<inputs.LakewatchRuleStreamingPredicate>;
+    /**
+     * Source table whose rows are evaluated
+     */
+    source: pulumi.Input<inputs.LakewatchRuleStreamingSource>;
+}
+
+export interface LakewatchRuleStreamingPredicate {
+    /**
+     * A SQL expression suitable for a WHERE clause, not a SELECT query. Evaluated
+     * per input row; only stateless, row-local expressions are accepted
+     */
+    expression: pulumi.Input<string>;
+}
+
+export interface LakewatchRuleStreamingSource {
+    /**
+     * Fully-qualified Unity Catalog table in `catalog.schema.table` form
+     */
+    table: pulumi.Input<string>;
+}
+
+export interface LakewatchRuleTimerange {
+    /**
+     * Extends the start of the execution time range by a compact duration with integer
+     * days, hours, minutes, and seconds in that order, such as `1h30m` or `15m`.
+     * Zero duration disables extension. Unset or empty uses a fixed `15m` at execution
+     * time. Only the start moves; the end is unchanged. Has no effect on a detection
+     * query that does not use `IN_TIMERANGE`. Values must fit signed 64-bit microseconds
+     */
+    extendLookback?: pulumi.Input<string | undefined>;
+}
+
+export interface LakewatchRuleUpdatedBy {
+    /**
+     * Display name (user or SP name)
+     */
+    displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Email (regular users only)
+     */
+    email?: pulumi.Input<string | undefined>;
+    /**
+     * User / service-principal ID
+     */
+    id?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this principal is a regular user, service principal, or system principal. Possible values are: `REGULAR_USER`, `SERVICE_PRINCIPAL`, `SYSTEM_USER`
+     */
+    principalType?: pulumi.Input<string | undefined>;
 }
 
 export interface LibraryCran {
@@ -22398,6 +26858,10 @@ export interface ModelServingConfigServedEntity {
      */
     maxProvisionedThroughput?: pulumi.Input<number | undefined>;
     /**
+     * The maximum number of replicas (GPU instances serving the model) that a custom model on GPU can scale up to. Running replicas can briefly exceed it during updates. Conflicts with `workloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+     */
+    maxReplicas?: pulumi.Input<number | undefined>;
+    /**
      * The minimum provisioned concurrency that the endpoint can scale down to. Conflicts with `workloadSize`.
      */
     minProvisionedConcurrency?: pulumi.Input<number | undefined>;
@@ -22405,6 +26869,10 @@ export interface ModelServingConfigServedEntity {
      * The minimum tokens per second that the endpoint can scale down to.
      */
     minProvisionedThroughput?: pulumi.Input<number | undefined>;
+    /**
+     * The minimum number of replicas (GPU instances serving the model) that a custom model on GPU can scale down to. Defaults to `0`, and must be `0` with scale-to-zero. Running replicas can briefly fall below it during startup and recovery. Conflicts with `workloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+     */
+    minReplicas?: pulumi.Input<number | undefined>;
     /**
      * The name of a served entity. It must be unique across an endpoint. A served entity name can consist of alphanumeric characters, dashes, and underscores. If not specified for an external model, this field defaults to `external_model.name`, with '.' and ':' replaced with '-', and if not specified for other entities, it defaults to -.
      */
@@ -22902,6 +27370,7 @@ export interface ModelServingProvisionedThroughputConfigServedEntity {
      * The number of model units to be provisioned.
      */
     provisionedModelUnits: pulumi.Input<number>;
+    ptTerm?: pulumi.Input<string | undefined>;
 }
 
 export interface ModelServingProvisionedThroughputConfigTrafficConfig {
@@ -23070,9 +27539,21 @@ export interface MwsCustomerManagedKeysGcpKeyInfo {
 }
 
 export interface MwsNccPrivateEndpointRuleGcpEndpoint {
+    /**
+     * Set to `true` to select all supported services.
+     */
     allVpcScServices?: pulumi.Input<boolean | undefined>;
+    /**
+     * Block containing an `endpoints` list of Google API hostnames. The list is optional in the Pulumi schema. The API requires a valid target on apply.
+     */
     googleApiEndpoints?: pulumi.Input<inputs.MwsNccPrivateEndpointRuleGcpEndpointGoogleApiEndpoints | undefined>;
+    /**
+     * (GCP, Plugin Framework only) URI of the Private Service Connect endpoint created by Databricks.
+     */
     pscEndpointUri?: pulumi.Input<string | undefined>;
+    /**
+     * Nonempty service attachment URL, for example `projects/my-project/regions/us-east4/serviceAttachments/my-attachment`.
+     */
     serviceAttachment?: pulumi.Input<string | undefined>;
 }
 
@@ -23196,11 +27677,11 @@ export interface MwsNetworksGcpNetworkInfo {
      */
     networkProjectId: pulumi.Input<string>;
     /**
-     * @deprecated gcp_network_info.pod_ip_range_name is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-vpc
+     * @deprecated gcp_network_info.pod_ip_range_name is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.149.0/docs/guides/gcp-workspace#creating-a-vpc
      */
     podIpRangeName?: pulumi.Input<string | undefined>;
     /**
-     * @deprecated gcp_network_info.service_ip_range_name is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-vpc
+     * @deprecated gcp_network_info.service_ip_range_name is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.149.0/docs/guides/gcp-workspace#creating-a-vpc
      */
     serviceIpRangeName?: pulumi.Input<string | undefined>;
     /**
@@ -23267,11 +27748,11 @@ export interface MwsWorkspacesExternalCustomerInfo {
 
 export interface MwsWorkspacesGcpManagedNetworkConfig {
     /**
-     * @deprecated gcp_managed_network_config.gke_cluster_pod_ip_range is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-databricks-workspace
+     * @deprecated gcp_managed_network_config.gke_cluster_pod_ip_range is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.149.0/docs/guides/gcp-workspace#creating-a-databricks-workspace
      */
     gkeClusterPodIpRange?: pulumi.Input<string | undefined>;
     /**
-     * @deprecated gcp_managed_network_config.gke_cluster_service_ip_range is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.141.0/docs/guides/gcp-workspace#creating-a-databricks-workspace
+     * @deprecated gcp_managed_network_config.gke_cluster_service_ip_range is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.149.0/docs/guides/gcp-workspace#creating-a-databricks-workspace
      */
     gkeClusterServiceIpRange?: pulumi.Input<string | undefined>;
     subnetCidr: pulumi.Input<string>;
@@ -23303,12 +27784,20 @@ export interface NotebookProviderConfig {
 }
 
 export interface NotificationDestinationConfig {
+    asana?: pulumi.Input<inputs.NotificationDestinationConfigAsana | undefined>;
+    /**
+     * The configuration for a Slack channel reached through the Databricks app. The app must already be installed in the Slack workspace and connected to the Databricks workspace. It must contain the following:
+     */
     databricksAppSlack?: pulumi.Input<inputs.NotificationDestinationConfigDatabricksAppSlack | undefined>;
+    /**
+     * The configuration for a Microsoft Teams channel reached through the Databricks app. The app must already be installed in the Microsoft 365 tenant and connected to the Databricks workspace. It must contain the following:
+     */
     databricksAppTeams?: pulumi.Input<inputs.NotificationDestinationConfigDatabricksAppTeams | undefined>;
     /**
      * The email configuration of the Notification Destination. It must contain the following:
      */
     email?: pulumi.Input<inputs.NotificationDestinationConfigEmail | undefined>;
+    eventBridge?: pulumi.Input<inputs.NotificationDestinationConfigEventBridge | undefined>;
     /**
      * The Generic Webhook configuration of the Notification Destination. It must contain the following:
      */
@@ -23321,32 +27810,55 @@ export interface NotificationDestinationConfig {
      * The PagerDuty configuration of the Notification Destination. It must contain the following:
      */
     pagerduty?: pulumi.Input<inputs.NotificationDestinationConfigPagerduty | undefined>;
+    serviceNow?: pulumi.Input<inputs.NotificationDestinationConfigServiceNow | undefined>;
     /**
      * The Slack configuration of the Notification Destination. It must contain the following:
      */
     slack?: pulumi.Input<inputs.NotificationDestinationConfigSlack | undefined>;
 }
 
+export interface NotificationDestinationConfigAsana {
+    personalAccessToken?: pulumi.Input<string | undefined>;
+    personalAccessTokenSet?: pulumi.Input<boolean | undefined>;
+    ruleTrigger?: pulumi.Input<inputs.NotificationDestinationConfigAsanaRuleTrigger | undefined>;
+    taskCreation?: pulumi.Input<inputs.NotificationDestinationConfigAsanaTaskCreation | undefined>;
+}
+
+export interface NotificationDestinationConfigAsanaRuleTrigger {
+    anchorTaskGid?: pulumi.Input<string | undefined>;
+    ruleTriggerGid?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationDestinationConfigAsanaTaskCreation {
+    projectGid?: pulumi.Input<string | undefined>;
+}
+
 export interface NotificationDestinationConfigDatabricksAppSlack {
     /**
-     * Slack channel ID for notifications.
+     * Slack channel ID notifications are posted to.
      */
     channelId?: pulumi.Input<string | undefined>;
     channelIdSet?: pulumi.Input<boolean | undefined>;
+    /**
+     * Slack workspace (team) ID the Databricks app is installed in.
+     */
     teamId?: pulumi.Input<string | undefined>;
     teamIdSet?: pulumi.Input<boolean | undefined>;
 }
 
 export interface NotificationDestinationConfigDatabricksAppTeams {
     /**
-     * Slack channel ID for notifications.
+     * Teams channel ID notifications are posted to.
      */
     channelId?: pulumi.Input<string | undefined>;
     channelIdSet?: pulumi.Input<boolean | undefined>;
+    /**
+     * Microsoft Entra group ID of the team that owns the channel.
+     */
     teamId?: pulumi.Input<string | undefined>;
     teamIdSet?: pulumi.Input<boolean | undefined>;
     /**
-     * Tenant ID for Microsoft Teams App.
+     * Microsoft Entra tenant ID of the Microsoft 365 tenant the app is installed in.
      */
     tenantId?: pulumi.Input<string | undefined>;
     tenantIdSet?: pulumi.Input<boolean | undefined>;
@@ -23359,6 +27871,11 @@ export interface NotificationDestinationConfigEmail {
     addresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
+export interface NotificationDestinationConfigEventBridge {
+    eventBusArn?: pulumi.Input<string | undefined>;
+    roleArn?: pulumi.Input<string | undefined>;
+}
+
 export interface NotificationDestinationConfigGenericWebhook {
     /**
      * The password for basic authentication.
@@ -23366,15 +27883,30 @@ export interface NotificationDestinationConfigGenericWebhook {
     password?: pulumi.Input<string | undefined>;
     passwordSet?: pulumi.Input<boolean | undefined>;
     /**
-     * The Generic Webhook URL.
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only password for basic authentication, not stored in the Pulumi state. Conflicts with `password`. Requires `configWoVersion`. The API accepts a username and a password only together.
+     */
+    passwordWo?: pulumi.Input<string | undefined>;
+    /**
+     * The Generic Webhook URL. Exactly one of `url` or `urlWo` must be set.
      */
     url?: pulumi.Input<string | undefined>;
     urlSet?: pulumi.Input<boolean | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Generic Webhook URL, not stored in the Pulumi state. Use it when the URL contains a token. Requires `configWoVersion`.
+     */
+    urlWo?: pulumi.Input<string | undefined>;
     /**
      * The username for basic authentication.
      */
     username?: pulumi.Input<string | undefined>;
     usernameSet?: pulumi.Input<boolean | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only username for basic authentication, not stored in the Pulumi state. Conflicts with `username`. Requires `configWoVersion`.
+     */
+    usernameWo?: pulumi.Input<string | undefined>;
 }
 
 export interface NotificationDestinationConfigMicrosoftTeams {
@@ -23389,6 +27921,11 @@ export interface NotificationDestinationConfigMicrosoftTeams {
     authSecret?: pulumi.Input<string | undefined>;
     authSecretSet?: pulumi.Input<boolean | undefined>;
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret for Microsoft Teams App authentication, not stored in the Pulumi state. Conflicts with `authSecret`. Requires `configWoVersion`. The API accepts a secret only together with `appId`, `channelUrl` and `tenantId`.
+     */
+    authSecretWo?: pulumi.Input<string | undefined>;
+    /**
      * Channel URL for Microsoft Teams App.
      */
     channelUrl?: pulumi.Input<string | undefined>;
@@ -23399,18 +27936,40 @@ export interface NotificationDestinationConfigMicrosoftTeams {
     tenantId?: pulumi.Input<string | undefined>;
     tenantIdSet?: pulumi.Input<boolean | undefined>;
     /**
-     * The Microsoft Teams webhook URL.
+     * The Microsoft Teams webhook URL. Exactly one of `url` or `urlWo` must be set.
      */
     url?: pulumi.Input<string | undefined>;
     urlSet?: pulumi.Input<boolean | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Microsoft Teams webhook URL, not stored in the Pulumi state. Requires `configWoVersion`.
+     */
+    urlWo?: pulumi.Input<string | undefined>;
 }
 
 export interface NotificationDestinationConfigPagerduty {
     /**
-     * The PagerDuty integration key.
+     * The PagerDuty integration key. Exactly one of `integrationKey` or `integrationKeyWo` must be set.
      */
     integrationKey?: pulumi.Input<string | undefined>;
     integrationKeySet?: pulumi.Input<boolean | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only PagerDuty integration key, not stored in the Pulumi state. Requires `configWoVersion`.
+     */
+    integrationKeyWo?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationDestinationConfigServiceNow {
+    oauthClientId?: pulumi.Input<string | undefined>;
+    oauthClientIdSet?: pulumi.Input<boolean | undefined>;
+    oauthClientSecret?: pulumi.Input<string | undefined>;
+    oauthClientSecretSet?: pulumi.Input<boolean | undefined>;
+    oauthTokenUrl?: pulumi.Input<string | undefined>;
+    oauthTokenUrlSet?: pulumi.Input<boolean | undefined>;
+    tableScope?: pulumi.Input<string | undefined>;
+    url?: pulumi.Input<string | undefined>;
+    urlSet?: pulumi.Input<boolean | undefined>;
 }
 
 export interface NotificationDestinationConfigSlack {
@@ -23425,10 +27984,20 @@ export interface NotificationDestinationConfigSlack {
     oauthToken?: pulumi.Input<string | undefined>;
     oauthTokenSet?: pulumi.Input<boolean | undefined>;
     /**
-     * The Slack webhook URL.
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only OAuth token for Slack authentication, not stored in the Pulumi state. Conflicts with `oauthToken`. Requires `configWoVersion`.
+     */
+    oauthTokenWo?: pulumi.Input<string | undefined>;
+    /**
+     * The Slack webhook URL. Exactly one of `url` or `urlWo` must be set.
      */
     url?: pulumi.Input<string | undefined>;
     urlSet?: pulumi.Input<boolean | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Slack webhook URL, not stored in the Pulumi state. Requires `configWoVersion`.
+     */
+    urlWo?: pulumi.Input<string | undefined>;
 }
 
 export interface NotificationDestinationProviderConfig {
@@ -23919,6 +28488,7 @@ export interface PipelineIngestionDefinitionObjectSchema {
 }
 
 export interface PipelineIngestionDefinitionObjectSchemaConnectorOptions {
+    adobeAnalyticsOptions?: pulumi.Input<inputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsAdobeAnalyticsOptions | undefined>;
     apiSourceConnectorOptions?: pulumi.Input<inputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsApiSourceConnectorOptions | undefined>;
     confluenceOptions?: pulumi.Input<inputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsConfluenceOptions | undefined>;
     gdriveOptions?: pulumi.Input<inputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsGdriveOptions | undefined>;
@@ -23936,6 +28506,21 @@ export interface PipelineIngestionDefinitionObjectSchemaConnectorOptions {
     smartsheetOptions?: pulumi.Input<inputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsSmartsheetOptions | undefined>;
     tiktokAdsOptions?: pulumi.Input<inputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsTiktokAdsOptions | undefined>;
     zendeskSupportOptions?: pulumi.Input<inputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsZendeskSupportOptions | undefined>;
+}
+
+export interface PipelineIngestionDefinitionObjectSchemaConnectorOptionsAdobeAnalyticsOptions {
+    aggregationWindow: pulumi.Input<string>;
+    customReportOptions: pulumi.Input<inputs.PipelineIngestionDefinitionObjectSchemaConnectorOptionsAdobeAnalyticsOptionsCustomReportOptions>;
+    syncStartDate: pulumi.Input<string>;
+}
+
+export interface PipelineIngestionDefinitionObjectSchemaConnectorOptionsAdobeAnalyticsOptionsCustomReportOptions {
+    calculatedMetrics?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    dimensions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    includeAllReportSuites: pulumi.Input<boolean>;
+    includeSpecificReportSuites?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    metrics?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    segments?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface PipelineIngestionDefinitionObjectSchemaConnectorOptionsApiSourceConnectorOptions {
@@ -24384,6 +28969,7 @@ export interface PipelineIngestionDefinitionObjectTable {
 }
 
 export interface PipelineIngestionDefinitionObjectTableConnectorOptions {
+    adobeAnalyticsOptions?: pulumi.Input<inputs.PipelineIngestionDefinitionObjectTableConnectorOptionsAdobeAnalyticsOptions | undefined>;
     apiSourceConnectorOptions?: pulumi.Input<inputs.PipelineIngestionDefinitionObjectTableConnectorOptionsApiSourceConnectorOptions | undefined>;
     confluenceOptions?: pulumi.Input<inputs.PipelineIngestionDefinitionObjectTableConnectorOptionsConfluenceOptions | undefined>;
     gdriveOptions?: pulumi.Input<inputs.PipelineIngestionDefinitionObjectTableConnectorOptionsGdriveOptions | undefined>;
@@ -24401,6 +28987,21 @@ export interface PipelineIngestionDefinitionObjectTableConnectorOptions {
     smartsheetOptions?: pulumi.Input<inputs.PipelineIngestionDefinitionObjectTableConnectorOptionsSmartsheetOptions | undefined>;
     tiktokAdsOptions?: pulumi.Input<inputs.PipelineIngestionDefinitionObjectTableConnectorOptionsTiktokAdsOptions | undefined>;
     zendeskSupportOptions?: pulumi.Input<inputs.PipelineIngestionDefinitionObjectTableConnectorOptionsZendeskSupportOptions | undefined>;
+}
+
+export interface PipelineIngestionDefinitionObjectTableConnectorOptionsAdobeAnalyticsOptions {
+    aggregationWindow: pulumi.Input<string>;
+    customReportOptions: pulumi.Input<inputs.PipelineIngestionDefinitionObjectTableConnectorOptionsAdobeAnalyticsOptionsCustomReportOptions>;
+    syncStartDate: pulumi.Input<string>;
+}
+
+export interface PipelineIngestionDefinitionObjectTableConnectorOptionsAdobeAnalyticsOptionsCustomReportOptions {
+    calculatedMetrics?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    dimensions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    includeAllReportSuites: pulumi.Input<boolean>;
+    includeSpecificReportSuites?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    metrics?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    segments?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface PipelineIngestionDefinitionObjectTableConnectorOptionsApiSourceConnectorOptions {
@@ -24940,6 +29541,53 @@ export interface PipelineRunAs {
     userName?: pulumi.Input<string | undefined>;
 }
 
+export interface PipelineTesting {
+    environment?: pulumi.Input<inputs.PipelineTestingEnvironment | undefined>;
+    sources?: pulumi.Input<pulumi.Input<inputs.PipelineTestingSource>[] | undefined>;
+}
+
+export interface PipelineTestingEnvironment {
+    /**
+     * a list of pip dependencies, as supported by the version of pip in this environment. Each dependency is a [pip requirement file line](https://pip.pypa.io/en/stable/reference/requirements-file-format/).  See [API docs](https://docs.databricks.com/api/azure/workspace/pipelines/create#environment-dependencies) for more information.
+     *
+     * Example:
+     *
+     * ```typescript
+     * import * as pulumi from "@pulumi/pulumi";
+     * import * as databricks from "@pulumi/databricks";
+     *
+     * const _this = new databricks.Pipeline("this", {
+     *     name: "Serverless demo",
+     *     serverless: true,
+     *     catalog: "main",
+     *     schema: "ldp_demo",
+     *     environment: {
+     *         dependencies: [
+     *             "foo==0.0.1",
+     *             "-r /Workspace/Users/user.name/my-pipeline/requirements.txt",
+     *             "/Volumes/main/default/libs/my_lib.whl",
+     *         ],
+     *     },
+     * });
+     * ```
+     */
+    dependencies?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface PipelineTestingSource {
+    /**
+     * The unified field to include source code. Each entry should have the `include` attribute that can specify a notebook path, a file path, or a folder path that ends `/**` (to include everything from that folder). This field cannot be used together with `notebook` or `file`.
+     */
+    glob?: pulumi.Input<inputs.PipelineTestingSourceGlob | undefined>;
+}
+
+export interface PipelineTestingSourceGlob {
+    /**
+     * Paths to include.
+     */
+    include?: pulumi.Input<string | undefined>;
+}
+
 export interface PipelineTrigger {
     cron?: pulumi.Input<inputs.PipelineTriggerCron | undefined>;
     manual?: pulumi.Input<inputs.PipelineTriggerManual | undefined>;
@@ -25077,6 +29725,180 @@ export interface PolicyInfoRowFilterUsingFunctionArgExpressionTagIntrospectionCo
 
 export interface PolicyInfoRowFilterUsingFunctionArgExpressionTagIntrospectionTagValue {
     tagKey: pulumi.Input<string>;
+}
+
+export interface PolicyInfoService {
+    /**
+     * A Databricks-provided policy
+     */
+    builtin?: pulumi.Input<inputs.PolicyInfoServiceBuiltin | undefined>;
+    /**
+     * Conversation history made available to the policy evaluator. Supported only for policies on
+     * model services and model provider services, and requires the PRE_CALL phase unless the policy
+     * is external. Not supported for sensitive-data or HALLUCINATION policies.
+     *
+     * How the window applies depends on the policy:
+     * - LLM judges (built-in and custom) evaluate the windowed conversation in PRE_CALL. In
+     *   POST_CALL they evaluate only the response.
+     * - External policies receive the model request trimmed to the window, in both phases.
+     * - SQL and Python functions receive the windowed conversation in `event.context.conversation`,
+     *   in both phases. The rest of `event` is not trimmed.
+     *
+     * If unset, the entire conversation is made available, the same as an empty window
+     */
+    conversationWindow?: pulumi.Input<inputs.PolicyInfoServiceConversationWindow | undefined>;
+    /**
+     * A user-defined policy, such as a Unity Catalog function or an LLM judge with your prompt
+     */
+    custom?: pulumi.Input<inputs.PolicyInfoServiceCustom | undefined>;
+    /**
+     * A policy evaluated by a partner or another external provider
+     */
+    external?: pulumi.Input<inputs.PolicyInfoServiceExternal | undefined>;
+    /**
+     * Whether policy outcomes are enforced or only recorded. Possible values are: `ENFORCE`, `LOG`
+     */
+    mode: pulumi.Input<string>;
+    /**
+     * Invocation phases in which the policy runs. Required for every policy except SQL and Python
+     * function policies, which always run in both PRE_CALL and POST_CALL and distinguish them with
+     * `event.type`; for those, leave it unset or specify both
+     */
+    phases?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Order in which policies that apply to the same invocation run, from 1 to 100. Lower ranks run
+     * first on the request and last on the response. If unset, the policy runs after all ranked
+     * policies on the request and before them on the response
+     */
+    rank?: pulumi.Input<number | undefined>;
+    /**
+     * How POST_CALL policies are evaluated on streamed responses. If unset, responses use full
+     * response evaluation (FULLY_BUFFERED) and do not stream. Applies when the policy and request
+     * support streaming evaluation. Not supported for policies on MCP services. Possible values are: `FULLY_BUFFERED`, `WINDOWED_SYNC`
+     */
+    streamMode?: pulumi.Input<string | undefined>;
+}
+
+export interface PolicyInfoServiceBuiltin {
+    llmJudge?: pulumi.Input<inputs.PolicyInfoServiceBuiltinLlmJudge | undefined>;
+    /**
+     * Deterministic sensitive-data detection
+     */
+    sensitiveData?: pulumi.Input<inputs.PolicyInfoServiceBuiltinSensitiveData | undefined>;
+}
+
+export interface PolicyInfoServiceBuiltinLlmJudge {
+    /**
+     * Databricks-provided guardrail to run. Possible values are: `HALLUCINATION`, `JAILBREAK`, `UNSAFE_CONTENT`
+     */
+    guardrail: pulumi.Input<string>;
+    /**
+     * (boolean) - Whether the referenced connection has been deleted or can no longer be found. If its name
+     * can no longer be determined, `connectionName` is empty
+     */
+    isDeleted?: pulumi.Input<boolean | undefined>;
+    modelServiceName: pulumi.Input<string>;
+}
+
+export interface PolicyInfoServiceBuiltinSensitiveData {
+    action: pulumi.Input<string>;
+    /**
+     * One to 15 data classifiers to apply. Classifier names must be unique.
+     * A PATCH request that selects only `service.builtin.sensitive_data.action` in the update
+     * mask can omit this field. The policy keeps its stored classifiers
+     */
+    classifiers: pulumi.Input<pulumi.Input<inputs.PolicyInfoServiceBuiltinSensitiveDataClassifier>[]>;
+}
+
+export interface PolicyInfoServiceBuiltinSensitiveDataClassifier {
+    /**
+     * Resource name of a built-in data classifier, in the form
+     * `classifiers/system.data_classification.{classifier}`, such as
+     * `classifiers/system.data_classification.us_ssn`. The classifier name must be lowercase
+     */
+    classifierName: pulumi.Input<string>;
+}
+
+export interface PolicyInfoServiceConversationWindow {
+    /**
+     * Maximum number of recent conversation turns made available to the evaluator, from 1 to 100.
+     * Unset means the entire conversation
+     */
+    maxTurns?: pulumi.Input<number | undefined>;
+}
+
+export interface PolicyInfoServiceCustom {
+    llmJudge?: pulumi.Input<inputs.PolicyInfoServiceCustomLlmJudge | undefined>;
+    /**
+     * A Python Unity Catalog function
+     */
+    pythonFunction?: pulumi.Input<inputs.PolicyInfoServiceCustomPythonFunction | undefined>;
+    /**
+     * A SQL Unity Catalog function
+     */
+    sqlFunction?: pulumi.Input<inputs.PolicyInfoServiceCustomSqlFunction | undefined>;
+}
+
+export interface PolicyInfoServiceCustomLlmJudge {
+    action: pulumi.Input<string>;
+    /**
+     * (boolean) - Whether the referenced connection has been deleted or can no longer be found. If its name
+     * can no longer be determined, `connectionName` is empty
+     */
+    isDeleted?: pulumi.Input<boolean | undefined>;
+    modelServiceName: pulumi.Input<string>;
+    /**
+     * Policy prompt evaluated by the LLM judge. Must not exceed 8 KiB
+     */
+    prompt: pulumi.Input<string>;
+}
+
+export interface PolicyInfoServiceCustomPythonFunction {
+    /**
+     * Configuration supplied to the Python function as its `config` argument. Up to 32 entries
+     * with keys of up to 256 characters; the serialized configuration must not exceed 8 KiB
+     */
+    config?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    functionName: pulumi.Input<string>;
+    /**
+     * (boolean) - Whether the referenced connection has been deleted or can no longer be found. If its name
+     * can no longer be determined, `connectionName` is empty
+     */
+    isDeleted?: pulumi.Input<boolean | undefined>;
+}
+
+export interface PolicyInfoServiceCustomSqlFunction {
+    functionName: pulumi.Input<string>;
+    /**
+     * (boolean) - Whether the referenced connection has been deleted or can no longer be found. If its name
+     * can no longer be determined, `connectionName` is empty
+     */
+    isDeleted?: pulumi.Input<boolean | undefined>;
+}
+
+export interface PolicyInfoServiceExternal {
+    /**
+     * Resource name of the Unity Catalog connection used to call the external provider, in the form
+     * `connections/{catalog}.{schema}.{connection}`
+     */
+    connectionName: pulumi.Input<string>;
+    /**
+     * (boolean) - Whether the referenced connection has been deleted or can no longer be found. If its name
+     * can no longer be determined, `connectionName` is empty
+     */
+    isDeleted?: pulumi.Input<boolean | undefined>;
+    /**
+     * Subpath appended to the connection's base URL. If unset, `/` is used
+     */
+    path?: pulumi.Input<string | undefined>;
+    /**
+     * Provider-specific configuration supplied on every evaluation, as a JSON object
+     */
+    policyConfig?: pulumi.Input<string | undefined>;
+    /**
+     * Maximum external evaluation time, from 1ms to 10s. If unset, 5 seconds is used
+     */
+    timeout?: pulumi.Input<string | undefined>;
 }
 
 export interface PostgresBranchProviderConfig {
@@ -25387,24 +30209,25 @@ export interface PostgresEndpointSpec {
     group?: pulumi.Input<inputs.PostgresEndpointSpecGroup | undefined>;
     /**
      * When set to true, explicitly disables automatic suspension (never suspend).
-     * Should be set to true when provided.
+     * The value must be true when provided.
      * Mutually exclusive with `suspendTimeoutDuration`
      */
     noSuspension?: pulumi.Input<boolean | undefined>;
     /**
-     * (EndpointSettings)
+     * (EndpointSettings) - The Postgres server parameters currently set on the compute endpoint
      */
     settings?: pulumi.Input<inputs.PostgresEndpointSpecSettings | undefined>;
     /**
-     * (string) - Duration of inactivity after which the compute endpoint is automatically suspended
+     * (string) - Duration of inactivity after which the compute endpoint is automatically suspended. Absent when
+     * automatic suspension is disabled
      */
     suspendTimeoutDuration?: pulumi.Input<string | undefined>;
 }
 
 export interface PostgresEndpointSpecGroup {
     /**
-     * (boolean) - Whether read-only connections to read-write endpoints are allowed. Only relevant if read replicas are configured
-     * by specifying size.max > 1
+     * (boolean) - Whether read-only connections to read-write endpoints are allowed. Only relevant if the endpoint has more than
+     * one compute (`max` greater than 1)
      */
     enableReadableSecondaries?: pulumi.Input<boolean | undefined>;
     max: pulumi.Input<number>;
@@ -25413,7 +30236,8 @@ export interface PostgresEndpointSpecGroup {
 
 export interface PostgresEndpointSpecSettings {
     /**
-     * A raw representation of Postgres settings
+     * Postgres server parameters to set on the compute endpoint, keyed by parameter name. Each value is
+     * given as a string
      */
     pgSettings?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -25429,7 +30253,7 @@ export interface PostgresEndpointStatus {
      */
     autoscalingLimitMinCu?: pulumi.Input<number | undefined>;
     /**
-     * (string) - Possible values are: `ACTIVE`, `DEGRADED`, `IDLE`, `INIT`
+     * (string) - The state the compute endpoint is in now. Possible values are: `ACTIVE`, `DEGRADED`, `IDLE`, `INIT`
      */
     currentState?: pulumi.Input<string | undefined>;
     /**
@@ -25440,7 +30264,7 @@ export interface PostgresEndpointStatus {
      */
     disabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The part of the name, chosen by the user when the resource was created
+     * The endpoint ID chosen when the endpoint was created. It is the final segment of `name`
      */
     endpointId?: pulumi.Input<string | undefined>;
     /**
@@ -25460,23 +30284,24 @@ export interface PostgresEndpointStatus {
      */
     lastActiveTime?: pulumi.Input<string | undefined>;
     /**
-     * (string) - Possible values are: `ACTIVE`, `DEGRADED`, `IDLE`, `INIT`
+     * (string) - The state the compute endpoint is transitioning to, if a transition is in progress. Possible values are: `ACTIVE`, `DEGRADED`, `IDLE`, `INIT`
      */
     pendingState?: pulumi.Input<string | undefined>;
     /**
-     * (EndpointSettings)
+     * (EndpointSettings) - The Postgres server parameters currently set on the compute endpoint
      */
     settings?: pulumi.Input<inputs.PostgresEndpointStatusSettings | undefined>;
     /**
-     * (string) - Duration of inactivity after which the compute endpoint is automatically suspended
+     * (string) - Duration of inactivity after which the compute endpoint is automatically suspended. Absent when
+     * automatic suspension is disabled
      */
     suspendTimeoutDuration?: pulumi.Input<string | undefined>;
 }
 
 export interface PostgresEndpointStatusGroup {
     /**
-     * (boolean) - Whether read-only connections to read-write endpoints are allowed. Only relevant if read replicas are configured
-     * by specifying size.max > 1
+     * (boolean) - Whether read-only connections to read-write endpoints are allowed. Only relevant if the endpoint has more than
+     * one compute (`max` greater than 1)
      */
     enableReadableSecondaries?: pulumi.Input<boolean | undefined>;
     max: pulumi.Input<number>;
@@ -25508,7 +30333,8 @@ export interface PostgresEndpointStatusHosts {
 
 export interface PostgresEndpointStatusSettings {
     /**
-     * A raw representation of Postgres settings
+     * Postgres server parameters to set on the compute endpoint, keyed by parameter name. Each value is
+     * given as a string
      */
     pgSettings?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -25534,7 +30360,7 @@ export interface PostgresProjectInitialEndpointSpec {
 export interface PostgresProjectInitialEndpointSpecGroup {
     /**
      * Whether to allow read-only connections to read-write endpoints. Only relevant for read-write endpoints where
-     * size.max > 1
+     * `max` is greater than 1. When enabled, the endpoint also reports a read-only host in `status.hosts`
      */
     enableReadableSecondaries?: pulumi.Input<boolean | undefined>;
     /**
@@ -25628,6 +30454,10 @@ export interface PostgresProjectStatus {
      */
     computeLastActiveTime?: pulumi.Input<string | undefined>;
     /**
+     * (string) - The compute policy that is applied to the project
+     */
+    computePolicyId?: pulumi.Input<string | undefined>;
+    /**
      * (list of ProjectCustomTag) - The effective custom tags associated with the project
      */
     customTags?: pulumi.Input<pulumi.Input<inputs.PostgresProjectStatusCustomTag>[] | undefined>;
@@ -25660,7 +30490,7 @@ export interface PostgresProjectStatus {
      */
     pgVersion?: pulumi.Input<number | undefined>;
     /**
-     * The part of the name, chosen by the user when the resource was created
+     * The project ID chosen when the project was created. It is the final segment of `name`
      */
     projectId?: pulumi.Input<string | undefined>;
     /**
@@ -25707,8 +30537,17 @@ export interface PostgresRoleSpec {
 }
 
 export interface PostgresRoleSpecAttributes {
+    /**
+     * Whether the role bypasses every row-level security policy (the Postgres BYPASSRLS attribute)
+     */
     bypassrls?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether the role can create databases (the Postgres CREATEDB attribute)
+     */
     createdb?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether the role can create, alter and drop other roles (the Postgres CREATEROLE attribute)
+     */
     createrole?: pulumi.Input<boolean | undefined>;
 }
 
@@ -25725,8 +30564,17 @@ export interface PostgresRoleStatus {
 }
 
 export interface PostgresRoleStatusAttributes {
+    /**
+     * Whether the role bypasses every row-level security policy (the Postgres BYPASSRLS attribute)
+     */
     bypassrls?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether the role can create databases (the Postgres CREATEDB attribute)
+     */
     createdb?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether the role can create, alter and drop other roles (the Postgres CREATEROLE attribute)
+     */
     createrole?: pulumi.Input<boolean | undefined>;
 }
 
@@ -25748,8 +30596,9 @@ export interface PostgresSnapshotScheduleSchedule {
     monthlySchedule?: pulumi.Input<inputs.PostgresSnapshotScheduleScheduleMonthlySchedule | undefined>;
     /**
      * How long snapshots from this cadence are kept before automatic deletion.
-     * Must be at least 1 hour. Applied when a snapshot is taken; not retroactive,
-     * so changing it affects only later snapshots
+     * The retention must be between 1 hour and 35 days. It is applied when a
+     * snapshot is taken and is not retroactive, so changing it affects only later
+     * snapshots
      */
     retention: pulumi.Input<string>;
     /**
@@ -25795,9 +30644,12 @@ export interface PostgresSyncedTableSpec {
      */
     acceleratedSync?: pulumi.Input<boolean | undefined>;
     /**
-     * The full resource name the branch associated with the table.
+     * The full resource name of the branch that contains the synced table.
      *
-     * Format: "projects/{project_id}/branches/{branch_id}"
+     * Format: "projects/{project_id}/branches/{branch_id}".
+     *
+     * A value must be specified when creating a synced table inside a standard catalog. Inside a
+     * Lakebase catalog it can be omitted, and if specified it must match the branch of that catalog
      */
     branch?: pulumi.Input<string | undefined>;
     /**
@@ -25809,10 +30661,11 @@ export interface PostgresSyncedTableSpec {
      */
     createDatabaseObjectsIfMissing?: pulumi.Input<boolean | undefined>;
     /**
-     * ID of an existing pipeline to bin-pack this synced table into.
+     * ID of an existing pipeline to bin-pack this synced table into. The pipeline must be a synced
+     * table pipeline that runs continuously if and only if schedulingPolicy is CONTINUOUS.
      * At most one of existingPipelineId and newPipelineSpec should be defined.
      *
-     * The pipeline used for the synced table is returned via the top level pipelineId attribute
+     * The pipeline used for the synced table is returned in status.pipeline_id
      */
     existingPipelineId?: pulumi.Input<string | undefined>;
     /**
@@ -25823,24 +30676,23 @@ export interface PostgresSyncedTableSpec {
      * Specification for creating a new pipeline.
      * At most one of existingPipelineId and newPipelineSpec should be defined.
      *
-     * The pipeline used for the synced table is returned via the top level pipelineId attribute
+     * The pipeline used for the synced table is returned in status.pipeline_id
      */
     newPipelineSpec?: pulumi.Input<inputs.PostgresSyncedTableSpecNewPipelineSpec | undefined>;
     /**
-     * The Postgres database name where the synced table will be created in.
-     *
-     * If this synced table is created inside a Lakebase Catalog, this attribute can be omitted on creation and is inferred
-     * from the postgresDatabase associated with the Lakebase Catalog. If specified when inside a Lakebase Catalog, the value must match.
-     *
-     * A value must be specified when creating a synced table inside a Standard Catalog
+     * The name of the Postgres database where the synced table is created. A value must be specified
+     * on creation. If the synced table is created inside a Lakebase catalog, the value must match the
+     * Postgres database of that catalog
      */
     postgresDatabase?: pulumi.Input<string | undefined>;
     /**
-     * Primary Key columns to be used for data insert/update in the destination
+     * Primary Key columns to be used for data insert/update in the destination. At least one column
+     * must be specified
      */
     primaryKeyColumns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Scheduling policy of the underlying pipeline. Possible values are: `CONTINUOUS`, `SNAPSHOT`, `TRIGGERED`
+     * Scheduling policy of the underlying pipeline. A value must be specified on creation. See
+     * https://docs.databricks.com/aws/en/oltp/projects/sync-tables for how to choose a sync mode. Possible values are: `CONTINUOUS`, `SNAPSHOT`, `TRIGGERED`
      */
     schedulingPolicy?: pulumi.Input<string | undefined>;
     /**
@@ -25939,7 +30791,8 @@ export interface PostgresSyncedTableStatus {
      */
     message?: pulumi.Input<string | undefined>;
     /**
-     * (SyncedTablePipelineProgress)
+     * (SyncedTablePipelineProgress) - Progress of the sync that is currently running, either the initial data load or an update of a
+     * triggered or snapshot synced table
      */
     ongoingSyncProgress?: pulumi.Input<inputs.PostgresSyncedTableStatusOngoingSyncProgress | undefined>;
     /**
@@ -25962,7 +30815,7 @@ export interface PostgresSyncedTableStatus {
 
 export interface PostgresSyncedTableStatusLastSync {
     /**
-     * (DeltaTableSyncInfo)
+     * (DeltaTableSyncInfo) - The source Delta table version that the last successful sync read
      */
     deltaTableSyncInfo?: pulumi.Input<inputs.PostgresSyncedTableStatusLastSyncDeltaTableSyncInfo | undefined>;
     /**
@@ -26499,6 +31352,7 @@ export interface RestrictWorkspaceAdminsSettingProviderConfig {
 }
 
 export interface RestrictWorkspaceAdminsSettingRestrictWorkspaceAdmins {
+    disableDomainCreation?: pulumi.Input<boolean | undefined>;
     disableGovTagCreation?: pulumi.Input<boolean | undefined>;
     /**
      * The restrict workspace admins status for the workspace.
@@ -26527,7 +31381,7 @@ export interface RfaAccessRequestDestinationsDestination {
 
 export interface RfaAccessRequestDestinationsDestinationSourceSecurable {
     /**
-     * (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+     * (string) - The full name of the securable, repeated from **securable**
      */
     fullName?: pulumi.Input<string | undefined>;
     /**
@@ -26567,6 +31421,36 @@ export interface RfaAccessRequestDestinationsSecurable {
     type?: pulumi.Input<string | undefined>;
 }
 
+export interface RfaAccessRequestDestinationsUrlConfiguration {
+    /**
+     * The URL template for access requests on catalogs and the securables inside them, such as schemas, tables,
+     * volumes, functions, and registered models. Placeholders are replaced with percent-encoded values from the
+     * requested securable: `{catalog}` with the catalog name (`main`), `{catalog.schema}` with the catalog and
+     * schema names (`main.sales`), `{catalog.schema.object}` with the full name (`main.sales.orders`),
+     * `{securable_type}` with the securable type (`TABLE`), and `{securable_id}` with the securable ID.
+     * Name placeholders leave out levels the securable does not have, so `{catalog.schema.object}` is `main.sales`
+     * for a schema. When the deepest name placeholder stops above the requested securable, such as
+     * `{catalog.schema}` for a table, `{securable_type}` and `{securable_id}` describe that parent.
+     * If the filled-in URL is longer than 4,096 characters, the **redirect_url** is used instead.
+     *
+     * Must start with `http://` or `https://`, contain only printable ASCII characters without spaces or backslashes,
+     * and be at most 2,048 characters. Braces are only allowed around a placeholder
+     */
+    dynamicUrl?: pulumi.Input<string | undefined>;
+    /**
+     * The URL for access requests on the metastore and on securables outside catalogs, such as external locations,
+     * connections, and credentials. Also used for catalogs and the securables inside them when **dynamic_url** is
+     * not set or cannot produce a valid URL.
+     * Must start with `http://` or `https://`, contain only printable ASCII characters without spaces or backslashes,
+     * and be at most 2,048 characters
+     */
+    redirectUrl?: pulumi.Input<string | undefined>;
+    /**
+     * The version of the placeholder syntax used in **dynamic_url**. The only supported version is `1`
+     */
+    syntaxVersion?: pulumi.Input<number | undefined>;
+}
+
 export interface SandboxMetadata {
     /**
      * Key-value tags associated with the sandbox. Supports up to 54 tags. Keys must be between
@@ -26584,34 +31468,83 @@ export interface SandboxProviderConfig {
 
 export interface SandboxSpec {
     /**
-     * Compute configuration (size, inactivity timeout) requested for the sandbox
+     * Compute settings requested for the sandbox, such as the inactivity timeout
      */
     compute?: pulumi.Input<inputs.SandboxSpecCompute | undefined>;
     /**
-     * The execution environment to use for the sandbox
+     * Software environment for the sandbox, such as the container image it runs
      */
     environment?: pulumi.Input<inputs.SandboxSpecEnvironment | undefined>;
+    /**
+     * The sandbox's Databricks credentials. Omit this field to give the sandbox a workspace access
+     * token with your permissions. List `apiScopes` to limit that token to specific APIs. Set it
+     * with no `apiScopes` for a sandbox with no Databricks credentials.
+     * This setting is fixed when the sandbox is created
+     */
+    identity?: pulumi.Input<inputs.SandboxSpecIdentity | undefined>;
+    /**
+     * Network configuration requested for the sandbox
+     */
+    network?: pulumi.Input<inputs.SandboxSpecNetwork | undefined>;
+    /**
+     * Persistence configuration requested for the sandbox at creation time
+     */
+    storage?: pulumi.Input<inputs.SandboxSpecStorage | undefined>;
 }
 
 export interface SandboxSpecCompute {
     /**
-     * Idle duration after which the sandbox is automatically terminated
+     * Number of vCPUs, set at creation. See
+     * [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+     */
+    cpu?: pulumi.Input<number | undefined>;
+    /**
+     * Idle time after which the sandbox is automatically stopped. Unset or 0 disables inactivity
+     * auto-stop. Otherwise the minimum is 30s; shorter and negative values are rejected. Can be
+     * changed on an existing sandbox with UpdateSandbox
      */
     inactivityTimeout?: pulumi.Input<string | undefined>;
+    /**
+     * Memory in MiB, set at creation. See
+     * [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+     */
+    memoryMib?: pulumi.Input<number | undefined>;
 }
 
 export interface SandboxSpecEnvironment {
     /**
-     * The Unity Catalog container image to use for the sandbox environment
-     * (for example, `catalog.schema.folder.image:tag`). See
-     * [Artifact Registry](https://docs.databricks.com/en/artifact-registry/)
+     * The Unity Catalog container image to run the sandbox from, in the form
+     * `catalog.schema.artifact:tag`, or `catalog.schema.artifact@sha256:<digest>` to pin an
+     * exact version. When omitted, the sandbox runs the default sandbox image. See
+     * [custom images](https://docs.databricks.com/en/compute/serverless/sandbox-custom-image)
      */
     imageUri?: pulumi.Input<string | undefined>;
 }
 
+export interface SandboxSpecIdentity {
+    /**
+     * API scopes for the sandbox's workspace access token, such as `sql` or `workspace`. Each scope
+     * must already be in your token. The sandbox mounts `/Workspace` only if the list includes
+     * `workspace`, and `/Volumes` only if it includes `unity-catalog`.
+     * Supported only for Lakebox sandboxes. This setting is fixed when the sandbox is created
+     */
+    apiScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface SandboxSpecNetwork {
+}
+
+export interface SandboxSpecStorage {
+    /**
+     * Whether the home directory persists when the sandbox stops. Set at creation.
+     * See [storage](https://docs.databricks.com/en/compute/serverless/sandbox#storage)
+     */
+    persistenceEnabled?: pulumi.Input<boolean | undefined>;
+}
+
 export interface SandboxStatus {
     /**
-     * (string) - Lifecycle state of the sandbox. Possible values are: `SANDBOX_STATE_PENDING`, `SANDBOX_STATE_RUNNING`, `SANDBOX_STATE_STOPPED`, `SANDBOX_STATE_STOPPING`
+     * (string) - The current lifecycle state of the sandbox. Possible values are: `SANDBOX_STATE_PENDING`, `SANDBOX_STATE_RUNNING`, `SANDBOX_STATE_STOPPED`, `SANDBOX_STATE_STOPPING`
      */
     state?: pulumi.Input<string | undefined>;
 }
@@ -26619,8 +31552,39 @@ export interface SandboxStatus {
 export interface SchemaProviderConfig {
     /**
      * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     *
+     * Omitting `secretStorage` on create or removing a previously configured block selects the Databricks-managed default. Removing an external storage block disconnects the schema from its external secret manager. Imported secrets become unavailable through the schema. Their values remain in the external secret manager.
+     *
+     * A schema must contain no secrets before switching from managed to external storage. If a connection is renamed, Pulumi plans to restore the configured name. Update the configuration to follow the rename. If another connection takes the old name, applying the plan can bind the schema to that connection.
+     *
+     * For example, to import secrets through an existing secret-manager connection:
+     *
+     * ```typescript
+     * import * as pulumi from "@pulumi/pulumi";
+     * import * as databricks from "@pulumi/databricks";
+     *
+     * const secrets = new databricks.Schema("secrets", {
+     *     catalogName: sandbox.name,
+     *     name: "application_secrets",
+     *     secretStorage: {
+     *         storageType: "STORAGE_TYPE_EXTERNAL",
+     *         connectionName: secretManager.name,
+     *     },
+     * });
+     * ```
      */
     workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface SchemaSecretStorage {
+    /**
+     * Required for external storage and omitted for managed storage. The name of an existing AWS Secrets Manager, Azure Key Vault, or Google Cloud Secret Manager connection.
+     */
+    connectionName?: pulumi.Input<string | undefined>;
+    /**
+     * `STORAGE_TYPE_MANAGED` for Databricks-managed secrets or `STORAGE_TYPE_EXTERNAL` for secrets imported through a secret-manager connection.
+     */
+    storageType: pulumi.Input<string>;
 }
 
 export interface SecretAclProviderConfig {
@@ -26877,6 +31841,8 @@ export interface SqlEndpointOdbcParams {
 export interface SqlEndpointProviderConfig {
     /**
      * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     *
+     * For `REALTIME` warehouses, you can omit `enablePhoton`, `enableServerlessCompute`, `minNumClusters`, `maxNumClusters`, and `spotInstancePolicy` from your configuration. If the API omits them during refresh, Pulumi records `true` for both booleans, `1` for both cluster counts, and `COST_OPTIMIZED` for the spot policy. Existing configurations that specify these values also produce an empty plan for an unchanged warehouse.
      */
     workspaceId?: pulumi.Input<string | undefined>;
 }
@@ -27261,7 +32227,7 @@ export interface SupervisorAgentProviderConfig {
 
 export interface SupervisorAgentToolApp {
     /**
-     * App name
+     * The name of the Databricks app
      */
     name: pulumi.Input<string>;
 }
@@ -27293,23 +32259,25 @@ export interface SupervisorAgentToolProviderConfig {
 
 export interface SupervisorAgentToolUcConnection {
     /**
-     * (string) - Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * (string) - The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      */
     name: pulumi.Input<string>;
 }
 
 export interface SupervisorAgentToolUcFunction {
     /**
-     * (string) - Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * (string) - The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      */
     name: pulumi.Input<string>;
 }
 
 export interface SupervisorAgentToolVolume {
     /**
-     * Full uc volume name
+     * The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
      */
     name: pulumi.Input<string>;
 }
@@ -27347,6 +32315,9 @@ export interface TagPolicyProviderConfig {
 }
 
 export interface TagPolicyValue {
+    /**
+     * The value that can be assigned to the tag key. Values are case-sensitive
+     */
     name: pulumi.Input<string>;
 }
 
@@ -27388,11 +32359,16 @@ export interface VectorSearchEndpointProviderConfig {
 }
 
 export interface VectorSearchEndpointScalingInfo {
+    delayedReason?: pulumi.Input<string | undefined>;
+    estimatedCompletionTimestamp?: pulumi.Input<number | undefined>;
+    indexInitializationPercentage?: pulumi.Input<number | undefined>;
+    phase?: pulumi.Input<string | undefined>;
     requestedTargetQps?: pulumi.Input<number | undefined>;
     /**
      * Current state of the endpoint. Currently following values are supported: `PROVISIONING`, `ONLINE`, and `OFFLINE`.
      */
     state?: pulumi.Input<string | undefined>;
+    targetQpsChangeAllowedAfterTimestamp?: pulumi.Input<number | undefined>;
 }
 
 export interface VectorSearchIndexDeltaSyncIndexSpec {
@@ -27501,6 +32477,8 @@ export interface VectorSearchIndexProviderConfig {
 }
 
 export interface VectorSearchIndexStatus {
+    detailedState?: pulumi.Input<string | undefined>;
+    failedStatus?: pulumi.Input<inputs.VectorSearchIndexStatusFailedStatus | undefined>;
     /**
      * Index API Url to be used to perform operations on the index
      */
@@ -27517,6 +32495,16 @@ export interface VectorSearchIndexStatus {
      * Whether the index is ready for search
      */
     ready?: pulumi.Input<boolean | undefined>;
+}
+
+export interface VectorSearchIndexStatusFailedStatus {
+    errorCode?: pulumi.Input<string | undefined>;
+    errorMessage?: pulumi.Input<string | undefined>;
+    lastProcessedCommitTimestamp?: pulumi.Input<inputs.VectorSearchIndexStatusFailedStatusLastProcessedCommitTimestamp | undefined>;
+    lastProcessedCommitVersion?: pulumi.Input<number | undefined>;
+}
+
+export interface VectorSearchIndexStatusFailedStatusLastProcessedCommitTimestamp {
 }
 
 export interface VolumeProviderConfig {
@@ -27583,7 +32571,13 @@ export interface WorkspaceIamServicePrincipalV2ProviderConfig {
 }
 
 export interface WorkspaceIamUserV2FullName {
+    /**
+     * The user's family (last) name
+     */
     familyName?: pulumi.Input<string | undefined>;
+    /**
+     * The user's given (first) name
+     */
     givenName?: pulumi.Input<string | undefined>;
 }
 
@@ -27596,7 +32590,7 @@ export interface WorkspaceIamUserV2ProviderConfig {
 
 export interface WorkspaceIamWorkspaceAssignmentV2ProviderConfig {
     /**
-     * (integer) - The workspace ID where the principal is assigned
+     * (integer) - The ID of the workspace
      */
     workspaceId?: pulumi.Input<string | undefined>;
 }
@@ -27610,24 +32604,57 @@ export interface WorkspaceIamWorkspaceIdentityDetailV2ProviderConfig {
 
 export interface WorkspaceSettingV2AibiDashboardEmbeddingAccessPolicy {
     /**
-     * Possible values are: `ALLOW_ALL_DOMAINS`, `ALLOW_APPROVED_DOMAINS`, `DENY_ALL_DOMAINS`
+     * Where AI/BI dashboards can be embedded: in any domain (ALLOW_ALL_DOMAINS), only in the approved
+     * domains configured for the workspace (ALLOW_APPROVED_DOMAINS), or nowhere (DENY_ALL_DOMAINS).
+     * Defaults to ALLOW_APPROVED_DOMAINS. Possible values are: `ALLOW_ALL_DOMAINS`, `ALLOW_APPROVED_DOMAINS`, `DENY_ALL_DOMAINS`
      */
     accessPolicyType: pulumi.Input<string>;
 }
 
 export interface WorkspaceSettingV2AibiDashboardEmbeddingApprovedDomains {
+    /**
+     * Domains allowed to host embedded AI/BI dashboards. A leading wildcard allows every subdomain of a
+     * domain. The list applies, and can only be changed, while the embedding access policy is
+     * ALLOW_APPROVED_DOMAINS
+     */
     approvedDomains?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface WorkspaceSettingV2AllowedAppsUserApiScopes {
+    /**
+     * OAuth scopes that app developers can request when an app acts on behalf of a user. A list with
+     * the single entry * allows every supported scope and cannot be combined with other scopes. An
+     * empty list disables user authorization for apps
+     */
     allowedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface WorkspaceSettingV2AutomaticClusterUpdateWorkspace {
+    /**
+     * Whether the workspace can change the enabled state. Databricks computes this value: it is false
+     * when the compliance security profile forces the feature on or when the workspace lacks the
+     * Enhanced Security and Compliance entitlement. A value sent in an update request has no effect
+     */
     canToggle?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether automatic cluster update is enabled for the workspace. The effective value is always
+     * true while the compliance security profile is enabled on the workspace
+     */
     enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Why the feature is forced on or unavailable. Databricks sets these details for information only;
+     * they do not determine whether the feature is enabled
+     */
     enablementDetails?: pulumi.Input<inputs.WorkspaceSettingV2AutomaticClusterUpdateWorkspaceEnablementDetails | undefined>;
+    /**
+     * When the maintenance window runs. When unset, it defaults to the first Sunday of every month at
+     * 01:00 UTC
+     */
     maintenanceWindow?: pulumi.Input<inputs.WorkspaceSettingV2AutomaticClusterUpdateWorkspaceMaintenanceWindow | undefined>;
+    /**
+     * Whether compute resources restart during every maintenance window even when no update is
+     * available. When false, they restart only when an update is available
+     */
     restartEvenIfNoUpdatesAvailable?: pulumi.Input<boolean | undefined>;
 }
 
@@ -27637,7 +32664,8 @@ export interface WorkspaceSettingV2AutomaticClusterUpdateWorkspaceEnablementDeta
      */
     forcedForComplianceMode?: pulumi.Input<boolean | undefined>;
     /**
-     * The feature is unavailable if the corresponding entitlement disabled (see getShieldEntitlementEnable)
+     * The feature is unavailable because the workspace does not have the Enhanced Security and
+     * Compliance entitlement
      */
     unavailableForDisabledEntitlement?: pulumi.Input<boolean | undefined>;
     /**
@@ -27647,23 +32675,36 @@ export interface WorkspaceSettingV2AutomaticClusterUpdateWorkspaceEnablementDeta
 }
 
 export interface WorkspaceSettingV2AutomaticClusterUpdateWorkspaceMaintenanceWindow {
+    /**
+     * Schedule anchored to a day of the week, either every week or on given weeks of the month
+     */
     weekDayBasedSchedule?: pulumi.Input<inputs.WorkspaceSettingV2AutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedSchedule | undefined>;
 }
 
 export interface WorkspaceSettingV2AutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedSchedule {
     /**
-     * Possible values are: `FRIDAY`, `MONDAY`, `SATURDAY`, `SUNDAY`, `THURSDAY`, `TUESDAY`, `WEDNESDAY`
+     * Day of the week on which the maintenance window starts. Possible values are: `FRIDAY`, `MONDAY`, `SATURDAY`, `SUNDAY`, `THURSDAY`, `TUESDAY`, `WEDNESDAY`
      */
     dayOfWeek?: pulumi.Input<string | undefined>;
     /**
-     * Possible values are: `EVERY_WEEK`, `FIRST_AND_THIRD_OF_MONTH`, `FIRST_OF_MONTH`, `FOURTH_OF_MONTH`, `SECOND_AND_FOURTH_OF_MONTH`, `SECOND_OF_MONTH`, `THIRD_OF_MONTH`
+     * How often the maintenance window occurs: every week, or only on the listed occurrences of
+     * the day of the week within each month. Possible values are: `EVERY_WEEK`, `FIRST_AND_THIRD_OF_MONTH`, `FIRST_OF_MONTH`, `FOURTH_OF_MONTH`, `SECOND_AND_FOURTH_OF_MONTH`, `SECOND_OF_MONTH`, `THIRD_OF_MONTH`
      */
     frequency?: pulumi.Input<string | undefined>;
+    /**
+     * Time of day, in UTC, at which the maintenance window starts
+     */
     windowStartTime?: pulumi.Input<inputs.WorkspaceSettingV2AutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedScheduleWindowStartTime | undefined>;
 }
 
 export interface WorkspaceSettingV2AutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedScheduleWindowStartTime {
+    /**
+     * Hour of the day on a 24-hour clock
+     */
     hours?: pulumi.Input<number | undefined>;
+    /**
+     * Minute of the hour
+     */
     minutes?: pulumi.Input<number | undefined>;
 }
 
@@ -27680,24 +32721,57 @@ export interface WorkspaceSettingV2CollaborationPlatformConnectivity {
 
 export interface WorkspaceSettingV2EffectiveAibiDashboardEmbeddingAccessPolicy {
     /**
-     * Possible values are: `ALLOW_ALL_DOMAINS`, `ALLOW_APPROVED_DOMAINS`, `DENY_ALL_DOMAINS`
+     * Where AI/BI dashboards can be embedded: in any domain (ALLOW_ALL_DOMAINS), only in the approved
+     * domains configured for the workspace (ALLOW_APPROVED_DOMAINS), or nowhere (DENY_ALL_DOMAINS).
+     * Defaults to ALLOW_APPROVED_DOMAINS. Possible values are: `ALLOW_ALL_DOMAINS`, `ALLOW_APPROVED_DOMAINS`, `DENY_ALL_DOMAINS`
      */
     accessPolicyType: pulumi.Input<string>;
 }
 
 export interface WorkspaceSettingV2EffectiveAibiDashboardEmbeddingApprovedDomains {
+    /**
+     * Domains allowed to host embedded AI/BI dashboards. A leading wildcard allows every subdomain of a
+     * domain. The list applies, and can only be changed, while the embedding access policy is
+     * ALLOW_APPROVED_DOMAINS
+     */
     approvedDomains?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface WorkspaceSettingV2EffectiveAllowedAppsUserApiScopes {
+    /**
+     * OAuth scopes that app developers can request when an app acts on behalf of a user. A list with
+     * the single entry * allows every supported scope and cannot be combined with other scopes. An
+     * empty list disables user authorization for apps
+     */
     allowedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface WorkspaceSettingV2EffectiveAutomaticClusterUpdateWorkspace {
+    /**
+     * Whether the workspace can change the enabled state. Databricks computes this value: it is false
+     * when the compliance security profile forces the feature on or when the workspace lacks the
+     * Enhanced Security and Compliance entitlement. A value sent in an update request has no effect
+     */
     canToggle?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether automatic cluster update is enabled for the workspace. The effective value is always
+     * true while the compliance security profile is enabled on the workspace
+     */
     enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Why the feature is forced on or unavailable. Databricks sets these details for information only;
+     * they do not determine whether the feature is enabled
+     */
     enablementDetails?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveAutomaticClusterUpdateWorkspaceEnablementDetails | undefined>;
+    /**
+     * When the maintenance window runs. When unset, it defaults to the first Sunday of every month at
+     * 01:00 UTC
+     */
     maintenanceWindow?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveAutomaticClusterUpdateWorkspaceMaintenanceWindow | undefined>;
+    /**
+     * Whether compute resources restart during every maintenance window even when no update is
+     * available. When false, they restart only when an update is available
+     */
     restartEvenIfNoUpdatesAvailable?: pulumi.Input<boolean | undefined>;
 }
 
@@ -27707,7 +32781,8 @@ export interface WorkspaceSettingV2EffectiveAutomaticClusterUpdateWorkspaceEnabl
      */
     forcedForComplianceMode?: pulumi.Input<boolean | undefined>;
     /**
-     * The feature is unavailable if the corresponding entitlement disabled (see getShieldEntitlementEnable)
+     * The feature is unavailable because the workspace does not have the Enhanced Security and
+     * Compliance entitlement
      */
     unavailableForDisabledEntitlement?: pulumi.Input<boolean | undefined>;
     /**
@@ -27717,23 +32792,36 @@ export interface WorkspaceSettingV2EffectiveAutomaticClusterUpdateWorkspaceEnabl
 }
 
 export interface WorkspaceSettingV2EffectiveAutomaticClusterUpdateWorkspaceMaintenanceWindow {
+    /**
+     * Schedule anchored to a day of the week, either every week or on given weeks of the month
+     */
     weekDayBasedSchedule?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveAutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedSchedule | undefined>;
 }
 
 export interface WorkspaceSettingV2EffectiveAutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedSchedule {
     /**
-     * Possible values are: `FRIDAY`, `MONDAY`, `SATURDAY`, `SUNDAY`, `THURSDAY`, `TUESDAY`, `WEDNESDAY`
+     * Day of the week on which the maintenance window starts. Possible values are: `FRIDAY`, `MONDAY`, `SATURDAY`, `SUNDAY`, `THURSDAY`, `TUESDAY`, `WEDNESDAY`
      */
     dayOfWeek?: pulumi.Input<string | undefined>;
     /**
-     * Possible values are: `EVERY_WEEK`, `FIRST_AND_THIRD_OF_MONTH`, `FIRST_OF_MONTH`, `FOURTH_OF_MONTH`, `SECOND_AND_FOURTH_OF_MONTH`, `SECOND_OF_MONTH`, `THIRD_OF_MONTH`
+     * How often the maintenance window occurs: every week, or only on the listed occurrences of
+     * the day of the week within each month. Possible values are: `EVERY_WEEK`, `FIRST_AND_THIRD_OF_MONTH`, `FIRST_OF_MONTH`, `FOURTH_OF_MONTH`, `SECOND_AND_FOURTH_OF_MONTH`, `SECOND_OF_MONTH`, `THIRD_OF_MONTH`
      */
     frequency?: pulumi.Input<string | undefined>;
+    /**
+     * Time of day, in UTC, at which the maintenance window starts
+     */
     windowStartTime?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveAutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedScheduleWindowStartTime | undefined>;
 }
 
 export interface WorkspaceSettingV2EffectiveAutomaticClusterUpdateWorkspaceMaintenanceWindowWeekDayBasedScheduleWindowStartTime {
+    /**
+     * Hour of the day on a 24-hour clock
+     */
     hours?: pulumi.Input<number | undefined>;
+    /**
+     * Minute of the hour
+     */
     minutes?: pulumi.Input<number | undefined>;
 }
 
@@ -27753,6 +32841,11 @@ export interface WorkspaceSettingV2EffectiveIntegerVal {
 }
 
 export interface WorkspaceSettingV2EffectiveOperationalEmailCustomRecipient {
+    /**
+     * Email address that receives this workspace's operational emails in addition to the workspace
+     * admins. Use a distribution list address to reach several people. An empty string clears the
+     * additional recipient
+     */
     email?: pulumi.Input<string | undefined>;
 }
 
@@ -27760,14 +32853,32 @@ export interface WorkspaceSettingV2EffectivePersonalCompute {
     value?: pulumi.Input<string | undefined>;
 }
 
+export interface WorkspaceSettingV2EffectiveRepoAllowlistPermission {
+    /**
+     * Possible values are: `ALLOWLISTED_CLONE_COMMIT_PUSH`, `ALLOWLISTED_COMMIT_PUSH`, `ALL_REPOS`
+     */
+    permission: pulumi.Input<string>;
+}
+
 export interface WorkspaceSettingV2EffectiveRestrictWorkspaceAdmins {
+    /**
+     * When true, workspace admins cannot create discovery domains.
+     * ALLOW_ALL status does not override this; they are independent
+     */
+    disableDomainCreation?: pulumi.Input<boolean | undefined>;
     /**
      * When true, workspace admins cannot create governance tags.
      * ALLOW_ALL status does not override this; they are independent
      */
     disableGovTagCreation?: pulumi.Input<boolean | undefined>;
     /**
-     * Possible values are: `ALLOW_ALL`, `RESTRICT_TOKENS_AND_JOB_RUN_AS`
+     * Controls what workspace admins can do with service principal tokens and job identities. With
+     * ALLOW_ALL, workspace admins can create personal access tokens on behalf of any service principal
+     * in the workspace, change a job owner to any workspace user, and set a job's runAs identity to
+     * any workspace user or to a service principal they have the Service Principal User role on. With
+     * RESTRICT_TOKENS_AND_JOB_RUN_AS, they can only create tokens for service principals they have the
+     * Service Principal User role on, change a job owner to themselves, and set runAs to themselves
+     * or to a service principal they have that role on. Possible values are: `ALLOW_ALL`, `RESTRICT_TOKENS_AND_JOB_RUN_AS`
      */
     status: pulumi.Input<string>;
 }
@@ -27776,8 +32887,682 @@ export interface WorkspaceSettingV2EffectiveStringVal {
     value?: pulumi.Input<string | undefined>;
 }
 
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardTheme {
+    /**
+     * Color of the zero-value grid line, making it visually distinct from other grid lines
+     */
+    axisLineColor?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeAxisLineColor | undefined>;
+    /**
+     * The background color of the dashboard canvas
+     */
+    canvasBackgroundColor?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeCanvasBackgroundColor | undefined>;
+    /**
+     * The continuous gradient configuration for the dashboard
+     */
+    continuousGradient?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradient | undefined>;
+    fontColor?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The per-category typography overrides for the dashboard
+     */
+    fontSettings?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettings | undefined>;
+    /**
+     * Color of chart grid lines in visualizations (horizontal and vertical guide lines)
+     */
+    gridLineColor?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeGridLineColor | undefined>;
+    /**
+     * The corner radius in pixels for rectangular marks in visualizations (bars, columns, histogram bins, etc.)
+     */
+    markCornerRadius?: pulumi.Input<number | undefined>;
+    /**
+     * The highlight color for selected elements in widgets
+     */
+    selectionColor?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeSelectionColor | undefined>;
+    /**
+     * The sentiment color palette for the dashboard
+     */
+    sentimentColors?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeSentimentColors | undefined>;
+    /**
+     * The default vertical alignment for all text box widgets in the dashboard.
+     * Individual text box widgets can override this. Possible values are: `VERTICAL_ALIGN_BOTTOM`, `VERTICAL_ALIGN_CENTER`, `VERTICAL_ALIGN_TOP`
+     */
+    textBoxVerticalAlign?: pulumi.Input<string | undefined>;
+    /**
+     * Color palette for visualizations. Colors are applied in order (visualization_color_01, visualization_color_02, etc.).
+     * Invalid color values are preserved but ignored during rendering
+     */
+    visualizationColor01?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 2 in the visualization color palette
+     */
+    visualizationColor02?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 3 in the visualization color palette
+     */
+    visualizationColor03?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 4 in the visualization color palette
+     */
+    visualizationColor04?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 5 in the visualization color palette
+     */
+    visualizationColor05?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 6 in the visualization color palette
+     */
+    visualizationColor06?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 7 in the visualization color palette
+     */
+    visualizationColor07?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 8 in the visualization color palette
+     */
+    visualizationColor08?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 9 in the visualization color palette
+     */
+    visualizationColor09?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 10 in the visualization color palette
+     */
+    visualizationColor10?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 11 in the visualization color palette
+     */
+    visualizationColor11?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 12 in the visualization color palette
+     */
+    visualizationColor12?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 13 in the visualization color palette
+     */
+    visualizationColor13?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 14 in the visualization color palette
+     */
+    visualizationColor14?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 15 in the visualization color palette
+     */
+    visualizationColor15?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 16 in the visualization color palette
+     */
+    visualizationColor16?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 17 in the visualization color palette
+     */
+    visualizationColor17?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 18 in the visualization color palette
+     */
+    visualizationColor18?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 19 in the visualization color palette
+     */
+    visualizationColor19?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 20 in the visualization color palette
+     */
+    visualizationColor20?: pulumi.Input<string | undefined>;
+    /**
+     * The background color of widgets
+     */
+    widgetBackgroundColor?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeWidgetBackgroundColor | undefined>;
+    /**
+     * The border color of widgets
+     */
+    widgetBorderColor?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeWidgetBorderColor | undefined>;
+    /**
+     * The widget border radius in pixels
+     */
+    widgetCornerRadius?: pulumi.Input<number | undefined>;
+    /**
+     * Alignment setting for all widget titles and descriptions at the dashboard level. Possible values are: `CENTER`, `LEFT`, `RIGHT`
+     */
+    widgetHeaderAlignment?: pulumi.Input<string | undefined>;
+    /**
+     * The gap between widgets in pixels
+     */
+    widgetMargin?: pulumi.Input<number | undefined>;
+    /**
+     * The content padding inside each widget in pixels
+     */
+    widgetPadding?: pulumi.Input<number | undefined>;
+    /**
+     * The shadow intensity level applied to widgets (0 = no shadow, 100 = maximum).
+     * The actual CSS box-shadow is computed at render time from this value, factoring in
+     * background colors and color mode
+     */
+    widgetShadow?: pulumi.Input<number | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeAxisLineColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeCanvasBackgroundColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradient {
+    /**
+     * Gradient value used when the dashboard is rendered in dark mode
+     */
+    darkMode?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkMode | undefined>;
+    /**
+     * Gradient value used when the dashboard is rendered in light mode
+     */
+    lightMode?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightMode | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkMode {
+    color?: pulumi.Input<string | undefined>;
+    /**
+     * A named color scheme (for example, 'blues', 'viridis', 'spectral')
+     */
+    colorScheme?: pulumi.Input<string | undefined>;
+    /**
+     * A custom three-stop diverging gradient
+     */
+    customDiverging?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDiverging | undefined>;
+    /**
+     * A custom two-stop sequential gradient
+     */
+    customSequential?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomSequential | undefined>;
+    /**
+     * A 0-based index into the visualization color palette, where 0 is visualization_color_01. Valid values are 0 to 19
+     */
+    fromCategoricalIndex?: pulumi.Input<number | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDiverging {
+    end?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingEnd | undefined>;
+    /**
+     * The color at the midpoint of the gradient
+     */
+    mid?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingMid | undefined>;
+    start?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingStart | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingMid {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomSequential {
+    end?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialEnd | undefined>;
+    start?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialStart | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightMode {
+    color?: pulumi.Input<string | undefined>;
+    /**
+     * A named color scheme (for example, 'blues', 'viridis', 'spectral')
+     */
+    colorScheme?: pulumi.Input<string | undefined>;
+    /**
+     * A custom three-stop diverging gradient
+     */
+    customDiverging?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDiverging | undefined>;
+    /**
+     * A custom two-stop sequential gradient
+     */
+    customSequential?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomSequential | undefined>;
+    /**
+     * A 0-based index into the visualization color palette, where 0 is visualization_color_01. Valid values are 0 to 19
+     */
+    fromCategoricalIndex?: pulumi.Input<number | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDiverging {
+    end?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingEnd | undefined>;
+    /**
+     * The color at the midpoint of the gradient
+     */
+    mid?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingMid | undefined>;
+    start?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingStart | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingMid {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomSequential {
+    end?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialEnd | undefined>;
+    start?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialStart | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettings {
+    /**
+     * The default font config applied to all text unless overridden by a more specific category
+     */
+    base?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsBase | undefined>;
+    /**
+     * The font config applied to field titles (for example, axis titles, table heading titles)
+     */
+    fieldTitle?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldTitle | undefined>;
+    /**
+     * The font config applied to field values (for example, axis tick labels, table cell values, tooltip values)
+     */
+    fieldValue?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldValue | undefined>;
+    /**
+     * The font config applied to widget descriptions
+     */
+    widgetDescription?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetDescription | undefined>;
+    /**
+     * The font config applied to widget titles
+     */
+    widgetTitle?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetTitle | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsBase {
+    fontColor?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsBaseFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsBaseFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldTitle {
+    fontColor?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldTitleFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldTitleFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldValue {
+    fontColor?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldValueFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsFieldValueFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetDescription {
+    fontColor?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetDescriptionFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetDescriptionFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetTitle {
+    fontColor?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetTitleFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeFontSettingsWidgetTitleFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeGridLineColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeSelectionColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeSentimentColors {
+    /**
+     * The color applied to negative sentiment values
+     */
+    negative?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeSentimentColorsNegative | undefined>;
+    /**
+     * The color applied to neutral sentiment values
+     */
+    neutral?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeSentimentColorsNeutral | undefined>;
+    /**
+     * The color applied to positive sentiment values
+     */
+    positive?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeSentimentColorsPositive | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeSentimentColorsNegative {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeSentimentColorsNeutral {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeSentimentColorsPositive {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeWidgetBackgroundColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2EffectiveWorkspaceDashboardThemeWidgetBorderColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
 export interface WorkspaceSettingV2EffectiveWorkspaceLabel {
     color?: pulumi.Input<string | undefined>;
+    /**
+     * Text of the label shown next to the workspace name in the top navigation bar. An empty string
+     * means no label is set
+     */
     label?: pulumi.Input<string | undefined>;
 }
 
@@ -27786,6 +33571,11 @@ export interface WorkspaceSettingV2IntegerVal {
 }
 
 export interface WorkspaceSettingV2OperationalEmailCustomRecipient {
+    /**
+     * Email address that receives this workspace's operational emails in addition to the workspace
+     * admins. Use a distribution list address to reach several people. An empty string clears the
+     * additional recipient
+     */
     email?: pulumi.Input<string | undefined>;
 }
 
@@ -27800,14 +33590,32 @@ export interface WorkspaceSettingV2ProviderConfig {
     workspaceId?: pulumi.Input<string | undefined>;
 }
 
+export interface WorkspaceSettingV2RepoAllowlistPermission {
+    /**
+     * Possible values are: `ALLOWLISTED_CLONE_COMMIT_PUSH`, `ALLOWLISTED_COMMIT_PUSH`, `ALL_REPOS`
+     */
+    permission: pulumi.Input<string>;
+}
+
 export interface WorkspaceSettingV2RestrictWorkspaceAdmins {
+    /**
+     * When true, workspace admins cannot create discovery domains.
+     * ALLOW_ALL status does not override this; they are independent
+     */
+    disableDomainCreation?: pulumi.Input<boolean | undefined>;
     /**
      * When true, workspace admins cannot create governance tags.
      * ALLOW_ALL status does not override this; they are independent
      */
     disableGovTagCreation?: pulumi.Input<boolean | undefined>;
     /**
-     * Possible values are: `ALLOW_ALL`, `RESTRICT_TOKENS_AND_JOB_RUN_AS`
+     * Controls what workspace admins can do with service principal tokens and job identities. With
+     * ALLOW_ALL, workspace admins can create personal access tokens on behalf of any service principal
+     * in the workspace, change a job owner to any workspace user, and set a job's runAs identity to
+     * any workspace user or to a service principal they have the Service Principal User role on. With
+     * RESTRICT_TOKENS_AND_JOB_RUN_AS, they can only create tokens for service principals they have the
+     * Service Principal User role on, change a job owner to themselves, and set runAs to themselves
+     * or to a service principal they have that role on. Possible values are: `ALLOW_ALL`, `RESTRICT_TOKENS_AND_JOB_RUN_AS`
      */
     status: pulumi.Input<string>;
 }
@@ -27816,7 +33624,813 @@ export interface WorkspaceSettingV2StringVal {
     value?: pulumi.Input<string | undefined>;
 }
 
+export interface WorkspaceSettingV2WorkspaceDashboardTheme {
+    /**
+     * Color of the zero-value grid line, making it visually distinct from other grid lines
+     */
+    axisLineColor?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeAxisLineColor | undefined>;
+    /**
+     * The background color of the dashboard canvas
+     */
+    canvasBackgroundColor?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeCanvasBackgroundColor | undefined>;
+    /**
+     * The continuous gradient configuration for the dashboard
+     */
+    continuousGradient?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradient | undefined>;
+    fontColor?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The per-category typography overrides for the dashboard
+     */
+    fontSettings?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeFontSettings | undefined>;
+    /**
+     * Color of chart grid lines in visualizations (horizontal and vertical guide lines)
+     */
+    gridLineColor?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeGridLineColor | undefined>;
+    /**
+     * The corner radius in pixels for rectangular marks in visualizations (bars, columns, histogram bins, etc.)
+     */
+    markCornerRadius?: pulumi.Input<number | undefined>;
+    /**
+     * The highlight color for selected elements in widgets
+     */
+    selectionColor?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeSelectionColor | undefined>;
+    /**
+     * The sentiment color palette for the dashboard
+     */
+    sentimentColors?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeSentimentColors | undefined>;
+    /**
+     * The default vertical alignment for all text box widgets in the dashboard.
+     * Individual text box widgets can override this. Possible values are: `VERTICAL_ALIGN_BOTTOM`, `VERTICAL_ALIGN_CENTER`, `VERTICAL_ALIGN_TOP`
+     */
+    textBoxVerticalAlign?: pulumi.Input<string | undefined>;
+    /**
+     * Color palette for visualizations. Colors are applied in order (visualization_color_01, visualization_color_02, etc.).
+     * Invalid color values are preserved but ignored during rendering
+     */
+    visualizationColor01?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 2 in the visualization color palette
+     */
+    visualizationColor02?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 3 in the visualization color palette
+     */
+    visualizationColor03?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 4 in the visualization color palette
+     */
+    visualizationColor04?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 5 in the visualization color palette
+     */
+    visualizationColor05?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 6 in the visualization color palette
+     */
+    visualizationColor06?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 7 in the visualization color palette
+     */
+    visualizationColor07?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 8 in the visualization color palette
+     */
+    visualizationColor08?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 9 in the visualization color palette
+     */
+    visualizationColor09?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 10 in the visualization color palette
+     */
+    visualizationColor10?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 11 in the visualization color palette
+     */
+    visualizationColor11?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 12 in the visualization color palette
+     */
+    visualizationColor12?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 13 in the visualization color palette
+     */
+    visualizationColor13?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 14 in the visualization color palette
+     */
+    visualizationColor14?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 15 in the visualization color palette
+     */
+    visualizationColor15?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 16 in the visualization color palette
+     */
+    visualizationColor16?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 17 in the visualization color palette
+     */
+    visualizationColor17?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 18 in the visualization color palette
+     */
+    visualizationColor18?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 19 in the visualization color palette
+     */
+    visualizationColor19?: pulumi.Input<string | undefined>;
+    /**
+     * The color at position 20 in the visualization color palette
+     */
+    visualizationColor20?: pulumi.Input<string | undefined>;
+    /**
+     * The background color of widgets
+     */
+    widgetBackgroundColor?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeWidgetBackgroundColor | undefined>;
+    /**
+     * The border color of widgets
+     */
+    widgetBorderColor?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeWidgetBorderColor | undefined>;
+    /**
+     * The widget border radius in pixels
+     */
+    widgetCornerRadius?: pulumi.Input<number | undefined>;
+    /**
+     * Alignment setting for all widget titles and descriptions at the dashboard level. Possible values are: `CENTER`, `LEFT`, `RIGHT`
+     */
+    widgetHeaderAlignment?: pulumi.Input<string | undefined>;
+    /**
+     * The gap between widgets in pixels
+     */
+    widgetMargin?: pulumi.Input<number | undefined>;
+    /**
+     * The content padding inside each widget in pixels
+     */
+    widgetPadding?: pulumi.Input<number | undefined>;
+    /**
+     * The shadow intensity level applied to widgets (0 = no shadow, 100 = maximum).
+     * The actual CSS box-shadow is computed at render time from this value, factoring in
+     * background colors and color mode
+     */
+    widgetShadow?: pulumi.Input<number | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeAxisLineColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeCanvasBackgroundColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradient {
+    /**
+     * Gradient value used when the dashboard is rendered in dark mode
+     */
+    darkMode?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkMode | undefined>;
+    /**
+     * Gradient value used when the dashboard is rendered in light mode
+     */
+    lightMode?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightMode | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkMode {
+    color?: pulumi.Input<string | undefined>;
+    /**
+     * A named color scheme (for example, 'blues', 'viridis', 'spectral')
+     */
+    colorScheme?: pulumi.Input<string | undefined>;
+    /**
+     * A custom three-stop diverging gradient
+     */
+    customDiverging?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDiverging | undefined>;
+    /**
+     * A custom two-stop sequential gradient
+     */
+    customSequential?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomSequential | undefined>;
+    /**
+     * A 0-based index into the visualization color palette, where 0 is visualization_color_01. Valid values are 0 to 19
+     */
+    fromCategoricalIndex?: pulumi.Input<number | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDiverging {
+    end?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingEnd | undefined>;
+    /**
+     * The color at the midpoint of the gradient
+     */
+    mid?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingMid | undefined>;
+    start?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingStart | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingMid {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomDivergingStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomSequential {
+    end?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialEnd | undefined>;
+    start?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialStart | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientDarkModeCustomSequentialStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightMode {
+    color?: pulumi.Input<string | undefined>;
+    /**
+     * A named color scheme (for example, 'blues', 'viridis', 'spectral')
+     */
+    colorScheme?: pulumi.Input<string | undefined>;
+    /**
+     * A custom three-stop diverging gradient
+     */
+    customDiverging?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDiverging | undefined>;
+    /**
+     * A custom two-stop sequential gradient
+     */
+    customSequential?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomSequential | undefined>;
+    /**
+     * A 0-based index into the visualization color palette, where 0 is visualization_color_01. Valid values are 0 to 19
+     */
+    fromCategoricalIndex?: pulumi.Input<number | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDiverging {
+    end?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingEnd | undefined>;
+    /**
+     * The color at the midpoint of the gradient
+     */
+    mid?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingMid | undefined>;
+    start?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingStart | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingMid {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomDivergingStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomSequential {
+    end?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialEnd | undefined>;
+    start?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialStart | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialEnd {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeContinuousGradientLightModeCustomSequentialStart {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeFontSettings {
+    /**
+     * The default font config applied to all text unless overridden by a more specific category
+     */
+    base?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsBase | undefined>;
+    /**
+     * The font config applied to field titles (for example, axis titles, table heading titles)
+     */
+    fieldTitle?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsFieldTitle | undefined>;
+    /**
+     * The font config applied to field values (for example, axis tick labels, table cell values, tooltip values)
+     */
+    fieldValue?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsFieldValue | undefined>;
+    /**
+     * The font config applied to widget descriptions
+     */
+    widgetDescription?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsWidgetDescription | undefined>;
+    /**
+     * The font config applied to widget titles
+     */
+    widgetTitle?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsWidgetTitle | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsBase {
+    fontColor?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsBaseFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsBaseFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsFieldTitle {
+    fontColor?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsFieldTitleFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsFieldTitleFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsFieldValue {
+    fontColor?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsFieldValueFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsFieldValueFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsWidgetDescription {
+    fontColor?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsWidgetDescriptionFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsWidgetDescriptionFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsWidgetTitle {
+    fontColor?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsWidgetTitleFontColor | undefined>;
+    fontFamily?: pulumi.Input<string | undefined>;
+    /**
+     * The font size in pixels
+     */
+    fontSize?: pulumi.Input<number | undefined>;
+    /**
+     * The font style (slant) applied to text in this category. Possible values are: `FONT_STYLE_ITALIC`, `FONT_STYLE_NORMAL`
+     */
+    fontStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The font weight value (for example, 400 for normal, 700 for bold)
+     */
+    fontWeight?: pulumi.Input<number | undefined>;
+    /**
+     * The text case transformation applied to text in this category. Possible values are: `TEXT_CASE_CAPITALIZE`, `TEXT_CASE_LOWERCASE`, `TEXT_CASE_UPPERCASE`
+     */
+    textCase?: pulumi.Input<string | undefined>;
+    /**
+     * The text decoration applied to text in this category. Possible values are: `TEXT_DECORATION_NONE`, `TEXT_DECORATION_UNDERLINE`
+     */
+    textDecoration?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeFontSettingsWidgetTitleFontColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeGridLineColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeSelectionColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeSentimentColors {
+    /**
+     * The color applied to negative sentiment values
+     */
+    negative?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeSentimentColorsNegative | undefined>;
+    /**
+     * The color applied to neutral sentiment values
+     */
+    neutral?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeSentimentColorsNeutral | undefined>;
+    /**
+     * The color applied to positive sentiment values
+     */
+    positive?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardThemeSentimentColorsPositive | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeSentimentColorsNegative {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeSentimentColorsNeutral {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeSentimentColorsPositive {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeWidgetBackgroundColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceSettingV2WorkspaceDashboardThemeWidgetBorderColor {
+    /**
+     * The color used when the dashboard is rendered in dark mode (for example, '#FF0000')
+     */
+    dark?: pulumi.Input<string | undefined>;
+    /**
+     * The color used when the dashboard is rendered in light mode (for example, '#FF0000')
+     */
+    light?: pulumi.Input<string | undefined>;
+}
+
 export interface WorkspaceSettingV2WorkspaceLabel {
     color?: pulumi.Input<string | undefined>;
+    /**
+     * Text of the label shown next to the workspace name in the top navigation bar. An empty string
+     * means no label is set
+     */
     label?: pulumi.Input<string | undefined>;
+}
+
+export interface ZeroOpsAgentAutomaticMaintenance {
+    /**
+     * Controls which maintenance actions the agent may take automatically.
+     * This field must be explicitly set.
+     *
+     * Automatic maintenance is coming soon. `BASIC_RETRY_ONLY` will not trigger retries yet. Possible values are: `BASIC_RETRY_ONLY`, `NO_AUTOMATIC_MAINTENANCE`
+     */
+    mode?: pulumi.Input<string | undefined>;
+}
+
+export interface ZeroOpsAgentNotificationSubscriptionEventSubscription {
+    /**
+     * The event that triggers notifications. Possible values are: `ZERO_OPS_NEW_INSIGHT`
+     */
+    eventType: pulumi.Input<string>;
+    /**
+     * A list of 1 to 25 unique notification destinations.
+     * To stop notifying everyone about this event type, remove its entry
+     */
+    receivers: pulumi.Input<pulumi.Input<inputs.ZeroOpsAgentNotificationSubscriptionEventSubscriptionReceiver>[]>;
+}
+
+export interface ZeroOpsAgentNotificationSubscriptionEventSubscriptionReceiver {
+    /**
+     * ID of an existing notification destination the caller is allowed to use
+     */
+    destinationId?: pulumi.Input<string | undefined>;
+}
+
+export interface ZeroOpsAgentNotificationSubscriptionProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface ZeroOpsAgentProviderConfig {
+    /**
+     * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     */
+    workspaceId?: pulumi.Input<string | undefined>;
+}
+
+export interface ZeroOpsAgentRunAs {
+    servicePrincipalName?: pulumi.Input<string | undefined>;
+    userName?: pulumi.Input<string | undefined>;
+}
+
+export interface ZeroOpsAgentScope {
+    /**
+     * Assets to exclude by ID, even if an inclusion rule matches
+     */
+    excludes?: pulumi.Input<pulumi.Input<inputs.ZeroOpsAgentScopeExclude>[] | undefined>;
+    /**
+     * Rules that select assets to monitor. An asset can match any rule in this
+     * list; an empty list selects no assets
+     */
+    includes?: pulumi.Input<pulumi.Input<inputs.ZeroOpsAgentScopeInclude>[] | undefined>;
+}
+
+export interface ZeroOpsAgentScopeExclude {
+    jobId?: pulumi.Input<string | undefined>;
+}
+
+export interface ZeroOpsAgentScopeInclude {
+    /**
+     * Selects assets that the agent's execution identity can access
+     * (for example, assets on which the identity has the `CAN_VIEW` permission level,
+     * or all assets if the execution identity has admin privileges).
+     * Supports one all-accessible selector per scope list
+     */
+    allAccessible?: pulumi.Input<inputs.ZeroOpsAgentScopeIncludeAllAccessible | undefined>;
+    jobId?: pulumi.Input<string | undefined>;
+    /**
+     * Selects assets owned by the specified identity. Supports one owner selector
+     * per scope list
+     */
+    owner?: pulumi.Input<inputs.ZeroOpsAgentScopeIncludeOwner | undefined>;
+    /**
+     * The identity used to investigate issues. Create requests and update requests
+     * that change this field must set it to the caller or to a service principal
+     * for which the caller has the `CAN_USE` permission. Update requests that resend
+     * the unchanged identity don't require this permission.
+     *
+     * The agent can monitor assets and query data only if the `runAs` identity can access them
+     */
+    runAs?: pulumi.Input<inputs.ZeroOpsAgentScopeIncludeRunAs | undefined>;
+    /**
+     * Fully qualified name of a Unity Catalog schema whose tables the agent monitors,
+     * in the format `catalog.schema`. Supports up to 500 schema selectors per scope list.
+     *
+     * Newly added schemas must be accessible to the caller and have Data Quality Monitoring
+     * (DQM) enabled. This API does not enable DQM. Without DQM, ZeroOps cannot detect
+     * data quality issues in the schema
+     */
+    schema?: pulumi.Input<string | undefined>;
+    /**
+     * Selects assets carrying this tag. Supports up to 10 tag selectors per
+     * scope list
+     */
+    tag?: pulumi.Input<inputs.ZeroOpsAgentScopeIncludeTag | undefined>;
+}
+
+export interface ZeroOpsAgentScopeIncludeAllAccessible {
+    resourceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface ZeroOpsAgentScopeIncludeOwner {
+    resourceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    servicePrincipalName?: pulumi.Input<string | undefined>;
+    userName?: pulumi.Input<string | undefined>;
+}
+
+export interface ZeroOpsAgentScopeIncludeRunAs {
+    resourceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    servicePrincipalName?: pulumi.Input<string | undefined>;
+    userName?: pulumi.Input<string | undefined>;
+}
+
+export interface ZeroOpsAgentScopeIncludeTag {
+    /**
+     * Specifies the tag key, which must contain 1-127 characters
+     */
+    key: pulumi.Input<string>;
+    resourceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Specifies the tag value, which can contain at most 256 characters. If the value
+     * is unset or empty, the selector matches any value for the specified key
+     */
+    value?: pulumi.Input<string | undefined>;
 }

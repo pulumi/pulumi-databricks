@@ -15,7 +15,9 @@ public final class GetDisasterRecoveryStableUrlPlainArgs extends com.pulumi.reso
 
     /**
      * Fully qualified resource name.
-     * Format: accounts/{account_id}/stable-urls/{stable_url_id}
+     * Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+     * The server builds the name from `stableUrlId` on create and ignores any
+     * value set in the create request
      * 
      */
     @Import(name="name", required=true)
@@ -23,7 +25,9 @@ public final class GetDisasterRecoveryStableUrlPlainArgs extends com.pulumi.reso
 
     /**
      * @return Fully qualified resource name.
-     * Format: accounts/{account_id}/stable-urls/{stable_url_id}
+     * Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+     * The server builds the name from `stableUrlId` on create and ignores any
+     * value set in the create request
      * 
      */
     public String name() {
@@ -56,7 +60,9 @@ public final class GetDisasterRecoveryStableUrlPlainArgs extends com.pulumi.reso
 
         /**
          * @param name Fully qualified resource name.
-         * Format: accounts/{account_id}/stable-urls/{stable_url_id}
+         * Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+         * The server builds the name from `stableUrlId` on create and ignores any
+         * value set in the create request
          * 
          * @return builder
          * 

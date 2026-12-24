@@ -28,7 +28,7 @@ class GetPolicyInfoResult:
     """
     A collection of values returned by getPolicyInfo.
     """
-    def __init__(__self__, column_mask=None, comment=None, created_at=None, created_by=None, deny=None, except_principals=None, for_securable_type=None, governed_tags=None, grant=None, id=None, match_columns=None, name=None, on_securable_fullname=None, on_securable_type=None, policy_type=None, provider_config=None, row_filter=None, to_principals=None, updated_at=None, updated_by=None, when_condition=None):
+    def __init__(__self__, column_mask=None, comment=None, created_at=None, created_by=None, deny=None, except_principals=None, for_securable_type=None, governed_tags=None, grant=None, id=None, match_columns=None, name=None, on_securable_fullname=None, on_securable_type=None, policy_type=None, provider_config=None, row_filter=None, service=None, to_principals=None, updated_at=None, updated_by=None, when_condition=None):
         if column_mask and not isinstance(column_mask, dict):
             raise TypeError("Expected argument 'column_mask' to be a dict")
         pulumi.set(__self__, "column_mask", column_mask)
@@ -80,6 +80,9 @@ class GetPolicyInfoResult:
         if row_filter and not isinstance(row_filter, dict):
             raise TypeError("Expected argument 'row_filter' to be a dict")
         pulumi.set(__self__, "row_filter", row_filter)
+        if service and not isinstance(service, dict):
+            raise TypeError("Expected argument 'service' to be a dict")
+        pulumi.set(__self__, "service", service)
         if to_principals and not isinstance(to_principals, list):
             raise TypeError("Expected argument 'to_principals' to be a list")
         pulumi.set(__self__, "to_principals", to_principals)
@@ -212,9 +215,14 @@ class GetPolicyInfoResult:
     @pulumi.getter(name="onSecurableType")
     def on_securable_type(self) -> _builtins.str:
         """
-        (string) - Type of the securable on which the policy is defined.
-        Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-        Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+        (string) - Type of the securable on which the policy is defined. Supported types depend on
+        `policy_type`:
+        - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+        - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+          `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+        - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+          `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+          Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
         """
         return pulumi.get(self, "on_securable_type")
 
@@ -222,7 +230,7 @@ class GetPolicyInfoResult:
     @pulumi.getter(name="policyType")
     def policy_type(self) -> _builtins.str:
         """
-        (string) - Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+        (string) - Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
         """
         return pulumi.get(self, "policy_type")
 
@@ -240,6 +248,16 @@ class GetPolicyInfoResult:
         the new options will replace the existing options as a whole
         """
         return pulumi.get(self, "row_filter")
+
+    @_builtins.property
+    @pulumi.getter
+    def service(self) -> 'outputs.GetPolicyInfoServiceResult':
+        """
+        (ServiceOptions) - Options for service policies. Valid only if `policy_type` is `POLICY_TYPE_SERVICE`.
+        Required on create and optional on update. When specified on update,
+        the new options will replace the existing options as a whole
+        """
+        return pulumi.get(self, "service")
 
     @_builtins.property
     @pulumi.getter(name="toPrincipals")
@@ -298,6 +316,7 @@ class AwaitableGetPolicyInfoResult(GetPolicyInfoResult):
             policy_type=self.policy_type,
             provider_config=self.provider_config,
             row_filter=self.row_filter,
+            service=self.service,
             to_principals=self.to_principals,
             updated_at=self.updated_at,
             updated_by=self.updated_by,
@@ -336,9 +355,14 @@ def get_policy_info(name: Optional[_builtins.str] = None,
            To rename the policy, set `name` to a different value on update
     :param _builtins.str on_securable_fullname: Full name of the securable on which the policy is defined.
            Required on create
-    :param _builtins.str on_securable_type: Type of the securable on which the policy is defined.
-           Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-           Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+    :param _builtins.str on_securable_type: Type of the securable on which the policy is defined. Supported types depend on
+           `policy_type`:
+           - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+           - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+             `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+           - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+             `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+             Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
     :param Union['GetPolicyInfoProviderConfigArgs', 'GetPolicyInfoProviderConfigArgsDict', 'outputs.GetPolicyInfoProviderConfigResult'] provider_config: Configure the provider for management through account provider.
     """
     __args__ = dict()
@@ -367,6 +391,7 @@ def get_policy_info(name: Optional[_builtins.str] = None,
         policy_type=pulumi.get(__ret__, 'policy_type'),
         provider_config=pulumi.get(__ret__, 'provider_config'),
         row_filter=pulumi.get(__ret__, 'row_filter'),
+        service=pulumi.get(__ret__, 'service'),
         to_principals=pulumi.get(__ret__, 'to_principals'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
         updated_by=pulumi.get(__ret__, 'updated_by'),
@@ -403,9 +428,14 @@ def get_policy_info_output(name: pulumi.Input[Optional[_builtins.str]] = None,
            To rename the policy, set `name` to a different value on update
     :param _builtins.str on_securable_fullname: Full name of the securable on which the policy is defined.
            Required on create
-    :param _builtins.str on_securable_type: Type of the securable on which the policy is defined.
-           Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-           Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+    :param _builtins.str on_securable_type: Type of the securable on which the policy is defined. Supported types depend on
+           `policy_type`:
+           - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+           - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+             `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+           - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+             `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+             Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
     :param Union['GetPolicyInfoProviderConfigArgs', 'GetPolicyInfoProviderConfigArgsDict', 'outputs.GetPolicyInfoProviderConfigResult'] provider_config: Configure the provider for management through account provider.
     """
     __args__ = dict()
@@ -433,6 +463,7 @@ def get_policy_info_output(name: pulumi.Input[Optional[_builtins.str]] = None,
         policy_type=pulumi.get(__response__, 'policy_type'),
         provider_config=pulumi.get(__response__, 'provider_config'),
         row_filter=pulumi.get(__response__, 'row_filter'),
+        service=pulumi.get(__response__, 'service'),
         to_principals=pulumi.get(__response__, 'to_principals'),
         updated_at=pulumi.get(__response__, 'updated_at'),
         updated_by=pulumi.get(__response__, 'updated_by'),

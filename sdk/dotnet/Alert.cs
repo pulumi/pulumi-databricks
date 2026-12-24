@@ -14,7 +14,7 @@ namespace Pulumi.Databricks
     /// 
     /// This resource allows you to manage [Databricks SQL Alerts](https://docs.databricks.com/en/sql/user/alerts/index.html).  It supersedes databricks.SqlAlert resource - see migration guide below for more details.
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// 
     /// ## Example Usage
     /// 
@@ -255,7 +255,7 @@ namespace Pulumi.Databricks
         public Output<string> LifecycleState { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to notify alert subscribers when alert returns back to normal.
+        /// Whether to notify alert subscribers when alert returns back to normal. Default is `True`.
         /// </summary>
         [Output("notifyOnOk")]
         public Output<bool?> NotifyOnOk { get; private set; } = null!;
@@ -379,7 +379,7 @@ namespace Pulumi.Databricks
         public Input<string> DisplayName { get; set; } = null!;
 
         /// <summary>
-        /// Whether to notify alert subscribers when alert returns back to normal.
+        /// Whether to notify alert subscribers when alert returns back to normal. Default is `True`.
         /// </summary>
         [Input("notifyOnOk")]
         public Input<bool>? NotifyOnOk { get; set; }
@@ -459,7 +459,7 @@ namespace Pulumi.Databricks
         public Input<string>? LifecycleState { get; set; }
 
         /// <summary>
-        /// Whether to notify alert subscribers when alert returns back to normal.
+        /// Whether to notify alert subscribers when alert returns back to normal. Default is `True`.
         /// </summary>
         [Input("notifyOnOk")]
         public Input<bool>? NotifyOnOk { get; set; }

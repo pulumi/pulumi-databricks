@@ -50,11 +50,28 @@ namespace Pulumi.Databricks.Inputs
         [Input("oauthTokenSet")]
         public Input<bool>? OauthTokenSet { get; set; }
 
+        [Input("oauthTokenWo")]
+        private Input<string>? _oauthTokenWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only OAuth token for Slack authentication, not stored in the Pulumi state. Conflicts with `OauthToken`. Requires `ConfigWoVersion`.
+        /// </summary>
+        public Input<string>? OauthTokenWo
+        {
+            get => _oauthTokenWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _oauthTokenWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
         [Input("url")]
         private Input<string>? _url;
 
         /// <summary>
-        /// The Slack webhook URL.
+        /// The Slack webhook URL. Exactly one of `Url` or `UrlWo` must be set.
         /// </summary>
         public Input<string>? Url
         {
@@ -68,6 +85,23 @@ namespace Pulumi.Databricks.Inputs
 
         [Input("urlSet")]
         public Input<bool>? UrlSet { get; set; }
+
+        [Input("urlWo")]
+        private Input<string>? _urlWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only Slack webhook URL, not stored in the Pulumi state. Requires `ConfigWoVersion`.
+        /// </summary>
+        public Input<string>? UrlWo
+        {
+            get => _urlWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _urlWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         public NotificationDestinationConfigSlackGetArgs()
         {

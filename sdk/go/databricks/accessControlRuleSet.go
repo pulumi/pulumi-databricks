@@ -525,7 +525,7 @@ type AccessControlRuleSet struct {
 	// Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
 	Api  pulumi.StringPtrOutput `pulumi:"api"`
 	Etag pulumi.StringOutput    `pulumi:"etag"`
-	// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+	// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grantRules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
 	//
 	// > Name uniquely identifies a rule set resource. Ensure all the grantRules blocks for a rule set name are present in one `AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
 	GrantRules AccessControlRuleSetGrantRuleArrayOutput `pulumi:"grantRules"`
@@ -572,7 +572,7 @@ type accessControlRuleSetState struct {
 	// Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
 	Api  *string `pulumi:"api"`
 	Etag *string `pulumi:"etag"`
-	// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+	// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grantRules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
 	//
 	// > Name uniquely identifies a rule set resource. Ensure all the grantRules blocks for a rule set name are present in one `AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
 	GrantRules []AccessControlRuleSetGrantRule `pulumi:"grantRules"`
@@ -590,7 +590,7 @@ type AccessControlRuleSetState struct {
 	// Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
 	Api  pulumi.StringPtrInput
 	Etag pulumi.StringPtrInput
-	// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+	// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grantRules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
 	//
 	// > Name uniquely identifies a rule set resource. Ensure all the grantRules blocks for a rule set name are present in one `AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
 	GrantRules AccessControlRuleSetGrantRuleArrayInput
@@ -617,7 +617,7 @@ func AccessControlRuleSetExists(ctx *pulumi.Context,
 type accessControlRuleSetArgs struct {
 	// Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
 	Api *string `pulumi:"api"`
-	// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+	// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grantRules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
 	//
 	// > Name uniquely identifies a rule set resource. Ensure all the grantRules blocks for a rule set name are present in one `AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
 	GrantRules []AccessControlRuleSetGrantRule `pulumi:"grantRules"`
@@ -635,7 +635,7 @@ type accessControlRuleSetArgs struct {
 type AccessControlRuleSetArgs struct {
 	// Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
 	Api pulumi.StringPtrInput
-	// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+	// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grantRules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
 	//
 	// > Name uniquely identifies a rule set resource. Ensure all the grantRules blocks for a rule set name are present in one `AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
 	GrantRules AccessControlRuleSetGrantRuleArrayInput
@@ -745,7 +745,7 @@ func (o AccessControlRuleSetOutput) Etag() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessControlRuleSet) pulumi.StringOutput { return v.Etag }).(pulumi.StringOutput)
 }
 
-// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+// The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grantRules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
 //
 // > Name uniquely identifies a rule set resource. Ensure all the grantRules blocks for a rule set name are present in one `AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
 func (o AccessControlRuleSetOutput) GrantRules() AccessControlRuleSetGrantRuleArrayOutput {

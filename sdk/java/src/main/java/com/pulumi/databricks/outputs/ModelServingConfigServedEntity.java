@@ -52,6 +52,11 @@ public final class ModelServingConfigServedEntity {
      */
     private @Nullable Integer maxProvisionedThroughput;
     /**
+     * @return The maximum number of replicas (GPU instances serving the model) that a custom model on GPU can scale up to. Running replicas can briefly exceed it during updates. Conflicts with `workloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+     * 
+     */
+    private @Nullable Integer maxReplicas;
+    /**
      * @return The minimum provisioned concurrency that the endpoint can scale down to. Conflicts with `workloadSize`.
      * 
      */
@@ -61,6 +66,11 @@ public final class ModelServingConfigServedEntity {
      * 
      */
     private @Nullable Integer minProvisionedThroughput;
+    /**
+     * @return The minimum number of replicas (GPU instances serving the model) that a custom model on GPU can scale down to. Defaults to `0`, and must be `0` with scale-to-zero. Running replicas can briefly fall below it during startup and recovery. Conflicts with `workloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+     * 
+     */
+    private @Nullable Integer minReplicas;
     /**
      * @return The name of a served entity. It must be unique across an endpoint. A served entity name can consist of alphanumeric characters, dashes, and underscores. If not specified for an external model, this field defaults to `external_model.name`, with &#39;.&#39; and &#39;:&#39; replaced with &#39;-&#39;, and if not specified for other entities, it defaults to -.
      * 
@@ -137,6 +147,13 @@ public final class ModelServingConfigServedEntity {
         return Optional.ofNullable(this.maxProvisionedThroughput);
     }
     /**
+     * @return The maximum number of replicas (GPU instances serving the model) that a custom model on GPU can scale up to. Running replicas can briefly exceed it during updates. Conflicts with `workloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+     * 
+     */
+    public Optional<Integer> maxReplicas() {
+        return Optional.ofNullable(this.maxReplicas);
+    }
+    /**
      * @return The minimum provisioned concurrency that the endpoint can scale down to. Conflicts with `workloadSize`.
      * 
      */
@@ -149,6 +166,13 @@ public final class ModelServingConfigServedEntity {
      */
     public Optional<Integer> minProvisionedThroughput() {
         return Optional.ofNullable(this.minProvisionedThroughput);
+    }
+    /**
+     * @return The minimum number of replicas (GPU instances serving the model) that a custom model on GPU can scale down to. Defaults to `0`, and must be `0` with scale-to-zero. Running replicas can briefly fall below it during startup and recovery. Conflicts with `workloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+     * 
+     */
+    public Optional<Integer> minReplicas() {
+        return Optional.ofNullable(this.minReplicas);
     }
     /**
      * @return The name of a served entity. It must be unique across an endpoint. A served entity name can consist of alphanumeric characters, dashes, and underscores. If not specified for an external model, this field defaults to `external_model.name`, with &#39;.&#39; and &#39;:&#39; replaced with &#39;-&#39;, and if not specified for other entities, it defaults to -.
@@ -199,8 +223,10 @@ public final class ModelServingConfigServedEntity {
         private @Nullable String instanceProfileArn;
         private @Nullable Integer maxProvisionedConcurrency;
         private @Nullable Integer maxProvisionedThroughput;
+        private @Nullable Integer maxReplicas;
         private @Nullable Integer minProvisionedConcurrency;
         private @Nullable Integer minProvisionedThroughput;
+        private @Nullable Integer minReplicas;
         private @Nullable String name;
         private @Nullable Integer provisionedModelUnits;
         private @Nullable Boolean scaleToZeroEnabled;
@@ -217,8 +243,10 @@ public final class ModelServingConfigServedEntity {
     	      this.instanceProfileArn = defaults.instanceProfileArn;
     	      this.maxProvisionedConcurrency = defaults.maxProvisionedConcurrency;
     	      this.maxProvisionedThroughput = defaults.maxProvisionedThroughput;
+    	      this.maxReplicas = defaults.maxReplicas;
     	      this.minProvisionedConcurrency = defaults.minProvisionedConcurrency;
     	      this.minProvisionedThroughput = defaults.minProvisionedThroughput;
+    	      this.minReplicas = defaults.minReplicas;
     	      this.name = defaults.name;
     	      this.provisionedModelUnits = defaults.provisionedModelUnits;
     	      this.scaleToZeroEnabled = defaults.scaleToZeroEnabled;
@@ -275,6 +303,12 @@ public final class ModelServingConfigServedEntity {
             return this;
         }
         @CustomType.Setter
+        public Builder maxReplicas(@Nullable Integer maxReplicas) {
+
+            this.maxReplicas = maxReplicas;
+            return this;
+        }
+        @CustomType.Setter
         public Builder minProvisionedConcurrency(@Nullable Integer minProvisionedConcurrency) {
 
             this.minProvisionedConcurrency = minProvisionedConcurrency;
@@ -284,6 +318,12 @@ public final class ModelServingConfigServedEntity {
         public Builder minProvisionedThroughput(@Nullable Integer minProvisionedThroughput) {
 
             this.minProvisionedThroughput = minProvisionedThroughput;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder minReplicas(@Nullable Integer minReplicas) {
+
+            this.minReplicas = minReplicas;
             return this;
         }
         @CustomType.Setter
@@ -326,8 +366,10 @@ public final class ModelServingConfigServedEntity {
             _resultValue.instanceProfileArn = instanceProfileArn;
             _resultValue.maxProvisionedConcurrency = maxProvisionedConcurrency;
             _resultValue.maxProvisionedThroughput = maxProvisionedThroughput;
+            _resultValue.maxReplicas = maxReplicas;
             _resultValue.minProvisionedConcurrency = minProvisionedConcurrency;
             _resultValue.minProvisionedThroughput = minProvisionedThroughput;
+            _resultValue.minReplicas = minReplicas;
             _resultValue.name = name;
             _resultValue.provisionedModelUnits = provisionedModelUnits;
             _resultValue.scaleToZeroEnabled = scaleToZeroEnabled;

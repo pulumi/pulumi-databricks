@@ -12,15 +12,27 @@ namespace Pulumi.Databricks.Inputs
 
     public sealed class MwsNccPrivateEndpointRuleGcpEndpointArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Set to `True` to select all supported services.
+        /// </summary>
         [Input("allVpcScServices")]
         public Input<bool>? AllVpcScServices { get; set; }
 
+        /// <summary>
+        /// Block containing an `Endpoints` list of Google API hostnames. The list is optional in the Pulumi schema. The API requires a valid target on apply.
+        /// </summary>
         [Input("googleApiEndpoints")]
         public Input<Inputs.MwsNccPrivateEndpointRuleGcpEndpointGoogleApiEndpointsArgs>? GoogleApiEndpoints { get; set; }
 
+        /// <summary>
+        /// (GCP, Plugin Framework only) URI of the Private Service Connect endpoint created by Databricks.
+        /// </summary>
         [Input("pscEndpointUri")]
         public Input<string>? PscEndpointUri { get; set; }
 
+        /// <summary>
+        /// Nonempty service attachment URL, for example `projects/my-project/regions/us-east4/serviceAttachments/my-attachment`.
+        /// </summary>
         [Input("serviceAttachment")]
         public Input<string>? ServiceAttachment { get; set; }
 

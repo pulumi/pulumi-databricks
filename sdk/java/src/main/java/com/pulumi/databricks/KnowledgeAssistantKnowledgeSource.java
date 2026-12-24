@@ -76,33 +76,61 @@ public class KnowledgeAssistantKnowledgeSource extends com.pulumi.resources.Cust
     public Output<String> displayName() {
         return this.displayName;
     }
+    /**
+     * Specification for a Unity Catalog table that contains file content
+     * 
+     */
     @Export(name="fileTable", refs={KnowledgeAssistantKnowledgeSourceFileTable.class}, tree="[0]")
     private Output</* @Nullable */ KnowledgeAssistantKnowledgeSourceFileTable> fileTable;
 
+    /**
+     * @return Specification for a Unity Catalog table that contains file content
+     * 
+     */
     public Output<Optional<KnowledgeAssistantKnowledgeSourceFileTable>> fileTable() {
         return Codegen.optional(this.fileTable);
     }
+    /**
+     * Specification for a Unity Catalog volume path that contains files
+     * 
+     */
     @Export(name="files", refs={KnowledgeAssistantKnowledgeSourceFiles.class}, tree="[0]")
     private Output</* @Nullable */ KnowledgeAssistantKnowledgeSourceFiles> files;
 
+    /**
+     * @return Specification for a Unity Catalog volume path that contains files
+     * 
+     */
     public Output<Optional<KnowledgeAssistantKnowledgeSourceFiles>> files() {
         return Codegen.optional(this.files);
     }
+    /**
+     * Specification for a Vector Search index source
+     * 
+     */
     @Export(name="index", refs={KnowledgeAssistantKnowledgeSourceIndex.class}, tree="[0]")
     private Output</* @Nullable */ KnowledgeAssistantKnowledgeSourceIndex> index;
 
+    /**
+     * @return Specification for a Vector Search index source
+     * 
+     */
     public Output<Optional<KnowledgeAssistantKnowledgeSourceIndex>> index() {
         return Codegen.optional(this.index);
     }
     /**
-     * (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+     * (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+     * been ingested. The server sets this field as ingestion progresses; it is not the time
+     * the source was created
      * 
      */
     @Export(name="knowledgeCutoffTime", refs={String.class}, tree="[0]")
     private Output<String> knowledgeCutoffTime;
 
     /**
-     * @return (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+     * @return (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+     * been ingested. The server sets this field as ingestion progresses; it is not the time
+     * the source was created
      * 
      */
     public Output<String> knowledgeCutoffTime() {
@@ -156,6 +184,7 @@ public class KnowledgeAssistantKnowledgeSource extends com.pulumi.resources.Cust
     }
     /**
      * The type of the source: &#34;index&#34;, &#34;files&#34;, or &#34;fileTable&#34;.
+     * It must match the spec field that is set in the same request.
      * Required when creating a Knowledge Source.
      * When updating a Knowledge Source, this field is ignored
      * 
@@ -165,6 +194,7 @@ public class KnowledgeAssistantKnowledgeSource extends com.pulumi.resources.Cust
 
     /**
      * @return The type of the source: &#34;index&#34;, &#34;files&#34;, or &#34;fileTable&#34;.
+     * It must match the spec field that is set in the same request.
      * Required when creating a Knowledge Source.
      * When updating a Knowledge Source, this field is ignored
      * 
@@ -173,14 +203,16 @@ public class KnowledgeAssistantKnowledgeSource extends com.pulumi.resources.Cust
         return this.sourceType;
     }
     /**
-     * (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+     * (string) - The ingestion state of the knowledge source.
+     * The server sets this field as it ingests the source&#39;s content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
      * 
      */
     @Export(name="state", refs={String.class}, tree="[0]")
     private Output<String> state;
 
     /**
-     * @return (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+     * @return (string) - The ingestion state of the knowledge source.
+     * The server sets this field as it ingests the source&#39;s content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
      * 
      */
     public Output<String> state() {

@@ -17,14 +17,14 @@ public final class WarehousesDefaultWarehouseOverrideState extends com.pulumi.re
     public static final WarehousesDefaultWarehouseOverrideState Empty = new WarehousesDefaultWarehouseOverrideState();
 
     /**
-     * The ID component of the resource name (user ID)
+     * The numeric ID of the user that the override applies to. It is the last component of `name`
      * 
      */
     @Import(name="defaultWarehouseOverrideId")
     private @Nullable Output<String> defaultWarehouseOverrideId;
 
     /**
-     * @return The ID component of the resource name (user ID)
+     * @return The numeric ID of the user that the override applies to. It is the last component of `name`
      * 
      */
     public Optional<Output<String>> defaultWarehouseOverrideId() {
@@ -34,6 +34,7 @@ public final class WarehousesDefaultWarehouseOverrideState extends com.pulumi.re
     /**
      * (string) - The resource name of the default warehouse override.
      * Format: default-warehouse-overrides/{default_warehouse_override_id}
+     * Responses always contain the numeric user ID, even when the request used `me`
      * 
      */
     @Import(name="name")
@@ -42,6 +43,7 @@ public final class WarehousesDefaultWarehouseOverrideState extends com.pulumi.re
     /**
      * @return (string) - The resource name of the default warehouse override.
      * Format: default-warehouse-overrides/{default_warehouse_override_id}
+     * Responses always contain the numeric user ID, even when the request used `me`
      * 
      */
     public Optional<Output<String>> name() {
@@ -79,16 +81,16 @@ public final class WarehousesDefaultWarehouseOverrideState extends com.pulumi.re
     }
 
     /**
-     * The specific warehouse ID when type is CUSTOM.
-     * Not set for LAST_SELECTED type
+     * The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+     * and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
      * 
      */
     @Import(name="warehouseId")
     private @Nullable Output<String> warehouseId;
 
     /**
-     * @return The specific warehouse ID when type is CUSTOM.
-     * Not set for LAST_SELECTED type
+     * @return The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+     * and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
      * 
      */
     public Optional<Output<String>> warehouseId() {
@@ -124,7 +126,7 @@ public final class WarehousesDefaultWarehouseOverrideState extends com.pulumi.re
         }
 
         /**
-         * @param defaultWarehouseOverrideId The ID component of the resource name (user ID)
+         * @param defaultWarehouseOverrideId The numeric ID of the user that the override applies to. It is the last component of `name`
          * 
          * @return builder
          * 
@@ -135,7 +137,7 @@ public final class WarehousesDefaultWarehouseOverrideState extends com.pulumi.re
         }
 
         /**
-         * @param defaultWarehouseOverrideId The ID component of the resource name (user ID)
+         * @param defaultWarehouseOverrideId The numeric ID of the user that the override applies to. It is the last component of `name`
          * 
          * @return builder
          * 
@@ -147,6 +149,7 @@ public final class WarehousesDefaultWarehouseOverrideState extends com.pulumi.re
         /**
          * @param name (string) - The resource name of the default warehouse override.
          * Format: default-warehouse-overrides/{default_warehouse_override_id}
+         * Responses always contain the numeric user ID, even when the request used `me`
          * 
          * @return builder
          * 
@@ -159,6 +162,7 @@ public final class WarehousesDefaultWarehouseOverrideState extends com.pulumi.re
         /**
          * @param name (string) - The resource name of the default warehouse override.
          * Format: default-warehouse-overrides/{default_warehouse_override_id}
+         * Responses always contain the numeric user ID, even when the request used `me`
          * 
          * @return builder
          * 
@@ -210,8 +214,8 @@ public final class WarehousesDefaultWarehouseOverrideState extends com.pulumi.re
         }
 
         /**
-         * @param warehouseId The specific warehouse ID when type is CUSTOM.
-         * Not set for LAST_SELECTED type
+         * @param warehouseId The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+         * and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
          * 
          * @return builder
          * 
@@ -222,8 +226,8 @@ public final class WarehousesDefaultWarehouseOverrideState extends com.pulumi.re
         }
 
         /**
-         * @param warehouseId The specific warehouse ID when type is CUSTOM.
-         * Not set for LAST_SELECTED type
+         * @param warehouseId The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+         * and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
          * 
          * @return builder
          * 

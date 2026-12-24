@@ -16,11 +16,21 @@ namespace Pulumi.Databricks
     /// 
     /// &gt; This resource can only be used with an account-level provider!
     /// 
-    /// &gt; This feature is available on Azure, and in Public Preview on AWS.
+    /// &gt; This feature is available on Azure, and in Public Preview on AWS. GCP support described below requires the Plugin Framework implementation and access to the corresponding GCP feature.
     /// 
     /// ## Plugin Framework Opt-In
     /// 
     /// A Plugin Framework implementation of this resource is available. The default remains the SDK V2 implementation; to opt in, set the environment variable `export DATABRICKS_TF_ENABLED_PF_RESOURCES="databricks.MwsNccPrivateEndpointRule"`. Once opted in, `pulumi up` waits for the rule to leave `CREATING` before returning: `PENDING` and `ESTABLISHED` succeed, while a `CREATE_FAILED`, `REJECTED`, `DISCONNECTED`, or `EXPIRED` connection state surfaces as an apply-time error instead of on the next plan.
+    /// 
+    /// GCP support is provided only through Plugin Framework. The default SDKv2 implementation is unchanged and does not support updating GCP targets. Set the opt-in variable in every environment running Pulumi, including CI:
+    /// 
+    /// ```sh
+    /// export DATABRICKS_TF_ENABLED_PF_RESOURCES=databricks_mws_ncc_private_endpoint_rule
+    /// ```
+    /// 
+    /// This selects Plugin Framework for every `databricks.MwsNccPrivateEndpointRule` resource in the run, not for individual resource blocks. AWS and Azure remain supported.
+    /// 
+    /// To opt an existing SDKv2-managed GCP rule into Plugin Framework, keep its Pulumi configuration and state, enable the opt-in, and run `pulumi preview` to review the result before applying. SDKv2 stored `AllVpcScServices = false` and `ServiceAttachment = ""` for selectors left out of the configuration, while Plugin Framework leaves them unset, so the first plan may show a one-time in-place update of those values to `Null`. Applying it changes only Pulumi state: it sends no API request and never replaces the rule. Selectors set explicitly, including `AllVpcScServices = false` or `ServiceAttachment = ""`, are kept as written. No manual state editing or re-import is needed. Target validation is performed by the API when applying, not during planning.
     /// 
     /// ## Example Usage
     /// 
@@ -105,6 +115,35 @@ namespace Pulumi.Databricks
     /// });
     /// ```
     /// 
+    /// Create a GCP Private Service Connect rule for selected Google APIs after enabling Plugin Framework as shown above.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Databricks = Pulumi.Databricks;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var googleApis = new Databricks.MwsNccPrivateEndpointRule("google_apis", new()
+    ///     {
+    ///         NetworkConnectivityConfigId = ncc.NetworkConnectivityConfigId,
+    ///         GcpEndpoint = new Databricks.Inputs.MwsNccPrivateEndpointRuleGcpEndpointArgs
+    ///         {
+    ///             GoogleApiEndpoints = new Databricks.Inputs.MwsNccPrivateEndpointRuleGcpEndpointGoogleApiEndpointsArgs
+    ///             {
+    ///                 Endpoints = new[]
+    ///                 {
+    ///                     "storage.googleapis.com",
+    ///                     "bigquery.googleapis.com",
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Related Resources
     /// 
     /// The following resources are used in the context:
@@ -161,7 +200,7 @@ namespace Pulumi.Databricks
         public Output<ImmutableArray<string>> DomainNames { get; private set; } = null!;
 
         /// <summary>
-        /// Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+        /// Activation status for AWS S3 endpoints and GCP Google API targets (`GoogleApiEndpoints` or `AllVpcScServices = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
         /// </summary>
         [Output("enabled")]
         public Output<bool> Enabled { get; private set; } = null!;
@@ -184,6 +223,9 @@ namespace Pulumi.Databricks
         [Output("errorMessage")]
         public Output<string> ErrorMessage { get; private set; } = null!;
 
+        /// <summary>
+        /// Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `ServiceAttachment` forces a new resource.
+        /// </summary>
         [Output("gcpEndpoint")]
         public Output<Outputs.MwsNccPrivateEndpointRuleGcpEndpoint?> GcpEndpoint { get; private set; } = null!;
 
@@ -289,7 +331,7 @@ namespace Pulumi.Databricks
         }
 
         /// <summary>
-        /// Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+        /// Activation status for AWS S3 endpoints and GCP Google API targets (`GoogleApiEndpoints` or `AllVpcScServices = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
@@ -300,6 +342,9 @@ namespace Pulumi.Databricks
         [Input("endpointService")]
         public Input<string>? EndpointService { get; set; }
 
+        /// <summary>
+        /// Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `ServiceAttachment` forces a new resource.
+        /// </summary>
         [Input("gcpEndpoint")]
         public Input<Inputs.MwsNccPrivateEndpointRuleGcpEndpointArgs>? GcpEndpoint { get; set; }
 
@@ -393,7 +438,7 @@ namespace Pulumi.Databricks
         }
 
         /// <summary>
-        /// Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+        /// Activation status for AWS S3 endpoints and GCP Google API targets (`GoogleApiEndpoints` or `AllVpcScServices = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
@@ -416,6 +461,9 @@ namespace Pulumi.Databricks
         [Input("errorMessage")]
         public Input<string>? ErrorMessage { get; set; }
 
+        /// <summary>
+        /// Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `ServiceAttachment` forces a new resource.
+        /// </summary>
         [Input("gcpEndpoint")]
         public Input<Inputs.MwsNccPrivateEndpointRuleGcpEndpointGetArgs>? GcpEndpoint { get; set; }
 

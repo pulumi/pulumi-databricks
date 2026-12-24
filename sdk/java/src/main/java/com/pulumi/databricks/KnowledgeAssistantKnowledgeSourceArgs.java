@@ -58,23 +58,47 @@ public final class KnowledgeAssistantKnowledgeSourceArgs extends com.pulumi.reso
         return this.displayName;
     }
 
+    /**
+     * Specification for a Unity Catalog table that contains file content
+     * 
+     */
     @Import(name="fileTable")
     private @Nullable Output<KnowledgeAssistantKnowledgeSourceFileTableArgs> fileTable;
 
+    /**
+     * @return Specification for a Unity Catalog table that contains file content
+     * 
+     */
     public Optional<Output<KnowledgeAssistantKnowledgeSourceFileTableArgs>> fileTable() {
         return Optional.ofNullable(this.fileTable);
     }
 
+    /**
+     * Specification for a Unity Catalog volume path that contains files
+     * 
+     */
     @Import(name="files")
     private @Nullable Output<KnowledgeAssistantKnowledgeSourceFilesArgs> files;
 
+    /**
+     * @return Specification for a Unity Catalog volume path that contains files
+     * 
+     */
     public Optional<Output<KnowledgeAssistantKnowledgeSourceFilesArgs>> files() {
         return Optional.ofNullable(this.files);
     }
 
+    /**
+     * Specification for a Vector Search index source
+     * 
+     */
     @Import(name="index")
     private @Nullable Output<KnowledgeAssistantKnowledgeSourceIndexArgs> index;
 
+    /**
+     * @return Specification for a Vector Search index source
+     * 
+     */
     public Optional<Output<KnowledgeAssistantKnowledgeSourceIndexArgs>> index() {
         return Optional.ofNullable(this.index);
     }
@@ -113,6 +137,7 @@ public final class KnowledgeAssistantKnowledgeSourceArgs extends com.pulumi.reso
 
     /**
      * The type of the source: &#34;index&#34;, &#34;files&#34;, or &#34;fileTable&#34;.
+     * It must match the spec field that is set in the same request.
      * Required when creating a Knowledge Source.
      * When updating a Knowledge Source, this field is ignored
      * 
@@ -122,6 +147,7 @@ public final class KnowledgeAssistantKnowledgeSourceArgs extends com.pulumi.reso
 
     /**
      * @return The type of the source: &#34;index&#34;, &#34;files&#34;, or &#34;fileTable&#34;.
+     * It must match the spec field that is set in the same request.
      * Required when creating a Knowledge Source.
      * When updating a Knowledge Source, this field is ignored
      * 
@@ -211,29 +237,65 @@ public final class KnowledgeAssistantKnowledgeSourceArgs extends com.pulumi.reso
             return displayName(Output.of(displayName));
         }
 
+        /**
+         * @param fileTable Specification for a Unity Catalog table that contains file content
+         * 
+         * @return builder
+         * 
+         */
         public Builder fileTable(@Nullable Output<KnowledgeAssistantKnowledgeSourceFileTableArgs> fileTable) {
             $.fileTable = fileTable;
             return this;
         }
 
+        /**
+         * @param fileTable Specification for a Unity Catalog table that contains file content
+         * 
+         * @return builder
+         * 
+         */
         public Builder fileTable(KnowledgeAssistantKnowledgeSourceFileTableArgs fileTable) {
             return fileTable(Output.of(fileTable));
         }
 
+        /**
+         * @param files Specification for a Unity Catalog volume path that contains files
+         * 
+         * @return builder
+         * 
+         */
         public Builder files(@Nullable Output<KnowledgeAssistantKnowledgeSourceFilesArgs> files) {
             $.files = files;
             return this;
         }
 
+        /**
+         * @param files Specification for a Unity Catalog volume path that contains files
+         * 
+         * @return builder
+         * 
+         */
         public Builder files(KnowledgeAssistantKnowledgeSourceFilesArgs files) {
             return files(Output.of(files));
         }
 
+        /**
+         * @param index Specification for a Vector Search index source
+         * 
+         * @return builder
+         * 
+         */
         public Builder index(@Nullable Output<KnowledgeAssistantKnowledgeSourceIndexArgs> index) {
             $.index = index;
             return this;
         }
 
+        /**
+         * @param index Specification for a Vector Search index source
+         * 
+         * @return builder
+         * 
+         */
         public Builder index(KnowledgeAssistantKnowledgeSourceIndexArgs index) {
             return index(Output.of(index));
         }
@@ -284,6 +346,7 @@ public final class KnowledgeAssistantKnowledgeSourceArgs extends com.pulumi.reso
 
         /**
          * @param sourceType The type of the source: &#34;index&#34;, &#34;files&#34;, or &#34;fileTable&#34;.
+         * It must match the spec field that is set in the same request.
          * Required when creating a Knowledge Source.
          * When updating a Knowledge Source, this field is ignored
          * 
@@ -297,6 +360,7 @@ public final class KnowledgeAssistantKnowledgeSourceArgs extends com.pulumi.reso
 
         /**
          * @param sourceType The type of the source: &#34;index&#34;, &#34;files&#34;, or &#34;fileTable&#34;.
+         * It must match the spec field that is set in the same request.
          * Required when creating a Knowledge Source.
          * When updating a Knowledge Source, this field is ignored
          * 

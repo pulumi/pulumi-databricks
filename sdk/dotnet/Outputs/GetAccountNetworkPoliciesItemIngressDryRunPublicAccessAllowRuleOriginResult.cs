@@ -25,6 +25,14 @@ namespace Pulumi.Databricks.Outputs
         /// (CustomerFacingIngressNetworkPolicyIpRanges) - Will not allow IP ranges with private IPs
         /// </summary>
         public readonly Outputs.GetAccountNetworkPoliciesItemIngressDryRunPublicAccessAllowRuleOriginIncludedIpRangesResult? IncludedIpRanges;
+        /// <summary>
+        /// (CustomerFacingIngressNetworkPolicyManagedClientApplication) - A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+        /// OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+        /// and are supported in workspace-attached policies only. IP-based partners are matched by
+        /// their published ranges and are supported in both workspace-attached policies and the
+        /// account-policy. Supported in allow rules only
+        /// </summary>
+        public readonly Outputs.GetAccountNetworkPoliciesItemIngressDryRunPublicAccessAllowRuleOriginManagedClientApplicationResult? ManagedClientApplication;
 
         [OutputConstructor]
         private GetAccountNetworkPoliciesItemIngressDryRunPublicAccessAllowRuleOriginResult(
@@ -32,11 +40,14 @@ namespace Pulumi.Databricks.Outputs
 
             Outputs.GetAccountNetworkPoliciesItemIngressDryRunPublicAccessAllowRuleOriginExcludedIpRangesResult? excludedIpRanges,
 
-            Outputs.GetAccountNetworkPoliciesItemIngressDryRunPublicAccessAllowRuleOriginIncludedIpRangesResult? includedIpRanges)
+            Outputs.GetAccountNetworkPoliciesItemIngressDryRunPublicAccessAllowRuleOriginIncludedIpRangesResult? includedIpRanges,
+
+            Outputs.GetAccountNetworkPoliciesItemIngressDryRunPublicAccessAllowRuleOriginManagedClientApplicationResult? managedClientApplication)
         {
             AllIpRanges = allIpRanges;
             ExcludedIpRanges = excludedIpRanges;
             IncludedIpRanges = includedIpRanges;
+            ManagedClientApplication = managedClientApplication;
         }
     }
 }

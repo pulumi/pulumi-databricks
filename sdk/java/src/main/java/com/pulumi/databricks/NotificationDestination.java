@@ -12,6 +12,7 @@ import com.pulumi.databricks.Utilities;
 import com.pulumi.databricks.inputs.NotificationDestinationState;
 import com.pulumi.databricks.outputs.NotificationDestinationConfig;
 import com.pulumi.databricks.outputs.NotificationDestinationProviderConfig;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -21,7 +22,9 @@ import javax.annotation.Nullable;
  * 
  * This resource allows you to manage [Notification Destinations](https://docs.databricks.com/api/workspace/notificationdestinations). Notification destinations are used to send notifications for query alerts and jobs to destinations outside of Databricks. Only workspace admins can create, update, and delete notification destinations.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
+ * 
+ * &gt; **Note** Write-only arguments (`urlWo`, `usernameWo`, `passwordWo`, `oauthTokenWo`, `authSecretWo` and `integrationKeyWo`) are available to supply webhook URLs, credentials and keys without storing them in the pulumi preview or state. Write-only arguments are supported in HashiCorp Pulumi 1.11.0 and later. Learn more.
  * 
  * ## Example Usage
  * 
@@ -101,6 +104,87 @@ import javax.annotation.Nullable;
  * 
  *     }
  * }
+ * }
+ * </pre>
+ * `Databricks app in Slack` notification destination (the Databricks app must already be installed in your Slack workspace and connected to your Databricks workspace):
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.databricks.NotificationDestination;
+ * import com.pulumi.databricks.NotificationDestinationArgs;
+ * import com.pulumi.databricks.inputs.NotificationDestinationConfigArgs;
+ * import com.pulumi.databricks.inputs.NotificationDestinationConfigDatabricksAppSlackArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var ndresource = new NotificationDestination("ndresource", NotificationDestinationArgs.builder()
+ *             .displayName("Notification Destination")
+ *             .config(NotificationDestinationConfigArgs.builder()
+ *                 .databricksAppSlack(NotificationDestinationConfigDatabricksAppSlackArgs.builder()
+ *                     .teamId("T0123456789")
+ *                     .channelId("C0123456789")
+ *                     .build())
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * `Databricks app in Microsoft Teams` notification destination (the Databricks app must already be installed in your Microsoft 365 tenant and connected to your Databricks workspace):
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.databricks.NotificationDestination;
+ * import com.pulumi.databricks.NotificationDestinationArgs;
+ * import com.pulumi.databricks.inputs.NotificationDestinationConfigArgs;
+ * import com.pulumi.databricks.inputs.NotificationDestinationConfigDatabricksAppTeamsArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
+ *         Pulumi.run(App::stack);
+ *     }}{@code
+ * 
+ *     public static void stack(Context ctx) }{{@code
+ *         var ndresource = new NotificationDestination("ndresource", NotificationDestinationArgs.builder()
+ *             .displayName("Notification Destination")
+ *             .config(NotificationDestinationConfigArgs.builder()
+ *                 .databricksAppTeams(NotificationDestinationConfigDatabricksAppTeamsArgs.builder()
+ *                     .tenantId("00000000-0000-0000-0000-000000000000")
+ *                     .teamId("00000000-0000-0000-0000-000000000000")
+ *                     .channelId("19:abc123}{@literal @}{@code thread.tacv2")
+ *                     .build())
+ *                 .build())
+ *             .build());
+ * 
+ *     }}{@code
+ * }}{@code
  * }
  * </pre>
  * `PagerDuty` notification destination:
@@ -223,6 +307,8 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * `Generic Webhook` notification destination with a write-only URL and password, read from an ephemeral resource such as AWS Secrets Manager, so they&#39;re never stored in the Pulumi state:
+ * 
  */
 @ResourceType(type="databricks:index/notificationDestination:NotificationDestination")
 public class NotificationDestination extends com.pulumi.resources.CustomResource {
@@ -239,6 +325,24 @@ public class NotificationDestination extends com.pulumi.resources.CustomResource
      */
     public Output<Optional<NotificationDestinationConfig>> config() {
         return Codegen.optional(this.config);
+    }
+    /**
+     * Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can&#39;t detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+     * 
+     * &gt; The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `configWoVersion` changes. Pulumi can&#39;t detect changes to these values made outside of Pulumi.
+     * 
+     */
+    @Export(name="configWoVersion", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> configWoVersion;
+
+    /**
+     * @return Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can&#39;t detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+     * 
+     * &gt; The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `configWoVersion` changes. Pulumi can&#39;t detect changes to these values made outside of Pulumi.
+     * 
+     */
+    public Output<Optional<Integer>> configWoVersion() {
+        return Codegen.optional(this.configWoVersion);
     }
     /**
      * the type of Notification Destination.

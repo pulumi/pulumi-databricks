@@ -5,6 +5,7 @@ package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.databricks.outputs.GetSchemaSchemaInfoEffectivePredictiveOptimizationFlag;
+import com.pulumi.databricks.outputs.GetSchemaSchemaInfoSecretStorage;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
@@ -86,6 +87,7 @@ public final class GetSchemaSchemaInfo {
      * 
      */
     private @Nullable String schemaId;
+    private @Nullable GetSchemaSchemaInfoSecretStorage secretStorage;
     /**
      * @return the storage location on the cloud.
      * 
@@ -209,6 +211,9 @@ public final class GetSchemaSchemaInfo {
     public Optional<String> schemaId() {
         return Optional.ofNullable(this.schemaId);
     }
+    public Optional<GetSchemaSchemaInfoSecretStorage> secretStorage() {
+        return Optional.ofNullable(this.secretStorage);
+    }
     /**
      * @return the storage location on the cloud.
      * 
@@ -262,6 +267,7 @@ public final class GetSchemaSchemaInfo {
         private @Nullable String owner;
         private @Nullable Map<String,String> properties;
         private @Nullable String schemaId;
+        private @Nullable GetSchemaSchemaInfoSecretStorage secretStorage;
         private @Nullable String storageLocation;
         private @Nullable String storageRoot;
         private @Nullable Integer updatedAt;
@@ -284,6 +290,7 @@ public final class GetSchemaSchemaInfo {
     	      this.owner = defaults.owner;
     	      this.properties = defaults.properties;
     	      this.schemaId = defaults.schemaId;
+    	      this.secretStorage = defaults.secretStorage;
     	      this.storageLocation = defaults.storageLocation;
     	      this.storageRoot = defaults.storageRoot;
     	      this.updatedAt = defaults.updatedAt;
@@ -381,6 +388,12 @@ public final class GetSchemaSchemaInfo {
             return this;
         }
         @CustomType.Setter
+        public Builder secretStorage(@Nullable GetSchemaSchemaInfoSecretStorage secretStorage) {
+
+            this.secretStorage = secretStorage;
+            return this;
+        }
+        @CustomType.Setter
         public Builder storageLocation(@Nullable String storageLocation) {
 
             this.storageLocation = storageLocation;
@@ -421,6 +434,7 @@ public final class GetSchemaSchemaInfo {
             _resultValue.owner = owner;
             _resultValue.properties = properties;
             _resultValue.schemaId = schemaId;
+            _resultValue.secretStorage = secretStorage;
             _resultValue.storageLocation = storageLocation;
             _resultValue.storageRoot = storageRoot;
             _resultValue.updatedAt = updatedAt;

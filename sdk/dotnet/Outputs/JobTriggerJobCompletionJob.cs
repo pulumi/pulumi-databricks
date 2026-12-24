@@ -16,7 +16,7 @@ namespace Pulumi.Databricks.Outputs
         /// <summary>
         /// (String) ID of the job
         /// </summary>
-        public readonly string JobId;
+        public readonly string? JobId;
         /// <summary>
         /// Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
         /// </summary>
@@ -24,7 +24,7 @@ namespace Pulumi.Databricks.Outputs
 
         [OutputConstructor]
         private JobTriggerJobCompletionJob(
-            string jobId,
+            string? jobId,
 
             string workspaceId)
         {

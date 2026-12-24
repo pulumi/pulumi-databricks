@@ -552,7 +552,7 @@ public class AccessControlRuleSet extends com.pulumi.resources.CustomResource {
         return this.etag;
     }
     /**
-     * The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+     * The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grantRules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account&#39;s, still apply.
      * 
      * &gt; Name uniquely identifies a rule set resource. Ensure all the grantRules blocks for a rule set name are present in one `databricks.AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
      * 
@@ -561,7 +561,7 @@ public class AccessControlRuleSet extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ List<AccessControlRuleSetGrantRule>> grantRules;
 
     /**
-     * @return The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+     * @return The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grantRules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account&#39;s, still apply.
      * 
      * &gt; Name uniquely identifies a rule set resource. Ensure all the grantRules blocks for a rule set name are present in one `databricks.AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
      * 

@@ -22,17 +22,13 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGenieAgentsGenieAgentDefinitionInstructionsJoinSpecResult> JoinSpecs;
         /// <summary>
-        /// (list of GenieAgentSqlFunction) - Unity Catalog SQL functions the generated SQL may call
-        /// </summary>
-        public readonly ImmutableArray<Outputs.GetGenieAgentsGenieAgentDefinitionInstructionsSqlFunctionResult> SqlFunctions;
-        /// <summary>
         /// (GenieAgentSqlSnippets) - Reusable SQL filters, expressions, and measures
         /// </summary>
         public readonly Outputs.GetGenieAgentsGenieAgentDefinitionInstructionsSqlSnippetsResult? SqlSnippets;
         /// <summary>
-        /// (list of GenieAgentTextInstruction) - General text instructions. At most one text instruction is supported
+        /// (GenieAgentTextInstruction) - The general text instruction
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetGenieAgentsGenieAgentDefinitionInstructionsTextInstructionResult> TextInstructions;
+        public readonly Outputs.GetGenieAgentsGenieAgentDefinitionInstructionsTextInstructionResult? TextInstruction;
 
         [OutputConstructor]
         private GetGenieAgentsGenieAgentDefinitionInstructionsResult(
@@ -40,17 +36,14 @@ namespace Pulumi.Databricks.Outputs
 
             ImmutableArray<Outputs.GetGenieAgentsGenieAgentDefinitionInstructionsJoinSpecResult> joinSpecs,
 
-            ImmutableArray<Outputs.GetGenieAgentsGenieAgentDefinitionInstructionsSqlFunctionResult> sqlFunctions,
-
             Outputs.GetGenieAgentsGenieAgentDefinitionInstructionsSqlSnippetsResult? sqlSnippets,
 
-            ImmutableArray<Outputs.GetGenieAgentsGenieAgentDefinitionInstructionsTextInstructionResult> textInstructions)
+            Outputs.GetGenieAgentsGenieAgentDefinitionInstructionsTextInstructionResult? textInstruction)
         {
             ExampleQuestionSqls = exampleQuestionSqls;
             JoinSpecs = joinSpecs;
-            SqlFunctions = sqlFunctions;
             SqlSnippets = sqlSnippets;
-            TextInstructions = textInstructions;
+            TextInstruction = textInstruction;
         }
     }
 }

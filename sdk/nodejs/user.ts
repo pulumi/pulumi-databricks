@@ -202,7 +202,7 @@ export class User extends pulumi.CustomResource {
      */
     declare public readonly workspaceAccess: pulumi.Output<boolean | undefined>;
     /**
-     * This is a field to allow the user to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  Couldn't be used with `workspaceAccess` or `databricksSqlAccess`.
+     * This is a field to allow the user to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
      */
     declare public readonly workspaceConsume: pulumi.Output<boolean | undefined>;
 
@@ -336,7 +336,7 @@ export interface UserState {
      */
     workspaceAccess?: pulumi.Input<boolean | undefined>;
     /**
-     * This is a field to allow the user to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  Couldn't be used with `workspaceAccess` or `databricksSqlAccess`.
+     * This is a field to allow the user to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
      */
     workspaceConsume?: pulumi.Input<boolean | undefined>;
 }
@@ -411,7 +411,7 @@ export interface UserArgs {
      */
     workspaceAccess?: pulumi.Input<boolean | undefined>;
     /**
-     * This is a field to allow the user to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  Couldn't be used with `workspaceAccess` or `databricksSqlAccess`.
+     * This is a field to allow the user to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
      */
     workspaceConsume?: pulumi.Input<boolean | undefined>;
 }

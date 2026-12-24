@@ -9,6 +9,7 @@ import com.pulumi.databricks.inputs.JobTriggerContinuousArgs;
 import com.pulumi.databricks.inputs.JobTriggerFileArrivalArgs;
 import com.pulumi.databricks.inputs.JobTriggerJobCompletionArgs;
 import com.pulumi.databricks.inputs.JobTriggerModelArgs;
+import com.pulumi.databricks.inputs.JobTriggerOverridesArgs;
 import com.pulumi.databricks.inputs.JobTriggerPeriodicArgs;
 import com.pulumi.databricks.inputs.JobTriggerScheduleArgs;
 import com.pulumi.databricks.inputs.JobTriggerSqlConditionArgs;
@@ -65,6 +66,21 @@ public final class JobTriggerArgs extends com.pulumi.resources.ResourceArgs {
 
     public Optional<Output<JobTriggerModelArgs>> model() {
         return Optional.ofNullable(this.model);
+    }
+
+    /**
+     * Settings for runs started by this trigger.
+     * 
+     */
+    @Import(name="overrides")
+    private @Nullable Output<JobTriggerOverridesArgs> overrides;
+
+    /**
+     * @return Settings for runs started by this trigger.
+     * 
+     */
+    public Optional<Output<JobTriggerOverridesArgs>> overrides() {
+        return Optional.ofNullable(this.overrides);
     }
 
     @Import(name="pauseStatus")
@@ -133,6 +149,7 @@ public final class JobTriggerArgs extends com.pulumi.resources.ResourceArgs {
         this.fileArrival = $.fileArrival;
         this.jobCompletion = $.jobCompletion;
         this.model = $.model;
+        this.overrides = $.overrides;
         this.pauseStatus = $.pauseStatus;
         this.periodic = $.periodic;
         this.schedule = $.schedule;
@@ -216,6 +233,27 @@ public final class JobTriggerArgs extends com.pulumi.resources.ResourceArgs {
 
         public Builder model(JobTriggerModelArgs model) {
             return model(Output.of(model));
+        }
+
+        /**
+         * @param overrides Settings for runs started by this trigger.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder overrides(@Nullable Output<JobTriggerOverridesArgs> overrides) {
+            $.overrides = overrides;
+            return this;
+        }
+
+        /**
+         * @param overrides Settings for runs started by this trigger.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder overrides(JobTriggerOverridesArgs overrides) {
+            return overrides(Output.of(overrides));
         }
 
         public Builder pauseStatus(@Nullable Output<String> pauseStatus) {

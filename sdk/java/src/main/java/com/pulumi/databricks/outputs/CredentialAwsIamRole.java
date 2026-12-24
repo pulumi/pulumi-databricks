@@ -11,6 +11,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class CredentialAwsIamRole {
+    /**
+     * @return The external ID used in role assumption to prevent the confused deputy problem. Reference it as `databricks_credential.this.aws_iam_role[0].external_id`.
+     * 
+     */
     private @Nullable String externalId;
     /**
      * @return The Amazon Resource Name (ARN) of the AWS IAM role you want to use to setup the trust policy, of the form `arn:aws:iam::1234567890:role/MyRole-AJJHDSKSDF`
@@ -19,9 +23,17 @@ public final class CredentialAwsIamRole {
      * 
      */
     private @Nullable String roleArn;
+    /**
+     * @return The Amazon Resource Name (ARN) of the AWS IAM user managed by Databricks. This is the identity that is going to assume the AWS IAM role.
+     * 
+     */
     private @Nullable String unityCatalogIamArn;
 
     private CredentialAwsIamRole() {}
+    /**
+     * @return The external ID used in role assumption to prevent the confused deputy problem. Reference it as `databricks_credential.this.aws_iam_role[0].external_id`.
+     * 
+     */
     public Optional<String> externalId() {
         return Optional.ofNullable(this.externalId);
     }
@@ -34,6 +46,10 @@ public final class CredentialAwsIamRole {
     public Optional<String> roleArn() {
         return Optional.ofNullable(this.roleArn);
     }
+    /**
+     * @return The Amazon Resource Name (ARN) of the AWS IAM user managed by Databricks. This is the identity that is going to assume the AWS IAM role.
+     * 
+     */
     public Optional<String> unityCatalogIamArn() {
         return Optional.ofNullable(this.unityCatalogIamArn);
     }

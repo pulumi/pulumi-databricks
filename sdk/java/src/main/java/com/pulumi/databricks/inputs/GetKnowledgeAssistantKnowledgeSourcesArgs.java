@@ -18,9 +18,21 @@ public final class GetKnowledgeAssistantKnowledgeSourcesArgs extends com.pulumi.
 
     public static final GetKnowledgeAssistantKnowledgeSourcesArgs Empty = new GetKnowledgeAssistantKnowledgeSourcesArgs();
 
+    /**
+     * The maximum number of knowledge sources to return.
+     * If unspecified, at most 100 knowledge sources will be returned.
+     * The maximum value is 100; values above 100 will be coerced to 100
+     * 
+     */
     @Import(name="pageSize")
     private @Nullable Output<Integer> pageSize;
 
+    /**
+     * @return The maximum number of knowledge sources to return.
+     * If unspecified, at most 100 knowledge sources will be returned.
+     * The maximum value is 100; values above 100 will be coerced to 100
+     * 
+     */
     public Optional<Output<Integer>> pageSize() {
         return Optional.ofNullable(this.pageSize);
     }
@@ -83,11 +95,27 @@ public final class GetKnowledgeAssistantKnowledgeSourcesArgs extends com.pulumi.
             $ = new GetKnowledgeAssistantKnowledgeSourcesArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param pageSize The maximum number of knowledge sources to return.
+         * If unspecified, at most 100 knowledge sources will be returned.
+         * The maximum value is 100; values above 100 will be coerced to 100
+         * 
+         * @return builder
+         * 
+         */
         public Builder pageSize(@Nullable Output<Integer> pageSize) {
             $.pageSize = pageSize;
             return this;
         }
 
+        /**
+         * @param pageSize The maximum number of knowledge sources to return.
+         * If unspecified, at most 100 knowledge sources will be returned.
+         * The maximum value is 100; values above 100 will be coerced to 100
+         * 
+         * @return builder
+         * 
+         */
         public Builder pageSize(Integer pageSize) {
             return pageSize(Output.of(pageSize));
         }

@@ -8,6 +8,7 @@ import com.pulumi.databricks.outputs.JobTriggerContinuous;
 import com.pulumi.databricks.outputs.JobTriggerFileArrival;
 import com.pulumi.databricks.outputs.JobTriggerJobCompletion;
 import com.pulumi.databricks.outputs.JobTriggerModel;
+import com.pulumi.databricks.outputs.JobTriggerOverrides;
 import com.pulumi.databricks.outputs.JobTriggerPeriodic;
 import com.pulumi.databricks.outputs.JobTriggerSchedule;
 import com.pulumi.databricks.outputs.JobTriggerSqlCondition;
@@ -31,6 +32,11 @@ public final class JobTrigger {
     private @Nullable JobTriggerFileArrival fileArrival;
     private @Nullable JobTriggerJobCompletion jobCompletion;
     private @Nullable JobTriggerModel model;
+    /**
+     * @return Settings for runs started by this trigger.
+     * 
+     */
+    private @Nullable JobTriggerOverrides overrides;
     private @Nullable String pauseStatus;
     /**
      * @return configuration block to define a trigger for Periodic Triggers consisting of the following attributes:
@@ -69,6 +75,13 @@ public final class JobTrigger {
     }
     public Optional<JobTriggerModel> model() {
         return Optional.ofNullable(this.model);
+    }
+    /**
+     * @return Settings for runs started by this trigger.
+     * 
+     */
+    public Optional<JobTriggerOverrides> overrides() {
+        return Optional.ofNullable(this.overrides);
     }
     public Optional<String> pauseStatus() {
         return Optional.ofNullable(this.pauseStatus);
@@ -111,6 +124,7 @@ public final class JobTrigger {
         private @Nullable JobTriggerFileArrival fileArrival;
         private @Nullable JobTriggerJobCompletion jobCompletion;
         private @Nullable JobTriggerModel model;
+        private @Nullable JobTriggerOverrides overrides;
         private @Nullable String pauseStatus;
         private @Nullable JobTriggerPeriodic periodic;
         private @Nullable JobTriggerSchedule schedule;
@@ -123,6 +137,7 @@ public final class JobTrigger {
     	      this.fileArrival = defaults.fileArrival;
     	      this.jobCompletion = defaults.jobCompletion;
     	      this.model = defaults.model;
+    	      this.overrides = defaults.overrides;
     	      this.pauseStatus = defaults.pauseStatus;
     	      this.periodic = defaults.periodic;
     	      this.schedule = defaults.schedule;
@@ -152,6 +167,12 @@ public final class JobTrigger {
         public Builder model(@Nullable JobTriggerModel model) {
 
             this.model = model;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder overrides(@Nullable JobTriggerOverrides overrides) {
+
+            this.overrides = overrides;
             return this;
         }
         @CustomType.Setter
@@ -190,6 +211,7 @@ public final class JobTrigger {
             _resultValue.fileArrival = fileArrival;
             _resultValue.jobCompletion = jobCompletion;
             _resultValue.model = model;
+            _resultValue.overrides = overrides;
             _resultValue.pauseStatus = pauseStatus;
             _resultValue.periodic = periodic;
             _resultValue.schedule = schedule;

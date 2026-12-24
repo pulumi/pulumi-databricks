@@ -12,6 +12,11 @@ namespace Pulumi.Databricks.Inputs
 
     public sealed class AppProviderConfigGetArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with. To use the workspace of the provider (its `WorkspaceId` for an account-level provider), omit the whole `ProviderConfig`. When the workspace the app resolves to changes, including through the provider's `WorkspaceId` while `ProviderConfig` is omitted, Pulumi plans to replace the app.
+        /// 
+        /// &gt; Updates apply the whole configuration: an argument removed from the configuration is cleared or reset to its default, even if it was set outside Pulumi. Enabling or disabling horizontal scaling (`ComputeMinInstances`/`ComputeMaxInstances`) cannot be combined with a change to `ComputeSize` or `GitRepository` in the same apply.
+        /// </summary>
         [Input("workspaceId")]
         public Input<string>? WorkspaceId { get; set; }
 

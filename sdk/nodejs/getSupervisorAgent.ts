@@ -24,8 +24,9 @@ export function getSupervisorAgent(args: GetSupervisorAgentArgs, opts?: pulumi.I
  */
 export interface GetSupervisorAgentArgs {
     /**
-     * The resource name of the SupervisorAgent.
+     * The resource name of the Supervisor Agent.
      * Format: supervisor-agents/{supervisor_agent_id}
+     * The server assigns the name when the agent is created
      */
     name: string;
     /**
@@ -39,45 +40,49 @@ export interface GetSupervisorAgentArgs {
  */
 export interface GetSupervisorAgentResult {
     /**
-     * (string) - Creation timestamp
+     * (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
      */
     readonly createTime: string;
     /**
-     * (string) - The creator of the Supervisor Agent
+     * (string) - The email address of the user who created the Supervisor Agent
      */
     readonly creator: string;
     /**
-     * (string) - Description of what this agent can do (user-facing)
+     * (string) - A summary of what the agent does. It is shown to users of the agent
      */
     readonly description: string;
     /**
-     * (string) - The display name of the Supervisor Agent, unique at workspace level
+     * (string) - The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+     * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
      */
     readonly displayName: string;
     /**
-     * (string) - The name of the supervisor agent's serving endpoint
+     * (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+     * chat with the agent
      */
     readonly endpointName: string;
     /**
-     * (string) - The MLflow experiment ID
+     * (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
      */
     readonly experimentId: string;
     /**
-     * (string, deprecated) - Deprecated: Use supervisorAgentId instead
+     * (string, deprecated) - Deprecated: Use supervisorAgentId instead. This field is no longer populated
      */
     readonly id: string;
     /**
-     * (string) - Optional natural-language instructions for the supervisor agent
+     * (string) - Natural-language guidelines for how the supervisor should respond and how it should delegate
+     * requests to its tools and subagents
      */
     readonly instructions: string;
     /**
-     * (string) - The resource name of the SupervisorAgent.
+     * (string) - The resource name of the Supervisor Agent.
      * Format: supervisor-agents/{supervisor_agent_id}
+     * The server assigns the name when the agent is created
      */
     readonly name: string;
     readonly providerConfig?: outputs.GetSupervisorAgentProviderConfig;
     /**
-     * (string) - The universally unique identifier (UUID) of the Supervisor Agent
+     * (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
      */
     readonly supervisorAgentId: string;
 }
@@ -99,8 +104,9 @@ export function getSupervisorAgentOutput(args: GetSupervisorAgentOutputArgs, opt
  */
 export interface GetSupervisorAgentOutputArgs {
     /**
-     * The resource name of the SupervisorAgent.
+     * The resource name of the Supervisor Agent.
      * Format: supervisor-agents/{supervisor_agent_id}
+     * The server assigns the name when the agent is created
      */
     name: pulumi.Input<string>;
     /**

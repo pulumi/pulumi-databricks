@@ -13,7 +13,7 @@ namespace Pulumi.Databricks.Inputs
     public sealed class SupervisorAgentToolAppGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// App name
+        /// The name of the Databricks app
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;

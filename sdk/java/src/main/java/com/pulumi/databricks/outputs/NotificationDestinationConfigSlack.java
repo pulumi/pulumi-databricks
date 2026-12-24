@@ -25,11 +25,23 @@ public final class NotificationDestinationConfigSlack {
     private @Nullable String oauthToken;
     private @Nullable Boolean oauthTokenSet;
     /**
-     * @return The Slack webhook URL.
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only OAuth token for Slack authentication, not stored in the Pulumi state. Conflicts with `oauthToken`. Requires `configWoVersion`.
+     * 
+     */
+    private @Nullable String oauthTokenWo;
+    /**
+     * @return The Slack webhook URL. Exactly one of `url` or `urlWo` must be set.
      * 
      */
     private @Nullable String url;
     private @Nullable Boolean urlSet;
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Slack webhook URL, not stored in the Pulumi state. Requires `configWoVersion`.
+     * 
+     */
+    private @Nullable String urlWo;
 
     private NotificationDestinationConfigSlack() {}
     /**
@@ -53,7 +65,15 @@ public final class NotificationDestinationConfigSlack {
         return Optional.ofNullable(this.oauthTokenSet);
     }
     /**
-     * @return The Slack webhook URL.
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only OAuth token for Slack authentication, not stored in the Pulumi state. Conflicts with `oauthToken`. Requires `configWoVersion`.
+     * 
+     */
+    public Optional<String> oauthTokenWo() {
+        return Optional.ofNullable(this.oauthTokenWo);
+    }
+    /**
+     * @return The Slack webhook URL. Exactly one of `url` or `urlWo` must be set.
      * 
      */
     public Optional<String> url() {
@@ -61,6 +81,14 @@ public final class NotificationDestinationConfigSlack {
     }
     public Optional<Boolean> urlSet() {
         return Optional.ofNullable(this.urlSet);
+    }
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Slack webhook URL, not stored in the Pulumi state. Requires `configWoVersion`.
+     * 
+     */
+    public Optional<String> urlWo() {
+        return Optional.ofNullable(this.urlWo);
     }
 
     public static Builder builder() {
@@ -76,8 +104,10 @@ public final class NotificationDestinationConfigSlack {
         private @Nullable Boolean channelIdSet;
         private @Nullable String oauthToken;
         private @Nullable Boolean oauthTokenSet;
+        private @Nullable String oauthTokenWo;
         private @Nullable String url;
         private @Nullable Boolean urlSet;
+        private @Nullable String urlWo;
         public Builder() {}
         public Builder(NotificationDestinationConfigSlack defaults) {
     	      Objects.requireNonNull(defaults);
@@ -85,8 +115,10 @@ public final class NotificationDestinationConfigSlack {
     	      this.channelIdSet = defaults.channelIdSet;
     	      this.oauthToken = defaults.oauthToken;
     	      this.oauthTokenSet = defaults.oauthTokenSet;
+    	      this.oauthTokenWo = defaults.oauthTokenWo;
     	      this.url = defaults.url;
     	      this.urlSet = defaults.urlSet;
+    	      this.urlWo = defaults.urlWo;
         }
 
         @CustomType.Setter
@@ -114,6 +146,12 @@ public final class NotificationDestinationConfigSlack {
             return this;
         }
         @CustomType.Setter
+        public Builder oauthTokenWo(@Nullable String oauthTokenWo) {
+
+            this.oauthTokenWo = oauthTokenWo;
+            return this;
+        }
+        @CustomType.Setter
         public Builder url(@Nullable String url) {
 
             this.url = url;
@@ -125,14 +163,22 @@ public final class NotificationDestinationConfigSlack {
             this.urlSet = urlSet;
             return this;
         }
+        @CustomType.Setter
+        public Builder urlWo(@Nullable String urlWo) {
+
+            this.urlWo = urlWo;
+            return this;
+        }
         public NotificationDestinationConfigSlack build() {
             final var _resultValue = new NotificationDestinationConfigSlack();
             _resultValue.channelId = channelId;
             _resultValue.channelIdSet = channelIdSet;
             _resultValue.oauthToken = oauthToken;
             _resultValue.oauthTokenSet = oauthTokenSet;
+            _resultValue.oauthTokenWo = oauthTokenWo;
             _resultValue.url = url;
             _resultValue.urlSet = urlSet;
+            _resultValue.urlWo = urlWo;
             return _resultValue;
         }
     }

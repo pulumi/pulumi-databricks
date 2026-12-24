@@ -16,7 +16,9 @@ import (
 //
 // This resource allows you to manage [Notification Destinations](https://docs.databricks.com/api/workspace/notificationdestinations). Notification destinations are used to send notifications for query alerts and jobs to destinations outside of Databricks. Only workspace admins can create, update, and delete notification destinations.
 //
-// > This resource can only be used with a workspace-level provider!
+// > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
+//
+// > **Note** Write-only arguments (`urlWo`, `usernameWo`, `passwordWo`, `oauthTokenWo`, `authSecretWo` and `integrationKeyWo`) are available to supply webhook URLs, credentials and keys without storing them in the pulumi preview or state. Write-only arguments are supported in HashiCorp Pulumi 1.11.0 and later. Learn more.
 //
 // ## Example Usage
 //
@@ -71,6 +73,69 @@ import (
 //				Config: &databricks.NotificationDestinationConfigArgs{
 //					Slack: &databricks.NotificationDestinationConfigSlackArgs{
 //						Url: pulumi.String("https://hooks.slack.com/services/..."),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+// `Databricks app in Slack` notification destination (the Databricks app must already be installed in your Slack workspace and connected to your Databricks workspace):
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-databricks/sdk/go/databricks"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := databricks.NewNotificationDestination(ctx, "ndresource", &databricks.NotificationDestinationArgs{
+//				DisplayName: pulumi.String("Notification Destination"),
+//				Config: &databricks.NotificationDestinationConfigArgs{
+//					DatabricksAppSlack: &databricks.NotificationDestinationConfigDatabricksAppSlackArgs{
+//						TeamId:    pulumi.String("T0123456789"),
+//						ChannelId: pulumi.String("C0123456789"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+// `Databricks app in Microsoft Teams` notification destination (the Databricks app must already be installed in your Microsoft 365 tenant and connected to your Databricks workspace):
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-databricks/sdk/go/databricks"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := databricks.NewNotificationDestination(ctx, "ndresource", &databricks.NotificationDestinationArgs{
+//				DisplayName: pulumi.String("Notification Destination"),
+//				Config: &databricks.NotificationDestinationConfigArgs{
+//					DatabricksAppTeams: &databricks.NotificationDestinationConfigDatabricksAppTeamsArgs{
+//						TenantId:  pulumi.String("00000000-0000-0000-0000-000000000000"),
+//						TeamId:    pulumi.String("00000000-0000-0000-0000-000000000000"),
+//						ChannelId: pulumi.String("19:abc123@thread.tacv2"),
 //					},
 //				},
 //			})
@@ -174,11 +239,17 @@ import (
 //	}
 //
 // ```
+//
+// `Generic Webhook` notification destination with a write-only URL and password, read from an ephemeral resource such as AWS Secrets Manager, so they're never stored in the Pulumi state:
 type NotificationDestination struct {
 	pulumi.CustomResourceState
 
 	// The configuration of the Notification Destination. It must contain exactly one of the following blocks:
 	Config NotificationDestinationConfigPtrOutput `pulumi:"config"`
+	// Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+	//
+	// > The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `configWoVersion` changes. Pulumi can't detect changes to these values made outside of Pulumi.
+	ConfigWoVersion pulumi.IntPtrOutput `pulumi:"configWoVersion"`
 	// the type of Notification Destination.
 	DestinationType pulumi.StringOutput `pulumi:"destinationType"`
 	// The display name of the Notification Destination.
@@ -224,6 +295,10 @@ func GetNotificationDestination(ctx *pulumi.Context,
 type notificationDestinationState struct {
 	// The configuration of the Notification Destination. It must contain exactly one of the following blocks:
 	Config *NotificationDestinationConfig `pulumi:"config"`
+	// Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+	//
+	// > The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `configWoVersion` changes. Pulumi can't detect changes to these values made outside of Pulumi.
+	ConfigWoVersion *int `pulumi:"configWoVersion"`
 	// the type of Notification Destination.
 	DestinationType *string `pulumi:"destinationType"`
 	// The display name of the Notification Destination.
@@ -237,6 +312,10 @@ type notificationDestinationState struct {
 type NotificationDestinationState struct {
 	// The configuration of the Notification Destination. It must contain exactly one of the following blocks:
 	Config NotificationDestinationConfigPtrInput
+	// Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+	//
+	// > The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `configWoVersion` changes. Pulumi can't detect changes to these values made outside of Pulumi.
+	ConfigWoVersion pulumi.IntPtrInput
 	// the type of Notification Destination.
 	DestinationType pulumi.StringPtrInput
 	// The display name of the Notification Destination.
@@ -260,6 +339,10 @@ func NotificationDestinationExists(ctx *pulumi.Context,
 type notificationDestinationArgs struct {
 	// The configuration of the Notification Destination. It must contain exactly one of the following blocks:
 	Config *NotificationDestinationConfig `pulumi:"config"`
+	// Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+	//
+	// > The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `configWoVersion` changes. Pulumi can't detect changes to these values made outside of Pulumi.
+	ConfigWoVersion *int `pulumi:"configWoVersion"`
 	// the type of Notification Destination.
 	DestinationType *string `pulumi:"destinationType"`
 	// The display name of the Notification Destination.
@@ -274,6 +357,10 @@ type notificationDestinationArgs struct {
 type NotificationDestinationArgs struct {
 	// The configuration of the Notification Destination. It must contain exactly one of the following blocks:
 	Config NotificationDestinationConfigPtrInput
+	// Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+	//
+	// > The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `configWoVersion` changes. Pulumi can't detect changes to these values made outside of Pulumi.
+	ConfigWoVersion pulumi.IntPtrInput
 	// the type of Notification Destination.
 	DestinationType pulumi.StringPtrInput
 	// The display name of the Notification Destination.
@@ -374,6 +461,13 @@ func (o NotificationDestinationOutput) ToNotificationDestinationOutputWithContex
 // The configuration of the Notification Destination. It must contain exactly one of the following blocks:
 func (o NotificationDestinationOutput) Config() NotificationDestinationConfigPtrOutput {
 	return o.ApplyT(func(v *NotificationDestination) NotificationDestinationConfigPtrOutput { return v.Config }).(NotificationDestinationConfigPtrOutput)
+}
+
+// Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+//
+// > The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `configWoVersion` changes. Pulumi can't detect changes to these values made outside of Pulumi.
+func (o NotificationDestinationOutput) ConfigWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotificationDestination) pulumi.IntPtrOutput { return v.ConfigWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // the type of Notification Destination.

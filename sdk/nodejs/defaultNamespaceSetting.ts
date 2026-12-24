@@ -11,7 +11,7 @@ import * as utilities from "./utilities";
  *
  * The `databricks.DefaultNamespaceSetting` resource allows you to operate the setting configuration for the default namespace in the Databricks workspace.
  *
- * > This resource can only be used with a workspace-level provider!
+ * > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
  *
  * Setting the default catalog for the workspace determines the catalog that is used when queries do not reference
  * a fully qualified 3 level name. For example, if the default catalog is set to 'retail_prod' then a query

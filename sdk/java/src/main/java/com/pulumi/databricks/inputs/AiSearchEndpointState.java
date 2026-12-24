@@ -7,9 +7,11 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.databricks.inputs.AiSearchEndpointCustomTagArgs;
 import com.pulumi.databricks.inputs.AiSearchEndpointEndpointStatusArgs;
+import com.pulumi.databricks.inputs.AiSearchEndpointGuidanceArgs;
 import com.pulumi.databricks.inputs.AiSearchEndpointProviderConfigArgs;
 import com.pulumi.databricks.inputs.AiSearchEndpointScalingInfoArgs;
 import com.pulumi.databricks.inputs.AiSearchEndpointThroughputInfoArgs;
+import com.pulumi.databricks.inputs.AiSearchEndpointWarningArgs;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -23,14 +25,20 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
     public static final AiSearchEndpointState Empty = new AiSearchEndpointState();
 
     /**
-     * The user-selected budget policy id for the endpoint
+     * ID of the serverless budget policy to apply to the endpoint. The caller must have
+     * permission to use the policy. Set either this field or `usagePolicyId`, not both.
+     * Responses do not echo this field; they report the applied policy in
+     * `effectiveBudgetPolicyId`
      * 
      */
     @Import(name="budgetPolicyId")
     private @Nullable Output<String> budgetPolicyId;
 
     /**
-     * @return The user-selected budget policy id for the endpoint
+     * @return ID of the serverless budget policy to apply to the endpoint. The caller must have
+     * permission to use the policy. Set either this field or `usagePolicyId`, not both.
+     * Responses do not echo this field; they report the applied policy in
+     * `effectiveBudgetPolicyId`
      * 
      */
     public Optional<Output<String>> budgetPolicyId() {
@@ -53,14 +61,16 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * (string) - Creator of the endpoint
+     * (string) - User name of the principal that created the endpoint. For a user, it is the user&#39;s email
+     * address; for any other principal, it is the principal&#39;s unique name
      * 
      */
     @Import(name="creator")
     private @Nullable Output<String> creator;
 
     /**
-     * @return (string) - Creator of the endpoint
+     * @return (string) - User name of the principal that created the endpoint. For a user, it is the user&#39;s email
+     * address; for any other principal, it is the principal&#39;s unique name
      * 
      */
     public Optional<Output<String>> creator() {
@@ -68,14 +78,16 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The custom tags assigned to the endpoint
+     * Custom tags assigned to the endpoint. On update, the list replaces all of the endpoint&#39;s
+     * existing tags
      * 
      */
     @Import(name="customTags")
     private @Nullable Output<List<AiSearchEndpointCustomTagArgs>> customTags;
 
     /**
-     * @return The custom tags assigned to the endpoint
+     * @return Custom tags assigned to the endpoint. On update, the list replaces all of the endpoint&#39;s
+     * existing tags
      * 
      */
     public Optional<Output<List<AiSearchEndpointCustomTagArgs>>> customTags() {
@@ -83,14 +95,14 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * (string) - The budget policy id applied to the endpoint
+     * (string) - ID of the budget policy that is currently applied to the endpoint
      * 
      */
     @Import(name="effectiveBudgetPolicyId")
     private @Nullable Output<String> effectiveBudgetPolicyId;
 
     /**
-     * @return (string) - The budget policy id applied to the endpoint
+     * @return (string) - ID of the budget policy that is currently applied to the endpoint
      * 
      */
     public Optional<Output<String>> effectiveBudgetPolicyId() {
@@ -98,20 +110,20 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The user-supplied short name for the Endpoint, per AIP-133. The server composes the
-     * full `Endpoint.name` as `{parent}/endpoints/{endpoint_id}`. AIP-133 does not list
-     * `endpointId` as a fields-may-be-required entry, so we annotate it OPTIONAL on the
-     * wire; the server still rejects empty values with INVALID_PARAMETER_VALUE
+     * Short name of the endpoint, which becomes the last segment of `name`. The server rejects
+     * a request without it. The name can have at most 50 characters, can contain only lowercase
+     * letters, digits, hyphens, periods, and underscores, and must start and end with a letter
+     * or digit
      * 
      */
     @Import(name="endpointId")
     private @Nullable Output<String> endpointId;
 
     /**
-     * @return The user-supplied short name for the Endpoint, per AIP-133. The server composes the
-     * full `Endpoint.name` as `{parent}/endpoints/{endpoint_id}`. AIP-133 does not list
-     * `endpointId` as a fields-may-be-required entry, so we annotate it OPTIONAL on the
-     * wire; the server still rejects empty values with INVALID_PARAMETER_VALUE
+     * @return Short name of the endpoint, which becomes the last segment of `name`. The server rejects
+     * a request without it. The name can have at most 50 characters, can contain only lowercase
+     * letters, digits, hyphens, periods, and underscores, and must start and end with a letter
+     * or digit
      * 
      */
     public Optional<Output<String>> endpointId() {
@@ -119,14 +131,14 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * (EndpointStatus) - Current status of the endpoint
+     * (EndpointStatus) - Current lifecycle state of the endpoint, with an optional message that explains it
      * 
      */
     @Import(name="endpointStatus")
     private @Nullable Output<AiSearchEndpointEndpointStatusArgs> endpointStatus;
 
     /**
-     * @return (EndpointStatus) - Current status of the endpoint
+     * @return (EndpointStatus) - Current lifecycle state of the endpoint, with an optional message that explains it
      * 
      */
     public Optional<Output<AiSearchEndpointEndpointStatusArgs>> endpointStatus() {
@@ -149,6 +161,27 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
     }
 
     /**
+     * (EndpointGuidance) - Guidance for this endpoint: the guidance types that can apply to it, when Target QPS was last
+     * changed and, when the `GetEndpoint` request sets `includeTargetQpsRecommendation`, Target
+     * QPS recommendations. Returned by `GetEndpoint` and `UpdateEndpoint` when endpoint guidance is
+     * available in the workspace; unset otherwise
+     * 
+     */
+    @Import(name="guidance")
+    private @Nullable Output<AiSearchEndpointGuidanceArgs> guidance;
+
+    /**
+     * @return (EndpointGuidance) - Guidance for this endpoint: the guidance types that can apply to it, when Target QPS was last
+     * changed and, when the `GetEndpoint` request sets `includeTargetQpsRecommendation`, Target
+     * QPS recommendations. Returned by `GetEndpoint` and `UpdateEndpoint` when endpoint guidance is
+     * available in the workspace; unset otherwise
+     * 
+     */
+    public Optional<Output<AiSearchEndpointGuidanceArgs>> guidance() {
+        return Optional.ofNullable(this.guidance);
+    }
+
+    /**
      * (integer) - Number of indexes on the endpoint
      * 
      */
@@ -164,14 +197,14 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * (string) - User who last updated the endpoint
+     * (string) - User name of the principal that last updated the endpoint, in the same format as `creator`
      * 
      */
     @Import(name="lastUpdatedUser")
     private @Nullable Output<String> lastUpdatedUser;
 
     /**
-     * @return (string) - User who last updated the endpoint
+     * @return (string) - User name of the principal that last updated the endpoint, in the same format as `creator`
      * 
      */
     public Optional<Output<String>> lastUpdatedUser() {
@@ -179,20 +212,18 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * (string) - Name of the AI Search endpoint. Server-assigned full resource path
-     * (`workspaces/{workspace}/endpoints/{endpoint}`) on output. On create, the
-     * user-supplied short name is conveyed via `CreateEndpointRequest.endpoint_id`;
-     * the server composes the full `name` and returns it on the response
+     * (string) - Full resource name of the endpoint, in the form
+     * `workspaces/{workspace_id}/endpoints/{endpoint_id}`. On create, the server composes it
+     * from `parent` and `endpointId` and ignores any value supplied in the request body
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return (string) - Name of the AI Search endpoint. Server-assigned full resource path
-     * (`workspaces/{workspace}/endpoints/{endpoint}`) on output. On create, the
-     * user-supplied short name is conveyed via `CreateEndpointRequest.endpoint_id`;
-     * the server composes the full `name` and returns it on the response
+     * @return (string) - Full resource name of the endpoint, in the form
+     * `workspaces/{workspace_id}/endpoints/{endpoint_id}`. On create, the server composes it
+     * from `parent` and `endpointId` and ignores any value supplied in the request body
      * 
      */
     public Optional<Output<String>> name() {
@@ -232,6 +263,7 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
     }
 
     /**
+     * Deprecated: use `targetQps` to size the endpoint by query throughput instead.
      * The client-supplied desired number of replicas for the endpoint, applied at
      * create/update time. Mutually exclusive with `targetQps`
      * 
@@ -240,7 +272,8 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
     private @Nullable Output<Integer> replicaCount;
 
     /**
-     * @return The client-supplied desired number of replicas for the endpoint, applied at
+     * @return Deprecated: use `targetQps` to size the endpoint by query throughput instead.
+     * The client-supplied desired number of replicas for the endpoint, applied at
      * create/update time. Mutually exclusive with `targetQps`
      * 
      */
@@ -265,7 +298,8 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
 
     /**
      * Target QPS for the endpoint. Mutually exclusive with `replicaCount`. Best-effort;
-     * the system does not guarantee this QPS will be achieved
+     * the system does not guarantee this QPS will be achieved. Responses report the requested
+     * value in `scaling_info.requested_target_qps`
      * 
      */
     @Import(name="targetQps")
@@ -273,7 +307,8 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
 
     /**
      * @return Target QPS for the endpoint. Mutually exclusive with `replicaCount`. Best-effort;
-     * the system does not guarantee this QPS will be achieved
+     * the system does not guarantee this QPS will be achieved. Responses report the requested
+     * value in `scaling_info.requested_target_qps`
      * 
      */
     public Optional<Output<Integer>> targetQps() {
@@ -311,18 +346,39 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The usage policy id applied to the endpoint
+     * ID of the usage policy to apply to the endpoint. The server treats it as the same setting
+     * as `budgetPolicyId`, so set only one of the two
      * 
      */
     @Import(name="usagePolicyId")
     private @Nullable Output<String> usagePolicyId;
 
     /**
-     * @return The usage policy id applied to the endpoint
+     * @return ID of the usage policy to apply to the endpoint. The server treats it as the same setting
+     * as `budgetPolicyId`, so set only one of the two
      * 
      */
     public Optional<Output<String>> usagePolicyId() {
         return Optional.ofNullable(this.usagePolicyId);
+    }
+
+    /**
+     * (list of EndpointWarning) - Advisory warnings about the endpoint&#39;s indexes that can limit its query throughput, covering
+     * only the indexes the caller can access. Returned only by `GetEndpoint` when the request sets
+     * `includeWarnings`, and only for a Standard endpoint with a Target QPS set. Can be empty
+     * 
+     */
+    @Import(name="warnings")
+    private @Nullable Output<List<AiSearchEndpointWarningArgs>> warnings;
+
+    /**
+     * @return (list of EndpointWarning) - Advisory warnings about the endpoint&#39;s indexes that can limit its query throughput, covering
+     * only the indexes the caller can access. Returned only by `GetEndpoint` when the request sets
+     * `includeWarnings`, and only for a Standard endpoint with a Target QPS set. Can be empty
+     * 
+     */
+    public Optional<Output<List<AiSearchEndpointWarningArgs>>> warnings() {
+        return Optional.ofNullable(this.warnings);
     }
 
     private AiSearchEndpointState() {}
@@ -336,6 +392,7 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         this.endpointId = $.endpointId;
         this.endpointStatus = $.endpointStatus;
         this.endpointType = $.endpointType;
+        this.guidance = $.guidance;
         this.indexCount = $.indexCount;
         this.lastUpdatedUser = $.lastUpdatedUser;
         this.name = $.name;
@@ -347,6 +404,7 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         this.throughputInfo = $.throughputInfo;
         this.updateTime = $.updateTime;
         this.usagePolicyId = $.usagePolicyId;
+        this.warnings = $.warnings;
     }
 
     public static Builder builder() {
@@ -368,7 +426,10 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param budgetPolicyId The user-selected budget policy id for the endpoint
+         * @param budgetPolicyId ID of the serverless budget policy to apply to the endpoint. The caller must have
+         * permission to use the policy. Set either this field or `usagePolicyId`, not both.
+         * Responses do not echo this field; they report the applied policy in
+         * `effectiveBudgetPolicyId`
          * 
          * @return builder
          * 
@@ -379,7 +440,10 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param budgetPolicyId The user-selected budget policy id for the endpoint
+         * @param budgetPolicyId ID of the serverless budget policy to apply to the endpoint. The caller must have
+         * permission to use the policy. Set either this field or `usagePolicyId`, not both.
+         * Responses do not echo this field; they report the applied policy in
+         * `effectiveBudgetPolicyId`
          * 
          * @return builder
          * 
@@ -410,7 +474,8 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param creator (string) - Creator of the endpoint
+         * @param creator (string) - User name of the principal that created the endpoint. For a user, it is the user&#39;s email
+         * address; for any other principal, it is the principal&#39;s unique name
          * 
          * @return builder
          * 
@@ -421,7 +486,8 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param creator (string) - Creator of the endpoint
+         * @param creator (string) - User name of the principal that created the endpoint. For a user, it is the user&#39;s email
+         * address; for any other principal, it is the principal&#39;s unique name
          * 
          * @return builder
          * 
@@ -431,7 +497,8 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param customTags The custom tags assigned to the endpoint
+         * @param customTags Custom tags assigned to the endpoint. On update, the list replaces all of the endpoint&#39;s
+         * existing tags
          * 
          * @return builder
          * 
@@ -442,7 +509,8 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param customTags The custom tags assigned to the endpoint
+         * @param customTags Custom tags assigned to the endpoint. On update, the list replaces all of the endpoint&#39;s
+         * existing tags
          * 
          * @return builder
          * 
@@ -452,7 +520,8 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param customTags The custom tags assigned to the endpoint
+         * @param customTags Custom tags assigned to the endpoint. On update, the list replaces all of the endpoint&#39;s
+         * existing tags
          * 
          * @return builder
          * 
@@ -462,7 +531,7 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param effectiveBudgetPolicyId (string) - The budget policy id applied to the endpoint
+         * @param effectiveBudgetPolicyId (string) - ID of the budget policy that is currently applied to the endpoint
          * 
          * @return builder
          * 
@@ -473,7 +542,7 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param effectiveBudgetPolicyId (string) - The budget policy id applied to the endpoint
+         * @param effectiveBudgetPolicyId (string) - ID of the budget policy that is currently applied to the endpoint
          * 
          * @return builder
          * 
@@ -483,10 +552,10 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param endpointId The user-supplied short name for the Endpoint, per AIP-133. The server composes the
-         * full `Endpoint.name` as `{parent}/endpoints/{endpoint_id}`. AIP-133 does not list
-         * `endpointId` as a fields-may-be-required entry, so we annotate it OPTIONAL on the
-         * wire; the server still rejects empty values with INVALID_PARAMETER_VALUE
+         * @param endpointId Short name of the endpoint, which becomes the last segment of `name`. The server rejects
+         * a request without it. The name can have at most 50 characters, can contain only lowercase
+         * letters, digits, hyphens, periods, and underscores, and must start and end with a letter
+         * or digit
          * 
          * @return builder
          * 
@@ -497,10 +566,10 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param endpointId The user-supplied short name for the Endpoint, per AIP-133. The server composes the
-         * full `Endpoint.name` as `{parent}/endpoints/{endpoint_id}`. AIP-133 does not list
-         * `endpointId` as a fields-may-be-required entry, so we annotate it OPTIONAL on the
-         * wire; the server still rejects empty values with INVALID_PARAMETER_VALUE
+         * @param endpointId Short name of the endpoint, which becomes the last segment of `name`. The server rejects
+         * a request without it. The name can have at most 50 characters, can contain only lowercase
+         * letters, digits, hyphens, periods, and underscores, and must start and end with a letter
+         * or digit
          * 
          * @return builder
          * 
@@ -510,7 +579,7 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param endpointStatus (EndpointStatus) - Current status of the endpoint
+         * @param endpointStatus (EndpointStatus) - Current lifecycle state of the endpoint, with an optional message that explains it
          * 
          * @return builder
          * 
@@ -521,7 +590,7 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param endpointStatus (EndpointStatus) - Current status of the endpoint
+         * @param endpointStatus (EndpointStatus) - Current lifecycle state of the endpoint, with an optional message that explains it
          * 
          * @return builder
          * 
@@ -552,6 +621,33 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
+         * @param guidance (EndpointGuidance) - Guidance for this endpoint: the guidance types that can apply to it, when Target QPS was last
+         * changed and, when the `GetEndpoint` request sets `includeTargetQpsRecommendation`, Target
+         * QPS recommendations. Returned by `GetEndpoint` and `UpdateEndpoint` when endpoint guidance is
+         * available in the workspace; unset otherwise
+         * 
+         * @return builder
+         * 
+         */
+        public Builder guidance(@Nullable Output<AiSearchEndpointGuidanceArgs> guidance) {
+            $.guidance = guidance;
+            return this;
+        }
+
+        /**
+         * @param guidance (EndpointGuidance) - Guidance for this endpoint: the guidance types that can apply to it, when Target QPS was last
+         * changed and, when the `GetEndpoint` request sets `includeTargetQpsRecommendation`, Target
+         * QPS recommendations. Returned by `GetEndpoint` and `UpdateEndpoint` when endpoint guidance is
+         * available in the workspace; unset otherwise
+         * 
+         * @return builder
+         * 
+         */
+        public Builder guidance(AiSearchEndpointGuidanceArgs guidance) {
+            return guidance(Output.of(guidance));
+        }
+
+        /**
          * @param indexCount (integer) - Number of indexes on the endpoint
          * 
          * @return builder
@@ -573,7 +669,7 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param lastUpdatedUser (string) - User who last updated the endpoint
+         * @param lastUpdatedUser (string) - User name of the principal that last updated the endpoint, in the same format as `creator`
          * 
          * @return builder
          * 
@@ -584,7 +680,7 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param lastUpdatedUser (string) - User who last updated the endpoint
+         * @param lastUpdatedUser (string) - User name of the principal that last updated the endpoint, in the same format as `creator`
          * 
          * @return builder
          * 
@@ -594,10 +690,9 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param name (string) - Name of the AI Search endpoint. Server-assigned full resource path
-         * (`workspaces/{workspace}/endpoints/{endpoint}`) on output. On create, the
-         * user-supplied short name is conveyed via `CreateEndpointRequest.endpoint_id`;
-         * the server composes the full `name` and returns it on the response
+         * @param name (string) - Full resource name of the endpoint, in the form
+         * `workspaces/{workspace_id}/endpoints/{endpoint_id}`. On create, the server composes it
+         * from `parent` and `endpointId` and ignores any value supplied in the request body
          * 
          * @return builder
          * 
@@ -608,10 +703,9 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param name (string) - Name of the AI Search endpoint. Server-assigned full resource path
-         * (`workspaces/{workspace}/endpoints/{endpoint}`) on output. On create, the
-         * user-supplied short name is conveyed via `CreateEndpointRequest.endpoint_id`;
-         * the server composes the full `name` and returns it on the response
+         * @param name (string) - Full resource name of the endpoint, in the form
+         * `workspaces/{workspace_id}/endpoints/{endpoint_id}`. On create, the server composes it
+         * from `parent` and `endpointId` and ignores any value supplied in the request body
          * 
          * @return builder
          * 
@@ -665,7 +759,8 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param replicaCount The client-supplied desired number of replicas for the endpoint, applied at
+         * @param replicaCount Deprecated: use `targetQps` to size the endpoint by query throughput instead.
+         * The client-supplied desired number of replicas for the endpoint, applied at
          * create/update time. Mutually exclusive with `targetQps`
          * 
          * @return builder
@@ -677,7 +772,8 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param replicaCount The client-supplied desired number of replicas for the endpoint, applied at
+         * @param replicaCount Deprecated: use `targetQps` to size the endpoint by query throughput instead.
+         * The client-supplied desired number of replicas for the endpoint, applied at
          * create/update time. Mutually exclusive with `targetQps`
          * 
          * @return builder
@@ -710,7 +806,8 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param targetQps Target QPS for the endpoint. Mutually exclusive with `replicaCount`. Best-effort;
-         * the system does not guarantee this QPS will be achieved
+         * the system does not guarantee this QPS will be achieved. Responses report the requested
+         * value in `scaling_info.requested_target_qps`
          * 
          * @return builder
          * 
@@ -722,7 +819,8 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param targetQps Target QPS for the endpoint. Mutually exclusive with `replicaCount`. Best-effort;
-         * the system does not guarantee this QPS will be achieved
+         * the system does not guarantee this QPS will be achieved. Responses report the requested
+         * value in `scaling_info.requested_target_qps`
          * 
          * @return builder
          * 
@@ -774,7 +872,8 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param usagePolicyId The usage policy id applied to the endpoint
+         * @param usagePolicyId ID of the usage policy to apply to the endpoint. The server treats it as the same setting
+         * as `budgetPolicyId`, so set only one of the two
          * 
          * @return builder
          * 
@@ -785,13 +884,51 @@ public final class AiSearchEndpointState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param usagePolicyId The usage policy id applied to the endpoint
+         * @param usagePolicyId ID of the usage policy to apply to the endpoint. The server treats it as the same setting
+         * as `budgetPolicyId`, so set only one of the two
          * 
          * @return builder
          * 
          */
         public Builder usagePolicyId(String usagePolicyId) {
             return usagePolicyId(Output.of(usagePolicyId));
+        }
+
+        /**
+         * @param warnings (list of EndpointWarning) - Advisory warnings about the endpoint&#39;s indexes that can limit its query throughput, covering
+         * only the indexes the caller can access. Returned only by `GetEndpoint` when the request sets
+         * `includeWarnings`, and only for a Standard endpoint with a Target QPS set. Can be empty
+         * 
+         * @return builder
+         * 
+         */
+        public Builder warnings(@Nullable Output<List<AiSearchEndpointWarningArgs>> warnings) {
+            $.warnings = warnings;
+            return this;
+        }
+
+        /**
+         * @param warnings (list of EndpointWarning) - Advisory warnings about the endpoint&#39;s indexes that can limit its query throughput, covering
+         * only the indexes the caller can access. Returned only by `GetEndpoint` when the request sets
+         * `includeWarnings`, and only for a Standard endpoint with a Target QPS set. Can be empty
+         * 
+         * @return builder
+         * 
+         */
+        public Builder warnings(List<AiSearchEndpointWarningArgs> warnings) {
+            return warnings(Output.of(warnings));
+        }
+
+        /**
+         * @param warnings (list of EndpointWarning) - Advisory warnings about the endpoint&#39;s indexes that can limit its query throughput, covering
+         * only the indexes the caller can access. Returned only by `GetEndpoint` when the request sets
+         * `includeWarnings`, and only for a Standard endpoint with a Target QPS set. Can be empty
+         * 
+         * @return builder
+         * 
+         */
+        public Builder warnings(AiSearchEndpointWarningArgs... warnings) {
+            return warnings(List.of(warnings));
         }
 
         public AiSearchEndpointState build() {

@@ -17,9 +17,6 @@ namespace Pulumi.Databricks.Outputs
         /// Matches all source workspaces
         /// </summary>
         public readonly bool? AllSourceWorkspaces;
-        /// <summary>
-        /// Specific source workspace IDs to match
-        /// </summary>
         public readonly Outputs.AccountNetworkPolicyIngressCrossWorkspaceAccessDenyRuleOriginSelectedWorkspaces? SelectedWorkspaces;
 
         [OutputConstructor]

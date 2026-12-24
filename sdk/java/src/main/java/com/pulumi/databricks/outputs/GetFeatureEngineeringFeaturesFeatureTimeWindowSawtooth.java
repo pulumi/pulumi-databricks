@@ -4,6 +4,7 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -19,6 +20,31 @@ public final class GetFeatureEngineeringFeaturesFeatureTimeWindowSawtooth {
      */
     private @Nullable String delay;
     /**
+     * @return (string) - The step in use, resolved when the feature was created. Always populated on read. Features
+     * created before this field existed report their step_duration, or 24 hours when that is unset
+     * 
+     */
+    private String effectiveStepDuration;
+    /**
+     * @return (string) - When serving switches to a step&#39;s batch value, relative to the start of that step; before then
+     * it serves the previous step&#39;s. Resolved from effectiveStepDuration on every read: 18 hours
+     * for a 24-hour step. Training sets use it to match serving
+     * 
+     */
+    private String refreshCutoffOffset;
+    /**
+     * @return (string) - How often the batch-computed part of the window refreshes. The served window covers between
+     * windowDuration - stepDuration and windowDuration of data. Must be one of 1h, 2h, 3h, 4h,
+     * 6h, 8h, 12h or 24h, and windowDuration must be more than twice the step. Defaults to 24h
+     * 
+     */
+    private @Nullable String stepDuration;
+    /**
+     * @return (string) - How the step is chosen. The value is returned exactly as it was sent at creation. Possible values are: `AUTO`
+     * 
+     */
+    private @Nullable String stepPolicy;
+    /**
      * @return (string) - The duration of each tumbling window (non-overlapping, fixed-duration windows)
      * 
      */
@@ -33,6 +59,39 @@ public final class GetFeatureEngineeringFeaturesFeatureTimeWindowSawtooth {
      */
     public Optional<String> delay() {
         return Optional.ofNullable(this.delay);
+    }
+    /**
+     * @return (string) - The step in use, resolved when the feature was created. Always populated on read. Features
+     * created before this field existed report their step_duration, or 24 hours when that is unset
+     * 
+     */
+    public String effectiveStepDuration() {
+        return this.effectiveStepDuration;
+    }
+    /**
+     * @return (string) - When serving switches to a step&#39;s batch value, relative to the start of that step; before then
+     * it serves the previous step&#39;s. Resolved from effectiveStepDuration on every read: 18 hours
+     * for a 24-hour step. Training sets use it to match serving
+     * 
+     */
+    public String refreshCutoffOffset() {
+        return this.refreshCutoffOffset;
+    }
+    /**
+     * @return (string) - How often the batch-computed part of the window refreshes. The served window covers between
+     * windowDuration - stepDuration and windowDuration of data. Must be one of 1h, 2h, 3h, 4h,
+     * 6h, 8h, 12h or 24h, and windowDuration must be more than twice the step. Defaults to 24h
+     * 
+     */
+    public Optional<String> stepDuration() {
+        return Optional.ofNullable(this.stepDuration);
+    }
+    /**
+     * @return (string) - How the step is chosen. The value is returned exactly as it was sent at creation. Possible values are: `AUTO`
+     * 
+     */
+    public Optional<String> stepPolicy() {
+        return Optional.ofNullable(this.stepPolicy);
     }
     /**
      * @return (string) - The duration of each tumbling window (non-overlapping, fixed-duration windows)
@@ -52,11 +111,19 @@ public final class GetFeatureEngineeringFeaturesFeatureTimeWindowSawtooth {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String delay;
+        private String effectiveStepDuration;
+        private String refreshCutoffOffset;
+        private @Nullable String stepDuration;
+        private @Nullable String stepPolicy;
         private @Nullable String windowDuration;
         public Builder() {}
         public Builder(GetFeatureEngineeringFeaturesFeatureTimeWindowSawtooth defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.delay = defaults.delay;
+    	      this.effectiveStepDuration = defaults.effectiveStepDuration;
+    	      this.refreshCutoffOffset = defaults.refreshCutoffOffset;
+    	      this.stepDuration = defaults.stepDuration;
+    	      this.stepPolicy = defaults.stepPolicy;
     	      this.windowDuration = defaults.windowDuration;
         }
 
@@ -64,6 +131,34 @@ public final class GetFeatureEngineeringFeaturesFeatureTimeWindowSawtooth {
         public Builder delay(@Nullable String delay) {
 
             this.delay = delay;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder effectiveStepDuration(String effectiveStepDuration) {
+            if (effectiveStepDuration == null) {
+              throw new MissingRequiredPropertyException("GetFeatureEngineeringFeaturesFeatureTimeWindowSawtooth", "effectiveStepDuration");
+            }
+            this.effectiveStepDuration = effectiveStepDuration;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder refreshCutoffOffset(String refreshCutoffOffset) {
+            if (refreshCutoffOffset == null) {
+              throw new MissingRequiredPropertyException("GetFeatureEngineeringFeaturesFeatureTimeWindowSawtooth", "refreshCutoffOffset");
+            }
+            this.refreshCutoffOffset = refreshCutoffOffset;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder stepDuration(@Nullable String stepDuration) {
+
+            this.stepDuration = stepDuration;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder stepPolicy(@Nullable String stepPolicy) {
+
+            this.stepPolicy = stepPolicy;
             return this;
         }
         @CustomType.Setter
@@ -75,6 +170,10 @@ public final class GetFeatureEngineeringFeaturesFeatureTimeWindowSawtooth {
         public GetFeatureEngineeringFeaturesFeatureTimeWindowSawtooth build() {
             final var _resultValue = new GetFeatureEngineeringFeaturesFeatureTimeWindowSawtooth();
             _resultValue.delay = delay;
+            _resultValue.effectiveStepDuration = effectiveStepDuration;
+            _resultValue.refreshCutoffOffset = refreshCutoffOffset;
+            _resultValue.stepDuration = stepDuration;
+            _resultValue.stepPolicy = stepPolicy;
             _resultValue.windowDuration = windowDuration;
             return _resultValue;
         }

@@ -8,6 +8,7 @@ import com.pulumi.databricks.outputs.GetRfaAccessRequestDestinationsDestination;
 import com.pulumi.databricks.outputs.GetRfaAccessRequestDestinationsDestinationSourceSecurable;
 import com.pulumi.databricks.outputs.GetRfaAccessRequestDestinationsProviderConfig;
 import com.pulumi.databricks.outputs.GetRfaAccessRequestDestinationsSecurable;
+import com.pulumi.databricks.outputs.GetRfaAccessRequestDestinationsUrlConfiguration;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.String;
@@ -48,10 +49,17 @@ public final class GetRfaAccessRequestDestinationsResult {
      */
     private GetRfaAccessRequestDestinationsSecurable securable;
     /**
-     * @return (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+     * @return (string) - The type of the securable, repeated from **securable** as a plain string
      * 
      */
     private String securableType;
+    /**
+     * @return (UrlConfiguration) - The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+     * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+     * default owner email destination, and they take precedence over metastore destinations.
+     * 
+     */
+    private GetRfaAccessRequestDestinationsUrlConfiguration urlConfiguration;
 
     private GetRfaAccessRequestDestinationsResult() {}
     /**
@@ -96,11 +104,20 @@ public final class GetRfaAccessRequestDestinationsResult {
         return this.securable;
     }
     /**
-     * @return (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+     * @return (string) - The type of the securable, repeated from **securable** as a plain string
      * 
      */
     public String securableType() {
         return this.securableType;
+    }
+    /**
+     * @return (UrlConfiguration) - The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+     * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+     * default owner email destination, and they take precedence over metastore destinations.
+     * 
+     */
+    public GetRfaAccessRequestDestinationsUrlConfiguration urlConfiguration() {
+        return this.urlConfiguration;
     }
 
     public static Builder builder() {
@@ -119,6 +136,7 @@ public final class GetRfaAccessRequestDestinationsResult {
         private @Nullable GetRfaAccessRequestDestinationsProviderConfig providerConfig;
         private GetRfaAccessRequestDestinationsSecurable securable;
         private String securableType;
+        private GetRfaAccessRequestDestinationsUrlConfiguration urlConfiguration;
         public Builder() {}
         public Builder(GetRfaAccessRequestDestinationsResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -129,6 +147,7 @@ public final class GetRfaAccessRequestDestinationsResult {
     	      this.providerConfig = defaults.providerConfig;
     	      this.securable = defaults.securable;
     	      this.securableType = defaults.securableType;
+    	      this.urlConfiguration = defaults.urlConfiguration;
         }
 
         @CustomType.Setter
@@ -188,6 +207,14 @@ public final class GetRfaAccessRequestDestinationsResult {
             this.securableType = securableType;
             return this;
         }
+        @CustomType.Setter
+        public Builder urlConfiguration(GetRfaAccessRequestDestinationsUrlConfiguration urlConfiguration) {
+            if (urlConfiguration == null) {
+              throw new MissingRequiredPropertyException("GetRfaAccessRequestDestinationsResult", "urlConfiguration");
+            }
+            this.urlConfiguration = urlConfiguration;
+            return this;
+        }
         public GetRfaAccessRequestDestinationsResult build() {
             final var _resultValue = new GetRfaAccessRequestDestinationsResult();
             _resultValue.areAnyDestinationsHidden = areAnyDestinationsHidden;
@@ -197,6 +224,7 @@ public final class GetRfaAccessRequestDestinationsResult {
             _resultValue.providerConfig = providerConfig;
             _resultValue.securable = securable;
             _resultValue.securableType = securableType;
+            _resultValue.urlConfiguration = urlConfiguration;
             return _resultValue;
         }
     }

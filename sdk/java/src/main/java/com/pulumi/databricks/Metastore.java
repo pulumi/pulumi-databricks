@@ -155,7 +155,7 @@ import javax.annotation.Nullable;
  *             .name("primary")
  *             .storageRoot(String.format("gs://%s", unityMetastore.get("name")))
  *             .owner("uc admins")
- *             .region(us_east1)
+ *             .region("us-east1")
  *             .forceDestroy(true)
  *             .build());
  * 
@@ -185,6 +185,12 @@ public class Metastore extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> api() {
         return Codegen.optional(this.api);
+    }
+    @Export(name="cleanRoomSecureConnectEnablement", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> cleanRoomSecureConnectEnablement;
+
+    public Output<Optional<String>> cleanRoomSecureConnectEnablement() {
+        return Codegen.optional(this.cleanRoomSecureConnectEnablement);
     }
     /**
      * Cloud vendor of the metastore home shard (e.g., `aws`, `azure`, `gcp`).
@@ -283,6 +289,12 @@ public class Metastore extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> deltaSharingScope() {
         return Codegen.optional(this.deltaSharingScope);
+    }
+    @Export(name="deltaSharingSecureConnectEnablement", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> deltaSharingSecureConnectEnablement;
+
+    public Output<Optional<String>> deltaSharingSecureConnectEnablement() {
+        return Codegen.optional(this.deltaSharingSecureConnectEnablement);
     }
     /**
      * Whether to allow non-DBR clients to directly access entities under the metastore.

@@ -16,9 +16,11 @@ import (
 // To work with external tables, Unity Catalog introduces two new objects to access and work with external cloud storage:
 //
 // - `StorageCredential` represents authentication methods to access cloud storage (e.g. an IAM role for Amazon S3 or a service principal/managed identity for Azure Storage). Storage credentials are access-controlled to determine which users can use the credential.
-// - ExternalLocation are objects that combine a cloud storage path with a Storage Credential that can be used to access the location.
+// - ExternalLocation are objects that combine a cloud storage path with a storage credential that can be used to access the location.
 //
 // > This resource can be used with an account or workspace-level provider.
+//
+// > This resource manages only storage credentials. The Credential resource manages both storage credentials (`purpose = "STORAGE"`) and service credentials (`purpose = "SERVICE"`), which give access to external cloud services. Use `Credential` to manage service credentials.
 //
 // On AWS, the IAM role for a storage credential requires a trust policy. See [documentation](https://docs.databricks.com/en/connect/unity-catalog/cloud-storage/storage-credentials.html#step-1-create-an-iam-role) for more details. The data source getAwsUnityCatalogAssumeRolePolicy can be used to create the necessary AWS Unity Catalog assume role policy.
 //
@@ -175,7 +177,7 @@ type StorageCredential struct {
 	IsolationMode pulumi.StringOutput `pulumi:"isolationMode"`
 	// Unique identifier of the parent Metastore. If set for workspace-level, it must match the ID of the metastore assigned to the worspace. When changing the metastore assigned to a workspace, this field becomes required.
 	MetastoreId pulumi.StringOutput `pulumi:"metastoreId"`
-	// Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+	// Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Username/groupname/sp applicationId of the storage credential owner.
 	Owner pulumi.StringOutput `pulumi:"owner"`
@@ -239,7 +241,7 @@ type storageCredentialState struct {
 	IsolationMode *string `pulumi:"isolationMode"`
 	// Unique identifier of the parent Metastore. If set for workspace-level, it must match the ID of the metastore assigned to the worspace. When changing the metastore assigned to a workspace, this field becomes required.
 	MetastoreId *string `pulumi:"metastoreId"`
-	// Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+	// Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
 	Name *string `pulumi:"name"`
 	// Username/groupname/sp applicationId of the storage credential owner.
 	Owner *string `pulumi:"owner"`
@@ -274,7 +276,7 @@ type StorageCredentialState struct {
 	IsolationMode pulumi.StringPtrInput
 	// Unique identifier of the parent Metastore. If set for workspace-level, it must match the ID of the metastore assigned to the worspace. When changing the metastore assigned to a workspace, this field becomes required.
 	MetastoreId pulumi.StringPtrInput
-	// Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+	// Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
 	Name pulumi.StringPtrInput
 	// Username/groupname/sp applicationId of the storage credential owner.
 	Owner pulumi.StringPtrInput
@@ -319,7 +321,7 @@ type storageCredentialArgs struct {
 	IsolationMode *string `pulumi:"isolationMode"`
 	// Unique identifier of the parent Metastore. If set for workspace-level, it must match the ID of the metastore assigned to the worspace. When changing the metastore assigned to a workspace, this field becomes required.
 	MetastoreId *string `pulumi:"metastoreId"`
-	// Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+	// Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
 	Name *string `pulumi:"name"`
 	// Username/groupname/sp applicationId of the storage credential owner.
 	Owner *string `pulumi:"owner"`
@@ -353,7 +355,7 @@ type StorageCredentialArgs struct {
 	IsolationMode pulumi.StringPtrInput
 	// Unique identifier of the parent Metastore. If set for workspace-level, it must match the ID of the metastore assigned to the worspace. When changing the metastore assigned to a workspace, this field becomes required.
 	MetastoreId pulumi.StringPtrInput
-	// Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+	// Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
 	Name pulumi.StringPtrInput
 	// Username/groupname/sp applicationId of the storage credential owner.
 	Owner pulumi.StringPtrInput
@@ -516,7 +518,7 @@ func (o StorageCredentialOutput) MetastoreId() pulumi.StringOutput {
 	return o.ApplyT(func(v *StorageCredential) pulumi.StringOutput { return v.MetastoreId }).(pulumi.StringOutput)
 }
 
-// Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+// Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
 func (o StorageCredentialOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *StorageCredential) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }

@@ -13,6 +13,7 @@ namespace Pulumi.Databricks.Outputs
     [OutputType]
     public sealed class RestrictWorkspaceAdminsSettingRestrictWorkspaceAdmins
     {
+        public readonly bool? DisableDomainCreation;
         public readonly bool? DisableGovTagCreation;
         /// <summary>
         /// The restrict workspace admins status for the workspace.
@@ -21,10 +22,13 @@ namespace Pulumi.Databricks.Outputs
 
         [OutputConstructor]
         private RestrictWorkspaceAdminsSettingRestrictWorkspaceAdmins(
+            bool? disableDomainCreation,
+
             bool? disableGovTagCreation,
 
             string status)
         {
+            DisableDomainCreation = disableDomainCreation;
             DisableGovTagCreation = disableGovTagCreation;
             Status = status;
         }

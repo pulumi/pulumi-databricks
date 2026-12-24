@@ -8,6 +8,8 @@ import com.pulumi.databricks.outputs.GetFeatureEngineeringFeaturesFeatureFunctio
 import com.pulumi.databricks.outputs.GetFeatureEngineeringFeaturesFeatureFunctionColumnSelection;
 import com.pulumi.databricks.outputs.GetFeatureEngineeringFeaturesFeatureFunctionCustomUdf;
 import com.pulumi.databricks.outputs.GetFeatureEngineeringFeaturesFeatureFunctionExtraParameter;
+import com.pulumi.databricks.outputs.GetFeatureEngineeringFeaturesFeatureFunctionLookup;
+import com.pulumi.databricks.outputs.GetFeatureEngineeringFeaturesFeatureFunctionSecondaryKeys;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -41,6 +43,16 @@ public final class GetFeatureEngineeringFeaturesFeatureFunction {
      * 
      */
     private @Nullable String functionType;
+    /**
+     * @return (Lookup) - Looks up an upstream Feature using entity values from other Features or the request
+     * 
+     */
+    private @Nullable GetFeatureEngineeringFeaturesFeatureFunctionLookup lookup;
+    /**
+     * @return (SecondaryKeys) - Selects the secondary key values an upstream Feature has stored for the request&#39;s entity
+     * 
+     */
+    private @Nullable GetFeatureEngineeringFeaturesFeatureFunctionSecondaryKeys secondaryKeys;
 
     private GetFeatureEngineeringFeaturesFeatureFunction() {}
     /**
@@ -78,6 +90,20 @@ public final class GetFeatureEngineeringFeaturesFeatureFunction {
     public Optional<String> functionType() {
         return Optional.ofNullable(this.functionType);
     }
+    /**
+     * @return (Lookup) - Looks up an upstream Feature using entity values from other Features or the request
+     * 
+     */
+    public Optional<GetFeatureEngineeringFeaturesFeatureFunctionLookup> lookup() {
+        return Optional.ofNullable(this.lookup);
+    }
+    /**
+     * @return (SecondaryKeys) - Selects the secondary key values an upstream Feature has stored for the request&#39;s entity
+     * 
+     */
+    public Optional<GetFeatureEngineeringFeaturesFeatureFunctionSecondaryKeys> secondaryKeys() {
+        return Optional.ofNullable(this.secondaryKeys);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -93,6 +119,8 @@ public final class GetFeatureEngineeringFeaturesFeatureFunction {
         private @Nullable GetFeatureEngineeringFeaturesFeatureFunctionCustomUdf customUdf;
         private @Nullable List<GetFeatureEngineeringFeaturesFeatureFunctionExtraParameter> extraParameters;
         private @Nullable String functionType;
+        private @Nullable GetFeatureEngineeringFeaturesFeatureFunctionLookup lookup;
+        private @Nullable GetFeatureEngineeringFeaturesFeatureFunctionSecondaryKeys secondaryKeys;
         public Builder() {}
         public Builder(GetFeatureEngineeringFeaturesFeatureFunction defaults) {
     	      Objects.requireNonNull(defaults);
@@ -101,6 +129,8 @@ public final class GetFeatureEngineeringFeaturesFeatureFunction {
     	      this.customUdf = defaults.customUdf;
     	      this.extraParameters = defaults.extraParameters;
     	      this.functionType = defaults.functionType;
+    	      this.lookup = defaults.lookup;
+    	      this.secondaryKeys = defaults.secondaryKeys;
         }
 
         @CustomType.Setter
@@ -136,6 +166,18 @@ public final class GetFeatureEngineeringFeaturesFeatureFunction {
             this.functionType = functionType;
             return this;
         }
+        @CustomType.Setter
+        public Builder lookup(@Nullable GetFeatureEngineeringFeaturesFeatureFunctionLookup lookup) {
+
+            this.lookup = lookup;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder secondaryKeys(@Nullable GetFeatureEngineeringFeaturesFeatureFunctionSecondaryKeys secondaryKeys) {
+
+            this.secondaryKeys = secondaryKeys;
+            return this;
+        }
         public GetFeatureEngineeringFeaturesFeatureFunction build() {
             final var _resultValue = new GetFeatureEngineeringFeaturesFeatureFunction();
             _resultValue.aggregationFunction = aggregationFunction;
@@ -143,6 +185,8 @@ public final class GetFeatureEngineeringFeaturesFeatureFunction {
             _resultValue.customUdf = customUdf;
             _resultValue.extraParameters = extraParameters;
             _resultValue.functionType = functionType;
+            _resultValue.lookup = lookup;
+            _resultValue.secondaryKeys = secondaryKeys;
             return _resultValue;
         }
     }

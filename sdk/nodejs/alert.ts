@@ -11,7 +11,7 @@ import * as utilities from "./utilities";
  *
  * This resource allows you to manage [Databricks SQL Alerts](https://docs.databricks.com/en/sql/user/alerts/index.html).  It supersedes databricks.SqlAlert resource - see migration guide below for more details.
  *
- * > This resource can only be used with a workspace-level provider!
+ * > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
  *
  * ## Example Usage
  *
@@ -216,7 +216,7 @@ export class Alert extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lifecycleState: pulumi.Output<string>;
     /**
-     * Whether to notify alert subscribers when alert returns back to normal.
+     * Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
      */
     declare public readonly notifyOnOk: pulumi.Output<boolean | undefined>;
     /**
@@ -341,7 +341,7 @@ export interface AlertState {
      */
     lifecycleState?: pulumi.Input<string | undefined>;
     /**
-     * Whether to notify alert subscribers when alert returns back to normal.
+     * Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
      */
     notifyOnOk?: pulumi.Input<boolean | undefined>;
     /**
@@ -399,7 +399,7 @@ export interface AlertArgs {
      */
     displayName: pulumi.Input<string>;
     /**
-     * Whether to notify alert subscribers when alert returns back to normal.
+     * Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
      */
     notifyOnOk?: pulumi.Input<boolean | undefined>;
     /**

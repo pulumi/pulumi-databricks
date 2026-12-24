@@ -14,7 +14,7 @@ namespace Pulumi.Databricks
     /// 
     /// This resource allows you to manage [Databricks Workspace Files](https://docs.databricks.com/files/workspace.html).
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// </summary>
     [DatabricksResourceType("databricks:index/workspaceFile:WorkspaceFile")]
     public partial class WorkspaceFile : global::Pulumi.CustomResource

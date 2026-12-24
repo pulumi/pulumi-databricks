@@ -31,17 +31,9 @@ public final class AccountNetworkPolicyIngressCrossWorkspaceAccessDenyRuleOrigin
         return Optional.ofNullable(this.allSourceWorkspaces);
     }
 
-    /**
-     * Specific source workspace IDs to match
-     * 
-     */
     @Import(name="selectedWorkspaces")
     private @Nullable Output<AccountNetworkPolicyIngressCrossWorkspaceAccessDenyRuleOriginSelectedWorkspacesArgs> selectedWorkspaces;
 
-    /**
-     * @return Specific source workspace IDs to match
-     * 
-     */
     public Optional<Output<AccountNetworkPolicyIngressCrossWorkspaceAccessDenyRuleOriginSelectedWorkspacesArgs>> selectedWorkspaces() {
         return Optional.ofNullable(this.selectedWorkspaces);
     }
@@ -92,23 +84,11 @@ public final class AccountNetworkPolicyIngressCrossWorkspaceAccessDenyRuleOrigin
             return allSourceWorkspaces(Output.of(allSourceWorkspaces));
         }
 
-        /**
-         * @param selectedWorkspaces Specific source workspace IDs to match
-         * 
-         * @return builder
-         * 
-         */
         public Builder selectedWorkspaces(@Nullable Output<AccountNetworkPolicyIngressCrossWorkspaceAccessDenyRuleOriginSelectedWorkspacesArgs> selectedWorkspaces) {
             $.selectedWorkspaces = selectedWorkspaces;
             return this;
         }
 
-        /**
-         * @param selectedWorkspaces Specific source workspace IDs to match
-         * 
-         * @return builder
-         * 
-         */
         public Builder selectedWorkspaces(AccountNetworkPolicyIngressCrossWorkspaceAccessDenyRuleOriginSelectedWorkspacesArgs selectedWorkspaces) {
             return selectedWorkspaces(Output.of(selectedWorkspaces));
         }

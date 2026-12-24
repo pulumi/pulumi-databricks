@@ -35,15 +35,9 @@ namespace Pulumi.Databricks
     ///     {
     ///         CatalogName = "my_catalog",
     ///         SchemaName = "my_schema",
-    ///         Secret = new[]
-    ///         {
-    ///             
-    ///             {
-    ///                 { "name", "my_secret" },
-    ///                 { "value", "secret_value" },
-    ///                 { "comment", "My secret for external service authentication" },
-    ///             },
-    ///         },
+    ///         Name = "my_secret",
+    ///         Value = "secret_value",
+    ///         Comment = "My secret for external service authentication",
     ///     });
     /// 
     /// });
@@ -117,8 +111,8 @@ namespace Pulumi.Databricks
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-        /// transfer ownership of the secret to another principal
+        /// The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+        /// principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
         /// </summary>
         [Output("owner")]
         public Output<string> Owner { get; private set; } = null!;
@@ -148,10 +142,9 @@ namespace Pulumi.Databricks
         public Output<string> UpdatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// The secret value to store. This field is input-only and is not returned in responses — use
-        /// the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-        /// secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-        /// passwords, tokens, keys, and other sensitive credential data
+        /// The secret value to store, such as a password, token, or key. It is never returned in
+        /// responses. To read it, call GetSecret with **include_value** set to true and use the
+        /// **effective_value** field. The maximum size is 60 KiB before encryption
         /// </summary>
         [Output("value")]
         public Output<string> Value { get; private set; } = null!;
@@ -234,8 +227,8 @@ namespace Pulumi.Databricks
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-        /// transfer ownership of the secret to another principal
+        /// The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+        /// principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
         /// </summary>
         [Input("owner")]
         public Input<string>? Owner { get; set; }
@@ -256,10 +249,9 @@ namespace Pulumi.Databricks
         private Input<string>? _value;
 
         /// <summary>
-        /// The secret value to store. This field is input-only and is not returned in responses — use
-        /// the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-        /// secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-        /// passwords, tokens, keys, and other sensitive credential data
+        /// The secret value to store, such as a password, token, or key. It is never returned in
+        /// responses. To read it, call GetSecret with **include_value** set to true and use the
+        /// **effective_value** field. The maximum size is 60 KiB before encryption
         /// </summary>
         public Input<string>? Value
         {
@@ -354,8 +346,8 @@ namespace Pulumi.Databricks
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-        /// transfer ownership of the secret to another principal
+        /// The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+        /// principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
         /// </summary>
         [Input("owner")]
         public Input<string>? Owner { get; set; }
@@ -388,10 +380,9 @@ namespace Pulumi.Databricks
         private Input<string>? _value;
 
         /// <summary>
-        /// The secret value to store. This field is input-only and is not returned in responses — use
-        /// the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-        /// secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-        /// passwords, tokens, keys, and other sensitive credential data
+        /// The secret value to store, such as a password, token, or key. It is never returned in
+        /// responses. To read it, call GetSecret with **include_value** set to true and use the
+        /// **effective_value** field. The maximum size is 60 KiB before encryption
         /// </summary>
         public Input<string>? Value
         {

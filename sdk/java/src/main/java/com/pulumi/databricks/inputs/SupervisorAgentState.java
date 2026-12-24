@@ -17,14 +17,14 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
     public static final SupervisorAgentState Empty = new SupervisorAgentState();
 
     /**
-     * (string) - Creation timestamp
+     * (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (string) - Creation timestamp
+     * @return (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -32,14 +32,14 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * (string) - The creator of the Supervisor Agent
+     * (string) - The email address of the user who created the Supervisor Agent
      * 
      */
     @Import(name="creator")
     private @Nullable Output<String> creator;
 
     /**
-     * @return (string) - The creator of the Supervisor Agent
+     * @return (string) - The email address of the user who created the Supervisor Agent
      * 
      */
     public Optional<Output<String>> creator() {
@@ -47,14 +47,14 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Description of what this agent can do (user-facing)
+     * A summary of what the agent does. It is shown to users of the agent
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return Description of what this agent can do (user-facing)
+     * @return A summary of what the agent does. It is shown to users of the agent
      * 
      */
     public Optional<Output<String>> description() {
@@ -62,14 +62,16 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The display name of the Supervisor Agent, unique at workspace level
+     * The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+     * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
      * 
      */
     @Import(name="displayName")
     private @Nullable Output<String> displayName;
 
     /**
-     * @return The display name of the Supervisor Agent, unique at workspace level
+     * @return The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+     * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
      * 
      */
     public Optional<Output<String>> displayName() {
@@ -77,14 +79,16 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * (string) - The name of the supervisor agent&#39;s serving endpoint
+     * (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+     * chat with the agent
      * 
      */
     @Import(name="endpointName")
     private @Nullable Output<String> endpointName;
 
     /**
-     * @return (string) - The name of the supervisor agent&#39;s serving endpoint
+     * @return (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+     * chat with the agent
      * 
      */
     public Optional<Output<String>> endpointName() {
@@ -92,14 +96,14 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * (string) - The MLflow experiment ID
+     * (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
      * 
      */
     @Import(name="experimentId")
     private @Nullable Output<String> experimentId;
 
     /**
-     * @return (string) - The MLflow experiment ID
+     * @return (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
      * 
      */
     public Optional<Output<String>> experimentId() {
@@ -107,14 +111,16 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Optional natural-language instructions for the supervisor agent
+     * Natural-language guidelines for how the supervisor should respond and how it should delegate
+     * requests to its tools and subagents
      * 
      */
     @Import(name="instructions")
     private @Nullable Output<String> instructions;
 
     /**
-     * @return Optional natural-language instructions for the supervisor agent
+     * @return Natural-language guidelines for how the supervisor should respond and how it should delegate
+     * requests to its tools and subagents
      * 
      */
     public Optional<Output<String>> instructions() {
@@ -122,16 +128,18 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * (string) - The resource name of the SupervisorAgent.
+     * (string) - The resource name of the Supervisor Agent.
      * Format: supervisor-agents/{supervisor_agent_id}
+     * The server assigns the name when the agent is created
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return (string) - The resource name of the SupervisorAgent.
+     * @return (string) - The resource name of the Supervisor Agent.
      * Format: supervisor-agents/{supervisor_agent_id}
+     * The server assigns the name when the agent is created
      * 
      */
     public Optional<Output<String>> name() {
@@ -154,14 +162,14 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * (string) - The universally unique identifier (UUID) of the Supervisor Agent
+     * (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
      * 
      */
     @Import(name="supervisorAgentId")
     private @Nullable Output<String> supervisorAgentId;
 
     /**
-     * @return (string) - The universally unique identifier (UUID) of the Supervisor Agent
+     * @return (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
      * 
      */
     public Optional<Output<String>> supervisorAgentId() {
@@ -202,7 +210,7 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime (string) - Creation timestamp
+         * @param createTime (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
          * 
          * @return builder
          * 
@@ -213,7 +221,7 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime (string) - Creation timestamp
+         * @param createTime (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
          * 
          * @return builder
          * 
@@ -223,7 +231,7 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param creator (string) - The creator of the Supervisor Agent
+         * @param creator (string) - The email address of the user who created the Supervisor Agent
          * 
          * @return builder
          * 
@@ -234,7 +242,7 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param creator (string) - The creator of the Supervisor Agent
+         * @param creator (string) - The email address of the user who created the Supervisor Agent
          * 
          * @return builder
          * 
@@ -244,7 +252,7 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param description Description of what this agent can do (user-facing)
+         * @param description A summary of what the agent does. It is shown to users of the agent
          * 
          * @return builder
          * 
@@ -255,7 +263,7 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param description Description of what this agent can do (user-facing)
+         * @param description A summary of what the agent does. It is shown to users of the agent
          * 
          * @return builder
          * 
@@ -265,7 +273,8 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param displayName The display name of the Supervisor Agent, unique at workspace level
+         * @param displayName The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+         * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
          * 
          * @return builder
          * 
@@ -276,7 +285,8 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param displayName The display name of the Supervisor Agent, unique at workspace level
+         * @param displayName The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+         * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
          * 
          * @return builder
          * 
@@ -286,7 +296,8 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param endpointName (string) - The name of the supervisor agent&#39;s serving endpoint
+         * @param endpointName (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+         * chat with the agent
          * 
          * @return builder
          * 
@@ -297,7 +308,8 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param endpointName (string) - The name of the supervisor agent&#39;s serving endpoint
+         * @param endpointName (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+         * chat with the agent
          * 
          * @return builder
          * 
@@ -307,7 +319,7 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param experimentId (string) - The MLflow experiment ID
+         * @param experimentId (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
          * 
          * @return builder
          * 
@@ -318,7 +330,7 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param experimentId (string) - The MLflow experiment ID
+         * @param experimentId (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
          * 
          * @return builder
          * 
@@ -328,7 +340,8 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param instructions Optional natural-language instructions for the supervisor agent
+         * @param instructions Natural-language guidelines for how the supervisor should respond and how it should delegate
+         * requests to its tools and subagents
          * 
          * @return builder
          * 
@@ -339,7 +352,8 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param instructions Optional natural-language instructions for the supervisor agent
+         * @param instructions Natural-language guidelines for how the supervisor should respond and how it should delegate
+         * requests to its tools and subagents
          * 
          * @return builder
          * 
@@ -349,8 +363,9 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name (string) - The resource name of the SupervisorAgent.
+         * @param name (string) - The resource name of the Supervisor Agent.
          * Format: supervisor-agents/{supervisor_agent_id}
+         * The server assigns the name when the agent is created
          * 
          * @return builder
          * 
@@ -361,8 +376,9 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name (string) - The resource name of the SupervisorAgent.
+         * @param name (string) - The resource name of the Supervisor Agent.
          * Format: supervisor-agents/{supervisor_agent_id}
+         * The server assigns the name when the agent is created
          * 
          * @return builder
          * 
@@ -393,7 +409,7 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param supervisorAgentId (string) - The universally unique identifier (UUID) of the Supervisor Agent
+         * @param supervisorAgentId (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
          * 
          * @return builder
          * 
@@ -404,7 +420,7 @@ public final class SupervisorAgentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param supervisorAgentId (string) - The universally unique identifier (UUID) of the Supervisor Agent
+         * @param supervisorAgentId (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
          * 
          * @return builder
          * 

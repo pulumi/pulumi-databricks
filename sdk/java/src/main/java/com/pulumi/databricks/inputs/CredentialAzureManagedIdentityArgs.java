@@ -32,14 +32,14 @@ public final class CredentialAzureManagedIdentityArgs extends com.pulumi.resourc
     }
 
     /**
-     * Unique ID of the credential.
+     * The Databricks internal ID that represents this service account.
      * 
      */
     @Import(name="credentialId")
     private @Nullable Output<String> credentialId;
 
     /**
-     * @return Unique ID of the credential.
+     * @return The Databricks internal ID that represents this service account.
      * 
      */
     public Optional<Output<String>> credentialId() {
@@ -113,7 +113,7 @@ public final class CredentialAzureManagedIdentityArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param credentialId Unique ID of the credential.
+         * @param credentialId The Databricks internal ID that represents this service account.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class CredentialAzureManagedIdentityArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param credentialId Unique ID of the credential.
+         * @param credentialId The Databricks internal ID that represents this service account.
          * 
          * @return builder
          * 

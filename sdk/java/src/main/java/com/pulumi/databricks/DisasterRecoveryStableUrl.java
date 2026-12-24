@@ -127,7 +127,9 @@ public class DisasterRecoveryStableUrl extends com.pulumi.resources.CustomResour
     }
     /**
      * (string) - Fully qualified resource name.
-     * Format: accounts/{account_id}/stable-urls/{stable_url_id}
+     * Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+     * The server builds the name from `stableUrlId` on create and ignores any
+     * value set in the create request
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
@@ -135,7 +137,9 @@ public class DisasterRecoveryStableUrl extends com.pulumi.resources.CustomResour
 
     /**
      * @return (string) - Fully qualified resource name.
-     * Format: accounts/{account_id}/stable-urls/{stable_url_id}
+     * Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+     * The server builds the name from `stableUrlId` on create and ignores any
+     * value set in the create request
      * 
      */
     public Output<String> name() {

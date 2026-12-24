@@ -6,9 +6,11 @@ package com.pulumi.databricks.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.databricks.outputs.GetAiSearchEndpointsEndpointCustomTag;
 import com.pulumi.databricks.outputs.GetAiSearchEndpointsEndpointEndpointStatus;
+import com.pulumi.databricks.outputs.GetAiSearchEndpointsEndpointGuidance;
 import com.pulumi.databricks.outputs.GetAiSearchEndpointsEndpointProviderConfig;
 import com.pulumi.databricks.outputs.GetAiSearchEndpointsEndpointScalingInfo;
 import com.pulumi.databricks.outputs.GetAiSearchEndpointsEndpointThroughputInfo;
+import com.pulumi.databricks.outputs.GetAiSearchEndpointsEndpointWarning;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
@@ -20,7 +22,10 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAiSearchEndpointsEndpoint {
     /**
-     * @return (string) - The user-selected budget policy id for the endpoint
+     * @return (string) - ID of the serverless budget policy to apply to the endpoint. The caller must have
+     * permission to use the policy. Set either this field or `usagePolicyId`, not both.
+     * Responses do not echo this field; they report the applied policy in
+     * `effectiveBudgetPolicyId`
      * 
      */
     private String budgetPolicyId;
@@ -30,22 +35,24 @@ public final class GetAiSearchEndpointsEndpoint {
      */
     private String createTime;
     /**
-     * @return (string) - Creator of the endpoint
+     * @return (string) - User name of the principal that created the endpoint. For a user, it is the user&#39;s email
+     * address; for any other principal, it is the principal&#39;s unique name
      * 
      */
     private String creator;
     /**
-     * @return (list of CustomTag) - The custom tags assigned to the endpoint
+     * @return (list of CustomTag) - Custom tags assigned to the endpoint. On update, the list replaces all of the endpoint&#39;s
+     * existing tags
      * 
      */
     private List<GetAiSearchEndpointsEndpointCustomTag> customTags;
     /**
-     * @return (string) - The budget policy id applied to the endpoint
+     * @return (string) - ID of the budget policy that is currently applied to the endpoint
      * 
      */
     private String effectiveBudgetPolicyId;
     /**
-     * @return (EndpointStatus) - Current status of the endpoint
+     * @return (EndpointStatus) - Current lifecycle state of the endpoint, with an optional message that explains it
      * 
      */
     private GetAiSearchEndpointsEndpointEndpointStatus endpointStatus;
@@ -55,7 +62,15 @@ public final class GetAiSearchEndpointsEndpoint {
      */
     private String endpointType;
     /**
-     * @return (string) - Unique identifier of the endpoint
+     * @return (EndpointGuidance) - Guidance for this endpoint: the guidance types that can apply to it, when Target QPS was last
+     * changed and, when the `GetEndpoint` request sets `includeTargetQpsRecommendation`, Target
+     * QPS recommendations. Returned by `GetEndpoint` and `UpdateEndpoint` when endpoint guidance is
+     * available in the workspace; unset otherwise
+     * 
+     */
+    private GetAiSearchEndpointsEndpointGuidance guidance;
+    /**
+     * @return (string) - System-generated UUID that uniquely identifies the endpoint
      * 
      */
     private String id;
@@ -65,15 +80,14 @@ public final class GetAiSearchEndpointsEndpoint {
      */
     private Integer indexCount;
     /**
-     * @return (string) - User who last updated the endpoint
+     * @return (string) - User name of the principal that last updated the endpoint, in the same format as `creator`
      * 
      */
     private String lastUpdatedUser;
     /**
-     * @return (string) - Name of the AI Search endpoint. Server-assigned full resource path
-     * (`workspaces/{workspace}/endpoints/{endpoint}`) on output. On create, the
-     * user-supplied short name is conveyed via `CreateEndpointRequest.endpoint_id`;
-     * the server composes the full `name` and returns it on the response
+     * @return (string) - Full resource name of the endpoint, in the form
+     * `workspaces/{workspace_id}/endpoints/{endpoint_id}`. On create, the server composes it
+     * from `parent` and `endpointId` and ignores any value supplied in the request body
      * 
      */
     private String name;
@@ -83,7 +97,8 @@ public final class GetAiSearchEndpointsEndpoint {
      */
     private @Nullable GetAiSearchEndpointsEndpointProviderConfig providerConfig;
     /**
-     * @return (integer) - The client-supplied desired number of replicas for the endpoint, applied at
+     * @return (integer, deprecated) - Deprecated: use `targetQps` to size the endpoint by query throughput instead.
+     * The client-supplied desired number of replicas for the endpoint, applied at
      * create/update time. Mutually exclusive with `targetQps`
      * 
      */
@@ -95,7 +110,8 @@ public final class GetAiSearchEndpointsEndpoint {
     private GetAiSearchEndpointsEndpointScalingInfo scalingInfo;
     /**
      * @return (integer) - Target QPS for the endpoint. Mutually exclusive with `replicaCount`. Best-effort;
-     * the system does not guarantee this QPS will be achieved
+     * the system does not guarantee this QPS will be achieved. Responses report the requested
+     * value in `scaling_info.requested_target_qps`
      * 
      */
     private Integer targetQps;
@@ -110,14 +126,25 @@ public final class GetAiSearchEndpointsEndpoint {
      */
     private String updateTime;
     /**
-     * @return (string) - The usage policy id applied to the endpoint
+     * @return (string) - ID of the usage policy to apply to the endpoint. The server treats it as the same setting
+     * as `budgetPolicyId`, so set only one of the two
      * 
      */
     private String usagePolicyId;
+    /**
+     * @return (list of EndpointWarning) - Advisory warnings about the endpoint&#39;s indexes that can limit its query throughput, covering
+     * only the indexes the caller can access. Returned only by `GetEndpoint` when the request sets
+     * `includeWarnings`, and only for a Standard endpoint with a Target QPS set. Can be empty
+     * 
+     */
+    private List<GetAiSearchEndpointsEndpointWarning> warnings;
 
     private GetAiSearchEndpointsEndpoint() {}
     /**
-     * @return (string) - The user-selected budget policy id for the endpoint
+     * @return (string) - ID of the serverless budget policy to apply to the endpoint. The caller must have
+     * permission to use the policy. Set either this field or `usagePolicyId`, not both.
+     * Responses do not echo this field; they report the applied policy in
+     * `effectiveBudgetPolicyId`
      * 
      */
     public String budgetPolicyId() {
@@ -131,28 +158,30 @@ public final class GetAiSearchEndpointsEndpoint {
         return this.createTime;
     }
     /**
-     * @return (string) - Creator of the endpoint
+     * @return (string) - User name of the principal that created the endpoint. For a user, it is the user&#39;s email
+     * address; for any other principal, it is the principal&#39;s unique name
      * 
      */
     public String creator() {
         return this.creator;
     }
     /**
-     * @return (list of CustomTag) - The custom tags assigned to the endpoint
+     * @return (list of CustomTag) - Custom tags assigned to the endpoint. On update, the list replaces all of the endpoint&#39;s
+     * existing tags
      * 
      */
     public List<GetAiSearchEndpointsEndpointCustomTag> customTags() {
         return this.customTags;
     }
     /**
-     * @return (string) - The budget policy id applied to the endpoint
+     * @return (string) - ID of the budget policy that is currently applied to the endpoint
      * 
      */
     public String effectiveBudgetPolicyId() {
         return this.effectiveBudgetPolicyId;
     }
     /**
-     * @return (EndpointStatus) - Current status of the endpoint
+     * @return (EndpointStatus) - Current lifecycle state of the endpoint, with an optional message that explains it
      * 
      */
     public GetAiSearchEndpointsEndpointEndpointStatus endpointStatus() {
@@ -166,7 +195,17 @@ public final class GetAiSearchEndpointsEndpoint {
         return this.endpointType;
     }
     /**
-     * @return (string) - Unique identifier of the endpoint
+     * @return (EndpointGuidance) - Guidance for this endpoint: the guidance types that can apply to it, when Target QPS was last
+     * changed and, when the `GetEndpoint` request sets `includeTargetQpsRecommendation`, Target
+     * QPS recommendations. Returned by `GetEndpoint` and `UpdateEndpoint` when endpoint guidance is
+     * available in the workspace; unset otherwise
+     * 
+     */
+    public GetAiSearchEndpointsEndpointGuidance guidance() {
+        return this.guidance;
+    }
+    /**
+     * @return (string) - System-generated UUID that uniquely identifies the endpoint
      * 
      */
     public String id() {
@@ -180,17 +219,16 @@ public final class GetAiSearchEndpointsEndpoint {
         return this.indexCount;
     }
     /**
-     * @return (string) - User who last updated the endpoint
+     * @return (string) - User name of the principal that last updated the endpoint, in the same format as `creator`
      * 
      */
     public String lastUpdatedUser() {
         return this.lastUpdatedUser;
     }
     /**
-     * @return (string) - Name of the AI Search endpoint. Server-assigned full resource path
-     * (`workspaces/{workspace}/endpoints/{endpoint}`) on output. On create, the
-     * user-supplied short name is conveyed via `CreateEndpointRequest.endpoint_id`;
-     * the server composes the full `name` and returns it on the response
+     * @return (string) - Full resource name of the endpoint, in the form
+     * `workspaces/{workspace_id}/endpoints/{endpoint_id}`. On create, the server composes it
+     * from `parent` and `endpointId` and ignores any value supplied in the request body
      * 
      */
     public String name() {
@@ -204,7 +242,8 @@ public final class GetAiSearchEndpointsEndpoint {
         return Optional.ofNullable(this.providerConfig);
     }
     /**
-     * @return (integer) - The client-supplied desired number of replicas for the endpoint, applied at
+     * @return (integer, deprecated) - Deprecated: use `targetQps` to size the endpoint by query throughput instead.
+     * The client-supplied desired number of replicas for the endpoint, applied at
      * create/update time. Mutually exclusive with `targetQps`
      * 
      */
@@ -220,7 +259,8 @@ public final class GetAiSearchEndpointsEndpoint {
     }
     /**
      * @return (integer) - Target QPS for the endpoint. Mutually exclusive with `replicaCount`. Best-effort;
-     * the system does not guarantee this QPS will be achieved
+     * the system does not guarantee this QPS will be achieved. Responses report the requested
+     * value in `scaling_info.requested_target_qps`
      * 
      */
     public Integer targetQps() {
@@ -241,11 +281,21 @@ public final class GetAiSearchEndpointsEndpoint {
         return this.updateTime;
     }
     /**
-     * @return (string) - The usage policy id applied to the endpoint
+     * @return (string) - ID of the usage policy to apply to the endpoint. The server treats it as the same setting
+     * as `budgetPolicyId`, so set only one of the two
      * 
      */
     public String usagePolicyId() {
         return this.usagePolicyId;
+    }
+    /**
+     * @return (list of EndpointWarning) - Advisory warnings about the endpoint&#39;s indexes that can limit its query throughput, covering
+     * only the indexes the caller can access. Returned only by `GetEndpoint` when the request sets
+     * `includeWarnings`, and only for a Standard endpoint with a Target QPS set. Can be empty
+     * 
+     */
+    public List<GetAiSearchEndpointsEndpointWarning> warnings() {
+        return this.warnings;
     }
 
     public static Builder builder() {
@@ -264,6 +314,7 @@ public final class GetAiSearchEndpointsEndpoint {
         private String effectiveBudgetPolicyId;
         private GetAiSearchEndpointsEndpointEndpointStatus endpointStatus;
         private String endpointType;
+        private GetAiSearchEndpointsEndpointGuidance guidance;
         private String id;
         private Integer indexCount;
         private String lastUpdatedUser;
@@ -275,6 +326,7 @@ public final class GetAiSearchEndpointsEndpoint {
         private GetAiSearchEndpointsEndpointThroughputInfo throughputInfo;
         private String updateTime;
         private String usagePolicyId;
+        private List<GetAiSearchEndpointsEndpointWarning> warnings;
         public Builder() {}
         public Builder(GetAiSearchEndpointsEndpoint defaults) {
     	      Objects.requireNonNull(defaults);
@@ -285,6 +337,7 @@ public final class GetAiSearchEndpointsEndpoint {
     	      this.effectiveBudgetPolicyId = defaults.effectiveBudgetPolicyId;
     	      this.endpointStatus = defaults.endpointStatus;
     	      this.endpointType = defaults.endpointType;
+    	      this.guidance = defaults.guidance;
     	      this.id = defaults.id;
     	      this.indexCount = defaults.indexCount;
     	      this.lastUpdatedUser = defaults.lastUpdatedUser;
@@ -296,6 +349,7 @@ public final class GetAiSearchEndpointsEndpoint {
     	      this.throughputInfo = defaults.throughputInfo;
     	      this.updateTime = defaults.updateTime;
     	      this.usagePolicyId = defaults.usagePolicyId;
+    	      this.warnings = defaults.warnings;
         }
 
         @CustomType.Setter
@@ -355,6 +409,14 @@ public final class GetAiSearchEndpointsEndpoint {
               throw new MissingRequiredPropertyException("GetAiSearchEndpointsEndpoint", "endpointType");
             }
             this.endpointType = endpointType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder guidance(GetAiSearchEndpointsEndpointGuidance guidance) {
+            if (guidance == null) {
+              throw new MissingRequiredPropertyException("GetAiSearchEndpointsEndpoint", "guidance");
+            }
+            this.guidance = guidance;
             return this;
         }
         @CustomType.Setter
@@ -443,6 +505,17 @@ public final class GetAiSearchEndpointsEndpoint {
             this.usagePolicyId = usagePolicyId;
             return this;
         }
+        @CustomType.Setter
+        public Builder warnings(List<GetAiSearchEndpointsEndpointWarning> warnings) {
+            if (warnings == null) {
+              throw new MissingRequiredPropertyException("GetAiSearchEndpointsEndpoint", "warnings");
+            }
+            this.warnings = warnings;
+            return this;
+        }
+        public Builder warnings(GetAiSearchEndpointsEndpointWarning... warnings) {
+            return warnings(List.of(warnings));
+        }
         public GetAiSearchEndpointsEndpoint build() {
             final var _resultValue = new GetAiSearchEndpointsEndpoint();
             _resultValue.budgetPolicyId = budgetPolicyId;
@@ -452,6 +525,7 @@ public final class GetAiSearchEndpointsEndpoint {
             _resultValue.effectiveBudgetPolicyId = effectiveBudgetPolicyId;
             _resultValue.endpointStatus = endpointStatus;
             _resultValue.endpointType = endpointType;
+            _resultValue.guidance = guidance;
             _resultValue.id = id;
             _resultValue.indexCount = indexCount;
             _resultValue.lastUpdatedUser = lastUpdatedUser;
@@ -463,6 +537,7 @@ public final class GetAiSearchEndpointsEndpoint {
             _resultValue.throughputInfo = throughputInfo;
             _resultValue.updateTime = updateTime;
             _resultValue.usagePolicyId = usagePolicyId;
+            _resultValue.warnings = warnings;
             return _resultValue;
         }
     }

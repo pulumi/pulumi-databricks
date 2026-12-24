@@ -39,6 +39,11 @@ namespace Pulumi.Databricks
 
     public sealed class GetSupervisorAgentToolsArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The maximum number of tools to return.
+        /// If unspecified, at most 100 tools will be returned.
+        /// The maximum value is 100; values above 100 will be coerced to 100
+        /// </summary>
         [Input("pageSize")]
         public int? PageSize { get; set; }
 
@@ -63,6 +68,11 @@ namespace Pulumi.Databricks
 
     public sealed class GetSupervisorAgentToolsInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The maximum number of tools to return.
+        /// If unspecified, at most 100 tools will be returned.
+        /// The maximum value is 100; values above 100 will be coerced to 100
+        /// </summary>
         [Input("pageSize")]
         public Input<int>? PageSize { get; set; }
 

@@ -12,6 +12,8 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetJobJobSettingsSettingsTaskPowerBiTaskTable {
     private @Nullable String catalog;
+    private @Nullable String detectDataChangesColumn;
+    private @Nullable String incrementalRefreshDatetimeColumn;
     /**
      * @return the job name of databricks.Job if the resource was matched by id.
      * 
@@ -23,6 +25,12 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTaskTable {
     private GetJobJobSettingsSettingsTaskPowerBiTaskTable() {}
     public Optional<String> catalog() {
         return Optional.ofNullable(this.catalog);
+    }
+    public Optional<String> detectDataChangesColumn() {
+        return Optional.ofNullable(this.detectDataChangesColumn);
+    }
+    public Optional<String> incrementalRefreshDatetimeColumn() {
+        return Optional.ofNullable(this.incrementalRefreshDatetimeColumn);
     }
     /**
      * @return the job name of databricks.Job if the resource was matched by id.
@@ -48,6 +56,8 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTaskTable {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String catalog;
+        private @Nullable String detectDataChangesColumn;
+        private @Nullable String incrementalRefreshDatetimeColumn;
         private @Nullable String name;
         private @Nullable String schema;
         private @Nullable String storageMode;
@@ -55,6 +65,8 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTaskTable {
         public Builder(GetJobJobSettingsSettingsTaskPowerBiTaskTable defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.catalog = defaults.catalog;
+    	      this.detectDataChangesColumn = defaults.detectDataChangesColumn;
+    	      this.incrementalRefreshDatetimeColumn = defaults.incrementalRefreshDatetimeColumn;
     	      this.name = defaults.name;
     	      this.schema = defaults.schema;
     	      this.storageMode = defaults.storageMode;
@@ -64,6 +76,18 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTaskTable {
         public Builder catalog(@Nullable String catalog) {
 
             this.catalog = catalog;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder detectDataChangesColumn(@Nullable String detectDataChangesColumn) {
+
+            this.detectDataChangesColumn = detectDataChangesColumn;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder incrementalRefreshDatetimeColumn(@Nullable String incrementalRefreshDatetimeColumn) {
+
+            this.incrementalRefreshDatetimeColumn = incrementalRefreshDatetimeColumn;
             return this;
         }
         @CustomType.Setter
@@ -87,6 +111,8 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTaskTable {
         public GetJobJobSettingsSettingsTaskPowerBiTaskTable build() {
             final var _resultValue = new GetJobJobSettingsSettingsTaskPowerBiTaskTable();
             _resultValue.catalog = catalog;
+            _resultValue.detectDataChangesColumn = detectDataChangesColumn;
+            _resultValue.incrementalRefreshDatetimeColumn = incrementalRefreshDatetimeColumn;
             _resultValue.name = name;
             _resultValue.schema = schema;
             _resultValue.storageMode = storageMode;

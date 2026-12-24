@@ -14,13 +14,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetWarehousesDefaultWarehouseOverridesDefaultWarehouseOverride {
     /**
-     * @return (string) - The ID component of the resource name (user ID)
+     * @return (string) - The numeric ID of the user that the override applies to. It is the last component of `name`
      * 
      */
     private String defaultWarehouseOverrideId;
     /**
      * @return (string) - The resource name of the default warehouse override.
      * Format: default-warehouse-overrides/{default_warehouse_override_id}
+     * Responses always contain the numeric user ID, even when the request used `me`
      * 
      */
     private String name;
@@ -35,15 +36,15 @@ public final class GetWarehousesDefaultWarehouseOverridesDefaultWarehouseOverrid
      */
     private String type;
     /**
-     * @return (string) - The specific warehouse ID when type is CUSTOM.
-     * Not set for LAST_SELECTED type
+     * @return (string) - The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+     * and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
      * 
      */
     private String warehouseId;
 
     private GetWarehousesDefaultWarehouseOverridesDefaultWarehouseOverride() {}
     /**
-     * @return (string) - The ID component of the resource name (user ID)
+     * @return (string) - The numeric ID of the user that the override applies to. It is the last component of `name`
      * 
      */
     public String defaultWarehouseOverrideId() {
@@ -52,6 +53,7 @@ public final class GetWarehousesDefaultWarehouseOverridesDefaultWarehouseOverrid
     /**
      * @return (string) - The resource name of the default warehouse override.
      * Format: default-warehouse-overrides/{default_warehouse_override_id}
+     * Responses always contain the numeric user ID, even when the request used `me`
      * 
      */
     public String name() {
@@ -72,8 +74,8 @@ public final class GetWarehousesDefaultWarehouseOverridesDefaultWarehouseOverrid
         return this.type;
     }
     /**
-     * @return (string) - The specific warehouse ID when type is CUSTOM.
-     * Not set for LAST_SELECTED type
+     * @return (string) - The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+     * and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
      * 
      */
     public String warehouseId() {

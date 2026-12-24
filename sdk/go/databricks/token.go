@@ -15,7 +15,7 @@ import (
 //
 // This resource creates [Personal Access Tokens](https://docs.databricks.com/sql/user/security/personal-access-tokens.html) for the same user that is authenticated with the provider. Most likely you should use OboToken to create [On-Behalf-Of tokens](https://docs.databricks.com/administration-guide/users-groups/service-principals.html#manage-personal-access-tokens-for-a-service-principal) for a ServicePrincipal in Databricks workspaces on AWS. Databricks workspaces on other clouds use their own native OAuth token flows.
 //
-// > This resource can only be used with a workspace-level provider!
+// > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
 //
 // ## Example Usage
 //
@@ -35,6 +35,10 @@ import (
 //			pat, err := databricks.NewToken(ctx, "pat", &databricks.TokenArgs{
 //				Comment:         pulumi.String("Pulumi Provisioning"),
 //				LifetimeSeconds: pulumi.Int(8640000),
+//				Scopes: pulumi.StringArray{
+//					pulumi.String("clusters"),
+//					pulumi.String("sql"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -84,6 +88,32 @@ import (
 //
 // ```
 //
+// Autoscoping lets the workspace reduce unused token scopes. To request a token without autoscoping, set `disableAutoscoping` to `true` and omit `scopes`:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-databricks/sdk/go/databricks"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := databricks.NewToken(ctx, "without_autoscoping", &databricks.TokenArgs{
+//				DisableAutoscoping: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // > Importing this resource is not currently supported.
@@ -93,12 +123,18 @@ type Token struct {
 	// (String) Comment that will appear on the user's settings page for this token.
 	Comment      pulumi.StringPtrOutput `pulumi:"comment"`
 	CreationTime pulumi.IntOutput       `pulumi:"creationTime"`
-	ExpiryTime   pulumi.IntOutput       `pulumi:"expiryTime"`
+	// When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+	DisableAutoscoping pulumi.BoolPtrOutput `pulumi:"disableAutoscoping"`
+	// The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effectiveScopes` alone never replaces the token.
+	EffectiveScopes pulumi.StringArrayOutput `pulumi:"effectiveScopes"`
+	ExpiryTime      pulumi.IntOutput         `pulumi:"expiryTime"`
 	// (Integer) The lifetime of the token, in seconds. If no lifetime is specified, then expire time will be set to maximum allowed by the workspace configuration or platform.
 	LifetimeSeconds pulumi.IntPtrOutput `pulumi:"lifetimeSeconds"`
 	// Configure the provider for management through account provider. This block consists of the following fields:
 	ProviderConfig TokenProviderConfigOutput `pulumi:"providerConfig"`
-	TokenId        pulumi.StringOutput       `pulumi:"tokenId"`
+	// The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { createBeforeDestroy = true }`.
+	Scopes  pulumi.StringArrayOutput `pulumi:"scopes"`
+	TokenId pulumi.StringOutput      `pulumi:"tokenId"`
 	// **Sensitive** value of the newly-created token.
 	TokenValue pulumi.StringOutput `pulumi:"tokenValue"`
 }
@@ -140,12 +176,18 @@ type tokenState struct {
 	// (String) Comment that will appear on the user's settings page for this token.
 	Comment      *string `pulumi:"comment"`
 	CreationTime *int    `pulumi:"creationTime"`
-	ExpiryTime   *int    `pulumi:"expiryTime"`
+	// When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+	DisableAutoscoping *bool `pulumi:"disableAutoscoping"`
+	// The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effectiveScopes` alone never replaces the token.
+	EffectiveScopes []string `pulumi:"effectiveScopes"`
+	ExpiryTime      *int     `pulumi:"expiryTime"`
 	// (Integer) The lifetime of the token, in seconds. If no lifetime is specified, then expire time will be set to maximum allowed by the workspace configuration or platform.
 	LifetimeSeconds *int `pulumi:"lifetimeSeconds"`
 	// Configure the provider for management through account provider. This block consists of the following fields:
 	ProviderConfig *TokenProviderConfig `pulumi:"providerConfig"`
-	TokenId        *string              `pulumi:"tokenId"`
+	// The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { createBeforeDestroy = true }`.
+	Scopes  []string `pulumi:"scopes"`
+	TokenId *string  `pulumi:"tokenId"`
 	// **Sensitive** value of the newly-created token.
 	TokenValue *string `pulumi:"tokenValue"`
 }
@@ -154,12 +196,18 @@ type TokenState struct {
 	// (String) Comment that will appear on the user's settings page for this token.
 	Comment      pulumi.StringPtrInput
 	CreationTime pulumi.IntPtrInput
-	ExpiryTime   pulumi.IntPtrInput
+	// When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+	DisableAutoscoping pulumi.BoolPtrInput
+	// The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effectiveScopes` alone never replaces the token.
+	EffectiveScopes pulumi.StringArrayInput
+	ExpiryTime      pulumi.IntPtrInput
 	// (Integer) The lifetime of the token, in seconds. If no lifetime is specified, then expire time will be set to maximum allowed by the workspace configuration or platform.
 	LifetimeSeconds pulumi.IntPtrInput
 	// Configure the provider for management through account provider. This block consists of the following fields:
 	ProviderConfig TokenProviderConfigPtrInput
-	TokenId        pulumi.StringPtrInput
+	// The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { createBeforeDestroy = true }`.
+	Scopes  pulumi.StringArrayInput
+	TokenId pulumi.StringPtrInput
 	// **Sensitive** value of the newly-created token.
 	TokenValue pulumi.StringPtrInput
 }
@@ -178,12 +226,16 @@ type tokenArgs struct {
 	// (String) Comment that will appear on the user's settings page for this token.
 	Comment      *string `pulumi:"comment"`
 	CreationTime *int    `pulumi:"creationTime"`
-	ExpiryTime   *int    `pulumi:"expiryTime"`
+	// When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+	DisableAutoscoping *bool `pulumi:"disableAutoscoping"`
+	ExpiryTime         *int  `pulumi:"expiryTime"`
 	// (Integer) The lifetime of the token, in seconds. If no lifetime is specified, then expire time will be set to maximum allowed by the workspace configuration or platform.
 	LifetimeSeconds *int `pulumi:"lifetimeSeconds"`
 	// Configure the provider for management through account provider. This block consists of the following fields:
 	ProviderConfig *TokenProviderConfig `pulumi:"providerConfig"`
-	TokenId        *string              `pulumi:"tokenId"`
+	// The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { createBeforeDestroy = true }`.
+	Scopes  []string `pulumi:"scopes"`
+	TokenId *string  `pulumi:"tokenId"`
 }
 
 // The set of arguments for constructing a Token resource.
@@ -191,12 +243,16 @@ type TokenArgs struct {
 	// (String) Comment that will appear on the user's settings page for this token.
 	Comment      pulumi.StringPtrInput
 	CreationTime pulumi.IntPtrInput
-	ExpiryTime   pulumi.IntPtrInput
+	// When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+	DisableAutoscoping pulumi.BoolPtrInput
+	ExpiryTime         pulumi.IntPtrInput
 	// (Integer) The lifetime of the token, in seconds. If no lifetime is specified, then expire time will be set to maximum allowed by the workspace configuration or platform.
 	LifetimeSeconds pulumi.IntPtrInput
 	// Configure the provider for management through account provider. This block consists of the following fields:
 	ProviderConfig TokenProviderConfigPtrInput
-	TokenId        pulumi.StringPtrInput
+	// The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { createBeforeDestroy = true }`.
+	Scopes  pulumi.StringArrayInput
+	TokenId pulumi.StringPtrInput
 }
 
 func (TokenArgs) ElementType() reflect.Type {
@@ -295,6 +351,16 @@ func (o TokenOutput) CreationTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Token) pulumi.IntOutput { return v.CreationTime }).(pulumi.IntOutput)
 }
 
+// When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+func (o TokenOutput) DisableAutoscoping() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Token) pulumi.BoolPtrOutput { return v.DisableAutoscoping }).(pulumi.BoolPtrOutput)
+}
+
+// The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effectiveScopes` alone never replaces the token.
+func (o TokenOutput) EffectiveScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Token) pulumi.StringArrayOutput { return v.EffectiveScopes }).(pulumi.StringArrayOutput)
+}
+
 func (o TokenOutput) ExpiryTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Token) pulumi.IntOutput { return v.ExpiryTime }).(pulumi.IntOutput)
 }
@@ -307,6 +373,11 @@ func (o TokenOutput) LifetimeSeconds() pulumi.IntPtrOutput {
 // Configure the provider for management through account provider. This block consists of the following fields:
 func (o TokenOutput) ProviderConfig() TokenProviderConfigOutput {
 	return o.ApplyT(func(v *Token) TokenProviderConfigOutput { return v.ProviderConfig }).(TokenProviderConfigOutput)
+}
+
+// The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { createBeforeDestroy = true }`.
+func (o TokenOutput) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Token) pulumi.StringArrayOutput { return v.Scopes }).(pulumi.StringArrayOutput)
 }
 
 func (o TokenOutput) TokenId() pulumi.StringOutput {

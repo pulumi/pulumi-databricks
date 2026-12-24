@@ -19,14 +19,18 @@ import com.pulumi.databricks.outputs.GetAccountSettingV2EffectiveCollaborationPl
 import com.pulumi.databricks.outputs.GetAccountSettingV2EffectiveIntegerVal;
 import com.pulumi.databricks.outputs.GetAccountSettingV2EffectiveOperationalEmailCustomRecipient;
 import com.pulumi.databricks.outputs.GetAccountSettingV2EffectivePersonalCompute;
+import com.pulumi.databricks.outputs.GetAccountSettingV2EffectiveRepoAllowlistPermission;
 import com.pulumi.databricks.outputs.GetAccountSettingV2EffectiveRestrictWorkspaceAdmins;
 import com.pulumi.databricks.outputs.GetAccountSettingV2EffectiveStringVal;
+import com.pulumi.databricks.outputs.GetAccountSettingV2EffectiveWorkspaceDashboardTheme;
 import com.pulumi.databricks.outputs.GetAccountSettingV2EffectiveWorkspaceLabel;
 import com.pulumi.databricks.outputs.GetAccountSettingV2IntegerVal;
 import com.pulumi.databricks.outputs.GetAccountSettingV2OperationalEmailCustomRecipient;
 import com.pulumi.databricks.outputs.GetAccountSettingV2PersonalCompute;
+import com.pulumi.databricks.outputs.GetAccountSettingV2RepoAllowlistPermission;
 import com.pulumi.databricks.outputs.GetAccountSettingV2RestrictWorkspaceAdmins;
 import com.pulumi.databricks.outputs.GetAccountSettingV2StringVal;
+import com.pulumi.databricks.outputs.GetAccountSettingV2WorkspaceDashboardTheme;
 import com.pulumi.databricks.outputs.GetAccountSettingV2WorkspaceLabel;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
@@ -110,6 +114,11 @@ public final class GetAccountSettingV2Result {
      */
     private GetAccountSettingV2EffectivePersonalCompute effectivePersonalCompute;
     /**
+     * @return (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+     * 
+     */
+    private GetAccountSettingV2EffectiveRepoAllowlistPermission effectiveRepoAllowlistPermission;
+    /**
      * @return (RestrictWorkspaceAdminsMessage) - Effective setting value for restrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
      * 
      */
@@ -119,6 +128,11 @@ public final class GetAccountSettingV2Result {
      * 
      */
     private GetAccountSettingV2EffectiveStringVal effectiveStringVal;
+    /**
+     * @return (DashboardTheme) - Effective setting value for the workspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+     * 
+     */
+    private GetAccountSettingV2EffectiveWorkspaceDashboardTheme effectiveWorkspaceDashboardTheme;
     /**
      * @return (WorkspaceLabelMessage) - Effective setting value for workspaceLabel setting. This is the final effective value of setting. To set a value use workspace_label
      * 
@@ -130,7 +144,7 @@ public final class GetAccountSettingV2Result {
      */
     private GetAccountSettingV2IntegerVal integerVal;
     /**
-     * @return (string) - Name of the setting
+     * @return (string) - Name of the setting. The settings metadata endpoint lists the names available at each scope
      * 
      */
     private String name;
@@ -145,6 +159,11 @@ public final class GetAccountSettingV2Result {
      */
     private GetAccountSettingV2PersonalCompute personalCompute;
     /**
+     * @return (ReposAllowListPermissionMessage) - Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+     * 
+     */
+    private GetAccountSettingV2RepoAllowlistPermission repoAllowlistPermission;
+    /**
      * @return (RestrictWorkspaceAdminsMessage) - Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
      * 
      */
@@ -154,6 +173,11 @@ public final class GetAccountSettingV2Result {
      * 
      */
     private GetAccountSettingV2StringVal stringVal;
+    /**
+     * @return (DashboardTheme) - Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+     * 
+     */
+    private GetAccountSettingV2WorkspaceDashboardTheme workspaceDashboardTheme;
     /**
      * @return (WorkspaceLabelMessage) - Setting value for workspaceLabel setting. This is the setting value set by consumers, check effectiveWorkspaceLabel for final setting value
      * 
@@ -267,6 +291,13 @@ public final class GetAccountSettingV2Result {
         return this.effectivePersonalCompute;
     }
     /**
+     * @return (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+     * 
+     */
+    public GetAccountSettingV2EffectiveRepoAllowlistPermission effectiveRepoAllowlistPermission() {
+        return this.effectiveRepoAllowlistPermission;
+    }
+    /**
      * @return (RestrictWorkspaceAdminsMessage) - Effective setting value for restrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
      * 
      */
@@ -279,6 +310,13 @@ public final class GetAccountSettingV2Result {
      */
     public GetAccountSettingV2EffectiveStringVal effectiveStringVal() {
         return this.effectiveStringVal;
+    }
+    /**
+     * @return (DashboardTheme) - Effective setting value for the workspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+     * 
+     */
+    public GetAccountSettingV2EffectiveWorkspaceDashboardTheme effectiveWorkspaceDashboardTheme() {
+        return this.effectiveWorkspaceDashboardTheme;
     }
     /**
      * @return (WorkspaceLabelMessage) - Effective setting value for workspaceLabel setting. This is the final effective value of setting. To set a value use workspace_label
@@ -295,7 +333,7 @@ public final class GetAccountSettingV2Result {
         return this.integerVal;
     }
     /**
-     * @return (string) - Name of the setting
+     * @return (string) - Name of the setting. The settings metadata endpoint lists the names available at each scope
      * 
      */
     public String name() {
@@ -316,6 +354,13 @@ public final class GetAccountSettingV2Result {
         return this.personalCompute;
     }
     /**
+     * @return (ReposAllowListPermissionMessage) - Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+     * 
+     */
+    public GetAccountSettingV2RepoAllowlistPermission repoAllowlistPermission() {
+        return this.repoAllowlistPermission;
+    }
+    /**
      * @return (RestrictWorkspaceAdminsMessage) - Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
      * 
      */
@@ -328,6 +373,13 @@ public final class GetAccountSettingV2Result {
      */
     public GetAccountSettingV2StringVal stringVal() {
         return this.stringVal;
+    }
+    /**
+     * @return (DashboardTheme) - Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+     * 
+     */
+    public GetAccountSettingV2WorkspaceDashboardTheme workspaceDashboardTheme() {
+        return this.workspaceDashboardTheme;
     }
     /**
      * @return (WorkspaceLabelMessage) - Setting value for workspaceLabel setting. This is the setting value set by consumers, check effectiveWorkspaceLabel for final setting value
@@ -361,15 +413,19 @@ public final class GetAccountSettingV2Result {
         private GetAccountSettingV2EffectiveIntegerVal effectiveIntegerVal;
         private GetAccountSettingV2EffectiveOperationalEmailCustomRecipient effectiveOperationalEmailCustomRecipient;
         private GetAccountSettingV2EffectivePersonalCompute effectivePersonalCompute;
+        private GetAccountSettingV2EffectiveRepoAllowlistPermission effectiveRepoAllowlistPermission;
         private GetAccountSettingV2EffectiveRestrictWorkspaceAdmins effectiveRestrictWorkspaceAdmins;
         private GetAccountSettingV2EffectiveStringVal effectiveStringVal;
+        private GetAccountSettingV2EffectiveWorkspaceDashboardTheme effectiveWorkspaceDashboardTheme;
         private GetAccountSettingV2EffectiveWorkspaceLabel effectiveWorkspaceLabel;
         private GetAccountSettingV2IntegerVal integerVal;
         private String name;
         private GetAccountSettingV2OperationalEmailCustomRecipient operationalEmailCustomRecipient;
         private GetAccountSettingV2PersonalCompute personalCompute;
+        private GetAccountSettingV2RepoAllowlistPermission repoAllowlistPermission;
         private GetAccountSettingV2RestrictWorkspaceAdmins restrictWorkspaceAdmins;
         private GetAccountSettingV2StringVal stringVal;
+        private GetAccountSettingV2WorkspaceDashboardTheme workspaceDashboardTheme;
         private GetAccountSettingV2WorkspaceLabel workspaceLabel;
         public Builder() {}
         public Builder(GetAccountSettingV2Result defaults) {
@@ -389,15 +445,19 @@ public final class GetAccountSettingV2Result {
     	      this.effectiveIntegerVal = defaults.effectiveIntegerVal;
     	      this.effectiveOperationalEmailCustomRecipient = defaults.effectiveOperationalEmailCustomRecipient;
     	      this.effectivePersonalCompute = defaults.effectivePersonalCompute;
+    	      this.effectiveRepoAllowlistPermission = defaults.effectiveRepoAllowlistPermission;
     	      this.effectiveRestrictWorkspaceAdmins = defaults.effectiveRestrictWorkspaceAdmins;
     	      this.effectiveStringVal = defaults.effectiveStringVal;
+    	      this.effectiveWorkspaceDashboardTheme = defaults.effectiveWorkspaceDashboardTheme;
     	      this.effectiveWorkspaceLabel = defaults.effectiveWorkspaceLabel;
     	      this.integerVal = defaults.integerVal;
     	      this.name = defaults.name;
     	      this.operationalEmailCustomRecipient = defaults.operationalEmailCustomRecipient;
     	      this.personalCompute = defaults.personalCompute;
+    	      this.repoAllowlistPermission = defaults.repoAllowlistPermission;
     	      this.restrictWorkspaceAdmins = defaults.restrictWorkspaceAdmins;
     	      this.stringVal = defaults.stringVal;
+    	      this.workspaceDashboardTheme = defaults.workspaceDashboardTheme;
     	      this.workspaceLabel = defaults.workspaceLabel;
         }
 
@@ -522,6 +582,14 @@ public final class GetAccountSettingV2Result {
             return this;
         }
         @CustomType.Setter
+        public Builder effectiveRepoAllowlistPermission(GetAccountSettingV2EffectiveRepoAllowlistPermission effectiveRepoAllowlistPermission) {
+            if (effectiveRepoAllowlistPermission == null) {
+              throw new MissingRequiredPropertyException("GetAccountSettingV2Result", "effectiveRepoAllowlistPermission");
+            }
+            this.effectiveRepoAllowlistPermission = effectiveRepoAllowlistPermission;
+            return this;
+        }
+        @CustomType.Setter
         public Builder effectiveRestrictWorkspaceAdmins(GetAccountSettingV2EffectiveRestrictWorkspaceAdmins effectiveRestrictWorkspaceAdmins) {
             if (effectiveRestrictWorkspaceAdmins == null) {
               throw new MissingRequiredPropertyException("GetAccountSettingV2Result", "effectiveRestrictWorkspaceAdmins");
@@ -535,6 +603,14 @@ public final class GetAccountSettingV2Result {
               throw new MissingRequiredPropertyException("GetAccountSettingV2Result", "effectiveStringVal");
             }
             this.effectiveStringVal = effectiveStringVal;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder effectiveWorkspaceDashboardTheme(GetAccountSettingV2EffectiveWorkspaceDashboardTheme effectiveWorkspaceDashboardTheme) {
+            if (effectiveWorkspaceDashboardTheme == null) {
+              throw new MissingRequiredPropertyException("GetAccountSettingV2Result", "effectiveWorkspaceDashboardTheme");
+            }
+            this.effectiveWorkspaceDashboardTheme = effectiveWorkspaceDashboardTheme;
             return this;
         }
         @CustomType.Setter
@@ -578,6 +654,14 @@ public final class GetAccountSettingV2Result {
             return this;
         }
         @CustomType.Setter
+        public Builder repoAllowlistPermission(GetAccountSettingV2RepoAllowlistPermission repoAllowlistPermission) {
+            if (repoAllowlistPermission == null) {
+              throw new MissingRequiredPropertyException("GetAccountSettingV2Result", "repoAllowlistPermission");
+            }
+            this.repoAllowlistPermission = repoAllowlistPermission;
+            return this;
+        }
+        @CustomType.Setter
         public Builder restrictWorkspaceAdmins(GetAccountSettingV2RestrictWorkspaceAdmins restrictWorkspaceAdmins) {
             if (restrictWorkspaceAdmins == null) {
               throw new MissingRequiredPropertyException("GetAccountSettingV2Result", "restrictWorkspaceAdmins");
@@ -591,6 +675,14 @@ public final class GetAccountSettingV2Result {
               throw new MissingRequiredPropertyException("GetAccountSettingV2Result", "stringVal");
             }
             this.stringVal = stringVal;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder workspaceDashboardTheme(GetAccountSettingV2WorkspaceDashboardTheme workspaceDashboardTheme) {
+            if (workspaceDashboardTheme == null) {
+              throw new MissingRequiredPropertyException("GetAccountSettingV2Result", "workspaceDashboardTheme");
+            }
+            this.workspaceDashboardTheme = workspaceDashboardTheme;
             return this;
         }
         @CustomType.Setter
@@ -618,15 +710,19 @@ public final class GetAccountSettingV2Result {
             _resultValue.effectiveIntegerVal = effectiveIntegerVal;
             _resultValue.effectiveOperationalEmailCustomRecipient = effectiveOperationalEmailCustomRecipient;
             _resultValue.effectivePersonalCompute = effectivePersonalCompute;
+            _resultValue.effectiveRepoAllowlistPermission = effectiveRepoAllowlistPermission;
             _resultValue.effectiveRestrictWorkspaceAdmins = effectiveRestrictWorkspaceAdmins;
             _resultValue.effectiveStringVal = effectiveStringVal;
+            _resultValue.effectiveWorkspaceDashboardTheme = effectiveWorkspaceDashboardTheme;
             _resultValue.effectiveWorkspaceLabel = effectiveWorkspaceLabel;
             _resultValue.integerVal = integerVal;
             _resultValue.name = name;
             _resultValue.operationalEmailCustomRecipient = operationalEmailCustomRecipient;
             _resultValue.personalCompute = personalCompute;
+            _resultValue.repoAllowlistPermission = repoAllowlistPermission;
             _resultValue.restrictWorkspaceAdmins = restrictWorkspaceAdmins;
             _resultValue.stringVal = stringVal;
+            _resultValue.workspaceDashboardTheme = workspaceDashboardTheme;
             _resultValue.workspaceLabel = workspaceLabel;
             return _resultValue;
         }

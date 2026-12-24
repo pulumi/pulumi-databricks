@@ -23,7 +23,7 @@ import javax.annotation.Nullable;
  * 
  * This resource allows you to manage [Databricks SQL Queries](https://docs.databricks.com/en/sql/user/queries/index.html).  It supersedes databricks.SqlQuery resource - see migration guide below for more details.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  * ## Example Usage
  * 

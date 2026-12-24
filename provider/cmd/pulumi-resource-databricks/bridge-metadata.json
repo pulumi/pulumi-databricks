@@ -41,6 +41,10 @@
                 "current": "databricks:index/accountIamGroupV2:AccountIamGroupV2",
                 "majorVersion": 1
             },
+            "databricks_account_iam_identity_visibility_filter_v2": {
+                "current": "databricks:index/accountIamIdentityVisibilityFilterV2:AccountIamIdentityVisibilityFilterV2",
+                "majorVersion": 1
+            },
             "databricks_account_iam_service_principal_v2": {
                 "current": "databricks:index/accountIamServicePrincipalV2:AccountIamServicePrincipalV2",
                 "majorVersion": 1
@@ -65,6 +69,124 @@
                 "current": "databricks:index/accountNetworkPolicy:AccountNetworkPolicy",
                 "majorVersion": 1,
                 "fields": {
+                    "cross_workspace_policy": {
+                        "fields": {
+                            "allow_rules": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "authentication": {
+                                            "fields": {
+                                                "identities": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        },
+                                        "destination_scope": {
+                                            "fields": {
+                                                "account_api": {
+                                                    "fields": {
+                                                        "scopes": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                },
+                                                "workspace_api": {
+                                                    "fields": {
+                                                        "excluded_scopes": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "scopes": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "destination_workspaces": {
+                                            "fields": {
+                                                "selected_workspaces": {
+                                                    "fields": {
+                                                        "workspace_ids": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "source_workspaces": {
+                                            "fields": {
+                                                "selected_workspaces": {
+                                                    "fields": {
+                                                        "workspace_ids": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "deny_rules": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "authentication": {
+                                            "fields": {
+                                                "identities": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        },
+                                        "destination_scope": {
+                                            "fields": {
+                                                "account_api": {
+                                                    "fields": {
+                                                        "scopes": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                },
+                                                "workspace_api": {
+                                                    "fields": {
+                                                        "excluded_scopes": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "scopes": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "destination_workspaces": {
+                                            "fields": {
+                                                "selected_workspaces": {
+                                                    "fields": {
+                                                        "workspace_ids": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "source_workspaces": {
+                                            "fields": {
+                                                "selected_workspaces": {
+                                                    "fields": {
+                                                        "workspace_ids": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "egress": {
                         "fields": {
                             "network_access": {
@@ -342,6 +464,13 @@
                                                                     "maxItemsOne": false
                                                                 }
                                                             }
+                                                        },
+                                                        "managed_client_application": {
+                                                            "fields": {
+                                                                "regions": {
+                                                                    "maxItemsOne": false
+                                                                }
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -392,6 +521,13 @@
                                                         "included_ip_ranges": {
                                                             "fields": {
                                                                 "ip_ranges": {
+                                                                    "maxItemsOne": false
+                                                                }
+                                                            }
+                                                        },
+                                                        "managed_client_application": {
+                                                            "fields": {
+                                                                "regions": {
                                                                     "maxItemsOne": false
                                                                 }
                                                             }
@@ -648,6 +784,13 @@
                                                                     "maxItemsOne": false
                                                                 }
                                                             }
+                                                        },
+                                                        "managed_client_application": {
+                                                            "fields": {
+                                                                "regions": {
+                                                                    "maxItemsOne": false
+                                                                }
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -698,6 +841,13 @@
                                                         "included_ip_ranges": {
                                                             "fields": {
                                                                 "ip_ranges": {
+                                                                    "maxItemsOne": false
+                                                                }
+                                                            }
+                                                        },
+                                                        "managed_client_application": {
+                                                            "fields": {
+                                                                "regions": {
                                                                     "maxItemsOne": false
                                                                 }
                                                             }
@@ -872,6 +1022,23 @@
                 "fields": {
                     "custom_tags": {
                         "maxItemsOne": false
+                    },
+                    "guidance": {
+                        "fields": {
+                            "applicable_types": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "warnings": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "index_names": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -1005,6 +1172,9 @@
                             }
                         }
                     },
+                    "effective_resources": {
+                        "maxItemsOne": false
+                    },
                     "effective_user_api_scopes": {
                         "maxItemsOne": false
                     },
@@ -1068,6 +1238,10 @@
                         "maxItemsOne": true
                     }
                 }
+            },
+            "databricks_assume_group_restricted_sharing_group": {
+                "current": "databricks:index/assumeGroupRestrictedSharingGroup:AssumeGroupRestrictedSharingGroup",
+                "majorVersion": 1
             },
             "databricks_automatic_cluster_update_workspace_setting": {
                 "current": "databricks:index/automaticClusterUpdateWorkspaceSetting:AutomaticClusterUpdateWorkspaceSetting",
@@ -1905,6 +2079,13 @@
                             },
                             "extra_parameters": {
                                 "maxItemsOne": false
+                            },
+                            "lookup": {
+                                "fields": {
+                                    "entities": {
+                                        "maxItemsOne": false
+                                    }
+                                }
                             }
                         }
                     },
@@ -1992,33 +2173,6 @@
                                     }
                                 }
                             },
-                            "data_sources": {
-                                "fields": {
-                                    "mcp_connections": {
-                                        "maxItemsOne": false
-                                    },
-                                    "tables": {
-                                        "maxItemsOne": false,
-                                        "elem": {
-                                            "fields": {
-                                                "column_configs": {
-                                                    "maxItemsOne": false,
-                                                    "elem": {
-                                                        "fields": {
-                                                            "synonyms": {
-                                                                "maxItemsOne": false
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    },
-                                    "volumes": {
-                                        "maxItemsOne": false
-                                    }
-                                }
-                            },
                             "instructions": {
                                 "fields": {
                                     "example_question_sqls": {
@@ -2043,9 +2197,6 @@
                                         }
                                     },
                                     "join_specs": {
-                                        "maxItemsOne": false
-                                    },
-                                    "sql_functions": {
                                         "maxItemsOne": false
                                     },
                                     "sql_snippets": {
@@ -2081,8 +2232,35 @@
                                                 }
                                             }
                                         }
+                                    }
+                                }
+                            },
+                            "resources": {
+                                "fields": {
+                                    "mcp_connections": {
+                                        "maxItemsOne": false
                                     },
-                                    "text_instructions": {
+                                    "sql_functions": {
+                                        "maxItemsOne": false
+                                    },
+                                    "tables": {
+                                        "maxItemsOne": false,
+                                        "elem": {
+                                            "fields": {
+                                                "column_configs": {
+                                                    "maxItemsOne": false,
+                                                    "elem": {
+                                                        "fields": {
+                                                            "synonyms": {
+                                                                "maxItemsOne": false
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "volumes": {
                                         "maxItemsOne": false
                                     }
                                 }
@@ -2771,7 +2949,14 @@
                         "elem": {
                             "fields": {
                                 "sql_condition": {
-                                    "maxItemsOne": true
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "file": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -3405,6 +3590,9 @@
                                                             "maxItemsOne": true,
                                                             "elem": {
                                                                 "fields": {
+                                                                    "incremental_refresh_config": {
+                                                                        "maxItemsOne": true
+                                                                    },
                                                                     "power_bi_model": {
                                                                         "maxItemsOne": true
                                                                     },
@@ -3799,6 +3987,9 @@
                                     "maxItemsOne": true,
                                     "elem": {
                                         "fields": {
+                                            "incremental_refresh_config": {
+                                                "maxItemsOne": true
+                                            },
                                             "power_bi_model": {
                                                 "maxItemsOne": true
                                             },
@@ -3991,7 +4182,14 @@
                                     "maxItemsOne": true
                                 },
                                 "sql_condition": {
-                                    "maxItemsOne": true
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "file": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
                                 },
                                 "table_update": {
                                     "maxItemsOne": true,
@@ -4043,6 +4241,9 @@
                                         }
                                     }
                                 },
+                                "overrides": {
+                                    "maxItemsOne": true
+                                },
                                 "periodic": {
                                     "maxItemsOne": true
                                 },
@@ -4050,7 +4251,14 @@
                                     "maxItemsOne": true
                                 },
                                 "sql_condition": {
-                                    "maxItemsOne": true
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "file": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
                                 },
                                 "table_update": {
                                     "maxItemsOne": true,
@@ -4102,6 +4310,18 @@
             "databricks_knowledge_assistant_knowledge_source": {
                 "current": "databricks:index/knowledgeAssistantKnowledgeSource:KnowledgeAssistantKnowledgeSource",
                 "majorVersion": 1
+            },
+            "databricks_knowledge_page": {
+                "current": "databricks:index/knowledgePage:KnowledgePage",
+                "majorVersion": 1,
+                "fields": {
+                    "owner_ids": {
+                        "maxItemsOne": false
+                    },
+                    "synonyms": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "databricks_lakehouse_monitor": {
                 "current": "databricks:index/lakehouseMonitor:LakehouseMonitor",
@@ -4178,6 +4398,66 @@
                                 }
                             }
                         }
+                    }
+                }
+            },
+            "databricks_lakewatch_alert_config": {
+                "current": "databricks:index/lakewatchAlertConfig:LakewatchAlertConfig",
+                "majorVersion": 1
+            },
+            "databricks_lakewatch_common_config": {
+                "current": "databricks:index/lakewatchCommonConfig:LakewatchCommonConfig",
+                "majorVersion": 1
+            },
+            "databricks_lakewatch_datasource": {
+                "current": "databricks:index/lakewatchDatasource:LakewatchDatasource",
+                "majorVersion": 1,
+                "fields": {
+                    "autoloader": {
+                        "fields": {
+                            "override_partition_columns": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "parsers": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "databricks_lakewatch_datasource_config": {
+                "current": "databricks:index/lakewatchDatasourceConfig:LakewatchDatasourceConfig",
+                "majorVersion": 1
+            },
+            "databricks_lakewatch_parser": {
+                "current": "databricks:index/lakewatchParser:LakewatchParser",
+                "majorVersion": 1
+            },
+            "databricks_lakewatch_parser_version": {
+                "current": "databricks:index/lakewatchParserVersion:LakewatchParserVersion",
+                "majorVersion": 1
+            },
+            "databricks_lakewatch_rule": {
+                "current": "databricks:index/lakewatchRule:LakewatchRule",
+                "majorVersion": 1,
+                "fields": {
+                    "mitre": {
+                        "maxItemsOne": false
+                    },
+                    "references": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "databricks_lakewatch_rule_config": {
+                "current": "databricks:index/lakewatchRuleConfig:LakewatchRuleConfig",
+                "majorVersion": 1,
+                "fields": {
+                    "detection_categories": {
+                        "maxItemsOne": false
+                    },
+                    "effective_detection_categories": {
+                        "maxItemsOne": false
                     }
                 }
             },
@@ -4851,6 +5131,19 @@
                         "maxItemsOne": true,
                         "elem": {
                             "fields": {
+                                "asana": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "rule_trigger": {
+                                                "maxItemsOne": true
+                                            },
+                                            "task_creation": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
+                                },
                                 "databricks_app_slack": {
                                     "maxItemsOne": true
                                 },
@@ -4867,6 +5160,9 @@
                                         }
                                     }
                                 },
+                                "event_bridge": {
+                                    "maxItemsOne": true
+                                },
                                 "generic_webhook": {
                                     "maxItemsOne": true
                                 },
@@ -4874,6 +5170,9 @@
                                     "maxItemsOne": true
                                 },
                                 "pagerduty": {
+                                    "maxItemsOne": true
+                                },
+                                "service_now": {
                                     "maxItemsOne": true
                                 },
                                 "slack": {
@@ -4891,8 +5190,14 @@
                 "current": "databricks:index/oboToken:OboToken",
                 "majorVersion": 1,
                 "fields": {
+                    "effective_scopes": {
+                        "maxItemsOne": false
+                    },
                     "provider_config": {
                         "maxItemsOne": true
+                    },
+                    "scopes": {
+                        "maxItemsOne": false
                     }
                 }
             },
@@ -5186,6 +5491,35 @@
                                                             "maxItemsOne": true,
                                                             "elem": {
                                                                 "fields": {
+                                                                    "adobe_analytics_options": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "custom_report_options": {
+                                                                                    "maxItemsOne": true,
+                                                                                    "elem": {
+                                                                                        "fields": {
+                                                                                            "calculated_metrics": {
+                                                                                                "maxItemsOne": false
+                                                                                            },
+                                                                                            "dimensions": {
+                                                                                                "maxItemsOne": false
+                                                                                            },
+                                                                                            "include_specific_report_suites": {
+                                                                                                "maxItemsOne": false
+                                                                                            },
+                                                                                            "metrics": {
+                                                                                                "maxItemsOne": false
+                                                                                            },
+                                                                                            "segments": {
+                                                                                                "maxItemsOne": false
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    },
                                                                     "api_source_connector_options": {
                                                                         "maxItemsOne": true
                                                                     },
@@ -5629,6 +5963,35 @@
                                                             "maxItemsOne": true,
                                                             "elem": {
                                                                 "fields": {
+                                                                    "adobe_analytics_options": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "custom_report_options": {
+                                                                                    "maxItemsOne": true,
+                                                                                    "elem": {
+                                                                                        "fields": {
+                                                                                            "calculated_metrics": {
+                                                                                                "maxItemsOne": false
+                                                                                            },
+                                                                                            "dimensions": {
+                                                                                                "maxItemsOne": false
+                                                                                            },
+                                                                                            "include_specific_report_suites": {
+                                                                                                "maxItemsOne": false
+                                                                                            },
+                                                                                            "metrics": {
+                                                                                                "maxItemsOne": false
+                                                                                            },
+                                                                                            "segments": {
+                                                                                                "maxItemsOne": false
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    },
                                                                     "api_source_connector_options": {
                                                                         "maxItemsOne": true
                                                                     },
@@ -6152,6 +6515,33 @@
                     "run_as": {
                         "maxItemsOne": true
                     },
+                    "testing": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "environment": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "dependencies": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "sources": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "glob": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "trigger": {
                         "maxItemsOne": true,
                         "elem": {
@@ -6204,6 +6594,24 @@
                     "row_filter": {
                         "fields": {
                             "using": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "service": {
+                        "fields": {
+                            "builtin": {
+                                "fields": {
+                                    "sensitive_data": {
+                                        "fields": {
+                                            "classifiers": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "phases": {
                                 "maxItemsOne": false
                             }
                         }
@@ -6554,6 +6962,12 @@
                 "current": "databricks:index/recipient:Recipient",
                 "majorVersion": 1,
                 "fields": {
+                    "allowed_acceptance_types": {
+                        "maxItemsOne": false
+                    },
+                    "allowed_data_recipient_global_metastore_ids": {
+                        "maxItemsOne": false
+                    },
                     "ip_access_list": {
                         "maxItemsOne": true,
                         "elem": {
@@ -6629,13 +7043,29 @@
             },
             "databricks_sandbox": {
                 "current": "databricks:index/sandbox:Sandbox",
-                "majorVersion": 1
+                "majorVersion": 1,
+                "fields": {
+                    "spec": {
+                        "fields": {
+                            "identity": {
+                                "fields": {
+                                    "api_scopes": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             },
             "databricks_schema": {
                 "current": "databricks:index/schema:Schema",
                 "majorVersion": 1,
                 "fields": {
                     "provider_config": {
+                        "maxItemsOne": true
+                    },
+                    "secret_storage": {
                         "maxItemsOne": true
                     }
                 }
@@ -7057,8 +7487,14 @@
                 "current": "databricks:index/token:Token",
                 "majorVersion": 1,
                 "fields": {
+                    "effective_scopes": {
+                        "maxItemsOne": false
+                    },
                     "provider_config": {
                         "maxItemsOne": true
+                    },
+                    "scopes": {
+                        "maxItemsOne": false
                     }
                 }
             },
@@ -7144,7 +7580,21 @@
                         "maxItemsOne": true
                     },
                     "status": {
-                        "maxItemsOne": false
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "failed_status": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "last_processed_commit_timestamp": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -7261,6 +7711,70 @@
                         }
                     }
                 }
+            },
+            "databricks_zero_ops_agent": {
+                "current": "databricks:index/zeroOpsAgent:ZeroOpsAgent",
+                "majorVersion": 1,
+                "fields": {
+                    "scope": {
+                        "fields": {
+                            "exclude": {
+                                "maxItemsOne": false
+                            },
+                            "include": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "all_accessible": {
+                                            "fields": {
+                                                "resource_types": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        },
+                                        "owner": {
+                                            "fields": {
+                                                "resource_types": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        },
+                                        "run_as": {
+                                            "fields": {
+                                                "resource_types": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        },
+                                        "tag": {
+                                            "fields": {
+                                                "resource_types": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "databricks_zero_ops_agent_notification_subscription": {
+                "current": "databricks:index/zeroOpsAgentNotificationSubscription:ZeroOpsAgentNotificationSubscription",
+                "majorVersion": 1,
+                "fields": {
+                    "event_subscriptions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "receivers": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
             }
         },
         "datasources": {
@@ -7335,6 +7849,19 @@
                     }
                 }
             },
+            "databricks_account_iam_identity_visibility_filter_v2": {
+                "current": "databricks:index/getAccountIamIdentityVisibilityFilterV2:getAccountIamIdentityVisibilityFilterV2",
+                "majorVersion": 1
+            },
+            "databricks_account_iam_identity_visibility_filters_v2": {
+                "current": "databricks:index/getAccountIamIdentityVisibilityFiltersV2:getAccountIamIdentityVisibilityFiltersV2",
+                "majorVersion": 1,
+                "fields": {
+                    "identity_visibility_filters": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "databricks_account_iam_service_principal_v2": {
                 "current": "databricks:index/getAccountIamServicePrincipalV2:getAccountIamServicePrincipalV2",
                 "majorVersion": 1
@@ -7400,6 +7927,124 @@
                         "maxItemsOne": false,
                         "elem": {
                             "fields": {
+                                "cross_workspace_policy": {
+                                    "fields": {
+                                        "allow_rules": {
+                                            "maxItemsOne": false,
+                                            "elem": {
+                                                "fields": {
+                                                    "authentication": {
+                                                        "fields": {
+                                                            "identities": {
+                                                                "maxItemsOne": false
+                                                            }
+                                                        }
+                                                    },
+                                                    "destination_scope": {
+                                                        "fields": {
+                                                            "account_api": {
+                                                                "fields": {
+                                                                    "scopes": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            },
+                                                            "workspace_api": {
+                                                                "fields": {
+                                                                    "excluded_scopes": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "scopes": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "destination_workspaces": {
+                                                        "fields": {
+                                                            "selected_workspaces": {
+                                                                "fields": {
+                                                                    "workspace_ids": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "source_workspaces": {
+                                                        "fields": {
+                                                            "selected_workspaces": {
+                                                                "fields": {
+                                                                    "workspace_ids": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "deny_rules": {
+                                            "maxItemsOne": false,
+                                            "elem": {
+                                                "fields": {
+                                                    "authentication": {
+                                                        "fields": {
+                                                            "identities": {
+                                                                "maxItemsOne": false
+                                                            }
+                                                        }
+                                                    },
+                                                    "destination_scope": {
+                                                        "fields": {
+                                                            "account_api": {
+                                                                "fields": {
+                                                                    "scopes": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            },
+                                                            "workspace_api": {
+                                                                "fields": {
+                                                                    "excluded_scopes": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "scopes": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "destination_workspaces": {
+                                                        "fields": {
+                                                            "selected_workspaces": {
+                                                                "fields": {
+                                                                    "workspace_ids": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "source_workspaces": {
+                                                        "fields": {
+                                                            "selected_workspaces": {
+                                                                "fields": {
+                                                                    "workspace_ids": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
                                 "egress": {
                                     "fields": {
                                         "network_access": {
@@ -7677,6 +8322,13 @@
                                                                                 "maxItemsOne": false
                                                                             }
                                                                         }
+                                                                    },
+                                                                    "managed_client_application": {
+                                                                        "fields": {
+                                                                            "regions": {
+                                                                                "maxItemsOne": false
+                                                                            }
+                                                                        }
                                                                     }
                                                                 }
                                                             }
@@ -7727,6 +8379,13 @@
                                                                     "included_ip_ranges": {
                                                                         "fields": {
                                                                             "ip_ranges": {
+                                                                                "maxItemsOne": false
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    "managed_client_application": {
+                                                                        "fields": {
+                                                                            "regions": {
                                                                                 "maxItemsOne": false
                                                                             }
                                                                         }
@@ -7983,6 +8642,13 @@
                                                                                 "maxItemsOne": false
                                                                             }
                                                                         }
+                                                                    },
+                                                                    "managed_client_application": {
+                                                                        "fields": {
+                                                                            "regions": {
+                                                                                "maxItemsOne": false
+                                                                            }
+                                                                        }
                                                                     }
                                                                 }
                                                             }
@@ -8036,6 +8702,13 @@
                                                                                 "maxItemsOne": false
                                                                             }
                                                                         }
+                                                                    },
+                                                                    "managed_client_application": {
+                                                                        "fields": {
+                                                                            "regions": {
+                                                                                "maxItemsOne": false
+                                                                            }
+                                                                        }
                                                                     }
                                                                 }
                                                             }
@@ -8055,6 +8728,124 @@
                 "current": "databricks:index/getAccountNetworkPolicy:getAccountNetworkPolicy",
                 "majorVersion": 1,
                 "fields": {
+                    "cross_workspace_policy": {
+                        "fields": {
+                            "allow_rules": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "authentication": {
+                                            "fields": {
+                                                "identities": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        },
+                                        "destination_scope": {
+                                            "fields": {
+                                                "account_api": {
+                                                    "fields": {
+                                                        "scopes": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                },
+                                                "workspace_api": {
+                                                    "fields": {
+                                                        "excluded_scopes": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "scopes": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "destination_workspaces": {
+                                            "fields": {
+                                                "selected_workspaces": {
+                                                    "fields": {
+                                                        "workspace_ids": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "source_workspaces": {
+                                            "fields": {
+                                                "selected_workspaces": {
+                                                    "fields": {
+                                                        "workspace_ids": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "deny_rules": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "authentication": {
+                                            "fields": {
+                                                "identities": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        },
+                                        "destination_scope": {
+                                            "fields": {
+                                                "account_api": {
+                                                    "fields": {
+                                                        "scopes": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                },
+                                                "workspace_api": {
+                                                    "fields": {
+                                                        "excluded_scopes": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "scopes": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "destination_workspaces": {
+                                            "fields": {
+                                                "selected_workspaces": {
+                                                    "fields": {
+                                                        "workspace_ids": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "source_workspaces": {
+                                            "fields": {
+                                                "selected_workspaces": {
+                                                    "fields": {
+                                                        "workspace_ids": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "egress": {
                         "fields": {
                             "network_access": {
@@ -8332,6 +9123,13 @@
                                                                     "maxItemsOne": false
                                                                 }
                                                             }
+                                                        },
+                                                        "managed_client_application": {
+                                                            "fields": {
+                                                                "regions": {
+                                                                    "maxItemsOne": false
+                                                                }
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -8382,6 +9180,13 @@
                                                         "included_ip_ranges": {
                                                             "fields": {
                                                                 "ip_ranges": {
+                                                                    "maxItemsOne": false
+                                                                }
+                                                            }
+                                                        },
+                                                        "managed_client_application": {
+                                                            "fields": {
+                                                                "regions": {
                                                                     "maxItemsOne": false
                                                                 }
                                                             }
@@ -8638,6 +9443,13 @@
                                                                     "maxItemsOne": false
                                                                 }
                                                             }
+                                                        },
+                                                        "managed_client_application": {
+                                                            "fields": {
+                                                                "regions": {
+                                                                    "maxItemsOne": false
+                                                                }
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -8688,6 +9500,13 @@
                                                         "included_ip_ranges": {
                                                             "fields": {
                                                                 "ip_ranges": {
+                                                                    "maxItemsOne": false
+                                                                }
+                                                            }
+                                                        },
+                                                        "managed_client_application": {
+                                                            "fields": {
+                                                                "regions": {
                                                                     "maxItemsOne": false
                                                                 }
                                                             }
@@ -9018,6 +9837,23 @@
                 "fields": {
                     "custom_tags": {
                         "maxItemsOne": false
+                    },
+                    "guidance": {
+                        "fields": {
+                            "applicable_types": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "warnings": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "index_names": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -9031,6 +9867,23 @@
                             "fields": {
                                 "custom_tags": {
                                     "maxItemsOne": false
+                                },
+                                "guidance": {
+                                    "fields": {
+                                        "applicable_types": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "warnings": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "index_names": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -9165,6 +10018,9 @@
                                     }
                                 }
                             },
+                            "effective_resources": {
+                                "maxItemsOne": false
+                            },
                             "effective_user_api_scopes": {
                                 "maxItemsOne": false
                             },
@@ -9246,6 +10102,9 @@
                                         }
                                     }
                                 },
+                                "effective_resources": {
+                                    "maxItemsOne": false
+                                },
                                 "effective_user_api_scopes": {
                                     "maxItemsOne": false
                                 },
@@ -9303,6 +10162,19 @@
                                 }
                             }
                         }
+                    }
+                }
+            },
+            "databricks_assume_group_restricted_sharing_group": {
+                "current": "databricks:index/getAssumeGroupRestrictedSharingGroup:getAssumeGroupRestrictedSharingGroup",
+                "majorVersion": 1
+            },
+            "databricks_assume_group_restricted_sharing_groups": {
+                "current": "databricks:index/getAssumeGroupRestrictedSharingGroups:getAssumeGroupRestrictedSharingGroups",
+                "majorVersion": 1,
+                "fields": {
+                    "restricted_sharing_groups": {
+                        "maxItemsOne": false
                     }
                 }
             },
@@ -10472,6 +11344,13 @@
                             },
                             "extra_parameters": {
                                 "maxItemsOne": false
+                            },
+                            "lookup": {
+                                "fields": {
+                                    "entities": {
+                                        "maxItemsOne": false
+                                    }
+                                }
                             }
                         }
                     },
@@ -10545,6 +11424,13 @@
                                         },
                                         "extra_parameters": {
                                             "maxItemsOne": false
+                                        },
+                                        "lookup": {
+                                            "fields": {
+                                                "entities": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
                                         }
                                     }
                                 },
@@ -10660,33 +11546,6 @@
                                     }
                                 }
                             },
-                            "data_sources": {
-                                "fields": {
-                                    "mcp_connections": {
-                                        "maxItemsOne": false
-                                    },
-                                    "tables": {
-                                        "maxItemsOne": false,
-                                        "elem": {
-                                            "fields": {
-                                                "column_configs": {
-                                                    "maxItemsOne": false,
-                                                    "elem": {
-                                                        "fields": {
-                                                            "synonyms": {
-                                                                "maxItemsOne": false
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    },
-                                    "volumes": {
-                                        "maxItemsOne": false
-                                    }
-                                }
-                            },
                             "instructions": {
                                 "fields": {
                                     "example_question_sqls": {
@@ -10711,9 +11570,6 @@
                                         }
                                     },
                                     "join_specs": {
-                                        "maxItemsOne": false
-                                    },
-                                    "sql_functions": {
                                         "maxItemsOne": false
                                     },
                                     "sql_snippets": {
@@ -10749,8 +11605,35 @@
                                                 }
                                             }
                                         }
+                                    }
+                                }
+                            },
+                            "resources": {
+                                "fields": {
+                                    "mcp_connections": {
+                                        "maxItemsOne": false
                                     },
-                                    "text_instructions": {
+                                    "sql_functions": {
+                                        "maxItemsOne": false
+                                    },
+                                    "tables": {
+                                        "maxItemsOne": false,
+                                        "elem": {
+                                            "fields": {
+                                                "column_configs": {
+                                                    "maxItemsOne": false,
+                                                    "elem": {
+                                                        "fields": {
+                                                            "synonyms": {
+                                                                "maxItemsOne": false
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "volumes": {
                                         "maxItemsOne": false
                                     }
                                 }
@@ -10790,33 +11673,6 @@
                                                 }
                                             }
                                         },
-                                        "data_sources": {
-                                            "fields": {
-                                                "mcp_connections": {
-                                                    "maxItemsOne": false
-                                                },
-                                                "tables": {
-                                                    "maxItemsOne": false,
-                                                    "elem": {
-                                                        "fields": {
-                                                            "column_configs": {
-                                                                "maxItemsOne": false,
-                                                                "elem": {
-                                                                    "fields": {
-                                                                        "synonyms": {
-                                                                            "maxItemsOne": false
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                },
-                                                "volumes": {
-                                                    "maxItemsOne": false
-                                                }
-                                            }
-                                        },
                                         "instructions": {
                                             "fields": {
                                                 "example_question_sqls": {
@@ -10841,9 +11697,6 @@
                                                     }
                                                 },
                                                 "join_specs": {
-                                                    "maxItemsOne": false
-                                                },
-                                                "sql_functions": {
                                                     "maxItemsOne": false
                                                 },
                                                 "sql_snippets": {
@@ -10879,8 +11732,35 @@
                                                             }
                                                         }
                                                     }
+                                                }
+                                            }
+                                        },
+                                        "resources": {
+                                            "fields": {
+                                                "mcp_connections": {
+                                                    "maxItemsOne": false
                                                 },
-                                                "text_instructions": {
+                                                "sql_functions": {
+                                                    "maxItemsOne": false
+                                                },
+                                                "tables": {
+                                                    "maxItemsOne": false,
+                                                    "elem": {
+                                                        "fields": {
+                                                            "column_configs": {
+                                                                "maxItemsOne": false,
+                                                                "elem": {
+                                                                    "fields": {
+                                                                        "synonyms": {
+                                                                            "maxItemsOne": false
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "volumes": {
                                                     "maxItemsOne": false
                                                 }
                                             }
@@ -11720,6 +12600,9 @@
                                                                                     "maxItemsOne": true,
                                                                                     "elem": {
                                                                                         "fields": {
+                                                                                            "incremental_refresh_config": {
+                                                                                                "maxItemsOne": true
+                                                                                            },
                                                                                             "power_bi_model": {
                                                                                                 "maxItemsOne": true
                                                                                             },
@@ -11981,6 +12864,9 @@
                                                             "maxItemsOne": true,
                                                             "elem": {
                                                                 "fields": {
+                                                                    "incremental_refresh_config": {
+                                                                        "maxItemsOne": true
+                                                                    },
                                                                     "power_bi_model": {
                                                                         "maxItemsOne": true
                                                                     },
@@ -12191,6 +13077,288 @@
                 "fields": {
                     "knowledge_assistants": {
                         "maxItemsOne": false
+                    }
+                }
+            },
+            "databricks_knowledge_page": {
+                "current": "databricks:index/getKnowledgePage:getKnowledgePage",
+                "majorVersion": 1,
+                "fields": {
+                    "owner_ids": {
+                        "maxItemsOne": false
+                    },
+                    "synonyms": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "databricks_knowledge_pages": {
+                "current": "databricks:index/getKnowledgePages:getKnowledgePages",
+                "majorVersion": 1,
+                "fields": {
+                    "pages": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "owner_ids": {
+                                    "maxItemsOne": false
+                                },
+                                "synonyms": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "databricks_lakewatch_alert_config": {
+                "current": "databricks:index/getLakewatchAlertConfig:getLakewatchAlertConfig",
+                "majorVersion": 1
+            },
+            "databricks_lakewatch_builtin_parser": {
+                "current": "databricks:index/getLakewatchBuiltinParser:getLakewatchBuiltinParser",
+                "majorVersion": 1,
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "databricks_lakewatch_builtin_parser_version": {
+                "current": "databricks:index/getLakewatchBuiltinParserVersion:getLakewatchBuiltinParserVersion",
+                "majorVersion": 1,
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "databricks_lakewatch_builtin_parser_versions": {
+                "current": "databricks:index/getLakewatchBuiltinParserVersions:getLakewatchBuiltinParserVersions",
+                "majorVersion": 1,
+                "fields": {
+                    "builtin_parser_versions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "tags": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "databricks_lakewatch_builtin_parsers": {
+                "current": "databricks:index/getLakewatchBuiltinParsers:getLakewatchBuiltinParsers",
+                "majorVersion": 1,
+                "fields": {
+                    "builtin_parsers": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "tags": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "databricks_lakewatch_common_config": {
+                "current": "databricks:index/getLakewatchCommonConfig:getLakewatchCommonConfig",
+                "majorVersion": 1
+            },
+            "databricks_lakewatch_content_library_rule": {
+                "current": "databricks:index/getLakewatchContentLibraryRule:getLakewatchContentLibraryRule",
+                "majorVersion": 1,
+                "fields": {
+                    "mitre_tactics": {
+                        "maxItemsOne": false
+                    },
+                    "mitre_technique_ids": {
+                        "maxItemsOne": false
+                    },
+                    "mitre_techniques": {
+                        "maxItemsOne": false
+                    },
+                    "parser_ids": {
+                        "maxItemsOne": false
+                    },
+                    "template": {
+                        "fields": {
+                            "mitre": {
+                                "maxItemsOne": false
+                            },
+                            "references": {
+                                "maxItemsOne": false
+                            },
+                            "table_parameters": {
+                                "elem": {
+                                    "fields": {
+                                        "parser_ids": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "databricks_lakewatch_content_library_rules": {
+                "current": "databricks:index/getLakewatchContentLibraryRules:getLakewatchContentLibraryRules",
+                "majorVersion": 1,
+                "fields": {
+                    "content_library_rules": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "mitre_tactics": {
+                                    "maxItemsOne": false
+                                },
+                                "mitre_technique_ids": {
+                                    "maxItemsOne": false
+                                },
+                                "mitre_techniques": {
+                                    "maxItemsOne": false
+                                },
+                                "parser_ids": {
+                                    "maxItemsOne": false
+                                },
+                                "template": {
+                                    "fields": {
+                                        "mitre": {
+                                            "maxItemsOne": false
+                                        },
+                                        "references": {
+                                            "maxItemsOne": false
+                                        },
+                                        "table_parameters": {
+                                            "elem": {
+                                                "fields": {
+                                                    "parser_ids": {
+                                                        "maxItemsOne": false
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "databricks_lakewatch_datasource": {
+                "current": "databricks:index/getLakewatchDatasource:getLakewatchDatasource",
+                "majorVersion": 1,
+                "fields": {
+                    "autoloader": {
+                        "fields": {
+                            "override_partition_columns": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "parsers": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "databricks_lakewatch_datasource_config": {
+                "current": "databricks:index/getLakewatchDatasourceConfig:getLakewatchDatasourceConfig",
+                "majorVersion": 1
+            },
+            "databricks_lakewatch_datasources": {
+                "current": "databricks:index/getLakewatchDatasources:getLakewatchDatasources",
+                "majorVersion": 1,
+                "fields": {
+                    "datasources": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "autoloader": {
+                                    "fields": {
+                                        "override_partition_columns": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "parsers": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "databricks_lakewatch_parser": {
+                "current": "databricks:index/getLakewatchParser:getLakewatchParser",
+                "majorVersion": 1
+            },
+            "databricks_lakewatch_parser_version": {
+                "current": "databricks:index/getLakewatchParserVersion:getLakewatchParserVersion",
+                "majorVersion": 1
+            },
+            "databricks_lakewatch_parser_versions": {
+                "current": "databricks:index/getLakewatchParserVersions:getLakewatchParserVersions",
+                "majorVersion": 1,
+                "fields": {
+                    "parser_versions": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "databricks_lakewatch_parsers": {
+                "current": "databricks:index/getLakewatchParsers:getLakewatchParsers",
+                "majorVersion": 1,
+                "fields": {
+                    "parsers": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "databricks_lakewatch_rule": {
+                "current": "databricks:index/getLakewatchRule:getLakewatchRule",
+                "majorVersion": 1,
+                "fields": {
+                    "mitre": {
+                        "maxItemsOne": false
+                    },
+                    "references": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "databricks_lakewatch_rule_config": {
+                "current": "databricks:index/getLakewatchRuleConfig:getLakewatchRuleConfig",
+                "majorVersion": 1,
+                "fields": {
+                    "detection_categories": {
+                        "maxItemsOne": false
+                    },
+                    "effective_detection_categories": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "databricks_lakewatch_rules": {
+                "current": "databricks:index/getLakewatchRules:getLakewatchRules",
+                "majorVersion": 1,
+                "fields": {
+                    "rules": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "mitre": {
+                                    "maxItemsOne": false
+                                },
+                                "references": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -12481,6 +13649,24 @@
                             }
                         }
                     },
+                    "service": {
+                        "fields": {
+                            "builtin": {
+                                "fields": {
+                                    "sensitive_data": {
+                                        "fields": {
+                                            "classifiers": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "phases": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
                     "to_principals": {
                         "maxItemsOne": false
                     }
@@ -12527,6 +13713,24 @@
                                 "row_filter": {
                                     "fields": {
                                         "using": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "service": {
+                                    "fields": {
+                                        "builtin": {
+                                            "fields": {
+                                                "sensitive_data": {
+                                                    "fields": {
+                                                        "classifiers": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "phases": {
                                             "maxItemsOne": false
                                         }
                                     }
@@ -12983,14 +14187,42 @@
             },
             "databricks_sandbox": {
                 "current": "databricks:index/getSandbox:getSandbox",
-                "majorVersion": 1
+                "majorVersion": 1,
+                "fields": {
+                    "spec": {
+                        "fields": {
+                            "identity": {
+                                "fields": {
+                                    "api_scopes": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             },
             "databricks_sandboxes": {
                 "current": "databricks:index/getSandboxes:getSandboxes",
                 "majorVersion": 1,
                 "fields": {
                     "sandboxes": {
-                        "maxItemsOne": false
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "spec": {
+                                    "fields": {
+                                        "identity": {
+                                            "fields": {
+                                                "api_scopes": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -13006,6 +14238,9 @@
                         "elem": {
                             "fields": {
                                 "effective_predictive_optimization_flag": {
+                                    "maxItemsOne": true
+                                },
+                                "secret_storage": {
                                     "maxItemsOne": true
                                 }
                             }
@@ -13843,6 +15078,125 @@
                     }
                 }
             },
+            "databricks_zero_ops_agent": {
+                "current": "databricks:index/getZeroOpsAgent:getZeroOpsAgent",
+                "majorVersion": 1,
+                "fields": {
+                    "scope": {
+                        "fields": {
+                            "exclude": {
+                                "maxItemsOne": false
+                            },
+                            "include": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "all_accessible": {
+                                            "fields": {
+                                                "resource_types": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        },
+                                        "owner": {
+                                            "fields": {
+                                                "resource_types": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        },
+                                        "run_as": {
+                                            "fields": {
+                                                "resource_types": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        },
+                                        "tag": {
+                                            "fields": {
+                                                "resource_types": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "databricks_zero_ops_agent_notification_subscription": {
+                "current": "databricks:index/getZeroOpsAgentNotificationSubscription:getZeroOpsAgentNotificationSubscription",
+                "majorVersion": 1,
+                "fields": {
+                    "event_subscriptions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "receivers": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "databricks_zero_ops_agents": {
+                "current": "databricks:index/getZeroOpsAgents:getZeroOpsAgents",
+                "majorVersion": 1,
+                "fields": {
+                    "zero_ops_agents": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "scope": {
+                                    "fields": {
+                                        "exclude": {
+                                            "maxItemsOne": false
+                                        },
+                                        "include": {
+                                            "maxItemsOne": false,
+                                            "elem": {
+                                                "fields": {
+                                                    "all_accessible": {
+                                                        "fields": {
+                                                            "resource_types": {
+                                                                "maxItemsOne": false
+                                                            }
+                                                        }
+                                                    },
+                                                    "owner": {
+                                                        "fields": {
+                                                            "resource_types": {
+                                                                "maxItemsOne": false
+                                                            }
+                                                        }
+                                                    },
+                                                    "run_as": {
+                                                        "fields": {
+                                                            "resource_types": {
+                                                                "maxItemsOne": false
+                                                            }
+                                                        }
+                                                    },
+                                                    "tag": {
+                                                        "fields": {
+                                                            "resource_types": {
+                                                                "maxItemsOne": false
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "databricks_zones": {
                 "current": "databricks:index/getZones:getZones",
                 "majorVersion": 1,
@@ -13880,6 +15234,11 @@
                 }
             },
             "databricks_account_iam_group_v2": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "databricks_account_iam_identity_visibility_filter_v2": {
                 "computeID": {
                     "kind": "missing"
                 }
@@ -13951,6 +15310,11 @@
             "databricks_app": {},
             "databricks_app_space": {},
             "databricks_apps_settings_custom_template": {},
+            "databricks_assume_group_restricted_sharing_group": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
             "databricks_budget_policy": {},
             "databricks_data_classification_catalog_config": {
                 "computeID": {
@@ -14014,6 +15378,51 @@
             },
             "databricks_knowledge_assistant": {},
             "databricks_knowledge_assistant_knowledge_source": {},
+            "databricks_knowledge_page": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "databricks_lakewatch_alert_config": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "databricks_lakewatch_common_config": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "databricks_lakewatch_datasource": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "databricks_lakewatch_datasource_config": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "databricks_lakewatch_parser": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "databricks_lakewatch_parser_version": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "databricks_lakewatch_rule": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "databricks_lakewatch_rule_config": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
             "databricks_library": {
                 "fields": {
                     "id": {
@@ -14148,7 +15557,17 @@
                 }
             },
             "databricks_workspace_network_option": {},
-            "databricks_workspace_setting_v2": {}
+            "databricks_workspace_setting_v2": {},
+            "databricks_zero_ops_agent": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "databricks_zero_ops_agent_notification_subscription": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            }
         }
     },
     "ids": {
@@ -14160,6 +15579,8 @@
                 "principal_id"
             ],
             "databricks_account_network_policy": [
+                "cross_workspace_policy.allow_rules.$.authentication.identities.$.principal_id",
+                "cross_workspace_policy.deny_rules.$.authentication.identities.$.principal_id",
                 "ingress.cross_workspace_access.allow_rules.$.authentication.identities.$.principal_id",
                 "ingress.cross_workspace_access.deny_rules.$.authentication.identities.$.principal_id",
                 "ingress.private_access.allow_rules.$.authentication.identities.$.principal_id",
@@ -14175,6 +15596,9 @@
             ],
             "databricks_budget": [
                 "alert_configurations.$.principal_overrides.$.principal_id"
+            ],
+            "databricks_custom_app_integration": [
+                "principal_id"
             ],
             "databricks_git_credential": [
                 "principal_id"
@@ -14209,6 +15633,8 @@
                 "workspace_assignments.$.principal_id"
             ],
             "databricks_account_network_policies": [
+                "items.$.cross_workspace_policy.allow_rules.$.authentication.identities.$.principal_id",
+                "items.$.cross_workspace_policy.deny_rules.$.authentication.identities.$.principal_id",
                 "items.$.ingress.cross_workspace_access.allow_rules.$.authentication.identities.$.principal_id",
                 "items.$.ingress.cross_workspace_access.deny_rules.$.authentication.identities.$.principal_id",
                 "items.$.ingress.private_access.allow_rules.$.authentication.identities.$.principal_id",
@@ -14223,6 +15649,8 @@
                 "items.$.ingress_dry_run.public_access.deny_rules.$.authentication.identities.$.principal_id"
             ],
             "databricks_account_network_policy": [
+                "cross_workspace_policy.allow_rules.$.authentication.identities.$.principal_id",
+                "cross_workspace_policy.deny_rules.$.authentication.identities.$.principal_id",
                 "ingress.cross_workspace_access.allow_rules.$.authentication.identities.$.principal_id",
                 "ingress.cross_workspace_access.deny_rules.$.authentication.identities.$.principal_id",
                 "ingress.private_access.allow_rules.$.authentication.identities.$.principal_id",
@@ -14259,6 +15687,7 @@
             "databricks:index/accountFederationPolicy:AccountFederationPolicy": 1,
             "databricks:index/accountIamDirectGroupMemberV2:AccountIamDirectGroupMemberV2": 1,
             "databricks:index/accountIamGroupV2:AccountIamGroupV2": 1,
+            "databricks:index/accountIamIdentityVisibilityFilterV2:AccountIamIdentityVisibilityFilterV2": 1,
             "databricks:index/accountIamServicePrincipalV2:AccountIamServicePrincipalV2": 1,
             "databricks:index/accountIamUserV2:AccountIamUserV2": 1,
             "databricks:index/accountIamWorkspaceAssignmentV2:AccountIamWorkspaceAssignmentV2": 1,
@@ -14282,6 +15711,7 @@
             "databricks:index/appSpace:AppSpace": 1,
             "databricks:index/appsSettingsCustomTemplate:AppsSettingsCustomTemplate": 1,
             "databricks:index/artifactAllowlist:ArtifactAllowlist": 0,
+            "databricks:index/assumeGroupRestrictedSharingGroup:AssumeGroupRestrictedSharingGroup": 1,
             "databricks:index/automaticClusterUpdateWorkspaceSetting:AutomaticClusterUpdateWorkspaceSetting": 0,
             "databricks:index/budget:Budget": 0,
             "databricks:index/budgetPolicy:BudgetPolicy": 1,
@@ -14334,7 +15764,16 @@
             "databricks:index/job:Job": 0,
             "databricks:index/knowledgeAssistant:KnowledgeAssistant": 1,
             "databricks:index/knowledgeAssistantKnowledgeSource:KnowledgeAssistantKnowledgeSource": 1,
+            "databricks:index/knowledgePage:KnowledgePage": 1,
             "databricks:index/lakehouseMonitor:LakehouseMonitor": 0,
+            "databricks:index/lakewatchAlertConfig:LakewatchAlertConfig": 1,
+            "databricks:index/lakewatchCommonConfig:LakewatchCommonConfig": 1,
+            "databricks:index/lakewatchDatasource:LakewatchDatasource": 1,
+            "databricks:index/lakewatchDatasourceConfig:LakewatchDatasourceConfig": 1,
+            "databricks:index/lakewatchParser:LakewatchParser": 1,
+            "databricks:index/lakewatchParserVersion:LakewatchParserVersion": 1,
+            "databricks:index/lakewatchRule:LakewatchRule": 1,
+            "databricks:index/lakewatchRuleConfig:LakewatchRuleConfig": 1,
             "databricks:index/library:Library": 1,
             "databricks:index/materializedFeaturesFeatureTag:MaterializedFeaturesFeatureTag": 1,
             "databricks:index/metastore:Metastore": 0,
@@ -14432,7 +15871,9 @@
             "databricks:index/workspaceIamWorkspaceAssignmentV2:WorkspaceIamWorkspaceAssignmentV2": 1,
             "databricks:index/workspaceIamWorkspaceIdentityDetailV2:WorkspaceIamWorkspaceIdentityDetailV2": 1,
             "databricks:index/workspaceNetworkOption:WorkspaceNetworkOption": 1,
-            "databricks:index/workspaceSettingV2:WorkspaceSettingV2": 1
+            "databricks:index/workspaceSettingV2:WorkspaceSettingV2": 1,
+            "databricks:index/zeroOpsAgent:ZeroOpsAgent": 1,
+            "databricks:index/zeroOpsAgentNotificationSubscription:ZeroOpsAgentNotificationSubscription": 1
         },
         "functions": {
             "databricks:index/getAccountFederationPolicies:getAccountFederationPolicies": 1,
@@ -14444,6 +15885,8 @@
             "databricks:index/getAccountIamExternalUserV2:getAccountIamExternalUserV2": 1,
             "databricks:index/getAccountIamGroupV2:getAccountIamGroupV2": 1,
             "databricks:index/getAccountIamGroupsV2:getAccountIamGroupsV2": 1,
+            "databricks:index/getAccountIamIdentityVisibilityFilterV2:getAccountIamIdentityVisibilityFilterV2": 1,
+            "databricks:index/getAccountIamIdentityVisibilityFiltersV2:getAccountIamIdentityVisibilityFiltersV2": 1,
             "databricks:index/getAccountIamServicePrincipalV2:getAccountIamServicePrincipalV2": 1,
             "databricks:index/getAccountIamServicePrincipalsV2:getAccountIamServicePrincipalsV2": 1,
             "databricks:index/getAccountIamUserV2:getAccountIamUserV2": 1,
@@ -14480,6 +15923,8 @@
             "databricks:index/getApps:getApps": 1,
             "databricks:index/getAppsSettingsCustomTemplate:getAppsSettingsCustomTemplate": 1,
             "databricks:index/getAppsSettingsCustomTemplates:getAppsSettingsCustomTemplates": 1,
+            "databricks:index/getAssumeGroupRestrictedSharingGroup:getAssumeGroupRestrictedSharingGroup": 1,
+            "databricks:index/getAssumeGroupRestrictedSharingGroups:getAssumeGroupRestrictedSharingGroups": 1,
             "databricks:index/getAwsAssumeRolePolicy:getAwsAssumeRolePolicy": 0,
             "databricks:index/getAwsBucketPolicy:getAwsBucketPolicy": 0,
             "databricks:index/getAwsCrossAccountPolicy:getAwsCrossAccountPolicy": 0,
@@ -14541,6 +15986,26 @@
             "databricks:index/getKnowledgeAssistantKnowledgeSource:getKnowledgeAssistantKnowledgeSource": 1,
             "databricks:index/getKnowledgeAssistantKnowledgeSources:getKnowledgeAssistantKnowledgeSources": 1,
             "databricks:index/getKnowledgeAssistants:getKnowledgeAssistants": 1,
+            "databricks:index/getKnowledgePage:getKnowledgePage": 1,
+            "databricks:index/getKnowledgePages:getKnowledgePages": 1,
+            "databricks:index/getLakewatchAlertConfig:getLakewatchAlertConfig": 1,
+            "databricks:index/getLakewatchBuiltinParser:getLakewatchBuiltinParser": 1,
+            "databricks:index/getLakewatchBuiltinParserVersion:getLakewatchBuiltinParserVersion": 1,
+            "databricks:index/getLakewatchBuiltinParserVersions:getLakewatchBuiltinParserVersions": 1,
+            "databricks:index/getLakewatchBuiltinParsers:getLakewatchBuiltinParsers": 1,
+            "databricks:index/getLakewatchCommonConfig:getLakewatchCommonConfig": 1,
+            "databricks:index/getLakewatchContentLibraryRule:getLakewatchContentLibraryRule": 1,
+            "databricks:index/getLakewatchContentLibraryRules:getLakewatchContentLibraryRules": 1,
+            "databricks:index/getLakewatchDatasource:getLakewatchDatasource": 1,
+            "databricks:index/getLakewatchDatasourceConfig:getLakewatchDatasourceConfig": 1,
+            "databricks:index/getLakewatchDatasources:getLakewatchDatasources": 1,
+            "databricks:index/getLakewatchParser:getLakewatchParser": 1,
+            "databricks:index/getLakewatchParserVersion:getLakewatchParserVersion": 1,
+            "databricks:index/getLakewatchParserVersions:getLakewatchParserVersions": 1,
+            "databricks:index/getLakewatchParsers:getLakewatchParsers": 1,
+            "databricks:index/getLakewatchRule:getLakewatchRule": 1,
+            "databricks:index/getLakewatchRuleConfig:getLakewatchRuleConfig": 1,
+            "databricks:index/getLakewatchRules:getLakewatchRules": 1,
             "databricks:index/getMaterializedFeaturesFeatureTag:getMaterializedFeaturesFeatureTag": 1,
             "databricks:index/getMaterializedFeaturesFeatureTags:getMaterializedFeaturesFeatureTags": 1,
             "databricks:index/getMetastore:getMetastore": 0,
@@ -14638,6 +16103,9 @@
             "databricks:index/getWorkspaceIamWorkspaceIdentityDetailV2:getWorkspaceIamWorkspaceIdentityDetailV2": 1,
             "databricks:index/getWorkspaceNetworkOption:getWorkspaceNetworkOption": 1,
             "databricks:index/getWorkspaceSettingV2:getWorkspaceSettingV2": 1,
+            "databricks:index/getZeroOpsAgent:getZeroOpsAgent": 1,
+            "databricks:index/getZeroOpsAgentNotificationSubscription:getZeroOpsAgentNotificationSubscription": 1,
+            "databricks:index/getZeroOpsAgents:getZeroOpsAgents": 1,
             "databricks:index/getZones:getZones": 0
         }
     },
@@ -17622,6 +19090,9 @@
             "databricks_artifact_allowlist": [
                 "provider_config.$.workspace_id"
             ],
+            "databricks_assume_group_restricted_sharing_group": [
+                "provider_config.workspace_id"
+            ],
             "databricks_automatic_cluster_update_workspace_setting": [
                 "provider_config.$.workspace_id"
             ],
@@ -17778,8 +19249,37 @@
             "databricks_knowledge_assistant_knowledge_source": [
                 "provider_config.workspace_id"
             ],
+            "databricks_knowledge_page": [
+                "provider_config.workspace_id"
+            ],
             "databricks_lakehouse_monitor": [
                 "provider_config.$.workspace_id"
+            ],
+            "databricks_lakewatch_alert_config": [
+                "provider_config.workspace_id",
+                "security_alert_export_config.workspace_id",
+                "system_alert_export_config.workspace_id"
+            ],
+            "databricks_lakewatch_common_config": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_datasource": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_datasource_config": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_parser": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_parser_version": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_rule": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_rule_config": [
+                "provider_config.workspace_id"
             ],
             "databricks_library": [
                 "provider_config.$.workspace_id"
@@ -18047,6 +19547,12 @@
             ],
             "databricks_workspace_setting_v2": [
                 "provider_config.workspace_id"
+            ],
+            "databricks_zero_ops_agent": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_zero_ops_agent_notification_subscription": [
+                "provider_config.workspace_id"
             ]
         },
         "dataSources": {
@@ -18147,6 +19653,13 @@
             "databricks_apps_settings_custom_templates": [
                 "provider_config.workspace_id",
                 "templates.$.provider_config.workspace_id"
+            ],
+            "databricks_assume_group_restricted_sharing_group": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_assume_group_restricted_sharing_groups": [
+                "provider_config.workspace_id",
+                "restricted_sharing_groups.$.provider_config.workspace_id"
             ],
             "databricks_catalog": [
                 "provider_config.$.workspace_id"
@@ -18309,6 +19822,76 @@
             "databricks_knowledge_assistants": [
                 "knowledge_assistants.$.provider_config.workspace_id",
                 "provider_config.workspace_id"
+            ],
+            "databricks_knowledge_page": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_knowledge_pages": [
+                "pages.$.provider_config.workspace_id",
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_alert_config": [
+                "provider_config.workspace_id",
+                "security_alert_export_config.workspace_id",
+                "system_alert_export_config.workspace_id"
+            ],
+            "databricks_lakewatch_builtin_parser": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_builtin_parser_version": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_builtin_parser_versions": [
+                "builtin_parser_versions.$.provider_config.workspace_id",
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_builtin_parsers": [
+                "builtin_parsers.$.provider_config.workspace_id",
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_common_config": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_content_library_rule": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_content_library_rules": [
+                "content_library_rules.$.provider_config.workspace_id",
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_datasource": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_datasource_config": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_datasources": [
+                "datasources.$.provider_config.workspace_id",
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_parser": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_parser_version": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_parser_versions": [
+                "parser_versions.$.provider_config.workspace_id",
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_parsers": [
+                "parsers.$.provider_config.workspace_id",
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_rule": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_rule_config": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_lakewatch_rules": [
+                "provider_config.workspace_id",
+                "rules.$.provider_config.workspace_id"
             ],
             "databricks_materialized_features_feature_tag": [
                 "provider_config.workspace_id"
@@ -18601,6 +20184,16 @@
             ],
             "databricks_workspace_setting_v2": [
                 "provider_config.workspace_id"
+            ],
+            "databricks_zero_ops_agent": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_zero_ops_agent_notification_subscription": [
+                "provider_config.workspace_id"
+            ],
+            "databricks_zero_ops_agents": [
+                "provider_config.workspace_id",
+                "zero_ops_agents.$.provider_config.workspace_id"
             ],
             "databricks_zones": [
                 "provider_config.$.workspace_id"

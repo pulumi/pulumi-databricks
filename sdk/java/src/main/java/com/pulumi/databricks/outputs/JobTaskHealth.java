@@ -12,14 +12,14 @@ import java.util.Objects;
 @CustomType
 public final class JobTaskHealth {
     /**
-     * @return list of rules that are represented as objects with the following attributes:
+     * @return A block that defines one health rule. Repeat the `rules` block to define more than one rule. `rules` is a nested block, not an argument, so write `rules { ... }` rather than `rules = [ ... ]`. Each `rules` block has the following arguments:
      * 
      */
     private List<JobTaskHealthRule> rules;
 
     private JobTaskHealth() {}
     /**
-     * @return list of rules that are represented as objects with the following attributes:
+     * @return A block that defines one health rule. Repeat the `rules` block to define more than one rule. `rules` is a nested block, not an argument, so write `rules { ... }` rather than `rules = [ ... ]`. Each `rules` block has the following arguments:
      * 
      */
     public List<JobTaskHealthRule> rules() {

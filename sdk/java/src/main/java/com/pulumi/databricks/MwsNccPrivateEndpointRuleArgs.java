@@ -37,14 +37,14 @@ public final class MwsNccPrivateEndpointRuleArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+     * Activation status for AWS S3 endpoints and GCP Google API targets (`googleApiEndpoints` or `allVpcScServices = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+     * @return Activation status for AWS S3 endpoints and GCP Google API targets (`googleApiEndpoints` or `allVpcScServices = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -66,9 +66,17 @@ public final class MwsNccPrivateEndpointRuleArgs extends com.pulumi.resources.Re
         return Optional.ofNullable(this.endpointService);
     }
 
+    /**
+     * Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `serviceAttachment` forces a new resource.
+     * 
+     */
     @Import(name="gcpEndpoint")
     private @Nullable Output<MwsNccPrivateEndpointRuleGcpEndpointArgs> gcpEndpoint;
 
+    /**
+     * @return Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `serviceAttachment` forces a new resource.
+     * 
+     */
     public Optional<Output<MwsNccPrivateEndpointRuleGcpEndpointArgs>> gcpEndpoint() {
         return Optional.ofNullable(this.gcpEndpoint);
     }
@@ -199,7 +207,7 @@ public final class MwsNccPrivateEndpointRuleArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param enabled Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+         * @param enabled Activation status for AWS S3 endpoints and GCP Google API targets (`googleApiEndpoints` or `allVpcScServices = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
          * 
          * @return builder
          * 
@@ -210,7 +218,7 @@ public final class MwsNccPrivateEndpointRuleArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param enabled Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+         * @param enabled Activation status for AWS S3 endpoints and GCP Google API targets (`googleApiEndpoints` or `allVpcScServices = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
          * 
          * @return builder
          * 
@@ -240,11 +248,23 @@ public final class MwsNccPrivateEndpointRuleArgs extends com.pulumi.resources.Re
             return endpointService(Output.of(endpointService));
         }
 
+        /**
+         * @param gcpEndpoint Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `serviceAttachment` forces a new resource.
+         * 
+         * @return builder
+         * 
+         */
         public Builder gcpEndpoint(@Nullable Output<MwsNccPrivateEndpointRuleGcpEndpointArgs> gcpEndpoint) {
             $.gcpEndpoint = gcpEndpoint;
             return this;
         }
 
+        /**
+         * @param gcpEndpoint Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `serviceAttachment` forces a new resource.
+         * 
+         * @return builder
+         * 
+         */
         public Builder gcpEndpoint(MwsNccPrivateEndpointRuleGcpEndpointArgs gcpEndpoint) {
             return gcpEndpoint(Output.of(gcpEndpoint));
         }

@@ -14,9 +14,13 @@ namespace Pulumi.Databricks
     /// 
     /// A credential represents an authentication and authorization mechanism for accessing services on your cloud tenant. Each credential is subject to Unity Catalog access-control policies that control which users and groups can access the credential.
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// 
-    /// The type of credential to be created is determined by the `Purpose` field, which should be either `SERVICE` or `STORAGE`.
+    /// The type of credential to be created is determined by the `Purpose` field, which should be either `SERVICE` or `STORAGE`:
+    /// 
+    /// - `purpose = "SERVICE"` creates a service credential, which gives access to external cloud services.
+    /// - `purpose = "STORAGE"` creates a storage credential, which gives access to cloud storage, for example through a databricks_external_location. The databricks.StorageCredential resource also manages storage credentials, but not service credentials.
+    /// 
     /// The caller must be a metastore admin or have the metastore privilege `CREATE_STORAGE_CREDENTIAL` for storage credentials, or `CREATE_SERVICE_CREDENTIAL` for service credentials. The user who creates the credential can delegate ownership to another user or group to manage permissions on it
     /// 
     /// On AWS, the IAM role for a credential requires a trust policy. See [documentation](https://docs.databricks.com/en/connect/unity-catalog/cloud-services/service-credentials.html#step-1-create-an-iam-role) for more details. The data source databricks.getAwsUnityCatalogAssumeRolePolicy can be used to create the necessary AWS Unity Catalog assume role policy.
@@ -58,6 +62,47 @@ namespace Pulumi.Databricks
     ///                 },
     ///             },
     ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// For AWS, to build the IAM role's trust policy from the credential's computed `ExternalId` and `UnityCatalogIamArn`, create the credential with `SkipValidation` first and the IAM role after it:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// using Databricks = Pulumi.Databricks;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var roleName = "example-service-credential";
+    /// 
+    ///     var thisCredential = new Databricks.Credential("this", new()
+    ///     {
+    ///         Name = roleName,
+    ///         Purpose = "SERVICE",
+    ///         SkipValidation = true,
+    ///         AwsIamRole = new Databricks.Inputs.CredentialAwsIamRoleArgs
+    ///         {
+    ///             RoleArn = $"arn:aws:iam::{awsAccountId}:role/{roleName}",
+    ///         },
+    ///     });
+    /// 
+    ///     var @this = Databricks.GetAwsUnityCatalogAssumeRolePolicy.Invoke(new()
+    ///     {
+    ///         AwsAccountId = awsAccountId,
+    ///         RoleName = roleName,
+    ///         ExternalId = thisCredential.AwsIamRole?.ExternalId,
+    ///         UnityCatalogIamArn = thisCredential.AwsIamRole?.UnityCatalogIamArn,
+    ///     });
+    /// 
+    ///     var thisIamRole = new Aws.IamRole("this", new()
+    ///     {
+    ///         Name = roleName,
+    ///         AssumeRolePolicy = @this.Apply(getAwsUnityCatalogAssumeRolePolicyResult =&gt; getAwsUnityCatalogAssumeRolePolicyResult.Json),
     ///     });
     /// 
     /// });
@@ -143,9 +188,15 @@ namespace Pulumi.Databricks
     [DatabricksResourceType("databricks:index/credential:Credential")]
     public partial class Credential : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// exposes two additional attributes:
+        /// </summary>
         [Output("awsIamRole")]
         public Output<Outputs.CredentialAwsIamRole?> AwsIamRole { get; private set; } = null!;
 
+        /// <summary>
+        /// exposes one additional attribute:
+        /// </summary>
         [Output("azureManagedIdentity")]
         public Output<Outputs.CredentialAzureManagedIdentity?> AzureManagedIdentity { get; private set; } = null!;
 
@@ -155,14 +206,20 @@ namespace Pulumi.Databricks
         [Output("comment")]
         public Output<string?> Comment { get; private set; } = null!;
 
+        /// <summary>
+        /// Time at which this credential was created, in epoch milliseconds.
+        /// </summary>
         [Output("createdAt")]
         public Output<int> CreatedAt { get; private set; } = null!;
 
+        /// <summary>
+        /// Username of the credential creator.
+        /// </summary>
         [Output("createdBy")]
         public Output<string> CreatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Unique ID of the credential.
+        /// The Databricks internal ID that represents this service account.
         /// </summary>
         [Output("credentialId")]
         public Output<string> CredentialId { get; private set; } = null!;
@@ -173,6 +230,9 @@ namespace Pulumi.Databricks
         [Output("databricksCredentialId")]
         public Output<string> DatabricksCredentialId { get; private set; } = null!;
 
+        /// <summary>
+        /// exposes these attributes:
+        /// </summary>
         [Output("databricksGcpServiceAccount")]
         public Output<Outputs.CredentialDatabricksGcpServiceAccount> DatabricksGcpServiceAccount { get; private set; } = null!;
 
@@ -188,6 +248,9 @@ namespace Pulumi.Databricks
         [Output("forceUpdate")]
         public Output<bool?> ForceUpdate { get; private set; } = null!;
 
+        /// <summary>
+        /// The full name of the credential.
+        /// </summary>
         [Output("fullName")]
         public Output<string> FullName { get; private set; } = null!;
 
@@ -199,11 +262,14 @@ namespace Pulumi.Databricks
         [Output("isolationMode")]
         public Output<string> IsolationMode { get; private set; } = null!;
 
+        /// <summary>
+        /// Unique identifier of the parent metastore.
+        /// </summary>
         [Output("metastoreId")]
         public Output<string> MetastoreId { get; private set; } = null!;
 
         /// <summary>
-        /// Name of Credentials, which must be unique within the databricks_metastore. Change of the `Name` forces creation of a new resource.
+        /// Name of the credential, which must be unique within the databricks_metastore. Change of the `Name` forces creation of a new resource.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -238,12 +304,21 @@ namespace Pulumi.Databricks
         [Output("skipValidation")]
         public Output<bool?> SkipValidation { get; private set; } = null!;
 
+        /// <summary>
+        /// Time at which this credential was last modified, in epoch milliseconds.
+        /// </summary>
         [Output("updatedAt")]
         public Output<int> UpdatedAt { get; private set; } = null!;
 
+        /// <summary>
+        /// Username of the user who last modified the credential.
+        /// </summary>
         [Output("updatedBy")]
         public Output<string> UpdatedBy { get; private set; } = null!;
 
+        /// <summary>
+        /// Whether this credential is the current metastore's root storage credential. Only applicable when purpose is `STORAGE`.
+        /// </summary>
         [Output("usedForManagedStorage")]
         public Output<bool> UsedForManagedStorage { get; private set; } = null!;
 
@@ -293,9 +368,15 @@ namespace Pulumi.Databricks
 
     public sealed class CredentialArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// exposes two additional attributes:
+        /// </summary>
         [Input("awsIamRole")]
         public Input<Inputs.CredentialAwsIamRoleArgs>? AwsIamRole { get; set; }
 
+        /// <summary>
+        /// exposes one additional attribute:
+        /// </summary>
         [Input("azureManagedIdentity")]
         public Input<Inputs.CredentialAzureManagedIdentityArgs>? AzureManagedIdentity { get; set; }
 
@@ -305,9 +386,15 @@ namespace Pulumi.Databricks
         [Input("comment")]
         public Input<string>? Comment { get; set; }
 
+        /// <summary>
+        /// Time at which this credential was created, in epoch milliseconds.
+        /// </summary>
         [Input("createdAt")]
         public Input<int>? CreatedAt { get; set; }
 
+        /// <summary>
+        /// Username of the credential creator.
+        /// </summary>
         [Input("createdBy")]
         public Input<string>? CreatedBy { get; set; }
 
@@ -317,6 +404,9 @@ namespace Pulumi.Databricks
         [Input("databricksCredentialId")]
         public Input<string>? DatabricksCredentialId { get; set; }
 
+        /// <summary>
+        /// exposes these attributes:
+        /// </summary>
         [Input("databricksGcpServiceAccount")]
         public Input<Inputs.CredentialDatabricksGcpServiceAccountArgs>? DatabricksGcpServiceAccount { get; set; }
 
@@ -332,6 +422,9 @@ namespace Pulumi.Databricks
         [Input("forceUpdate")]
         public Input<bool>? ForceUpdate { get; set; }
 
+        /// <summary>
+        /// The full name of the credential.
+        /// </summary>
         [Input("fullName")]
         public Input<string>? FullName { get; set; }
 
@@ -343,11 +436,14 @@ namespace Pulumi.Databricks
         [Input("isolationMode")]
         public Input<string>? IsolationMode { get; set; }
 
+        /// <summary>
+        /// Unique identifier of the parent metastore.
+        /// </summary>
         [Input("metastoreId")]
         public Input<string>? MetastoreId { get; set; }
 
         /// <summary>
-        /// Name of Credentials, which must be unique within the databricks_metastore. Change of the `Name` forces creation of a new resource.
+        /// Name of the credential, which must be unique within the databricks_metastore. Change of the `Name` forces creation of a new resource.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -382,12 +478,21 @@ namespace Pulumi.Databricks
         [Input("skipValidation")]
         public Input<bool>? SkipValidation { get; set; }
 
+        /// <summary>
+        /// Time at which this credential was last modified, in epoch milliseconds.
+        /// </summary>
         [Input("updatedAt")]
         public Input<int>? UpdatedAt { get; set; }
 
+        /// <summary>
+        /// Username of the user who last modified the credential.
+        /// </summary>
         [Input("updatedBy")]
         public Input<string>? UpdatedBy { get; set; }
 
+        /// <summary>
+        /// Whether this credential is the current metastore's root storage credential. Only applicable when purpose is `STORAGE`.
+        /// </summary>
         [Input("usedForManagedStorage")]
         public Input<bool>? UsedForManagedStorage { get; set; }
 
@@ -399,9 +504,15 @@ namespace Pulumi.Databricks
 
     public sealed class CredentialState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// exposes two additional attributes:
+        /// </summary>
         [Input("awsIamRole")]
         public Input<Inputs.CredentialAwsIamRoleGetArgs>? AwsIamRole { get; set; }
 
+        /// <summary>
+        /// exposes one additional attribute:
+        /// </summary>
         [Input("azureManagedIdentity")]
         public Input<Inputs.CredentialAzureManagedIdentityGetArgs>? AzureManagedIdentity { get; set; }
 
@@ -411,14 +522,20 @@ namespace Pulumi.Databricks
         [Input("comment")]
         public Input<string>? Comment { get; set; }
 
+        /// <summary>
+        /// Time at which this credential was created, in epoch milliseconds.
+        /// </summary>
         [Input("createdAt")]
         public Input<int>? CreatedAt { get; set; }
 
+        /// <summary>
+        /// Username of the credential creator.
+        /// </summary>
         [Input("createdBy")]
         public Input<string>? CreatedBy { get; set; }
 
         /// <summary>
-        /// Unique ID of the credential.
+        /// The Databricks internal ID that represents this service account.
         /// </summary>
         [Input("credentialId")]
         public Input<string>? CredentialId { get; set; }
@@ -429,6 +546,9 @@ namespace Pulumi.Databricks
         [Input("databricksCredentialId")]
         public Input<string>? DatabricksCredentialId { get; set; }
 
+        /// <summary>
+        /// exposes these attributes:
+        /// </summary>
         [Input("databricksGcpServiceAccount")]
         public Input<Inputs.CredentialDatabricksGcpServiceAccountGetArgs>? DatabricksGcpServiceAccount { get; set; }
 
@@ -444,6 +564,9 @@ namespace Pulumi.Databricks
         [Input("forceUpdate")]
         public Input<bool>? ForceUpdate { get; set; }
 
+        /// <summary>
+        /// The full name of the credential.
+        /// </summary>
         [Input("fullName")]
         public Input<string>? FullName { get; set; }
 
@@ -455,11 +578,14 @@ namespace Pulumi.Databricks
         [Input("isolationMode")]
         public Input<string>? IsolationMode { get; set; }
 
+        /// <summary>
+        /// Unique identifier of the parent metastore.
+        /// </summary>
         [Input("metastoreId")]
         public Input<string>? MetastoreId { get; set; }
 
         /// <summary>
-        /// Name of Credentials, which must be unique within the databricks_metastore. Change of the `Name` forces creation of a new resource.
+        /// Name of the credential, which must be unique within the databricks_metastore. Change of the `Name` forces creation of a new resource.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -494,12 +620,21 @@ namespace Pulumi.Databricks
         [Input("skipValidation")]
         public Input<bool>? SkipValidation { get; set; }
 
+        /// <summary>
+        /// Time at which this credential was last modified, in epoch milliseconds.
+        /// </summary>
         [Input("updatedAt")]
         public Input<int>? UpdatedAt { get; set; }
 
+        /// <summary>
+        /// Username of the user who last modified the credential.
+        /// </summary>
         [Input("updatedBy")]
         public Input<string>? UpdatedBy { get; set; }
 
+        /// <summary>
+        /// Whether this credential is the current metastore's root storage credential. Only applicable when purpose is `STORAGE`.
+        /// </summary>
         [Input("usedForManagedStorage")]
         public Input<bool>? UsedForManagedStorage { get; set; }
 

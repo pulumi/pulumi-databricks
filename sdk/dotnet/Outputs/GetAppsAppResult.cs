@@ -35,6 +35,7 @@ namespace Pulumi.Databricks.Outputs
         /// attribute
         /// </summary>
         public readonly Outputs.GetAppsAppComputeStatusResult ComputeStatus;
+        public readonly string? ComputeType;
         /// <summary>
         /// The creation time of the deployment.
         /// </summary>
@@ -56,6 +57,8 @@ namespace Pulumi.Databricks.Outputs
         /// The effective budget policy ID.
         /// </summary>
         public readonly string EffectiveBudgetPolicyId;
+        public readonly string EffectiveComputeType;
+        public readonly ImmutableArray<Outputs.GetAppsAppEffectiveResourceResult> EffectiveResources;
         /// <summary>
         /// The effective usage policy ID.
         /// </summary>
@@ -159,6 +162,8 @@ namespace Pulumi.Databricks.Outputs
 
             Outputs.GetAppsAppComputeStatusResult computeStatus,
 
+            string? computeType,
+
             string createTime,
 
             string creator,
@@ -170,6 +175,10 @@ namespace Pulumi.Databricks.Outputs
             string? description,
 
             string effectiveBudgetPolicyId,
+
+            string effectiveComputeType,
+
+            ImmutableArray<Outputs.GetAppsAppEffectiveResourceResult> effectiveResources,
 
             string effectiveUsagePolicyId,
 
@@ -224,12 +233,15 @@ namespace Pulumi.Databricks.Outputs
             ComputeMinInstances = computeMinInstances;
             ComputeSize = computeSize;
             ComputeStatus = computeStatus;
+            ComputeType = computeType;
             CreateTime = createTime;
             Creator = creator;
             DefaultGitSource = defaultGitSource;
             DefaultSourceCodePath = defaultSourceCodePath;
             Description = description;
             EffectiveBudgetPolicyId = effectiveBudgetPolicyId;
+            EffectiveComputeType = effectiveComputeType;
+            EffectiveResources = effectiveResources;
             EffectiveUsagePolicyId = effectiveUsagePolicyId;
             EffectiveUserApiScopes = effectiveUserApiScopes;
             ForwardUserAccessToken = forwardUserAccessToken;

@@ -16,7 +16,7 @@ namespace Pulumi.Databricks
     /// 
     /// This is a resource that lets you manage relatively small files on [Databricks File System (DBFS)](https://docs.databricks.com/data/databricks-file-system.html). The best use cases are libraries for databricks.Cluster or databricks_job. You can also use databricks.DbfsFile and databricks.getDbfsFilePaths data sources.
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// </summary>
     [DatabricksResourceType("databricks:index/dbfsFile:DbfsFile")]
     public partial class DbfsFile : global::Pulumi.CustomResource

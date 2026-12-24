@@ -46,13 +46,15 @@ namespace Pulumi.Databricks
     public sealed class GetAccountSettingUserPreferenceV2Args : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Name of the setting
+        /// Identifies the user preference. The "List user preferences and their metadata" method returns
+        /// the valid names
         /// </summary>
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
 
         /// <summary>
-        /// User ID of the user
+        /// Identifies the user that the preference belongs to. The value is the numeric account user ID
+        /// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
         /// </summary>
         [Input("userId", required: true)]
         public string UserId { get; set; } = null!;
@@ -66,13 +68,15 @@ namespace Pulumi.Databricks
     public sealed class GetAccountSettingUserPreferenceV2InvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Name of the setting
+        /// Identifies the user preference. The "List user preferences and their metadata" method returns
+        /// the valid names
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// User ID of the user
+        /// Identifies the user that the preference belongs to. The value is the numeric account user ID
+        /// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
         /// </summary>
         [Input("userId", required: true)]
         public Input<string> UserId { get; set; } = null!;
@@ -88,27 +92,33 @@ namespace Pulumi.Databricks
     public sealed class GetAccountSettingUserPreferenceV2Result
     {
         /// <summary>
-        /// (BooleanMessage)
+        /// (BooleanMessage) - Holds the value that the user set for a boolean preference. Each preference uses either
+        /// `BooleanVal` or `StringVal`, depending on its type. Responses omit the user-set value when
+        /// the user has not set one
         /// </summary>
         public readonly Outputs.GetAccountSettingUserPreferenceV2BooleanValResult BooleanVal;
         /// <summary>
-        /// (BooleanMessage)
+        /// (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+        /// user-set value and the preference's policy, so it can differ from `BooleanVal`. When the user
+        /// has not set a value, it reflects the preference's default
         /// </summary>
         public readonly Outputs.GetAccountSettingUserPreferenceV2EffectiveBooleanValResult EffectiveBooleanVal;
         /// <summary>
-        /// (StringMessage)
+        /// (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
         /// </summary>
         public readonly Outputs.GetAccountSettingUserPreferenceV2EffectiveStringValResult EffectiveStringVal;
         /// <summary>
-        /// (string) - Name of the setting
+        /// (string) - Identifies the user preference. The "List user preferences and their metadata" method returns
+        /// the valid names
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// (StringMessage)
+        /// (StringMessage) - Holds the value that the user set for a string preference
         /// </summary>
         public readonly Outputs.GetAccountSettingUserPreferenceV2StringValResult StringVal;
         /// <summary>
-        /// (string) - User ID of the user
+        /// (string) - Identifies the user that the preference belongs to. The value is the numeric account user ID
+        /// that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
         /// </summary>
         public readonly string UserId;
 

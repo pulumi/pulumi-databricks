@@ -20,11 +20,14 @@ public final class GetGenieAgentsGenieAgent {
      */
     private String createTime;
     /**
-     * @return (GenieAgentDefinition) - The definition of the Genie Agent: its sample questions, data sources, instructions, and
-     * benchmarks. Must set at least one field. Returned on get and on list with
-     * `GENIE_AGENT_VIEW_FULL`. Create and update return a submitted definition unchanged; one the
-     * service would store differently, or with a column config the workspace can&#39;t keep (unknown
-     * column, or a display name while those are disabled), is rejected with INVALID_PARAMETER_VALUE
+     * @return (GenieAgentDefinition) - The definition of the Genie Agent: its sample questions, resources, instructions,
+     * benchmarks, and skills. Create requires at least one table, volume, MCP connection, or sub-agent in
+     * `resources`. Returned on get and on list with `GENIE_AGENT_VIEW_FULL`. Update preserves
+     * stored skills when `skills` is omitted and keeps attached sub-agents when their list
+     * is empty or omitted. Empty `skills` clears the list and is omitted from the response.
+     * Values the service cannot store as submitted are rejected with INVALID_PARAMETER_VALUE,
+     * for example a column config for a column that doesn&#39;t exist or a column display name
+     * when display names are disabled for the workspace
      * 
      */
     private GetGenieAgentsGenieAgentDefinition definition;
@@ -57,7 +60,8 @@ public final class GetGenieAgentsGenieAgent {
     /**
      * @return (string) - The workspace folder to create the Genie Agent in. If omitted, the caller&#39;s home folder is
      * used. Returned exactly as submitted; see `effectiveParentPath` for the current folder. On
-     * update, setting it moves the Genie Agent and clearing it does not. At most 4,096 characters
+     * update, setting it moves the Genie Agent and clearing it does not. The maximum length is 4,096
+     * characters
      * 
      */
     private String parentPath;
@@ -72,7 +76,7 @@ public final class GetGenieAgentsGenieAgent {
      */
     private String updateTime;
     /**
-     * @return (string) - Warehouse associated with the Genie Agent
+     * @return (string) - The ID of the SQL warehouse the Genie Agent uses to run queries
      * 
      */
     private String warehouseId;
@@ -86,11 +90,14 @@ public final class GetGenieAgentsGenieAgent {
         return this.createTime;
     }
     /**
-     * @return (GenieAgentDefinition) - The definition of the Genie Agent: its sample questions, data sources, instructions, and
-     * benchmarks. Must set at least one field. Returned on get and on list with
-     * `GENIE_AGENT_VIEW_FULL`. Create and update return a submitted definition unchanged; one the
-     * service would store differently, or with a column config the workspace can&#39;t keep (unknown
-     * column, or a display name while those are disabled), is rejected with INVALID_PARAMETER_VALUE
+     * @return (GenieAgentDefinition) - The definition of the Genie Agent: its sample questions, resources, instructions,
+     * benchmarks, and skills. Create requires at least one table, volume, MCP connection, or sub-agent in
+     * `resources`. Returned on get and on list with `GENIE_AGENT_VIEW_FULL`. Update preserves
+     * stored skills when `skills` is omitted and keeps attached sub-agents when their list
+     * is empty or omitted. Empty `skills` clears the list and is omitted from the response.
+     * Values the service cannot store as submitted are rejected with INVALID_PARAMETER_VALUE,
+     * for example a column config for a column that doesn&#39;t exist or a column display name
+     * when display names are disabled for the workspace
      * 
      */
     public GetGenieAgentsGenieAgentDefinition definition() {
@@ -135,7 +142,8 @@ public final class GetGenieAgentsGenieAgent {
     /**
      * @return (string) - The workspace folder to create the Genie Agent in. If omitted, the caller&#39;s home folder is
      * used. Returned exactly as submitted; see `effectiveParentPath` for the current folder. On
-     * update, setting it moves the Genie Agent and clearing it does not. At most 4,096 characters
+     * update, setting it moves the Genie Agent and clearing it does not. The maximum length is 4,096
+     * characters
      * 
      */
     public String parentPath() {
@@ -156,7 +164,7 @@ public final class GetGenieAgentsGenieAgent {
         return this.updateTime;
     }
     /**
-     * @return (string) - Warehouse associated with the Genie Agent
+     * @return (string) - The ID of the SQL warehouse the Genie Agent uses to run queries
      * 
      */
     public String warehouseId() {

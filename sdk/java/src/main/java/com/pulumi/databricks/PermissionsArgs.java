@@ -61,6 +61,13 @@ public final class PermissionsArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.clusterPolicyId);
     }
 
+    @Import(name="computePolicyId")
+    private @Nullable Output<String> computePolicyId;
+
+    public Optional<Output<String>> computePolicyId() {
+        return Optional.ofNullable(this.computePolicyId);
+    }
+
     @Import(name="dashboardId")
     private @Nullable Output<String> dashboardId;
 
@@ -80,6 +87,20 @@ public final class PermissionsArgs extends com.pulumi.resources.ResourceArgs {
 
     public Optional<Output<String>> databaseProjectName() {
         return Optional.ofNullable(this.databaseProjectName);
+    }
+
+    @Import(name="defaultComputePolicy")
+    private @Nullable Output<String> defaultComputePolicy;
+
+    public Optional<Output<String>> defaultComputePolicy() {
+        return Optional.ofNullable(this.defaultComputePolicy);
+    }
+
+    @Import(name="defaultServerlessCompute")
+    private @Nullable Output<String> defaultServerlessCompute;
+
+    public Optional<Output<String>> defaultServerlessCompute() {
+        return Optional.ofNullable(this.defaultServerlessCompute);
     }
 
     @Import(name="directoryId")
@@ -188,6 +209,13 @@ public final class PermissionsArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.repoPath);
     }
 
+    @Import(name="serverlessComputeId")
+    private @Nullable Output<String> serverlessComputeId;
+
+    public Optional<Output<String>> serverlessComputeId() {
+        return Optional.ofNullable(this.serverlessComputeId);
+    }
+
     @Import(name="servingEndpointId")
     private @Nullable Output<String> servingEndpointId;
 
@@ -260,9 +288,12 @@ public final class PermissionsArgs extends com.pulumi.resources.ResourceArgs {
         this.authorization = $.authorization;
         this.clusterId = $.clusterId;
         this.clusterPolicyId = $.clusterPolicyId;
+        this.computePolicyId = $.computePolicyId;
         this.dashboardId = $.dashboardId;
         this.databaseInstanceName = $.databaseInstanceName;
         this.databaseProjectName = $.databaseProjectName;
+        this.defaultComputePolicy = $.defaultComputePolicy;
+        this.defaultServerlessCompute = $.defaultServerlessCompute;
         this.directoryId = $.directoryId;
         this.directoryPath = $.directoryPath;
         this.experimentId = $.experimentId;
@@ -277,6 +308,7 @@ public final class PermissionsArgs extends com.pulumi.resources.ResourceArgs {
         this.registeredModelId = $.registeredModelId;
         this.repoId = $.repoId;
         this.repoPath = $.repoPath;
+        this.serverlessComputeId = $.serverlessComputeId;
         this.servingEndpointId = $.servingEndpointId;
         this.sqlAlertId = $.sqlAlertId;
         this.sqlDashboardId = $.sqlDashboardId;
@@ -364,6 +396,15 @@ public final class PermissionsArgs extends com.pulumi.resources.ResourceArgs {
             return clusterPolicyId(Output.of(clusterPolicyId));
         }
 
+        public Builder computePolicyId(@Nullable Output<String> computePolicyId) {
+            $.computePolicyId = computePolicyId;
+            return this;
+        }
+
+        public Builder computePolicyId(String computePolicyId) {
+            return computePolicyId(Output.of(computePolicyId));
+        }
+
         public Builder dashboardId(@Nullable Output<String> dashboardId) {
             $.dashboardId = dashboardId;
             return this;
@@ -389,6 +430,24 @@ public final class PermissionsArgs extends com.pulumi.resources.ResourceArgs {
 
         public Builder databaseProjectName(String databaseProjectName) {
             return databaseProjectName(Output.of(databaseProjectName));
+        }
+
+        public Builder defaultComputePolicy(@Nullable Output<String> defaultComputePolicy) {
+            $.defaultComputePolicy = defaultComputePolicy;
+            return this;
+        }
+
+        public Builder defaultComputePolicy(String defaultComputePolicy) {
+            return defaultComputePolicy(Output.of(defaultComputePolicy));
+        }
+
+        public Builder defaultServerlessCompute(@Nullable Output<String> defaultServerlessCompute) {
+            $.defaultServerlessCompute = defaultServerlessCompute;
+            return this;
+        }
+
+        public Builder defaultServerlessCompute(String defaultServerlessCompute) {
+            return defaultServerlessCompute(Output.of(defaultServerlessCompute));
         }
 
         public Builder directoryId(@Nullable Output<String> directoryId) {
@@ -527,6 +586,15 @@ public final class PermissionsArgs extends com.pulumi.resources.ResourceArgs {
 
         public Builder repoPath(String repoPath) {
             return repoPath(Output.of(repoPath));
+        }
+
+        public Builder serverlessComputeId(@Nullable Output<String> serverlessComputeId) {
+            $.serverlessComputeId = serverlessComputeId;
+            return this;
+        }
+
+        public Builder serverlessComputeId(String serverlessComputeId) {
+            return serverlessComputeId(Output.of(serverlessComputeId));
         }
 
         public Builder servingEndpointId(@Nullable Output<String> servingEndpointId) {

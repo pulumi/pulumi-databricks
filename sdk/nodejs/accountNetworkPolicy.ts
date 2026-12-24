@@ -118,6 +118,10 @@ export class AccountNetworkPolicy extends pulumi.CustomResource {
      */
     declare public readonly accountId: pulumi.Output<string>;
     /**
+     * Access between workspaces, controlled independently from internet access
+     */
+    declare public readonly crossWorkspacePolicy: pulumi.Output<outputs.AccountNetworkPolicyCrossWorkspacePolicy | undefined>;
+    /**
      * The network policies applying for egress traffic
      */
     declare public readonly egress: pulumi.Output<outputs.AccountNetworkPolicyEgress | undefined>;
@@ -150,6 +154,7 @@ export class AccountNetworkPolicy extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as AccountNetworkPolicyState | undefined;
             resourceInputs["accountId"] = state?.accountId;
+            resourceInputs["crossWorkspacePolicy"] = state?.crossWorkspacePolicy;
             resourceInputs["egress"] = state?.egress;
             resourceInputs["ingress"] = state?.ingress;
             resourceInputs["ingressDryRun"] = state?.ingressDryRun;
@@ -157,6 +162,7 @@ export class AccountNetworkPolicy extends pulumi.CustomResource {
         } else {
             const args = argsOrState as AccountNetworkPolicyArgs | undefined;
             resourceInputs["accountId"] = args?.accountId;
+            resourceInputs["crossWorkspacePolicy"] = args?.crossWorkspacePolicy;
             resourceInputs["egress"] = args?.egress;
             resourceInputs["ingress"] = args?.ingress;
             resourceInputs["ingressDryRun"] = args?.ingressDryRun;
@@ -175,6 +181,10 @@ export interface AccountNetworkPolicyState {
      * (string) - The associated account ID for this Network Policy object
      */
     accountId?: pulumi.Input<string | undefined>;
+    /**
+     * Access between workspaces, controlled independently from internet access
+     */
+    crossWorkspacePolicy?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicy | undefined>;
     /**
      * The network policies applying for egress traffic
      */
@@ -203,6 +213,10 @@ export interface AccountNetworkPolicyArgs {
      * (string) - The associated account ID for this Network Policy object
      */
     accountId?: pulumi.Input<string | undefined>;
+    /**
+     * Access between workspaces, controlled independently from internet access
+     */
+    crossWorkspacePolicy?: pulumi.Input<inputs.AccountNetworkPolicyCrossWorkspacePolicy | undefined>;
     /**
      * The network policies applying for egress traffic
      */

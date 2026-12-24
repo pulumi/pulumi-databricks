@@ -6,6 +6,7 @@ package com.pulumi.databricks.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.databricks.outputs.GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginExcludedIpRanges;
 import com.pulumi.databricks.outputs.GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginIncludedIpRanges;
+import com.pulumi.databricks.outputs.GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginManagedClientApplication;
 import java.lang.Boolean;
 import java.util.Objects;
 import java.util.Optional;
@@ -28,6 +29,15 @@ public final class GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOrig
      * 
      */
     private @Nullable GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginIncludedIpRanges includedIpRanges;
+    /**
+     * @return (CustomerFacingIngressNetworkPolicyManagedClientApplication) - A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+     * OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+     * and are supported in workspace-attached policies only. IP-based partners are matched by
+     * their published ranges and are supported in both workspace-attached policies and the
+     * account-policy. Supported in allow rules only
+     * 
+     */
+    private @Nullable GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginManagedClientApplication managedClientApplication;
 
     private GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOrigin() {}
     /**
@@ -51,6 +61,17 @@ public final class GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOrig
     public Optional<GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginIncludedIpRanges> includedIpRanges() {
         return Optional.ofNullable(this.includedIpRanges);
     }
+    /**
+     * @return (CustomerFacingIngressNetworkPolicyManagedClientApplication) - A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+     * OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+     * and are supported in workspace-attached policies only. IP-based partners are matched by
+     * their published ranges and are supported in both workspace-attached policies and the
+     * account-policy. Supported in allow rules only
+     * 
+     */
+    public Optional<GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginManagedClientApplication> managedClientApplication() {
+        return Optional.ofNullable(this.managedClientApplication);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -64,12 +85,14 @@ public final class GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOrig
         private @Nullable Boolean allIpRanges;
         private @Nullable GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginExcludedIpRanges excludedIpRanges;
         private @Nullable GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginIncludedIpRanges includedIpRanges;
+        private @Nullable GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginManagedClientApplication managedClientApplication;
         public Builder() {}
         public Builder(GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOrigin defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.allIpRanges = defaults.allIpRanges;
     	      this.excludedIpRanges = defaults.excludedIpRanges;
     	      this.includedIpRanges = defaults.includedIpRanges;
+    	      this.managedClientApplication = defaults.managedClientApplication;
         }
 
         @CustomType.Setter
@@ -90,11 +113,18 @@ public final class GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOrig
             this.includedIpRanges = includedIpRanges;
             return this;
         }
+        @CustomType.Setter
+        public Builder managedClientApplication(@Nullable GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOriginManagedClientApplication managedClientApplication) {
+
+            this.managedClientApplication = managedClientApplication;
+            return this;
+        }
         public GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOrigin build() {
             final var _resultValue = new GetAccountNetworkPolicyIngressDryRunPublicAccessAllowRuleOrigin();
             _resultValue.allIpRanges = allIpRanges;
             _resultValue.excludedIpRanges = excludedIpRanges;
             _resultValue.includedIpRanges = includedIpRanges;
+            _resultValue.managedClientApplication = managedClientApplication;
             return _resultValue;
         }
     }

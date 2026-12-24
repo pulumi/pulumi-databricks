@@ -18,6 +18,9 @@ namespace Pulumi.Databricks.Inputs
         [Input("connectionResourceName")]
         public Input<string>? ConnectionResourceName { get; set; }
 
+        [Input("incrementalRefreshConfig")]
+        public Input<Inputs.JobTaskPowerBiTaskIncrementalRefreshConfigGetArgs>? IncrementalRefreshConfig { get; set; }
+
         /// <summary>
         /// The semantic model to update. Block consists of following fields:
         /// </summary>

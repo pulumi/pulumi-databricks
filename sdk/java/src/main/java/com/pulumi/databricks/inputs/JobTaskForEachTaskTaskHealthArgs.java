@@ -16,14 +16,14 @@ public final class JobTaskForEachTaskTaskHealthArgs extends com.pulumi.resources
     public static final JobTaskForEachTaskTaskHealthArgs Empty = new JobTaskForEachTaskTaskHealthArgs();
 
     /**
-     * list of rules that are represented as objects with the following attributes:
+     * A block that defines one health rule. Repeat the `rules` block to define more than one rule. `rules` is a nested block, not an argument, so write `rules { ... }` rather than `rules = [ ... ]`. Each `rules` block has the following arguments:
      * 
      */
     @Import(name="rules", required=true)
     private Output<List<JobTaskForEachTaskTaskHealthRuleArgs>> rules;
 
     /**
-     * @return list of rules that are represented as objects with the following attributes:
+     * @return A block that defines one health rule. Repeat the `rules` block to define more than one rule. `rules` is a nested block, not an argument, so write `rules { ... }` rather than `rules = [ ... ]`. Each `rules` block has the following arguments:
      * 
      */
     public Output<List<JobTaskForEachTaskTaskHealthRuleArgs>> rules() {
@@ -55,7 +55,7 @@ public final class JobTaskForEachTaskTaskHealthArgs extends com.pulumi.resources
         }
 
         /**
-         * @param rules list of rules that are represented as objects with the following attributes:
+         * @param rules A block that defines one health rule. Repeat the `rules` block to define more than one rule. `rules` is a nested block, not an argument, so write `rules { ... }` rather than `rules = [ ... ]`. Each `rules` block has the following arguments:
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class JobTaskForEachTaskTaskHealthArgs extends com.pulumi.resources
         }
 
         /**
-         * @param rules list of rules that are represented as objects with the following attributes:
+         * @param rules A block that defines one health rule. Repeat the `rules` block to define more than one rule. `rules` is a nested block, not an argument, so write `rules { ... }` rather than `rules = [ ... ]`. Each `rules` block has the following arguments:
          * 
          * @return builder
          * 
@@ -76,7 +76,7 @@ public final class JobTaskForEachTaskTaskHealthArgs extends com.pulumi.resources
         }
 
         /**
-         * @param rules list of rules that are represented as objects with the following attributes:
+         * @param rules A block that defines one health rule. Repeat the `rules` block to define more than one rule. `rules` is a nested block, not an argument, so write `rules { ... }` rather than `rules = [ ... ]`. Each `rules` block has the following arguments:
          * 
          * @return builder
          * 

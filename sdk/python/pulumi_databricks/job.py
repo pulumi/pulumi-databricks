@@ -84,7 +84,7 @@ class JobArgs:
         :param pulumi.Input[Sequence[pulumi.Input['JobJobClusterArgs']]] job_clusters: A list of job Cluster specifications that can be shared and reused by tasks of this job. Libraries cannot be declared in a shared job cluster. You must declare dependent libraries in task settings. *Multi-task syntax*
         :param pulumi.Input[Sequence[pulumi.Input['JobLibraryArgs']]] libraries: (List) An optional list of libraries to be installed on the cluster that will execute the job. See library Configuration Block below.
         :param pulumi.Input[_builtins.int] max_concurrent_runs: (Integer) An optional maximum allowed number of concurrent runs of the job. Defaults to *1*.
-        :param pulumi.Input[_builtins.int] min_retry_interval_millis: (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+        :param pulumi.Input[_builtins.int] min_retry_interval_millis: (Integer) Use `min_retry_interval_millis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
         :param pulumi.Input[_builtins.str] name: An optional name for the job. The default value is Untitled.
         :param pulumi.Input['JobNotificationSettingsArgs'] notification_settings: An optional block controlling the notification settings on the job level documented below.
         :param pulumi.Input[Sequence[pulumi.Input['JobParameterArgs']]] parameters: Specifies job parameter for the job. See parameter Configuration Block
@@ -99,6 +99,7 @@ class JobArgs:
         :param pulumi.Input[Sequence[pulumi.Input['JobTaskArgs']]] tasks: A list of task specification that the job will execute. See task Configuration Block below.
         :param pulumi.Input[_builtins.int] timeout_seconds: (Integer) An optional timeout applied to each run of this job. The default behavior is to have no timeout.
         :param pulumi.Input['JobTriggerArgs'] trigger: The conditions that triggers the job to start. See trigger Configuration Block below.
+        :param pulumi.Input[Sequence[pulumi.Input['JobTriggerArgs']]] triggers: Set per-trigger job parameter overrides on a job that uses `task` blocks.
         :param pulumi.Input['JobWebhookNotificationsArgs'] webhook_notifications: (List) An optional set of system destinations (for example, webhook destinations or Slack) to be notified when runs of this job begins, completes or fails. The default behavior is to not send any notifications. This field is a block and is documented below.
         """
         if always_running is not None:
@@ -456,7 +457,7 @@ class JobArgs:
     @_utilities.deprecated("""should be used inside a task block and not inside a job block""")
     def min_retry_interval_millis(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+        (Integer) Use `min_retry_interval_millis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
         """
         return pulumi.get(self, "min_retry_interval_millis")
 
@@ -711,6 +712,9 @@ class JobArgs:
     @_builtins.property
     @pulumi.getter
     def triggers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['JobTriggerArgs']]]]:
+        """
+        Set per-trigger job parameter overrides on a job that uses `task` blocks.
+        """
         return pulumi.get(self, "triggers")
 
     @triggers.setter
@@ -806,7 +810,7 @@ class _JobState:
         :param pulumi.Input[Sequence[pulumi.Input['JobJobClusterArgs']]] job_clusters: A list of job Cluster specifications that can be shared and reused by tasks of this job. Libraries cannot be declared in a shared job cluster. You must declare dependent libraries in task settings. *Multi-task syntax*
         :param pulumi.Input[Sequence[pulumi.Input['JobLibraryArgs']]] libraries: (List) An optional list of libraries to be installed on the cluster that will execute the job. See library Configuration Block below.
         :param pulumi.Input[_builtins.int] max_concurrent_runs: (Integer) An optional maximum allowed number of concurrent runs of the job. Defaults to *1*.
-        :param pulumi.Input[_builtins.int] min_retry_interval_millis: (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+        :param pulumi.Input[_builtins.int] min_retry_interval_millis: (Integer) Use `min_retry_interval_millis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
         :param pulumi.Input[_builtins.str] name: An optional name for the job. The default value is Untitled.
         :param pulumi.Input['JobNotificationSettingsArgs'] notification_settings: An optional block controlling the notification settings on the job level documented below.
         :param pulumi.Input[Sequence[pulumi.Input['JobParameterArgs']]] parameters: Specifies job parameter for the job. See parameter Configuration Block
@@ -821,6 +825,7 @@ class _JobState:
         :param pulumi.Input[Sequence[pulumi.Input['JobTaskArgs']]] tasks: A list of task specification that the job will execute. See task Configuration Block below.
         :param pulumi.Input[_builtins.int] timeout_seconds: (Integer) An optional timeout applied to each run of this job. The default behavior is to have no timeout.
         :param pulumi.Input['JobTriggerArgs'] trigger: The conditions that triggers the job to start. See trigger Configuration Block below.
+        :param pulumi.Input[Sequence[pulumi.Input['JobTriggerArgs']]] triggers: Set per-trigger job parameter overrides on a job that uses `task` blocks.
         :param pulumi.Input[_builtins.str] url: URL of the job on the given workspace
         :param pulumi.Input['JobWebhookNotificationsArgs'] webhook_notifications: (List) An optional set of system destinations (for example, webhook destinations or Slack) to be notified when runs of this job begins, completes or fails. The default behavior is to not send any notifications. This field is a block and is documented below.
         """
@@ -1181,7 +1186,7 @@ class _JobState:
     @_utilities.deprecated("""should be used inside a task block and not inside a job block""")
     def min_retry_interval_millis(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+        (Integer) Use `min_retry_interval_millis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
         """
         return pulumi.get(self, "min_retry_interval_millis")
 
@@ -1436,6 +1441,9 @@ class _JobState:
     @_builtins.property
     @pulumi.getter
     def triggers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['JobTriggerArgs']]]]:
+        """
+        Set per-trigger job parameter overrides on a job that uses `task` blocks.
+        """
         return pulumi.get(self, "triggers")
 
     @triggers.setter
@@ -1595,6 +1603,39 @@ class Job(pulumi.CustomResource):
             ])
         ```
 
+        ### Per-trigger job parameters
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        this = databricks.Job("this",
+            name="Regional ingestion",
+            parameters=[{
+                "name": "region",
+                "default": "global",
+            }],
+            tasks=[{
+                "task_key": "ingest",
+                "existing_cluster_id": "1234-567890-abcd123",
+                "notebook_task": {
+                    "notebook_path": "/Shared/ingest",
+                },
+            }],
+            triggers=[{
+                "pause_status": "UNPAUSED",
+                "periodic": {
+                    "interval": 1,
+                    "unit": "DAYS",
+                },
+                "overrides": {
+                    "job_parameters": {
+                        "region": "eu",
+                    },
+                },
+            }])
+        ```
+
         ## Access Control
 
         By default, all users can create and modify jobs unless an administrator [enables jobs access control](https://docs.databricks.com/administration-guide/access-control/jobs-acl.html). With jobs access control, individual permissions determine a user's abilities.
@@ -1619,7 +1660,7 @@ class Job(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['JobJobClusterArgs', 'JobJobClusterArgsDict', 'outputs.JobJobCluster']]]] job_clusters: A list of job Cluster specifications that can be shared and reused by tasks of this job. Libraries cannot be declared in a shared job cluster. You must declare dependent libraries in task settings. *Multi-task syntax*
         :param pulumi.Input[Sequence[pulumi.Input[Union['JobLibraryArgs', 'JobLibraryArgsDict', 'outputs.JobLibrary']]]] libraries: (List) An optional list of libraries to be installed on the cluster that will execute the job. See library Configuration Block below.
         :param pulumi.Input[_builtins.int] max_concurrent_runs: (Integer) An optional maximum allowed number of concurrent runs of the job. Defaults to *1*.
-        :param pulumi.Input[_builtins.int] min_retry_interval_millis: (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+        :param pulumi.Input[_builtins.int] min_retry_interval_millis: (Integer) Use `min_retry_interval_millis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
         :param pulumi.Input[_builtins.str] name: An optional name for the job. The default value is Untitled.
         :param pulumi.Input[Union['JobNotificationSettingsArgs', 'JobNotificationSettingsArgsDict', 'outputs.JobNotificationSettings']] notification_settings: An optional block controlling the notification settings on the job level documented below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['JobParameterArgs', 'JobParameterArgsDict', 'outputs.JobParameter']]]] parameters: Specifies job parameter for the job. See parameter Configuration Block
@@ -1634,6 +1675,7 @@ class Job(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['JobTaskArgs', 'JobTaskArgsDict', 'outputs.JobTask']]]] tasks: A list of task specification that the job will execute. See task Configuration Block below.
         :param pulumi.Input[_builtins.int] timeout_seconds: (Integer) An optional timeout applied to each run of this job. The default behavior is to have no timeout.
         :param pulumi.Input[Union['JobTriggerArgs', 'JobTriggerArgsDict', 'outputs.JobTrigger']] trigger: The conditions that triggers the job to start. See trigger Configuration Block below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['JobTriggerArgs', 'JobTriggerArgsDict', 'outputs.JobTrigger']]]] triggers: Set per-trigger job parameter overrides on a job that uses `task` blocks.
         :param pulumi.Input[Union['JobWebhookNotificationsArgs', 'JobWebhookNotificationsArgsDict', 'outputs.JobWebhookNotifications']] webhook_notifications: (List) An optional set of system destinations (for example, webhook destinations or Slack) to be notified when runs of this job begins, completes or fails. The default behavior is to not send any notifications. This field is a block and is documented below.
         """
         ...
@@ -1706,6 +1748,39 @@ class Job(pulumi.CustomResource):
                     },
                 },
             ])
+        ```
+
+        ### Per-trigger job parameters
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        this = databricks.Job("this",
+            name="Regional ingestion",
+            parameters=[{
+                "name": "region",
+                "default": "global",
+            }],
+            tasks=[{
+                "task_key": "ingest",
+                "existing_cluster_id": "1234-567890-abcd123",
+                "notebook_task": {
+                    "notebook_path": "/Shared/ingest",
+                },
+            }],
+            triggers=[{
+                "pause_status": "UNPAUSED",
+                "periodic": {
+                    "interval": 1,
+                    "unit": "DAYS",
+                },
+                "overrides": {
+                    "job_parameters": {
+                        "region": "eu",
+                    },
+                },
+            }])
         ```
 
         ## Access Control
@@ -1911,7 +1986,7 @@ class Job(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['JobJobClusterArgs', 'JobJobClusterArgsDict', 'outputs.JobJobCluster']]]] job_clusters: A list of job Cluster specifications that can be shared and reused by tasks of this job. Libraries cannot be declared in a shared job cluster. You must declare dependent libraries in task settings. *Multi-task syntax*
         :param pulumi.Input[Sequence[pulumi.Input[Union['JobLibraryArgs', 'JobLibraryArgsDict', 'outputs.JobLibrary']]]] libraries: (List) An optional list of libraries to be installed on the cluster that will execute the job. See library Configuration Block below.
         :param pulumi.Input[_builtins.int] max_concurrent_runs: (Integer) An optional maximum allowed number of concurrent runs of the job. Defaults to *1*.
-        :param pulumi.Input[_builtins.int] min_retry_interval_millis: (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+        :param pulumi.Input[_builtins.int] min_retry_interval_millis: (Integer) Use `min_retry_interval_millis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
         :param pulumi.Input[_builtins.str] name: An optional name for the job. The default value is Untitled.
         :param pulumi.Input[Union['JobNotificationSettingsArgs', 'JobNotificationSettingsArgsDict', 'outputs.JobNotificationSettings']] notification_settings: An optional block controlling the notification settings on the job level documented below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['JobParameterArgs', 'JobParameterArgsDict', 'outputs.JobParameter']]]] parameters: Specifies job parameter for the job. See parameter Configuration Block
@@ -1926,6 +2001,7 @@ class Job(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['JobTaskArgs', 'JobTaskArgsDict', 'outputs.JobTask']]]] tasks: A list of task specification that the job will execute. See task Configuration Block below.
         :param pulumi.Input[_builtins.int] timeout_seconds: (Integer) An optional timeout applied to each run of this job. The default behavior is to have no timeout.
         :param pulumi.Input[Union['JobTriggerArgs', 'JobTriggerArgsDict', 'outputs.JobTrigger']] trigger: The conditions that triggers the job to start. See trigger Configuration Block below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['JobTriggerArgs', 'JobTriggerArgsDict', 'outputs.JobTrigger']]]] triggers: Set per-trigger job parameter overrides on a job that uses `task` blocks.
         :param pulumi.Input[_builtins.str] url: URL of the job on the given workspace
         :param pulumi.Input[Union['JobWebhookNotificationsArgs', 'JobWebhookNotificationsArgsDict', 'outputs.JobWebhookNotifications']] webhook_notifications: (List) An optional set of system destinations (for example, webhook destinations or Slack) to be notified when runs of this job begins, completes or fails. The default behavior is to not send any notifications. This field is a block and is documented below.
         """
@@ -2228,7 +2304,7 @@ class Job(pulumi.CustomResource):
     @_utilities.deprecated("""should be used inside a task block and not inside a job block""")
     def min_retry_interval_millis(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+        (Integer) Use `min_retry_interval_millis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
         """
         return pulumi.get(self, "min_retry_interval_millis")
 
@@ -2391,6 +2467,9 @@ class Job(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter
     def triggers(self) -> pulumi.Output[Optional[Sequence['outputs.JobTrigger']]]:
+        """
+        Set per-trigger job parameter overrides on a job that uses `task` blocks.
+        """
         return pulumi.get(self, "triggers")
 
     @_builtins.property

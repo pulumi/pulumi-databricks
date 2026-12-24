@@ -202,7 +202,9 @@ namespace Pulumi.Databricks
         public string EntityName { get; set; } = null!;
 
         /// <summary>
-        /// The type of the entity to which the tag is assigned
+        /// The type of the entity to which the tag is assigned. Canonical values are
+        /// plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+        /// "volumes", "model-versions", "model-services", "mcp-services"
         /// </summary>
         [Input("entityType", required: true)]
         public string EntityType { get; set; } = null!;
@@ -234,7 +236,9 @@ namespace Pulumi.Databricks
         public Input<string> EntityName { get; set; } = null!;
 
         /// <summary>
-        /// The type of the entity to which the tag is assigned
+        /// The type of the entity to which the tag is assigned. Canonical values are
+        /// plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+        /// "volumes", "model-versions", "model-services", "mcp-services"
         /// </summary>
         [Input("entityType", required: true)]
         public Input<string> EntityType { get; set; } = null!;
@@ -266,7 +270,9 @@ namespace Pulumi.Databricks
         /// </summary>
         public readonly string EntityName;
         /// <summary>
-        /// (string) - The type of the entity to which the tag is assigned
+        /// (string) - The type of the entity to which the tag is assigned. Canonical values are
+        /// plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+        /// "volumes", "model-versions", "model-services", "mcp-services"
         /// </summary>
         public readonly string EntityType;
         public readonly Outputs.GetEntityTagAssignmentProviderConfigResult? ProviderConfig;

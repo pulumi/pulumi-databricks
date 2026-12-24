@@ -9,7 +9,7 @@ import * as utilities from "./utilities";
 /**
  * [API Documentation](https://docs.databricks.com/api/workspace/recipients)
  *
- * > This resource can only be used with a workspace-level provider!
+ * > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
  *
  * In Delta Sharing, a recipient is an entity that receives shares from a provider. In Unity Catalog, a share is a securable object that represents an organization and associates it with a credential or secure sharing identifier that allows that organization to access one or more shares.
  *
@@ -78,6 +78,35 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * ### Sharing by email
+ *
+ * Setting `authenticationType` to `EMAIL` invites a recipient by email address. When you grant the recipient
+ * access to a share, Databricks emails the invitee an activation link. The invitee chooses how to accept, from the
+ * methods listed in `allowedAcceptanceTypes`: `TOKEN` downloads a credential file, and `DATABRICKS` makes the
+ * share available in one of the invitee's own Unity Catalog metastores.
+ *
+ * If the account hasn't enabled the OpenSharing By Email preview, creating an `EMAIL` recipient fails with
+ * `Email recipients are not enabled`.
+ *
+ * Changing `email`, `allowedAcceptanceTypes` or `allowedDataRecipientGlobalMetastoreIds` replaces the
+ * recipient. Databricks deletes the old recipient with its share grants and accepted invitations, and emails the
+ * invitee again when you grant the new recipient a share. When you import a recipient created in the Databricks UI,
+ * copy its `allowedAcceptanceTypes` into the configuration: an empty set and a set of both types are different
+ * values to Pulumi.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as databricks from "@pulumi/databricks";
+ *
+ * const partner = new databricks.Recipient("partner", {
+ *     name: "partner-recipient",
+ *     comment: "Made by Pulumi",
+ *     authenticationType: "EMAIL",
+ *     email: "data-team@partner.example.com",
+ *     allowedAcceptanceTypes: ["DATABRICKS"],
+ * });
+ * ```
+ *
  * ## Related Resources
  *
  * The following resources are often used in the same context:
@@ -131,7 +160,15 @@ export class Recipient extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly activationUrl: pulumi.Output<string>;
     /**
-     * The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+     * Only valid when `authenticationType` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+     */
+    declare public readonly allowedAcceptanceTypes: pulumi.Output<string[] | undefined>;
+    /**
+     * Only valid when `authenticationType` is `EMAIL`. The set of global metastore IDs, in the format `<cloud>:<region>:<guid>` with a lower-case `<guid>`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+     */
+    declare public readonly allowedDataRecipientGlobalMetastoreIds: pulumi.Output<string[] | undefined>;
+    /**
+     * The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
      */
     declare public readonly authenticationType: pulumi.Output<string>;
     /**
@@ -151,9 +188,13 @@ export class Recipient extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdBy: pulumi.Output<string>;
     /**
-     * Required when `authenticationType` is `DATABRICKS`.
+     * Required when `authenticationType` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowedDataRecipientGlobalMetastoreIds` instead.
      */
     declare public readonly dataRecipientGlobalMetastoreId: pulumi.Output<string | undefined>;
+    /**
+     * Required when `authenticationType` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+     */
+    declare public readonly email: pulumi.Output<string | undefined>;
     /**
      * Expiration timestamp of the token in epoch milliseconds.
      */
@@ -190,6 +231,7 @@ export class Recipient extends pulumi.CustomResource {
      * Cloud region of the recipient's Unity Catalog Metstore. This field is only present when the authenticationType is `DATABRICKS`.
      */
     declare public /*out*/ readonly region: pulumi.Output<string>;
+    declare public readonly secureConnectEnablement: pulumi.Output<string | undefined>;
     /**
      * The one-time sharing code provided by the data recipient.
      */
@@ -222,12 +264,15 @@ export class Recipient extends pulumi.CustomResource {
             const state = argsOrState as RecipientState | undefined;
             resourceInputs["activated"] = state?.activated;
             resourceInputs["activationUrl"] = state?.activationUrl;
+            resourceInputs["allowedAcceptanceTypes"] = state?.allowedAcceptanceTypes;
+            resourceInputs["allowedDataRecipientGlobalMetastoreIds"] = state?.allowedDataRecipientGlobalMetastoreIds;
             resourceInputs["authenticationType"] = state?.authenticationType;
             resourceInputs["cloud"] = state?.cloud;
             resourceInputs["comment"] = state?.comment;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["createdBy"] = state?.createdBy;
             resourceInputs["dataRecipientGlobalMetastoreId"] = state?.dataRecipientGlobalMetastoreId;
+            resourceInputs["email"] = state?.email;
             resourceInputs["expirationTime"] = state?.expirationTime;
             resourceInputs["ipAccessList"] = state?.ipAccessList;
             resourceInputs["metastoreId"] = state?.metastoreId;
@@ -237,6 +282,7 @@ export class Recipient extends pulumi.CustomResource {
             resourceInputs["providerConfig"] = state?.providerConfig;
             resourceInputs["recipientId"] = state?.recipientId;
             resourceInputs["region"] = state?.region;
+            resourceInputs["secureConnectEnablement"] = state?.secureConnectEnablement;
             resourceInputs["sharingCode"] = state?.sharingCode;
             resourceInputs["tokens"] = state?.tokens;
             resourceInputs["updatedAt"] = state?.updatedAt;
@@ -246,9 +292,12 @@ export class Recipient extends pulumi.CustomResource {
             if (args?.authenticationType === undefined && !opts.urn) {
                 throw new Error("Missing required property 'authenticationType'");
             }
+            resourceInputs["allowedAcceptanceTypes"] = args?.allowedAcceptanceTypes;
+            resourceInputs["allowedDataRecipientGlobalMetastoreIds"] = args?.allowedDataRecipientGlobalMetastoreIds;
             resourceInputs["authenticationType"] = args?.authenticationType;
             resourceInputs["comment"] = args?.comment;
             resourceInputs["dataRecipientGlobalMetastoreId"] = args?.dataRecipientGlobalMetastoreId;
+            resourceInputs["email"] = args?.email;
             resourceInputs["expirationTime"] = args?.expirationTime;
             resourceInputs["ipAccessList"] = args?.ipAccessList;
             resourceInputs["name"] = args?.name;
@@ -256,6 +305,7 @@ export class Recipient extends pulumi.CustomResource {
             resourceInputs["propertiesKvpairs"] = args?.propertiesKvpairs;
             resourceInputs["providerConfig"] = args?.providerConfig;
             resourceInputs["recipientId"] = args?.recipientId;
+            resourceInputs["secureConnectEnablement"] = args?.secureConnectEnablement;
             resourceInputs["sharingCode"] = args?.sharingCode ? pulumi.secret(args.sharingCode) : undefined;
             resourceInputs["tokens"] = args?.tokens;
             resourceInputs["activated"] = undefined /*out*/;
@@ -285,7 +335,15 @@ export interface RecipientState {
      */
     activationUrl?: pulumi.Input<string | undefined>;
     /**
-     * The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+     * Only valid when `authenticationType` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+     */
+    allowedAcceptanceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Only valid when `authenticationType` is `EMAIL`. The set of global metastore IDs, in the format `<cloud>:<region>:<guid>` with a lower-case `<guid>`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+     */
+    allowedDataRecipientGlobalMetastoreIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
      */
     authenticationType?: pulumi.Input<string | undefined>;
     /**
@@ -305,9 +363,13 @@ export interface RecipientState {
      */
     createdBy?: pulumi.Input<string | undefined>;
     /**
-     * Required when `authenticationType` is `DATABRICKS`.
+     * Required when `authenticationType` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowedDataRecipientGlobalMetastoreIds` instead.
      */
     dataRecipientGlobalMetastoreId?: pulumi.Input<string | undefined>;
+    /**
+     * Required when `authenticationType` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+     */
+    email?: pulumi.Input<string | undefined>;
     /**
      * Expiration timestamp of the token in epoch milliseconds.
      */
@@ -344,6 +406,7 @@ export interface RecipientState {
      * Cloud region of the recipient's Unity Catalog Metstore. This field is only present when the authenticationType is `DATABRICKS`.
      */
     region?: pulumi.Input<string | undefined>;
+    secureConnectEnablement?: pulumi.Input<string | undefined>;
     /**
      * The one-time sharing code provided by the data recipient.
      */
@@ -367,7 +430,15 @@ export interface RecipientState {
  */
 export interface RecipientArgs {
     /**
-     * The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+     * Only valid when `authenticationType` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+     */
+    allowedAcceptanceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Only valid when `authenticationType` is `EMAIL`. The set of global metastore IDs, in the format `<cloud>:<region>:<guid>` with a lower-case `<guid>`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+     */
+    allowedDataRecipientGlobalMetastoreIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
      */
     authenticationType: pulumi.Input<string>;
     /**
@@ -375,9 +446,13 @@ export interface RecipientArgs {
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * Required when `authenticationType` is `DATABRICKS`.
+     * Required when `authenticationType` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowedDataRecipientGlobalMetastoreIds` instead.
      */
     dataRecipientGlobalMetastoreId?: pulumi.Input<string | undefined>;
+    /**
+     * Required when `authenticationType` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+     */
+    email?: pulumi.Input<string | undefined>;
     /**
      * Expiration timestamp of the token in epoch milliseconds.
      */
@@ -406,6 +481,7 @@ export interface RecipientArgs {
      * Unique ID of the recipient token.
      */
     recipientId?: pulumi.Input<string | undefined>;
+    secureConnectEnablement?: pulumi.Input<string | undefined>;
     /**
      * The one-time sharing code provided by the data recipient.
      */

@@ -18,6 +18,12 @@ namespace Pulumi.Databricks.Inputs
         [Input("catalog")]
         public Input<string>? Catalog { get; set; }
 
+        [Input("detectDataChangesColumn")]
+        public Input<string>? DetectDataChangesColumn { get; set; }
+
+        [Input("incrementalRefreshDatetimeColumn")]
+        public Input<string>? IncrementalRefreshDatetimeColumn { get; set; }
+
         /// <summary>
         /// The table name in Databricks. If empty, all tables under the schema are selected.
         /// </summary>

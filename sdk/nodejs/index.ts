@@ -25,6 +25,11 @@ export type AccountIamGroupV2 = import("./accountIamGroupV2").AccountIamGroupV2;
 export const AccountIamGroupV2: typeof import("./accountIamGroupV2").AccountIamGroupV2 = null as any;
 utilities.lazyLoad(exports, ["AccountIamGroupV2"], () => require("./accountIamGroupV2"));
 
+export { AccountIamIdentityVisibilityFilterV2Args, AccountIamIdentityVisibilityFilterV2State } from "./accountIamIdentityVisibilityFilterV2";
+export type AccountIamIdentityVisibilityFilterV2 = import("./accountIamIdentityVisibilityFilterV2").AccountIamIdentityVisibilityFilterV2;
+export const AccountIamIdentityVisibilityFilterV2: typeof import("./accountIamIdentityVisibilityFilterV2").AccountIamIdentityVisibilityFilterV2 = null as any;
+utilities.lazyLoad(exports, ["AccountIamIdentityVisibilityFilterV2"], () => require("./accountIamIdentityVisibilityFilterV2"));
+
 export { AccountIamServicePrincipalV2Args, AccountIamServicePrincipalV2State } from "./accountIamServicePrincipalV2";
 export type AccountIamServicePrincipalV2 = import("./accountIamServicePrincipalV2").AccountIamServicePrincipalV2;
 export const AccountIamServicePrincipalV2: typeof import("./accountIamServicePrincipalV2").AccountIamServicePrincipalV2 = null as any;
@@ -139,6 +144,11 @@ export { ArtifactAllowlistArgs, ArtifactAllowlistState } from "./artifactAllowli
 export type ArtifactAllowlist = import("./artifactAllowlist").ArtifactAllowlist;
 export const ArtifactAllowlist: typeof import("./artifactAllowlist").ArtifactAllowlist = null as any;
 utilities.lazyLoad(exports, ["ArtifactAllowlist"], () => require("./artifactAllowlist"));
+
+export { AssumeGroupRestrictedSharingGroupArgs, AssumeGroupRestrictedSharingGroupState } from "./assumeGroupRestrictedSharingGroup";
+export type AssumeGroupRestrictedSharingGroup = import("./assumeGroupRestrictedSharingGroup").AssumeGroupRestrictedSharingGroup;
+export const AssumeGroupRestrictedSharingGroup: typeof import("./assumeGroupRestrictedSharingGroup").AssumeGroupRestrictedSharingGroup = null as any;
+utilities.lazyLoad(exports, ["AssumeGroupRestrictedSharingGroup"], () => require("./assumeGroupRestrictedSharingGroup"));
 
 export { AutomaticClusterUpdateWorkspaceSettingArgs, AutomaticClusterUpdateWorkspaceSettingState } from "./automaticClusterUpdateWorkspaceSetting";
 export type AutomaticClusterUpdateWorkspaceSetting = import("./automaticClusterUpdateWorkspaceSetting").AutomaticClusterUpdateWorkspaceSetting;
@@ -375,6 +385,16 @@ export const getAccountIamGroupsV2: typeof import("./getAccountIamGroupsV2").get
 export const getAccountIamGroupsV2Output: typeof import("./getAccountIamGroupsV2").getAccountIamGroupsV2Output = null as any;
 utilities.lazyLoad(exports, ["getAccountIamGroupsV2","getAccountIamGroupsV2Output"], () => require("./getAccountIamGroupsV2"));
 
+export { GetAccountIamIdentityVisibilityFilterV2Args, GetAccountIamIdentityVisibilityFilterV2Result, GetAccountIamIdentityVisibilityFilterV2OutputArgs } from "./getAccountIamIdentityVisibilityFilterV2";
+export const getAccountIamIdentityVisibilityFilterV2: typeof import("./getAccountIamIdentityVisibilityFilterV2").getAccountIamIdentityVisibilityFilterV2 = null as any;
+export const getAccountIamIdentityVisibilityFilterV2Output: typeof import("./getAccountIamIdentityVisibilityFilterV2").getAccountIamIdentityVisibilityFilterV2Output = null as any;
+utilities.lazyLoad(exports, ["getAccountIamIdentityVisibilityFilterV2","getAccountIamIdentityVisibilityFilterV2Output"], () => require("./getAccountIamIdentityVisibilityFilterV2"));
+
+export { GetAccountIamIdentityVisibilityFiltersV2Args, GetAccountIamIdentityVisibilityFiltersV2Result, GetAccountIamIdentityVisibilityFiltersV2OutputArgs } from "./getAccountIamIdentityVisibilityFiltersV2";
+export const getAccountIamIdentityVisibilityFiltersV2: typeof import("./getAccountIamIdentityVisibilityFiltersV2").getAccountIamIdentityVisibilityFiltersV2 = null as any;
+export const getAccountIamIdentityVisibilityFiltersV2Output: typeof import("./getAccountIamIdentityVisibilityFiltersV2").getAccountIamIdentityVisibilityFiltersV2Output = null as any;
+utilities.lazyLoad(exports, ["getAccountIamIdentityVisibilityFiltersV2","getAccountIamIdentityVisibilityFiltersV2Output"], () => require("./getAccountIamIdentityVisibilityFiltersV2"));
+
 export { GetAccountIamServicePrincipalV2Args, GetAccountIamServicePrincipalV2Result, GetAccountIamServicePrincipalV2OutputArgs } from "./getAccountIamServicePrincipalV2";
 export const getAccountIamServicePrincipalV2: typeof import("./getAccountIamServicePrincipalV2").getAccountIamServicePrincipalV2 = null as any;
 export const getAccountIamServicePrincipalV2Output: typeof import("./getAccountIamServicePrincipalV2").getAccountIamServicePrincipalV2Output = null as any;
@@ -554,6 +574,16 @@ export { GetAppsSettingsCustomTemplatesArgs, GetAppsSettingsCustomTemplatesResul
 export const getAppsSettingsCustomTemplates: typeof import("./getAppsSettingsCustomTemplates").getAppsSettingsCustomTemplates = null as any;
 export const getAppsSettingsCustomTemplatesOutput: typeof import("./getAppsSettingsCustomTemplates").getAppsSettingsCustomTemplatesOutput = null as any;
 utilities.lazyLoad(exports, ["getAppsSettingsCustomTemplates","getAppsSettingsCustomTemplatesOutput"], () => require("./getAppsSettingsCustomTemplates"));
+
+export { GetAssumeGroupRestrictedSharingGroupArgs, GetAssumeGroupRestrictedSharingGroupResult, GetAssumeGroupRestrictedSharingGroupOutputArgs } from "./getAssumeGroupRestrictedSharingGroup";
+export const getAssumeGroupRestrictedSharingGroup: typeof import("./getAssumeGroupRestrictedSharingGroup").getAssumeGroupRestrictedSharingGroup = null as any;
+export const getAssumeGroupRestrictedSharingGroupOutput: typeof import("./getAssumeGroupRestrictedSharingGroup").getAssumeGroupRestrictedSharingGroupOutput = null as any;
+utilities.lazyLoad(exports, ["getAssumeGroupRestrictedSharingGroup","getAssumeGroupRestrictedSharingGroupOutput"], () => require("./getAssumeGroupRestrictedSharingGroup"));
+
+export { GetAssumeGroupRestrictedSharingGroupsArgs, GetAssumeGroupRestrictedSharingGroupsResult, GetAssumeGroupRestrictedSharingGroupsOutputArgs } from "./getAssumeGroupRestrictedSharingGroups";
+export const getAssumeGroupRestrictedSharingGroups: typeof import("./getAssumeGroupRestrictedSharingGroups").getAssumeGroupRestrictedSharingGroups = null as any;
+export const getAssumeGroupRestrictedSharingGroupsOutput: typeof import("./getAssumeGroupRestrictedSharingGroups").getAssumeGroupRestrictedSharingGroupsOutput = null as any;
+utilities.lazyLoad(exports, ["getAssumeGroupRestrictedSharingGroups","getAssumeGroupRestrictedSharingGroupsOutput"], () => require("./getAssumeGroupRestrictedSharingGroups"));
 
 export { GetAwsAssumeRolePolicyArgs, GetAwsAssumeRolePolicyResult, GetAwsAssumeRolePolicyOutputArgs } from "./getAwsAssumeRolePolicy";
 export const getAwsAssumeRolePolicy: typeof import("./getAwsAssumeRolePolicy").getAwsAssumeRolePolicy = null as any;
@@ -859,6 +889,106 @@ export { GetKnowledgeAssistantsArgs, GetKnowledgeAssistantsResult, GetKnowledgeA
 export const getKnowledgeAssistants: typeof import("./getKnowledgeAssistants").getKnowledgeAssistants = null as any;
 export const getKnowledgeAssistantsOutput: typeof import("./getKnowledgeAssistants").getKnowledgeAssistantsOutput = null as any;
 utilities.lazyLoad(exports, ["getKnowledgeAssistants","getKnowledgeAssistantsOutput"], () => require("./getKnowledgeAssistants"));
+
+export { GetKnowledgePageArgs, GetKnowledgePageResult, GetKnowledgePageOutputArgs } from "./getKnowledgePage";
+export const getKnowledgePage: typeof import("./getKnowledgePage").getKnowledgePage = null as any;
+export const getKnowledgePageOutput: typeof import("./getKnowledgePage").getKnowledgePageOutput = null as any;
+utilities.lazyLoad(exports, ["getKnowledgePage","getKnowledgePageOutput"], () => require("./getKnowledgePage"));
+
+export { GetKnowledgePagesArgs, GetKnowledgePagesResult, GetKnowledgePagesOutputArgs } from "./getKnowledgePages";
+export const getKnowledgePages: typeof import("./getKnowledgePages").getKnowledgePages = null as any;
+export const getKnowledgePagesOutput: typeof import("./getKnowledgePages").getKnowledgePagesOutput = null as any;
+utilities.lazyLoad(exports, ["getKnowledgePages","getKnowledgePagesOutput"], () => require("./getKnowledgePages"));
+
+export { GetLakewatchAlertConfigArgs, GetLakewatchAlertConfigResult, GetLakewatchAlertConfigOutputArgs } from "./getLakewatchAlertConfig";
+export const getLakewatchAlertConfig: typeof import("./getLakewatchAlertConfig").getLakewatchAlertConfig = null as any;
+export const getLakewatchAlertConfigOutput: typeof import("./getLakewatchAlertConfig").getLakewatchAlertConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchAlertConfig","getLakewatchAlertConfigOutput"], () => require("./getLakewatchAlertConfig"));
+
+export { GetLakewatchBuiltinParserArgs, GetLakewatchBuiltinParserResult, GetLakewatchBuiltinParserOutputArgs } from "./getLakewatchBuiltinParser";
+export const getLakewatchBuiltinParser: typeof import("./getLakewatchBuiltinParser").getLakewatchBuiltinParser = null as any;
+export const getLakewatchBuiltinParserOutput: typeof import("./getLakewatchBuiltinParser").getLakewatchBuiltinParserOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchBuiltinParser","getLakewatchBuiltinParserOutput"], () => require("./getLakewatchBuiltinParser"));
+
+export { GetLakewatchBuiltinParserVersionArgs, GetLakewatchBuiltinParserVersionResult, GetLakewatchBuiltinParserVersionOutputArgs } from "./getLakewatchBuiltinParserVersion";
+export const getLakewatchBuiltinParserVersion: typeof import("./getLakewatchBuiltinParserVersion").getLakewatchBuiltinParserVersion = null as any;
+export const getLakewatchBuiltinParserVersionOutput: typeof import("./getLakewatchBuiltinParserVersion").getLakewatchBuiltinParserVersionOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchBuiltinParserVersion","getLakewatchBuiltinParserVersionOutput"], () => require("./getLakewatchBuiltinParserVersion"));
+
+export { GetLakewatchBuiltinParserVersionsArgs, GetLakewatchBuiltinParserVersionsResult, GetLakewatchBuiltinParserVersionsOutputArgs } from "./getLakewatchBuiltinParserVersions";
+export const getLakewatchBuiltinParserVersions: typeof import("./getLakewatchBuiltinParserVersions").getLakewatchBuiltinParserVersions = null as any;
+export const getLakewatchBuiltinParserVersionsOutput: typeof import("./getLakewatchBuiltinParserVersions").getLakewatchBuiltinParserVersionsOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchBuiltinParserVersions","getLakewatchBuiltinParserVersionsOutput"], () => require("./getLakewatchBuiltinParserVersions"));
+
+export { GetLakewatchBuiltinParsersArgs, GetLakewatchBuiltinParsersResult, GetLakewatchBuiltinParsersOutputArgs } from "./getLakewatchBuiltinParsers";
+export const getLakewatchBuiltinParsers: typeof import("./getLakewatchBuiltinParsers").getLakewatchBuiltinParsers = null as any;
+export const getLakewatchBuiltinParsersOutput: typeof import("./getLakewatchBuiltinParsers").getLakewatchBuiltinParsersOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchBuiltinParsers","getLakewatchBuiltinParsersOutput"], () => require("./getLakewatchBuiltinParsers"));
+
+export { GetLakewatchCommonConfigArgs, GetLakewatchCommonConfigResult, GetLakewatchCommonConfigOutputArgs } from "./getLakewatchCommonConfig";
+export const getLakewatchCommonConfig: typeof import("./getLakewatchCommonConfig").getLakewatchCommonConfig = null as any;
+export const getLakewatchCommonConfigOutput: typeof import("./getLakewatchCommonConfig").getLakewatchCommonConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchCommonConfig","getLakewatchCommonConfigOutput"], () => require("./getLakewatchCommonConfig"));
+
+export { GetLakewatchContentLibraryRuleArgs, GetLakewatchContentLibraryRuleResult, GetLakewatchContentLibraryRuleOutputArgs } from "./getLakewatchContentLibraryRule";
+export const getLakewatchContentLibraryRule: typeof import("./getLakewatchContentLibraryRule").getLakewatchContentLibraryRule = null as any;
+export const getLakewatchContentLibraryRuleOutput: typeof import("./getLakewatchContentLibraryRule").getLakewatchContentLibraryRuleOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchContentLibraryRule","getLakewatchContentLibraryRuleOutput"], () => require("./getLakewatchContentLibraryRule"));
+
+export { GetLakewatchContentLibraryRulesArgs, GetLakewatchContentLibraryRulesResult, GetLakewatchContentLibraryRulesOutputArgs } from "./getLakewatchContentLibraryRules";
+export const getLakewatchContentLibraryRules: typeof import("./getLakewatchContentLibraryRules").getLakewatchContentLibraryRules = null as any;
+export const getLakewatchContentLibraryRulesOutput: typeof import("./getLakewatchContentLibraryRules").getLakewatchContentLibraryRulesOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchContentLibraryRules","getLakewatchContentLibraryRulesOutput"], () => require("./getLakewatchContentLibraryRules"));
+
+export { GetLakewatchDatasourceArgs, GetLakewatchDatasourceResult, GetLakewatchDatasourceOutputArgs } from "./getLakewatchDatasource";
+export const getLakewatchDatasource: typeof import("./getLakewatchDatasource").getLakewatchDatasource = null as any;
+export const getLakewatchDatasourceOutput: typeof import("./getLakewatchDatasource").getLakewatchDatasourceOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchDatasource","getLakewatchDatasourceOutput"], () => require("./getLakewatchDatasource"));
+
+export { GetLakewatchDatasourceConfigArgs, GetLakewatchDatasourceConfigResult, GetLakewatchDatasourceConfigOutputArgs } from "./getLakewatchDatasourceConfig";
+export const getLakewatchDatasourceConfig: typeof import("./getLakewatchDatasourceConfig").getLakewatchDatasourceConfig = null as any;
+export const getLakewatchDatasourceConfigOutput: typeof import("./getLakewatchDatasourceConfig").getLakewatchDatasourceConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchDatasourceConfig","getLakewatchDatasourceConfigOutput"], () => require("./getLakewatchDatasourceConfig"));
+
+export { GetLakewatchDatasourcesArgs, GetLakewatchDatasourcesResult, GetLakewatchDatasourcesOutputArgs } from "./getLakewatchDatasources";
+export const getLakewatchDatasources: typeof import("./getLakewatchDatasources").getLakewatchDatasources = null as any;
+export const getLakewatchDatasourcesOutput: typeof import("./getLakewatchDatasources").getLakewatchDatasourcesOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchDatasources","getLakewatchDatasourcesOutput"], () => require("./getLakewatchDatasources"));
+
+export { GetLakewatchParserArgs, GetLakewatchParserResult, GetLakewatchParserOutputArgs } from "./getLakewatchParser";
+export const getLakewatchParser: typeof import("./getLakewatchParser").getLakewatchParser = null as any;
+export const getLakewatchParserOutput: typeof import("./getLakewatchParser").getLakewatchParserOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchParser","getLakewatchParserOutput"], () => require("./getLakewatchParser"));
+
+export { GetLakewatchParserVersionArgs, GetLakewatchParserVersionResult, GetLakewatchParserVersionOutputArgs } from "./getLakewatchParserVersion";
+export const getLakewatchParserVersion: typeof import("./getLakewatchParserVersion").getLakewatchParserVersion = null as any;
+export const getLakewatchParserVersionOutput: typeof import("./getLakewatchParserVersion").getLakewatchParserVersionOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchParserVersion","getLakewatchParserVersionOutput"], () => require("./getLakewatchParserVersion"));
+
+export { GetLakewatchParserVersionsArgs, GetLakewatchParserVersionsResult, GetLakewatchParserVersionsOutputArgs } from "./getLakewatchParserVersions";
+export const getLakewatchParserVersions: typeof import("./getLakewatchParserVersions").getLakewatchParserVersions = null as any;
+export const getLakewatchParserVersionsOutput: typeof import("./getLakewatchParserVersions").getLakewatchParserVersionsOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchParserVersions","getLakewatchParserVersionsOutput"], () => require("./getLakewatchParserVersions"));
+
+export { GetLakewatchParsersArgs, GetLakewatchParsersResult, GetLakewatchParsersOutputArgs } from "./getLakewatchParsers";
+export const getLakewatchParsers: typeof import("./getLakewatchParsers").getLakewatchParsers = null as any;
+export const getLakewatchParsersOutput: typeof import("./getLakewatchParsers").getLakewatchParsersOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchParsers","getLakewatchParsersOutput"], () => require("./getLakewatchParsers"));
+
+export { GetLakewatchRuleArgs, GetLakewatchRuleResult, GetLakewatchRuleOutputArgs } from "./getLakewatchRule";
+export const getLakewatchRule: typeof import("./getLakewatchRule").getLakewatchRule = null as any;
+export const getLakewatchRuleOutput: typeof import("./getLakewatchRule").getLakewatchRuleOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchRule","getLakewatchRuleOutput"], () => require("./getLakewatchRule"));
+
+export { GetLakewatchRuleConfigArgs, GetLakewatchRuleConfigResult, GetLakewatchRuleConfigOutputArgs } from "./getLakewatchRuleConfig";
+export const getLakewatchRuleConfig: typeof import("./getLakewatchRuleConfig").getLakewatchRuleConfig = null as any;
+export const getLakewatchRuleConfigOutput: typeof import("./getLakewatchRuleConfig").getLakewatchRuleConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchRuleConfig","getLakewatchRuleConfigOutput"], () => require("./getLakewatchRuleConfig"));
+
+export { GetLakewatchRulesArgs, GetLakewatchRulesResult, GetLakewatchRulesOutputArgs } from "./getLakewatchRules";
+export const getLakewatchRules: typeof import("./getLakewatchRules").getLakewatchRules = null as any;
+export const getLakewatchRulesOutput: typeof import("./getLakewatchRules").getLakewatchRulesOutput = null as any;
+utilities.lazyLoad(exports, ["getLakewatchRules","getLakewatchRulesOutput"], () => require("./getLakewatchRules"));
 
 export { GetMaterializedFeaturesFeatureTagArgs, GetMaterializedFeaturesFeatureTagResult, GetMaterializedFeaturesFeatureTagOutputArgs } from "./getMaterializedFeaturesFeatureTag";
 export const getMaterializedFeaturesFeatureTag: typeof import("./getMaterializedFeaturesFeatureTag").getMaterializedFeaturesFeatureTag = null as any;
@@ -1345,6 +1475,21 @@ export const getWorkspaceSettingV2: typeof import("./getWorkspaceSettingV2").get
 export const getWorkspaceSettingV2Output: typeof import("./getWorkspaceSettingV2").getWorkspaceSettingV2Output = null as any;
 utilities.lazyLoad(exports, ["getWorkspaceSettingV2","getWorkspaceSettingV2Output"], () => require("./getWorkspaceSettingV2"));
 
+export { GetZeroOpsAgentArgs, GetZeroOpsAgentResult, GetZeroOpsAgentOutputArgs } from "./getZeroOpsAgent";
+export const getZeroOpsAgent: typeof import("./getZeroOpsAgent").getZeroOpsAgent = null as any;
+export const getZeroOpsAgentOutput: typeof import("./getZeroOpsAgent").getZeroOpsAgentOutput = null as any;
+utilities.lazyLoad(exports, ["getZeroOpsAgent","getZeroOpsAgentOutput"], () => require("./getZeroOpsAgent"));
+
+export { GetZeroOpsAgentNotificationSubscriptionArgs, GetZeroOpsAgentNotificationSubscriptionResult, GetZeroOpsAgentNotificationSubscriptionOutputArgs } from "./getZeroOpsAgentNotificationSubscription";
+export const getZeroOpsAgentNotificationSubscription: typeof import("./getZeroOpsAgentNotificationSubscription").getZeroOpsAgentNotificationSubscription = null as any;
+export const getZeroOpsAgentNotificationSubscriptionOutput: typeof import("./getZeroOpsAgentNotificationSubscription").getZeroOpsAgentNotificationSubscriptionOutput = null as any;
+utilities.lazyLoad(exports, ["getZeroOpsAgentNotificationSubscription","getZeroOpsAgentNotificationSubscriptionOutput"], () => require("./getZeroOpsAgentNotificationSubscription"));
+
+export { GetZeroOpsAgentsArgs, GetZeroOpsAgentsResult, GetZeroOpsAgentsOutputArgs } from "./getZeroOpsAgents";
+export const getZeroOpsAgents: typeof import("./getZeroOpsAgents").getZeroOpsAgents = null as any;
+export const getZeroOpsAgentsOutput: typeof import("./getZeroOpsAgents").getZeroOpsAgentsOutput = null as any;
+utilities.lazyLoad(exports, ["getZeroOpsAgents","getZeroOpsAgentsOutput"], () => require("./getZeroOpsAgents"));
+
 export { GetZonesArgs, GetZonesResult, GetZonesOutputArgs } from "./getZones";
 export const getZones: typeof import("./getZones").getZones = null as any;
 export const getZonesOutput: typeof import("./getZones").getZonesOutput = null as any;
@@ -1420,10 +1565,55 @@ export type KnowledgeAssistantKnowledgeSource = import("./knowledgeAssistantKnow
 export const KnowledgeAssistantKnowledgeSource: typeof import("./knowledgeAssistantKnowledgeSource").KnowledgeAssistantKnowledgeSource = null as any;
 utilities.lazyLoad(exports, ["KnowledgeAssistantKnowledgeSource"], () => require("./knowledgeAssistantKnowledgeSource"));
 
+export { KnowledgePageArgs, KnowledgePageState } from "./knowledgePage";
+export type KnowledgePage = import("./knowledgePage").KnowledgePage;
+export const KnowledgePage: typeof import("./knowledgePage").KnowledgePage = null as any;
+utilities.lazyLoad(exports, ["KnowledgePage"], () => require("./knowledgePage"));
+
 export { LakehouseMonitorArgs, LakehouseMonitorState } from "./lakehouseMonitor";
 export type LakehouseMonitor = import("./lakehouseMonitor").LakehouseMonitor;
 export const LakehouseMonitor: typeof import("./lakehouseMonitor").LakehouseMonitor = null as any;
 utilities.lazyLoad(exports, ["LakehouseMonitor"], () => require("./lakehouseMonitor"));
+
+export { LakewatchAlertConfigArgs, LakewatchAlertConfigState } from "./lakewatchAlertConfig";
+export type LakewatchAlertConfig = import("./lakewatchAlertConfig").LakewatchAlertConfig;
+export const LakewatchAlertConfig: typeof import("./lakewatchAlertConfig").LakewatchAlertConfig = null as any;
+utilities.lazyLoad(exports, ["LakewatchAlertConfig"], () => require("./lakewatchAlertConfig"));
+
+export { LakewatchCommonConfigArgs, LakewatchCommonConfigState } from "./lakewatchCommonConfig";
+export type LakewatchCommonConfig = import("./lakewatchCommonConfig").LakewatchCommonConfig;
+export const LakewatchCommonConfig: typeof import("./lakewatchCommonConfig").LakewatchCommonConfig = null as any;
+utilities.lazyLoad(exports, ["LakewatchCommonConfig"], () => require("./lakewatchCommonConfig"));
+
+export { LakewatchDatasourceArgs, LakewatchDatasourceState } from "./lakewatchDatasource";
+export type LakewatchDatasource = import("./lakewatchDatasource").LakewatchDatasource;
+export const LakewatchDatasource: typeof import("./lakewatchDatasource").LakewatchDatasource = null as any;
+utilities.lazyLoad(exports, ["LakewatchDatasource"], () => require("./lakewatchDatasource"));
+
+export { LakewatchDatasourceConfigArgs, LakewatchDatasourceConfigState } from "./lakewatchDatasourceConfig";
+export type LakewatchDatasourceConfig = import("./lakewatchDatasourceConfig").LakewatchDatasourceConfig;
+export const LakewatchDatasourceConfig: typeof import("./lakewatchDatasourceConfig").LakewatchDatasourceConfig = null as any;
+utilities.lazyLoad(exports, ["LakewatchDatasourceConfig"], () => require("./lakewatchDatasourceConfig"));
+
+export { LakewatchParserArgs, LakewatchParserState } from "./lakewatchParser";
+export type LakewatchParser = import("./lakewatchParser").LakewatchParser;
+export const LakewatchParser: typeof import("./lakewatchParser").LakewatchParser = null as any;
+utilities.lazyLoad(exports, ["LakewatchParser"], () => require("./lakewatchParser"));
+
+export { LakewatchParserVersionArgs, LakewatchParserVersionState } from "./lakewatchParserVersion";
+export type LakewatchParserVersion = import("./lakewatchParserVersion").LakewatchParserVersion;
+export const LakewatchParserVersion: typeof import("./lakewatchParserVersion").LakewatchParserVersion = null as any;
+utilities.lazyLoad(exports, ["LakewatchParserVersion"], () => require("./lakewatchParserVersion"));
+
+export { LakewatchRuleArgs, LakewatchRuleState } from "./lakewatchRule";
+export type LakewatchRule = import("./lakewatchRule").LakewatchRule;
+export const LakewatchRule: typeof import("./lakewatchRule").LakewatchRule = null as any;
+utilities.lazyLoad(exports, ["LakewatchRule"], () => require("./lakewatchRule"));
+
+export { LakewatchRuleConfigArgs, LakewatchRuleConfigState } from "./lakewatchRuleConfig";
+export type LakewatchRuleConfig = import("./lakewatchRuleConfig").LakewatchRuleConfig;
+export const LakewatchRuleConfig: typeof import("./lakewatchRuleConfig").LakewatchRuleConfig = null as any;
+utilities.lazyLoad(exports, ["LakewatchRuleConfig"], () => require("./lakewatchRuleConfig"));
 
 export { LibraryArgs, LibraryState } from "./library";
 export type Library = import("./library").Library;
@@ -1918,6 +2108,16 @@ export type WorkspaceSettingV2 = import("./workspaceSettingV2").WorkspaceSetting
 export const WorkspaceSettingV2: typeof import("./workspaceSettingV2").WorkspaceSettingV2 = null as any;
 utilities.lazyLoad(exports, ["WorkspaceSettingV2"], () => require("./workspaceSettingV2"));
 
+export { ZeroOpsAgentArgs, ZeroOpsAgentState } from "./zeroOpsAgent";
+export type ZeroOpsAgent = import("./zeroOpsAgent").ZeroOpsAgent;
+export const ZeroOpsAgent: typeof import("./zeroOpsAgent").ZeroOpsAgent = null as any;
+utilities.lazyLoad(exports, ["ZeroOpsAgent"], () => require("./zeroOpsAgent"));
+
+export { ZeroOpsAgentNotificationSubscriptionArgs, ZeroOpsAgentNotificationSubscriptionState } from "./zeroOpsAgentNotificationSubscription";
+export type ZeroOpsAgentNotificationSubscription = import("./zeroOpsAgentNotificationSubscription").ZeroOpsAgentNotificationSubscription;
+export const ZeroOpsAgentNotificationSubscription: typeof import("./zeroOpsAgentNotificationSubscription").ZeroOpsAgentNotificationSubscription = null as any;
+utilities.lazyLoad(exports, ["ZeroOpsAgentNotificationSubscription"], () => require("./zeroOpsAgentNotificationSubscription"));
+
 
 // Export sub-modules:
 import * as config from "./config";
@@ -1940,6 +2140,8 @@ const _module = {
                 return new AccountIamDirectGroupMemberV2(name, <any>undefined, { urn })
             case "databricks:index/accountIamGroupV2:AccountIamGroupV2":
                 return new AccountIamGroupV2(name, <any>undefined, { urn })
+            case "databricks:index/accountIamIdentityVisibilityFilterV2:AccountIamIdentityVisibilityFilterV2":
+                return new AccountIamIdentityVisibilityFilterV2(name, <any>undefined, { urn })
             case "databricks:index/accountIamServicePrincipalV2:AccountIamServicePrincipalV2":
                 return new AccountIamServicePrincipalV2(name, <any>undefined, { urn })
             case "databricks:index/accountIamUserV2:AccountIamUserV2":
@@ -1986,6 +2188,8 @@ const _module = {
                 return new AppsSettingsCustomTemplate(name, <any>undefined, { urn })
             case "databricks:index/artifactAllowlist:ArtifactAllowlist":
                 return new ArtifactAllowlist(name, <any>undefined, { urn })
+            case "databricks:index/assumeGroupRestrictedSharingGroup:AssumeGroupRestrictedSharingGroup":
+                return new AssumeGroupRestrictedSharingGroup(name, <any>undefined, { urn })
             case "databricks:index/automaticClusterUpdateWorkspaceSetting:AutomaticClusterUpdateWorkspaceSetting":
                 return new AutomaticClusterUpdateWorkspaceSetting(name, <any>undefined, { urn })
             case "databricks:index/budget:Budget":
@@ -2090,8 +2294,26 @@ const _module = {
                 return new KnowledgeAssistant(name, <any>undefined, { urn })
             case "databricks:index/knowledgeAssistantKnowledgeSource:KnowledgeAssistantKnowledgeSource":
                 return new KnowledgeAssistantKnowledgeSource(name, <any>undefined, { urn })
+            case "databricks:index/knowledgePage:KnowledgePage":
+                return new KnowledgePage(name, <any>undefined, { urn })
             case "databricks:index/lakehouseMonitor:LakehouseMonitor":
                 return new LakehouseMonitor(name, <any>undefined, { urn })
+            case "databricks:index/lakewatchAlertConfig:LakewatchAlertConfig":
+                return new LakewatchAlertConfig(name, <any>undefined, { urn })
+            case "databricks:index/lakewatchCommonConfig:LakewatchCommonConfig":
+                return new LakewatchCommonConfig(name, <any>undefined, { urn })
+            case "databricks:index/lakewatchDatasource:LakewatchDatasource":
+                return new LakewatchDatasource(name, <any>undefined, { urn })
+            case "databricks:index/lakewatchDatasourceConfig:LakewatchDatasourceConfig":
+                return new LakewatchDatasourceConfig(name, <any>undefined, { urn })
+            case "databricks:index/lakewatchParser:LakewatchParser":
+                return new LakewatchParser(name, <any>undefined, { urn })
+            case "databricks:index/lakewatchParserVersion:LakewatchParserVersion":
+                return new LakewatchParserVersion(name, <any>undefined, { urn })
+            case "databricks:index/lakewatchRule:LakewatchRule":
+                return new LakewatchRule(name, <any>undefined, { urn })
+            case "databricks:index/lakewatchRuleConfig:LakewatchRuleConfig":
+                return new LakewatchRuleConfig(name, <any>undefined, { urn })
             case "databricks:index/library:Library":
                 return new Library(name, <any>undefined, { urn })
             case "databricks:index/materializedFeaturesFeatureTag:MaterializedFeaturesFeatureTag":
@@ -2288,6 +2510,10 @@ const _module = {
                 return new WorkspaceNetworkOption(name, <any>undefined, { urn })
             case "databricks:index/workspaceSettingV2:WorkspaceSettingV2":
                 return new WorkspaceSettingV2(name, <any>undefined, { urn })
+            case "databricks:index/zeroOpsAgent:ZeroOpsAgent":
+                return new ZeroOpsAgent(name, <any>undefined, { urn })
+            case "databricks:index/zeroOpsAgentNotificationSubscription:ZeroOpsAgentNotificationSubscription":
+                return new ZeroOpsAgentNotificationSubscription(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -2297,6 +2523,7 @@ pulumi.runtime.registerResourceModule("databricks", "index/accessControlRuleSet"
 pulumi.runtime.registerResourceModule("databricks", "index/accountFederationPolicy", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/accountIamDirectGroupMemberV2", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/accountIamGroupV2", _module)
+pulumi.runtime.registerResourceModule("databricks", "index/accountIamIdentityVisibilityFilterV2", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/accountIamServicePrincipalV2", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/accountIamUserV2", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/accountIamWorkspaceAssignmentV2", _module)
@@ -2320,6 +2547,7 @@ pulumi.runtime.registerResourceModule("databricks", "index/app", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/appSpace", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/appsSettingsCustomTemplate", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/artifactAllowlist", _module)
+pulumi.runtime.registerResourceModule("databricks", "index/assumeGroupRestrictedSharingGroup", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/automaticClusterUpdateWorkspaceSetting", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/budget", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/budgetPolicy", _module)
@@ -2372,7 +2600,16 @@ pulumi.runtime.registerResourceModule("databricks", "index/ipAccessList", _modul
 pulumi.runtime.registerResourceModule("databricks", "index/job", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/knowledgeAssistant", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/knowledgeAssistantKnowledgeSource", _module)
+pulumi.runtime.registerResourceModule("databricks", "index/knowledgePage", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/lakehouseMonitor", _module)
+pulumi.runtime.registerResourceModule("databricks", "index/lakewatchAlertConfig", _module)
+pulumi.runtime.registerResourceModule("databricks", "index/lakewatchCommonConfig", _module)
+pulumi.runtime.registerResourceModule("databricks", "index/lakewatchDatasource", _module)
+pulumi.runtime.registerResourceModule("databricks", "index/lakewatchDatasourceConfig", _module)
+pulumi.runtime.registerResourceModule("databricks", "index/lakewatchParser", _module)
+pulumi.runtime.registerResourceModule("databricks", "index/lakewatchParserVersion", _module)
+pulumi.runtime.registerResourceModule("databricks", "index/lakewatchRule", _module)
+pulumi.runtime.registerResourceModule("databricks", "index/lakewatchRuleConfig", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/library", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/materializedFeaturesFeatureTag", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/metastore", _module)
@@ -2471,6 +2708,8 @@ pulumi.runtime.registerResourceModule("databricks", "index/workspaceIamWorkspace
 pulumi.runtime.registerResourceModule("databricks", "index/workspaceIamWorkspaceIdentityDetailV2", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/workspaceNetworkOption", _module)
 pulumi.runtime.registerResourceModule("databricks", "index/workspaceSettingV2", _module)
+pulumi.runtime.registerResourceModule("databricks", "index/zeroOpsAgent", _module)
+pulumi.runtime.registerResourceModule("databricks", "index/zeroOpsAgentNotificationSubscription", _module)
 pulumi.runtime.registerResourcePackage("databricks", {
     version: utilities.getVersion(),
     constructProvider: (name: string, type: string, urn: string): pulumi.ProviderResource => {

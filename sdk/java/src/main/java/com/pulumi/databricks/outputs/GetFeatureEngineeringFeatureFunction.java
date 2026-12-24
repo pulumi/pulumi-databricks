@@ -8,6 +8,8 @@ import com.pulumi.databricks.outputs.GetFeatureEngineeringFeatureFunctionAggrega
 import com.pulumi.databricks.outputs.GetFeatureEngineeringFeatureFunctionColumnSelection;
 import com.pulumi.databricks.outputs.GetFeatureEngineeringFeatureFunctionCustomUdf;
 import com.pulumi.databricks.outputs.GetFeatureEngineeringFeatureFunctionExtraParameter;
+import com.pulumi.databricks.outputs.GetFeatureEngineeringFeatureFunctionLookup;
+import com.pulumi.databricks.outputs.GetFeatureEngineeringFeatureFunctionSecondaryKeys;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -41,6 +43,16 @@ public final class GetFeatureEngineeringFeatureFunction {
      * 
      */
     private @Nullable String functionType;
+    /**
+     * @return (Lookup) - Looks up an upstream Feature using entity values from other Features or the request
+     * 
+     */
+    private @Nullable GetFeatureEngineeringFeatureFunctionLookup lookup;
+    /**
+     * @return (SecondaryKeys) - Selects the secondary key values an upstream Feature has stored for the request&#39;s entity
+     * 
+     */
+    private @Nullable GetFeatureEngineeringFeatureFunctionSecondaryKeys secondaryKeys;
 
     private GetFeatureEngineeringFeatureFunction() {}
     /**
@@ -78,6 +90,20 @@ public final class GetFeatureEngineeringFeatureFunction {
     public Optional<String> functionType() {
         return Optional.ofNullable(this.functionType);
     }
+    /**
+     * @return (Lookup) - Looks up an upstream Feature using entity values from other Features or the request
+     * 
+     */
+    public Optional<GetFeatureEngineeringFeatureFunctionLookup> lookup() {
+        return Optional.ofNullable(this.lookup);
+    }
+    /**
+     * @return (SecondaryKeys) - Selects the secondary key values an upstream Feature has stored for the request&#39;s entity
+     * 
+     */
+    public Optional<GetFeatureEngineeringFeatureFunctionSecondaryKeys> secondaryKeys() {
+        return Optional.ofNullable(this.secondaryKeys);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -93,6 +119,8 @@ public final class GetFeatureEngineeringFeatureFunction {
         private @Nullable GetFeatureEngineeringFeatureFunctionCustomUdf customUdf;
         private @Nullable List<GetFeatureEngineeringFeatureFunctionExtraParameter> extraParameters;
         private @Nullable String functionType;
+        private @Nullable GetFeatureEngineeringFeatureFunctionLookup lookup;
+        private @Nullable GetFeatureEngineeringFeatureFunctionSecondaryKeys secondaryKeys;
         public Builder() {}
         public Builder(GetFeatureEngineeringFeatureFunction defaults) {
     	      Objects.requireNonNull(defaults);
@@ -101,6 +129,8 @@ public final class GetFeatureEngineeringFeatureFunction {
     	      this.customUdf = defaults.customUdf;
     	      this.extraParameters = defaults.extraParameters;
     	      this.functionType = defaults.functionType;
+    	      this.lookup = defaults.lookup;
+    	      this.secondaryKeys = defaults.secondaryKeys;
         }
 
         @CustomType.Setter
@@ -136,6 +166,18 @@ public final class GetFeatureEngineeringFeatureFunction {
             this.functionType = functionType;
             return this;
         }
+        @CustomType.Setter
+        public Builder lookup(@Nullable GetFeatureEngineeringFeatureFunctionLookup lookup) {
+
+            this.lookup = lookup;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder secondaryKeys(@Nullable GetFeatureEngineeringFeatureFunctionSecondaryKeys secondaryKeys) {
+
+            this.secondaryKeys = secondaryKeys;
+            return this;
+        }
         public GetFeatureEngineeringFeatureFunction build() {
             final var _resultValue = new GetFeatureEngineeringFeatureFunction();
             _resultValue.aggregationFunction = aggregationFunction;
@@ -143,6 +185,8 @@ public final class GetFeatureEngineeringFeatureFunction {
             _resultValue.customUdf = customUdf;
             _resultValue.extraParameters = extraParameters;
             _resultValue.functionType = functionType;
+            _resultValue.lookup = lookup;
+            _resultValue.secondaryKeys = secondaryKeys;
             return _resultValue;
         }
     }

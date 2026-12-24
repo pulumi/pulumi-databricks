@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+ * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
  *
  * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
  *
@@ -40,7 +40,11 @@ export function getPostgresProjects(args?: GetPostgresProjectsArgs, opts?: pulum
  */
 export interface GetPostgresProjectsArgs {
     /**
-     * Upper bound for items returned. Cannot be negative. The maximum value is 100
+     * The requested number of projects in one page. Cannot be negative. If not set or 0, the default
+     * is 10. A value above 100 is lowered to 100 without an error. A page can contain fewer projects,
+     * or none, while `nextPageToken` is set; keep reading pages until `nextPageToken` is empty. A
+     * page can contain more projects than this number when several projects were created at the same
+     * time
      */
     pageSize?: number;
     /**
@@ -65,7 +69,7 @@ export interface GetPostgresProjectsResult {
     readonly showDeleted?: boolean;
 }
 /**
- * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+ * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
  *
  * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
  *
@@ -98,7 +102,11 @@ export function getPostgresProjectsOutput(args?: GetPostgresProjectsOutputArgs, 
  */
 export interface GetPostgresProjectsOutputArgs {
     /**
-     * Upper bound for items returned. Cannot be negative. The maximum value is 100
+     * The requested number of projects in one page. Cannot be negative. If not set or 0, the default
+     * is 10. A value above 100 is lowered to 100 without an error. A page can contain fewer projects,
+     * or none, while `nextPageToken` is set; keep reading pages until `nextPageToken` is empty. A
+     * page can contain more projects than this number when several projects were created at the same
+     * time
      */
     pageSize?: pulumi.Input<number | undefined>;
     /**

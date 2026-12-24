@@ -11,7 +11,7 @@ import * as utilities from "./utilities";
  *
  * Within a metastore, Unity Catalog provides a 3-level namespace for organizing data: Catalogs, Databases (also called Schemas), and Tables / Views.
  *
- * > This resource can only be used with a workspace-level provider!
+ * > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
  *
  * A `databricks.Schema` is contained within databricks.Catalog and can contain tables & views.
  *
@@ -123,6 +123,10 @@ export class Schema extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly schemaId: pulumi.Output<string>;
     /**
+     * Configuration for secrets stored in this schema. The block contains:
+     */
+    declare public readonly secretStorage: pulumi.Output<outputs.SchemaSecretStorage | undefined>;
+    /**
      * Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&`, etc., they should be percent-encoded (space > `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
      */
     declare public readonly storageRoot: pulumi.Output<string | undefined>;
@@ -150,6 +154,7 @@ export class Schema extends pulumi.CustomResource {
             resourceInputs["properties"] = state?.properties;
             resourceInputs["providerConfig"] = state?.providerConfig;
             resourceInputs["schemaId"] = state?.schemaId;
+            resourceInputs["secretStorage"] = state?.secretStorage;
             resourceInputs["storageRoot"] = state?.storageRoot;
         } else {
             const args = argsOrState as SchemaArgs | undefined;
@@ -165,6 +170,7 @@ export class Schema extends pulumi.CustomResource {
             resourceInputs["owner"] = args?.owner;
             resourceInputs["properties"] = args?.properties;
             resourceInputs["providerConfig"] = args?.providerConfig;
+            resourceInputs["secretStorage"] = args?.secretStorage;
             resourceInputs["storageRoot"] = args?.storageRoot;
             resourceInputs["schemaId"] = undefined /*out*/;
         }
@@ -215,6 +221,10 @@ export interface SchemaState {
      */
     schemaId?: pulumi.Input<string | undefined>;
     /**
+     * Configuration for secrets stored in this schema. The block contains:
+     */
+    secretStorage?: pulumi.Input<inputs.SchemaSecretStorage | undefined>;
+    /**
      * Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&`, etc., they should be percent-encoded (space > `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
      */
     storageRoot?: pulumi.Input<string | undefined>;
@@ -257,6 +267,10 @@ export interface SchemaArgs {
      * Configure the provider for management through account provider. This block consists of the following fields:
      */
     providerConfig?: pulumi.Input<inputs.SchemaProviderConfig | undefined>;
+    /**
+     * Configuration for secrets stored in this schema. The block contains:
+     */
+    secretStorage?: pulumi.Input<inputs.SchemaSecretStorage | undefined>;
     /**
      * Managed location of the schema. Location in cloud storage where data for managed tables will be stored.  If the URL contains special characters, such as space, `&`, etc., they should be percent-encoded (space > `%20`, etc.). If not specified, the location will default to the catalog root location. Change forces creation of a new resource.
      */

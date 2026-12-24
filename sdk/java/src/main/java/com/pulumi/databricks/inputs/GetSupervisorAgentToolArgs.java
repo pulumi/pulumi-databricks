@@ -18,16 +18,18 @@ public final class GetSupervisorAgentToolArgs extends com.pulumi.resources.Invok
     public static final GetSupervisorAgentToolArgs Empty = new GetSupervisorAgentToolArgs();
 
     /**
-     * Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * @return The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      * 
      */
     public Output<String> name() {
@@ -75,8 +77,9 @@ public final class GetSupervisorAgentToolArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param name Full resource name:
-         * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+         * @param name The resource name of the Tool.
+         * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+         * The server builds the name from the parent agent and the tool ID
          * 
          * @return builder
          * 
@@ -87,8 +90,9 @@ public final class GetSupervisorAgentToolArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param name Full resource name:
-         * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+         * @param name The resource name of the Tool.
+         * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+         * The server builds the name from the parent agent and the tool ID
          * 
          * @return builder
          * 

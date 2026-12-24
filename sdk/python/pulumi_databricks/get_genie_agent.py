@@ -75,11 +75,14 @@ class GetGenieAgentResult:
     @pulumi.getter
     def definition(self) -> 'outputs.GetGenieAgentDefinitionResult':
         """
-        (GenieAgentDefinition) - The definition of the Genie Agent: its sample questions, data sources, instructions, and
-        benchmarks. Must set at least one field. Returned on get and on list with
-        `GENIE_AGENT_VIEW_FULL`. Create and update return a submitted definition unchanged; one the
-        service would store differently, or with a column config the workspace can't keep (unknown
-        column, or a display name while those are disabled), is rejected with INVALID_PARAMETER_VALUE
+        (GenieAgentDefinition) - The definition of the Genie Agent: its sample questions, resources, instructions,
+        benchmarks, and skills. Create requires at least one table, volume, MCP connection, or sub-agent in
+        `resources`. Returned on get and on list with `GENIE_AGENT_VIEW_FULL`. Update preserves
+        stored skills when `skills` is omitted and keeps attached sub-agents when their list
+        is empty or omitted. Empty `skills` clears the list and is omitted from the response.
+        Values the service cannot store as submitted are rejected with INVALID_PARAMETER_VALUE,
+        for example a column config for a column that doesn't exist or a column display name
+        when display names are disabled for the workspace
         """
         return pulumi.get(self, "definition")
 
@@ -130,7 +133,8 @@ class GetGenieAgentResult:
         """
         (string) - The workspace folder to create the Genie Agent in. If omitted, the caller's home folder is
         used. Returned exactly as submitted; see `effective_parent_path` for the current folder. On
-        update, setting it moves the Genie Agent and clearing it does not. At most 4,096 characters
+        update, setting it moves the Genie Agent and clearing it does not. The maximum length is 4,096
+        characters
         """
         return pulumi.get(self, "parent_path")
 
@@ -151,7 +155,7 @@ class GetGenieAgentResult:
     @pulumi.getter(name="warehouseId")
     def warehouse_id(self) -> _builtins.str:
         """
-        (string) - Warehouse associated with the Genie Agent
+        (string) - The ID of the SQL warehouse the Genie Agent uses to run queries
         """
         return pulumi.get(self, "warehouse_id")
 
@@ -179,7 +183,9 @@ def get_genie_agent(name: Optional[_builtins.str] = None,
                     provider_config: Optional[Union['GetGenieAgentProviderConfigArgs', 'GetGenieAgentProviderConfigArgsDict', 'outputs.GetGenieAgentProviderConfigResult']] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetGenieAgentResult:
     """
-    [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+    [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+
+    [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
 
     Retrieves a single Genie Agent by its resource name. Use this data source to reference an existing Genie Agent — for example, to read its configuration or wire its identifier into other resources — without managing its lifecycle.
 
@@ -191,7 +197,7 @@ def get_genie_agent(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_databricks as databricks
 
-    this = databricks.get_genie_agent(name="agents/1234567890abcdef")
+    this = databricks.get_genie_agent(name="agents/01f0a1b2c3d4e5f60718293a4b5c6d7e")
     ```
 
 
@@ -220,7 +226,9 @@ def get_genie_agent_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                            provider_config: pulumi.Input[Optional[Union['GetGenieAgentProviderConfigArgs', 'GetGenieAgentProviderConfigArgsDict', 'outputs.GetGenieAgentProviderConfigResult']]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenieAgentResult]:
     """
-    [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+    [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+
+    [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
 
     Retrieves a single Genie Agent by its resource name. Use this data source to reference an existing Genie Agent — for example, to read its configuration or wire its identifier into other resources — without managing its lifecycle.
 
@@ -232,7 +240,7 @@ def get_genie_agent_output(name: pulumi.Input[Optional[_builtins.str]] = None,
     import pulumi
     import pulumi_databricks as databricks
 
-    this = databricks.get_genie_agent(name="agents/1234567890abcdef")
+    this = databricks.get_genie_agent(name="agents/01f0a1b2c3d4e5f60718293a4b5c6d7e")
     ```
 
 

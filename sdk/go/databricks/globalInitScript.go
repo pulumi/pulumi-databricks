@@ -15,7 +15,7 @@ import (
 //
 // This resource allows you to manage [global init scripts](https://docs.databricks.com/clusters/init-scripts.html#global-init-scripts), which are run on all Cluster and databricks_job.
 //
-// > This resource can only be used with a workspace-level provider!
+// > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
 type GlobalInitScript struct {
 	pulumi.CustomResourceState
 

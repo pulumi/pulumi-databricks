@@ -37,7 +37,9 @@ namespace Pulumi.Databricks.Outputs
         public readonly string InitialWorkspaceId;
         /// <summary>
         /// (string) - Fully qualified resource name.
-        /// Format: accounts/{account_id}/stable-urls/{stable_url_id}
+        /// Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+        /// The server builds the name from `StableUrlId` on create and ignores any
+        /// value set in the create request
         /// </summary>
         public readonly string Name;
         /// <summary>

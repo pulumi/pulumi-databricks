@@ -11,7 +11,8 @@ import java.util.Objects;
 @CustomType
 public final class GetFeatureEngineeringFeaturesFeatureFunctionExtraParameter {
     /**
-     * @return (string) - The name of the parameter
+     * @return (string) - The entity column of the upstream Feature to return values for. It is not supplied
+     * by the request
      * 
      */
     private String key;
@@ -23,7 +24,8 @@ public final class GetFeatureEngineeringFeaturesFeatureFunctionExtraParameter {
 
     private GetFeatureEngineeringFeaturesFeatureFunctionExtraParameter() {}
     /**
-     * @return (string) - The name of the parameter
+     * @return (string) - The entity column of the upstream Feature to return values for. It is not supplied
+     * by the request
      * 
      */
     public String key() {

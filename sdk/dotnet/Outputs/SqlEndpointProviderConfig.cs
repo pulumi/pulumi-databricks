@@ -15,6 +15,8 @@ namespace Pulumi.Databricks.Outputs
     {
         /// <summary>
         /// Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+        /// 
+        /// For `REALTIME` warehouses, you can omit `EnablePhoton`, `EnableServerlessCompute`, `MinNumClusters`, `MaxNumClusters`, and `SpotInstancePolicy` from your configuration. If the API omits them during refresh, Pulumi records `True` for both booleans, `1` for both cluster counts, and `COST_OPTIMIZED` for the spot policy. Existing configurations that specify these values also produce an empty plan for an unchanged warehouse.
         /// </summary>
         public readonly string? WorkspaceId;
 

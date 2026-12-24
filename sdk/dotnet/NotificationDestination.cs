@@ -14,7 +14,9 @@ namespace Pulumi.Databricks
     /// 
     /// This resource allows you to manage [Notification Destinations](https://docs.databricks.com/api/workspace/notificationdestinations). Notification destinations are used to send notifications for query alerts and jobs to destinations outside of Databricks. Only workspace admins can create, update, and delete notification destinations.
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
+    /// 
+    /// &gt; **Note** Write-only arguments (`UrlWo`, `UsernameWo`, `PasswordWo`, `OauthTokenWo`, `AuthSecretWo` and `IntegrationKeyWo`) are available to supply webhook URLs, credentials and keys without storing them in the pulumi preview or state. Write-only arguments are supported in HashiCorp Pulumi 1.11.0 and later. Learn more.
     /// 
     /// ## Example Usage
     /// 
@@ -63,6 +65,57 @@ namespace Pulumi.Databricks
     ///             Slack = new Databricks.Inputs.NotificationDestinationConfigSlackArgs
     ///             {
     ///                 Url = "https://hooks.slack.com/services/...",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// `Databricks app in Slack` notification destination (the Databricks app must already be installed in your Slack workspace and connected to your Databricks workspace):
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Databricks = Pulumi.Databricks;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var ndresource = new Databricks.NotificationDestination("ndresource", new()
+    ///     {
+    ///         DisplayName = "Notification Destination",
+    ///         Config = new Databricks.Inputs.NotificationDestinationConfigArgs
+    ///         {
+    ///             DatabricksAppSlack = new Databricks.Inputs.NotificationDestinationConfigDatabricksAppSlackArgs
+    ///             {
+    ///                 TeamId = "T0123456789",
+    ///                 ChannelId = "C0123456789",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// `Databricks app in Microsoft Teams` notification destination (the Databricks app must already be installed in your Microsoft 365 tenant and connected to your Databricks workspace):
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Databricks = Pulumi.Databricks;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var ndresource = new Databricks.NotificationDestination("ndresource", new()
+    ///     {
+    ///         DisplayName = "Notification Destination",
+    ///         Config = new Databricks.Inputs.NotificationDestinationConfigArgs
+    ///         {
+    ///             DatabricksAppTeams = new Databricks.Inputs.NotificationDestinationConfigDatabricksAppTeamsArgs
+    ///             {
+    ///                 TenantId = "00000000-0000-0000-0000-000000000000",
+    ///                 TeamId = "00000000-0000-0000-0000-000000000000",
+    ///                 ChannelId = "19:abc123@thread.tacv2",
     ///             },
     ///         },
     ///     });
@@ -143,6 +196,8 @@ namespace Pulumi.Databricks
     /// 
     /// });
     /// ```
+    /// 
+    /// `Generic Webhook` notification destination with a write-only URL and password, read from an ephemeral resource such as AWS Secrets Manager, so they're never stored in the Pulumi state:
     /// </summary>
     [DatabricksResourceType("databricks:index/notificationDestination:NotificationDestination")]
     public partial class NotificationDestination : global::Pulumi.CustomResource
@@ -152,6 +207,14 @@ namespace Pulumi.Databricks
         /// </summary>
         [Output("config")]
         public Output<Outputs.NotificationDestinationConfig?> Config { get; private set; } = null!;
+
+        /// <summary>
+        /// Version of the write-only `*_wo` arguments in `Config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+        /// 
+        /// &gt; The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `ConfigWoVersion` changes. Pulumi can't detect changes to these values made outside of Pulumi.
+        /// </summary>
+        [Output("configWoVersion")]
+        public Output<int?> ConfigWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// the type of Notification Destination.
@@ -230,6 +293,14 @@ namespace Pulumi.Databricks
         public Input<Inputs.NotificationDestinationConfigArgs>? Config { get; set; }
 
         /// <summary>
+        /// Version of the write-only `*_wo` arguments in `Config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+        /// 
+        /// &gt; The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `ConfigWoVersion` changes. Pulumi can't detect changes to these values made outside of Pulumi.
+        /// </summary>
+        [Input("configWoVersion")]
+        public Input<int>? ConfigWoVersion { get; set; }
+
+        /// <summary>
         /// the type of Notification Destination.
         /// </summary>
         [Input("destinationType")]
@@ -266,6 +337,14 @@ namespace Pulumi.Databricks
         /// </summary>
         [Input("config")]
         public Input<Inputs.NotificationDestinationConfigGetArgs>? Config { get; set; }
+
+        /// <summary>
+        /// Version of the write-only `*_wo` arguments in `Config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+        /// 
+        /// &gt; The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `ConfigWoVersion` changes. Pulumi can't detect changes to these values made outside of Pulumi.
+        /// </summary>
+        [Input("configWoVersion")]
+        public Input<int>? ConfigWoVersion { get; set; }
 
         /// <summary>
         /// the type of Notification Destination.

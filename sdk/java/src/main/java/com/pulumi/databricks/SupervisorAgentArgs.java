@@ -18,14 +18,14 @@ public final class SupervisorAgentArgs extends com.pulumi.resources.ResourceArgs
     public static final SupervisorAgentArgs Empty = new SupervisorAgentArgs();
 
     /**
-     * Description of what this agent can do (user-facing)
+     * A summary of what the agent does. It is shown to users of the agent
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return Description of what this agent can do (user-facing)
+     * @return A summary of what the agent does. It is shown to users of the agent
      * 
      */
     public Optional<Output<String>> description() {
@@ -33,14 +33,16 @@ public final class SupervisorAgentArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The display name of the Supervisor Agent, unique at workspace level
+     * The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+     * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
      * 
      */
     @Import(name="displayName", required=true)
     private Output<String> displayName;
 
     /**
-     * @return The display name of the Supervisor Agent, unique at workspace level
+     * @return The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+     * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
      * 
      */
     public Output<String> displayName() {
@@ -48,14 +50,16 @@ public final class SupervisorAgentArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Optional natural-language instructions for the supervisor agent
+     * Natural-language guidelines for how the supervisor should respond and how it should delegate
+     * requests to its tools and subagents
      * 
      */
     @Import(name="instructions")
     private @Nullable Output<String> instructions;
 
     /**
-     * @return Optional natural-language instructions for the supervisor agent
+     * @return Natural-language guidelines for how the supervisor should respond and how it should delegate
+     * requests to its tools and subagents
      * 
      */
     public Optional<Output<String>> instructions() {
@@ -105,7 +109,7 @@ public final class SupervisorAgentArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param description Description of what this agent can do (user-facing)
+         * @param description A summary of what the agent does. It is shown to users of the agent
          * 
          * @return builder
          * 
@@ -116,7 +120,7 @@ public final class SupervisorAgentArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param description Description of what this agent can do (user-facing)
+         * @param description A summary of what the agent does. It is shown to users of the agent
          * 
          * @return builder
          * 
@@ -126,7 +130,8 @@ public final class SupervisorAgentArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param displayName The display name of the Supervisor Agent, unique at workspace level
+         * @param displayName The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+         * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
          * 
          * @return builder
          * 
@@ -137,7 +142,8 @@ public final class SupervisorAgentArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param displayName The display name of the Supervisor Agent, unique at workspace level
+         * @param displayName The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+         * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
          * 
          * @return builder
          * 
@@ -147,7 +153,8 @@ public final class SupervisorAgentArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param instructions Optional natural-language instructions for the supervisor agent
+         * @param instructions Natural-language guidelines for how the supervisor should respond and how it should delegate
+         * requests to its tools and subagents
          * 
          * @return builder
          * 
@@ -158,7 +165,8 @@ public final class SupervisorAgentArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param instructions Optional natural-language instructions for the supervisor agent
+         * @param instructions Natural-language guidelines for how the supervisor should respond and how it should delegate
+         * requests to its tools and subagents
          * 
          * @return builder
          * 

@@ -49,7 +49,7 @@ class GetWarehousesDefaultWarehouseOverrideResult:
     @pulumi.getter(name="defaultWarehouseOverrideId")
     def default_warehouse_override_id(self) -> _builtins.str:
         """
-        (string) - The ID component of the resource name (user ID)
+        (string) - The numeric ID of the user that the override applies to. It is the last component of `name`
         """
         return pulumi.get(self, "default_warehouse_override_id")
 
@@ -59,6 +59,7 @@ class GetWarehousesDefaultWarehouseOverrideResult:
         """
         (string) - The resource name of the default warehouse override.
         Format: default-warehouse-overrides/{default_warehouse_override_id}
+        Responses always contain the numeric user ID, even when the request used `me`
         """
         return pulumi.get(self, "name")
 
@@ -79,8 +80,8 @@ class GetWarehousesDefaultWarehouseOverrideResult:
     @pulumi.getter(name="warehouseId")
     def warehouse_id(self) -> _builtins.str:
         """
-        (string) - The specific warehouse ID when type is CUSTOM.
-        Not set for LAST_SELECTED type
+        (string) - The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+        and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
         """
         return pulumi.get(self, "warehouse_id")
 
@@ -131,6 +132,7 @@ def get_warehouses_default_warehouse_override(name: Optional[_builtins.str] = No
 
     :param _builtins.str name: The resource name of the default warehouse override.
            Format: default-warehouse-overrides/{default_warehouse_override_id}
+           Responses always contain the numeric user ID, even when the request used `me`
     :param Union['GetWarehousesDefaultWarehouseOverrideProviderConfigArgs', 'GetWarehousesDefaultWarehouseOverrideProviderConfigArgsDict', 'outputs.GetWarehousesDefaultWarehouseOverrideProviderConfigResult'] provider_config: Configure the provider for management through account provider.
     """
     __args__ = dict()
@@ -178,6 +180,7 @@ def get_warehouses_default_warehouse_override_output(name: pulumi.Input[Optional
 
     :param _builtins.str name: The resource name of the default warehouse override.
            Format: default-warehouse-overrides/{default_warehouse_override_id}
+           Responses always contain the numeric user ID, even when the request used `me`
     :param Union['GetWarehousesDefaultWarehouseOverrideProviderConfigArgs', 'GetWarehousesDefaultWarehouseOverrideProviderConfigArgsDict', 'outputs.GetWarehousesDefaultWarehouseOverrideProviderConfigResult'] provider_config: Configure the provider for management through account provider.
     """
     __args__ = dict()

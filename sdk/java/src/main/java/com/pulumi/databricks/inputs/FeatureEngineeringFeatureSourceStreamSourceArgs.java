@@ -5,6 +5,7 @@ package com.pulumi.databricks.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.databricks.inputs.FeatureEngineeringFeatureSourceStreamSourceDatePartitionArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
@@ -21,6 +22,13 @@ public final class FeatureEngineeringFeatureSourceStreamSourceArgs extends com.p
 
     public Optional<Output<String>> dataframeSchema() {
         return Optional.ofNullable(this.dataframeSchema);
+    }
+
+    @Import(name="datePartition")
+    private @Nullable Output<FeatureEngineeringFeatureSourceStreamSourceDatePartitionArgs> datePartition;
+
+    public Optional<Output<FeatureEngineeringFeatureSourceStreamSourceDatePartitionArgs>> datePartition() {
+        return Optional.ofNullable(this.datePartition);
     }
 
     @Import(name="filterCondition")
@@ -56,6 +64,7 @@ public final class FeatureEngineeringFeatureSourceStreamSourceArgs extends com.p
 
     private FeatureEngineeringFeatureSourceStreamSourceArgs(FeatureEngineeringFeatureSourceStreamSourceArgs $) {
         this.dataframeSchema = $.dataframeSchema;
+        this.datePartition = $.datePartition;
         this.filterCondition = $.filterCondition;
         this.fullName = $.fullName;
         this.transformationSql = $.transformationSql;
@@ -86,6 +95,15 @@ public final class FeatureEngineeringFeatureSourceStreamSourceArgs extends com.p
 
         public Builder dataframeSchema(String dataframeSchema) {
             return dataframeSchema(Output.of(dataframeSchema));
+        }
+
+        public Builder datePartition(@Nullable Output<FeatureEngineeringFeatureSourceStreamSourceDatePartitionArgs> datePartition) {
+            $.datePartition = datePartition;
+            return this;
+        }
+
+        public Builder datePartition(FeatureEngineeringFeatureSourceStreamSourceDatePartitionArgs datePartition) {
+            return datePartition(Output.of(datePartition));
         }
 
         public Builder filterCondition(@Nullable Output<String> filterCondition) {

@@ -12,6 +12,9 @@ namespace Pulumi.Databricks.Inputs
 
     public sealed class CredentialAwsIamRoleArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The external ID used in role assumption to prevent the confused deputy problem. Reference it as `databricks_credential.this.aws_iam_role[0].external_id`.
+        /// </summary>
         [Input("externalId")]
         public Input<string>? ExternalId { get; set; }
 
@@ -23,6 +26,9 @@ namespace Pulumi.Databricks.Inputs
         [Input("roleArn")]
         public Input<string>? RoleArn { get; set; }
 
+        /// <summary>
+        /// The Amazon Resource Name (ARN) of the AWS IAM user managed by Databricks. This is the identity that is going to assume the AWS IAM role.
+        /// </summary>
         [Input("unityCatalogIamArn")]
         public Input<string>? UnityCatalogIamArn { get; set; }
 

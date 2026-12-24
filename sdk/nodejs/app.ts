@@ -11,7 +11,7 @@ import * as utilities from "./utilities";
  *
  * [Databricks Apps](https://docs.databricks.com/en/dev-tools/databricks-apps/index.html) run directly on a customer's Databricks instance, integrate with their data, use and extend Databricks services, and enable users to interact through single sign-on. This resource creates the application but does not handle app deployment, which should be handled separately as part of your CI/CD pipeline.
  *
- * > This resource can only be used with a workspace-level provider!
+ * > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
  *
  * ## Example Usage
  *
@@ -47,15 +47,6 @@ import * as utilities from "./utilities";
  *     ],
  * });
  * ```
- *
- * ## Related Resources
- *
- * The following resources are used in the same context:
- *
- * * databricks.SqlEndpoint to manage Databricks SQL [Endpoints](https://docs.databricks.com/sql/admin/sql-endpoints.html).
- * * databricks.ModelServing to serve this model on a Databricks serving endpoint.
- * * databricks.Secret to manage [secrets](https://docs.databricks.com/security/secrets/index.html#secrets-user-guide) in Databricks workspace.
- * * databricks.Job to manage [Databricks Jobs](https://docs.databricks.com/jobs.html) to run non-interactive code.
  */
 export class App extends pulumi.CustomResource {
     /**
@@ -108,16 +99,23 @@ export class App extends pulumi.CustomResource {
      * The Budget Policy ID set for this resource.
      */
     declare public readonly budgetPolicyId: pulumi.Output<string | undefined>;
+    /**
+     * Maximum number of app instances the app is configured to run. Must be set together with `computeMinInstances`. Omitting both disables horizontal scaling.
+     */
     declare public readonly computeMaxInstances: pulumi.Output<number | undefined>;
+    /**
+     * Minimum number of app instances the app is configured to run. Must be set together with `computeMaxInstances`.
+     */
     declare public readonly computeMinInstances: pulumi.Output<number | undefined>;
     /**
-     * A string specifying compute size for the App. Possible values are `MEDIUM`, `LARGE`.
+     * A string specifying compute size for the App. Possible values are `MEDIUM`, `LARGE`. If omitted, the app uses `MEDIUM`.
      */
     declare public readonly computeSize: pulumi.Output<string>;
     /**
      * attribute
      */
     declare public /*out*/ readonly computeStatus: pulumi.Output<outputs.AppComputeStatus>;
+    declare public readonly computeType: pulumi.Output<string | undefined>;
     /**
      * The creation time of the deployment.
      */
@@ -139,6 +137,8 @@ export class App extends pulumi.CustomResource {
      * The effective budget policy ID.
      */
     declare public /*out*/ readonly effectiveBudgetPolicyId: pulumi.Output<string>;
+    declare public /*out*/ readonly effectiveComputeType: pulumi.Output<string>;
+    declare public /*out*/ readonly effectiveResources: pulumi.Output<outputs.AppEffectiveResource[]>;
     /**
      * The effective usage policy ID.
      */
@@ -173,6 +173,9 @@ export class App extends pulumi.CustomResource {
      * attribute - the pending deployment of the app. A deployment is considered pending when it is being prepared for deployment to the app compute. Schema is identical to `activeDeployment`.
      */
     declare public /*out*/ readonly pendingDeployment: pulumi.Output<outputs.AppPendingDeployment>;
+    /**
+     * Configure the provider for management through account provider. It is an attribute, set as `providerConfig = { workspaceId = "<workspace-id>" }`, and consists of the following fields:
+     */
     declare public readonly providerConfig: pulumi.Output<outputs.AppProviderConfig>;
     /**
      * A list of resources that the app have access to.
@@ -199,6 +202,14 @@ export class App extends pulumi.CustomResource {
      * A list of destinations to which the app's telemetry (logs, metrics, traces) is exported (see below).
      */
     declare public readonly telemetryExportDestinations: pulumi.Output<outputs.AppTelemetryExportDestination[] | undefined>;
+    /**
+     * The MD5 hash of the file in `thumbnailPath` that was last uploaded as the app's thumbnail.
+     */
+    declare public /*out*/ readonly thumbnailMd5: pulumi.Output<string>;
+    /**
+     * Path to a local PNG or JPEG file of at most 250 KB to show as the app's thumbnail in the Apps UI. The provider checks the file the way the Apps UI does and rejects other files at plan time, or at apply time if the file doesn't exist yet when Pulumi plans, for example because another resource writes it. The image can't be read back from the service, so the provider keeps the file's MD5 hash in `thumbnailMd5` and uploads the file again when its content changes; changes made to the thumbnail outside of Pulumi aren't detected. Removing the argument deletes the thumbnail.
+     */
+    declare public readonly thumbnailPath: pulumi.Output<string | undefined>;
     /**
      * The URL of the thumbnail image for the app.
      */
@@ -244,12 +255,15 @@ export class App extends pulumi.CustomResource {
             resourceInputs["computeMinInstances"] = state?.computeMinInstances;
             resourceInputs["computeSize"] = state?.computeSize;
             resourceInputs["computeStatus"] = state?.computeStatus;
+            resourceInputs["computeType"] = state?.computeType;
             resourceInputs["createTime"] = state?.createTime;
             resourceInputs["creator"] = state?.creator;
             resourceInputs["defaultGitSource"] = state?.defaultGitSource;
             resourceInputs["defaultSourceCodePath"] = state?.defaultSourceCodePath;
             resourceInputs["description"] = state?.description;
             resourceInputs["effectiveBudgetPolicyId"] = state?.effectiveBudgetPolicyId;
+            resourceInputs["effectiveComputeType"] = state?.effectiveComputeType;
+            resourceInputs["effectiveResources"] = state?.effectiveResources;
             resourceInputs["effectiveUsagePolicyId"] = state?.effectiveUsagePolicyId;
             resourceInputs["effectiveUserApiScopes"] = state?.effectiveUserApiScopes;
             resourceInputs["forwardUserAccessToken"] = state?.forwardUserAccessToken;
@@ -268,6 +282,8 @@ export class App extends pulumi.CustomResource {
             resourceInputs["sourceCodePath"] = state?.sourceCodePath;
             resourceInputs["space"] = state?.space;
             resourceInputs["telemetryExportDestinations"] = state?.telemetryExportDestinations;
+            resourceInputs["thumbnailMd5"] = state?.thumbnailMd5;
+            resourceInputs["thumbnailPath"] = state?.thumbnailPath;
             resourceInputs["thumbnailUrl"] = state?.thumbnailUrl;
             resourceInputs["updateTime"] = state?.updateTime;
             resourceInputs["updater"] = state?.updater;
@@ -280,6 +296,7 @@ export class App extends pulumi.CustomResource {
             resourceInputs["computeMaxInstances"] = args?.computeMaxInstances;
             resourceInputs["computeMinInstances"] = args?.computeMinInstances;
             resourceInputs["computeSize"] = args?.computeSize;
+            resourceInputs["computeType"] = args?.computeType;
             resourceInputs["description"] = args?.description;
             resourceInputs["forwardUserAccessToken"] = args?.forwardUserAccessToken;
             resourceInputs["gitRepository"] = args?.gitRepository;
@@ -291,6 +308,7 @@ export class App extends pulumi.CustomResource {
             resourceInputs["sourceCodePath"] = args?.sourceCodePath;
             resourceInputs["space"] = args?.space;
             resourceInputs["telemetryExportDestinations"] = args?.telemetryExportDestinations;
+            resourceInputs["thumbnailPath"] = args?.thumbnailPath;
             resourceInputs["usagePolicyId"] = args?.usagePolicyId;
             resourceInputs["userApiScopes"] = args?.userApiScopes;
             resourceInputs["activeDeployment"] = undefined /*out*/;
@@ -301,6 +319,8 @@ export class App extends pulumi.CustomResource {
             resourceInputs["defaultGitSource"] = undefined /*out*/;
             resourceInputs["defaultSourceCodePath"] = undefined /*out*/;
             resourceInputs["effectiveBudgetPolicyId"] = undefined /*out*/;
+            resourceInputs["effectiveComputeType"] = undefined /*out*/;
+            resourceInputs["effectiveResources"] = undefined /*out*/;
             resourceInputs["effectiveUsagePolicyId"] = undefined /*out*/;
             resourceInputs["effectiveUserApiScopes"] = undefined /*out*/;
             resourceInputs["oauth2AppClientId"] = undefined /*out*/;
@@ -309,6 +329,7 @@ export class App extends pulumi.CustomResource {
             resourceInputs["servicePrincipalClientId"] = undefined /*out*/;
             resourceInputs["servicePrincipalId"] = undefined /*out*/;
             resourceInputs["servicePrincipalName"] = undefined /*out*/;
+            resourceInputs["thumbnailMd5"] = undefined /*out*/;
             resourceInputs["thumbnailUrl"] = undefined /*out*/;
             resourceInputs["updateTime"] = undefined /*out*/;
             resourceInputs["updater"] = undefined /*out*/;
@@ -335,16 +356,23 @@ export interface AppState {
      * The Budget Policy ID set for this resource.
      */
     budgetPolicyId?: pulumi.Input<string | undefined>;
+    /**
+     * Maximum number of app instances the app is configured to run. Must be set together with `computeMinInstances`. Omitting both disables horizontal scaling.
+     */
     computeMaxInstances?: pulumi.Input<number | undefined>;
+    /**
+     * Minimum number of app instances the app is configured to run. Must be set together with `computeMaxInstances`.
+     */
     computeMinInstances?: pulumi.Input<number | undefined>;
     /**
-     * A string specifying compute size for the App. Possible values are `MEDIUM`, `LARGE`.
+     * A string specifying compute size for the App. Possible values are `MEDIUM`, `LARGE`. If omitted, the app uses `MEDIUM`.
      */
     computeSize?: pulumi.Input<string | undefined>;
     /**
      * attribute
      */
     computeStatus?: pulumi.Input<inputs.AppComputeStatus | undefined>;
+    computeType?: pulumi.Input<string | undefined>;
     /**
      * The creation time of the deployment.
      */
@@ -366,6 +394,8 @@ export interface AppState {
      * The effective budget policy ID.
      */
     effectiveBudgetPolicyId?: pulumi.Input<string | undefined>;
+    effectiveComputeType?: pulumi.Input<string | undefined>;
+    effectiveResources?: pulumi.Input<pulumi.Input<inputs.AppEffectiveResource>[] | undefined>;
     /**
      * The effective usage policy ID.
      */
@@ -400,6 +430,9 @@ export interface AppState {
      * attribute - the pending deployment of the app. A deployment is considered pending when it is being prepared for deployment to the app compute. Schema is identical to `activeDeployment`.
      */
     pendingDeployment?: pulumi.Input<inputs.AppPendingDeployment | undefined>;
+    /**
+     * Configure the provider for management through account provider. It is an attribute, set as `providerConfig = { workspaceId = "<workspace-id>" }`, and consists of the following fields:
+     */
     providerConfig?: pulumi.Input<inputs.AppProviderConfig | undefined>;
     /**
      * A list of resources that the app have access to.
@@ -426,6 +459,14 @@ export interface AppState {
      * A list of destinations to which the app's telemetry (logs, metrics, traces) is exported (see below).
      */
     telemetryExportDestinations?: pulumi.Input<pulumi.Input<inputs.AppTelemetryExportDestination>[] | undefined>;
+    /**
+     * The MD5 hash of the file in `thumbnailPath` that was last uploaded as the app's thumbnail.
+     */
+    thumbnailMd5?: pulumi.Input<string | undefined>;
+    /**
+     * Path to a local PNG or JPEG file of at most 250 KB to show as the app's thumbnail in the Apps UI. The provider checks the file the way the Apps UI does and rejects other files at plan time, or at apply time if the file doesn't exist yet when Pulumi plans, for example because another resource writes it. The image can't be read back from the service, so the provider keeps the file's MD5 hash in `thumbnailMd5` and uploads the file again when its content changes; changes made to the thumbnail outside of Pulumi aren't detected. Removing the argument deletes the thumbnail.
+     */
+    thumbnailPath?: pulumi.Input<string | undefined>;
     /**
      * The URL of the thumbnail image for the app.
      */
@@ -460,12 +501,19 @@ export interface AppArgs {
      * The Budget Policy ID set for this resource.
      */
     budgetPolicyId?: pulumi.Input<string | undefined>;
+    /**
+     * Maximum number of app instances the app is configured to run. Must be set together with `computeMinInstances`. Omitting both disables horizontal scaling.
+     */
     computeMaxInstances?: pulumi.Input<number | undefined>;
+    /**
+     * Minimum number of app instances the app is configured to run. Must be set together with `computeMaxInstances`.
+     */
     computeMinInstances?: pulumi.Input<number | undefined>;
     /**
-     * A string specifying compute size for the App. Possible values are `MEDIUM`, `LARGE`.
+     * A string specifying compute size for the App. Possible values are `MEDIUM`, `LARGE`. If omitted, the app uses `MEDIUM`.
      */
     computeSize?: pulumi.Input<string | undefined>;
+    computeType?: pulumi.Input<string | undefined>;
     /**
      * The description of the app.
      */
@@ -484,6 +532,9 @@ export interface AppArgs {
      */
     name?: pulumi.Input<string | undefined>;
     noCompute?: pulumi.Input<boolean | undefined>;
+    /**
+     * Configure the provider for management through account provider. It is an attribute, set as `providerConfig = { workspaceId = "<workspace-id>" }`, and consists of the following fields:
+     */
     providerConfig?: pulumi.Input<inputs.AppProviderConfig | undefined>;
     /**
      * A list of resources that the app have access to.
@@ -498,6 +549,10 @@ export interface AppArgs {
      * A list of destinations to which the app's telemetry (logs, metrics, traces) is exported (see below).
      */
     telemetryExportDestinations?: pulumi.Input<pulumi.Input<inputs.AppTelemetryExportDestination>[] | undefined>;
+    /**
+     * Path to a local PNG or JPEG file of at most 250 KB to show as the app's thumbnail in the Apps UI. The provider checks the file the way the Apps UI does and rejects other files at plan time, or at apply time if the file doesn't exist yet when Pulumi plans, for example because another resource writes it. The image can't be read back from the service, so the provider keeps the file's MD5 hash in `thumbnailMd5` and uploads the file again when its content changes; changes made to the thumbnail outside of Pulumi aren't detected. Removing the argument deletes the thumbnail.
+     */
+    thumbnailPath?: pulumi.Input<string | undefined>;
     /**
      * The Usage Policy ID set for this resource.
      */

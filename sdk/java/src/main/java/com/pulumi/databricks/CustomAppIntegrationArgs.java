@@ -131,14 +131,14 @@ public final class CustomAppIntegrationArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+     * OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn&#39;t check scope names and passes them to the API as given.
      * 
      */
     @Import(name="scopes")
     private @Nullable Output<List<String>> scopes;
 
     /**
-     * @return OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+     * @return OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn&#39;t check scope names and passes them to the API as given.
      * 
      */
     public Optional<Output<List<String>>> scopes() {
@@ -358,7 +358,7 @@ public final class CustomAppIntegrationArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param scopes OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+         * @param scopes OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn&#39;t check scope names and passes them to the API as given.
          * 
          * @return builder
          * 
@@ -369,7 +369,7 @@ public final class CustomAppIntegrationArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param scopes OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+         * @param scopes OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn&#39;t check scope names and passes them to the API as given.
          * 
          * @return builder
          * 
@@ -379,7 +379,7 @@ public final class CustomAppIntegrationArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param scopes OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+         * @param scopes OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn&#39;t check scope names and passes them to the API as given.
          * 
          * @return builder
          * 

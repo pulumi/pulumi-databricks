@@ -18,7 +18,9 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string EntityName;
         /// <summary>
-        /// The type of the entity to which the tag is assigned
+        /// The type of the entity to which the tag is assigned. Canonical values are
+        /// plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+        /// "volumes", "model-versions", "model-services", "mcp-services"
         /// </summary>
         public readonly string EntityType;
         /// <summary>

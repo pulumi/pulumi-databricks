@@ -59,7 +59,7 @@ func LookupAccountSettingV2(ctx *pulumi.Context, args *LookupAccountSettingV2Arg
 
 // A collection of arguments for invoking getAccountSettingV2.
 type LookupAccountSettingV2Args struct {
-	// Name of the setting
+	// Name of the setting. The settings metadata endpoint lists the names available at each scope
 	Name string `pulumi:"name"`
 }
 
@@ -95,24 +95,32 @@ type LookupAccountSettingV2Result struct {
 	EffectiveOperationalEmailCustomRecipient GetAccountSettingV2EffectiveOperationalEmailCustomRecipient `pulumi:"effectiveOperationalEmailCustomRecipient"`
 	// (PersonalComputeMessage) - Effective setting value for personalCompute setting. This is the final effective value of setting. To set a value use personal_compute
 	EffectivePersonalCompute GetAccountSettingV2EffectivePersonalCompute `pulumi:"effectivePersonalCompute"`
+	// (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+	EffectiveRepoAllowlistPermission GetAccountSettingV2EffectiveRepoAllowlistPermission `pulumi:"effectiveRepoAllowlistPermission"`
 	// (RestrictWorkspaceAdminsMessage) - Effective setting value for restrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
 	EffectiveRestrictWorkspaceAdmins GetAccountSettingV2EffectiveRestrictWorkspaceAdmins `pulumi:"effectiveRestrictWorkspaceAdmins"`
 	// (StringMessage) - Effective setting value for string type setting. This is the final effective value of setting. To set a value use string_val
 	EffectiveStringVal GetAccountSettingV2EffectiveStringVal `pulumi:"effectiveStringVal"`
+	// (DashboardTheme) - Effective setting value for the workspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+	EffectiveWorkspaceDashboardTheme GetAccountSettingV2EffectiveWorkspaceDashboardTheme `pulumi:"effectiveWorkspaceDashboardTheme"`
 	// (WorkspaceLabelMessage) - Effective setting value for workspaceLabel setting. This is the final effective value of setting. To set a value use workspace_label
 	EffectiveWorkspaceLabel GetAccountSettingV2EffectiveWorkspaceLabel `pulumi:"effectiveWorkspaceLabel"`
 	// (IntegerMessage) - Setting value for integer type setting. This is the setting value set by consumers, check effectiveIntegerVal for final setting value
 	IntegerVal GetAccountSettingV2IntegerVal `pulumi:"integerVal"`
-	// (string) - Name of the setting
+	// (string) - Name of the setting. The settings metadata endpoint lists the names available at each scope
 	Name string `pulumi:"name"`
 	// (OperationalEmailCustomRecipientMessage) - Setting value for operationalEmailCustomRecipient setting. This is the setting value set by consumers, check effectiveOperationalEmailCustomRecipient for final setting value
 	OperationalEmailCustomRecipient GetAccountSettingV2OperationalEmailCustomRecipient `pulumi:"operationalEmailCustomRecipient"`
 	// (PersonalComputeMessage) - Setting value for personalCompute setting. This is the setting value set by consumers, check effectivePersonalCompute for final setting value
 	PersonalCompute GetAccountSettingV2PersonalCompute `pulumi:"personalCompute"`
+	// (ReposAllowListPermissionMessage) - Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+	RepoAllowlistPermission GetAccountSettingV2RepoAllowlistPermission `pulumi:"repoAllowlistPermission"`
 	// (RestrictWorkspaceAdminsMessage) - Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
 	RestrictWorkspaceAdmins GetAccountSettingV2RestrictWorkspaceAdmins `pulumi:"restrictWorkspaceAdmins"`
 	// (StringMessage) - Setting value for string type setting. This is the setting value set by consumers, check effectiveStringVal for final setting value
 	StringVal GetAccountSettingV2StringVal `pulumi:"stringVal"`
+	// (DashboardTheme) - Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+	WorkspaceDashboardTheme GetAccountSettingV2WorkspaceDashboardTheme `pulumi:"workspaceDashboardTheme"`
 	// (WorkspaceLabelMessage) - Setting value for workspaceLabel setting. This is the setting value set by consumers, check effectiveWorkspaceLabel for final setting value
 	WorkspaceLabel GetAccountSettingV2WorkspaceLabel `pulumi:"workspaceLabel"`
 }
@@ -124,7 +132,7 @@ func LookupAccountSettingV2Output(ctx *pulumi.Context, args LookupAccountSetting
 
 // A collection of arguments for invoking getAccountSettingV2.
 type LookupAccountSettingV2OutputArgs struct {
-	// Name of the setting
+	// Name of the setting. The settings metadata endpoint lists the names available at each scope
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -250,6 +258,13 @@ func (o LookupAccountSettingV2ResultOutput) EffectivePersonalCompute() GetAccoun
 	}).(GetAccountSettingV2EffectivePersonalComputeOutput)
 }
 
+// (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+func (o LookupAccountSettingV2ResultOutput) EffectiveRepoAllowlistPermission() GetAccountSettingV2EffectiveRepoAllowlistPermissionOutput {
+	return o.ApplyT(func(v LookupAccountSettingV2Result) GetAccountSettingV2EffectiveRepoAllowlistPermission {
+		return v.EffectiveRepoAllowlistPermission
+	}).(GetAccountSettingV2EffectiveRepoAllowlistPermissionOutput)
+}
+
 // (RestrictWorkspaceAdminsMessage) - Effective setting value for restrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
 func (o LookupAccountSettingV2ResultOutput) EffectiveRestrictWorkspaceAdmins() GetAccountSettingV2EffectiveRestrictWorkspaceAdminsOutput {
 	return o.ApplyT(func(v LookupAccountSettingV2Result) GetAccountSettingV2EffectiveRestrictWorkspaceAdmins {
@@ -264,6 +279,13 @@ func (o LookupAccountSettingV2ResultOutput) EffectiveStringVal() GetAccountSetti
 	}).(GetAccountSettingV2EffectiveStringValOutput)
 }
 
+// (DashboardTheme) - Effective setting value for the workspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+func (o LookupAccountSettingV2ResultOutput) EffectiveWorkspaceDashboardTheme() GetAccountSettingV2EffectiveWorkspaceDashboardThemeOutput {
+	return o.ApplyT(func(v LookupAccountSettingV2Result) GetAccountSettingV2EffectiveWorkspaceDashboardTheme {
+		return v.EffectiveWorkspaceDashboardTheme
+	}).(GetAccountSettingV2EffectiveWorkspaceDashboardThemeOutput)
+}
+
 // (WorkspaceLabelMessage) - Effective setting value for workspaceLabel setting. This is the final effective value of setting. To set a value use workspace_label
 func (o LookupAccountSettingV2ResultOutput) EffectiveWorkspaceLabel() GetAccountSettingV2EffectiveWorkspaceLabelOutput {
 	return o.ApplyT(func(v LookupAccountSettingV2Result) GetAccountSettingV2EffectiveWorkspaceLabel {
@@ -276,7 +298,7 @@ func (o LookupAccountSettingV2ResultOutput) IntegerVal() GetAccountSettingV2Inte
 	return o.ApplyT(func(v LookupAccountSettingV2Result) GetAccountSettingV2IntegerVal { return v.IntegerVal }).(GetAccountSettingV2IntegerValOutput)
 }
 
-// (string) - Name of the setting
+// (string) - Name of the setting. The settings metadata endpoint lists the names available at each scope
 func (o LookupAccountSettingV2ResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAccountSettingV2Result) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -293,6 +315,13 @@ func (o LookupAccountSettingV2ResultOutput) PersonalCompute() GetAccountSettingV
 	return o.ApplyT(func(v LookupAccountSettingV2Result) GetAccountSettingV2PersonalCompute { return v.PersonalCompute }).(GetAccountSettingV2PersonalComputeOutput)
 }
 
+// (ReposAllowListPermissionMessage) - Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+func (o LookupAccountSettingV2ResultOutput) RepoAllowlistPermission() GetAccountSettingV2RepoAllowlistPermissionOutput {
+	return o.ApplyT(func(v LookupAccountSettingV2Result) GetAccountSettingV2RepoAllowlistPermission {
+		return v.RepoAllowlistPermission
+	}).(GetAccountSettingV2RepoAllowlistPermissionOutput)
+}
+
 // (RestrictWorkspaceAdminsMessage) - Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
 func (o LookupAccountSettingV2ResultOutput) RestrictWorkspaceAdmins() GetAccountSettingV2RestrictWorkspaceAdminsOutput {
 	return o.ApplyT(func(v LookupAccountSettingV2Result) GetAccountSettingV2RestrictWorkspaceAdmins {
@@ -303,6 +332,13 @@ func (o LookupAccountSettingV2ResultOutput) RestrictWorkspaceAdmins() GetAccount
 // (StringMessage) - Setting value for string type setting. This is the setting value set by consumers, check effectiveStringVal for final setting value
 func (o LookupAccountSettingV2ResultOutput) StringVal() GetAccountSettingV2StringValOutput {
 	return o.ApplyT(func(v LookupAccountSettingV2Result) GetAccountSettingV2StringVal { return v.StringVal }).(GetAccountSettingV2StringValOutput)
+}
+
+// (DashboardTheme) - Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+func (o LookupAccountSettingV2ResultOutput) WorkspaceDashboardTheme() GetAccountSettingV2WorkspaceDashboardThemeOutput {
+	return o.ApplyT(func(v LookupAccountSettingV2Result) GetAccountSettingV2WorkspaceDashboardTheme {
+		return v.WorkspaceDashboardTheme
+	}).(GetAccountSettingV2WorkspaceDashboardThemeOutput)
 }
 
 // (WorkspaceLabelMessage) - Setting value for workspaceLabel setting. This is the setting value set by consumers, check effectiveWorkspaceLabel for final setting value

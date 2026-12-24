@@ -26,6 +26,10 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string? ComputeLastActiveTime;
         /// <summary>
+        /// (string) - The compute policy that is applied to the project
+        /// </summary>
+        public readonly string? ComputePolicyId;
+        /// <summary>
         /// (list of ProjectCustomTag) - The effective custom tags associated with the project
         /// </summary>
         public readonly ImmutableArray<Outputs.PostgresProjectStatusCustomTag> CustomTags;
@@ -58,7 +62,7 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly int? PgVersion;
         /// <summary>
-        /// The part of the name, chosen by the user when the resource was created
+        /// The project ID chosen when the project was created. It is the final segment of `Name`
         /// </summary>
         public readonly string? ProjectId;
         /// <summary>
@@ -73,6 +77,8 @@ namespace Pulumi.Databricks.Outputs
             string? budgetPolicyId,
 
             string? computeLastActiveTime,
+
+            string? computePolicyId,
 
             ImmutableArray<Outputs.PostgresProjectStatusCustomTag> customTags,
 
@@ -97,6 +103,7 @@ namespace Pulumi.Databricks.Outputs
             BranchLogicalSizeLimitBytes = branchLogicalSizeLimitBytes;
             BudgetPolicyId = budgetPolicyId;
             ComputeLastActiveTime = computeLastActiveTime;
+            ComputePolicyId = computePolicyId;
             CustomTags = customTags;
             DefaultBranch = defaultBranch;
             DefaultEndpointSettings = defaultEndpointSettings;

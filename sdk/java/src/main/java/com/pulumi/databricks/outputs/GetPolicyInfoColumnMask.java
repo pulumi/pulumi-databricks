@@ -14,10 +14,9 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPolicyInfoColumnMask {
     /**
-     * @return (string) - The fully qualified name of the row filter function.
-     * The function is called on each row of the target table. It should return a boolean value
-     * indicating whether the row should be visible to the user.
-     * Required on create and update
+     * @return (string) - Resource name of the existing Unity Catalog function, in the form
+     * `functions/{catalog}.{schema}.{function}`. The function must take one VARIANT parameter
+     * (`event`) or two (`event`, `config`) and return VARIANT or STRUCT
      * 
      */
     private String functionName;
@@ -37,10 +36,9 @@ public final class GetPolicyInfoColumnMask {
 
     private GetPolicyInfoColumnMask() {}
     /**
-     * @return (string) - The fully qualified name of the row filter function.
-     * The function is called on each row of the target table. It should return a boolean value
-     * indicating whether the row should be visible to the user.
-     * Required on create and update
+     * @return (string) - Resource name of the existing Unity Catalog function, in the form
+     * `functions/{catalog}.{schema}.{function}`. The function must take one VARIANT parameter
+     * (`event`) or two (`event`, `config`) and return VARIANT or STRUCT
      * 
      */
     public String functionName() {

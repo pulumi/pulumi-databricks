@@ -271,7 +271,7 @@ class GlobalInitScript(pulumi.CustomResource):
 
         This resource allows you to manage [global init scripts](https://docs.databricks.com/clusters/init-scripts.html#global-init-scripts), which are run on all Cluster and databricks_job.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
 
         :param str resource_name: The name of the resource.
@@ -294,7 +294,7 @@ class GlobalInitScript(pulumi.CustomResource):
 
         This resource allows you to manage [global init scripts](https://docs.databricks.com/clusters/init-scripts.html#global-init-scripts), which are run on all Cluster and databricks_job.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
 
         :param str resource_name: The name of the resource.

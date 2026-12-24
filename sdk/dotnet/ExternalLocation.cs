@@ -17,7 +17,7 @@ namespace Pulumi.Databricks
     /// - databricks.StorageCredential represent authentication methods to access cloud storage (e.g. an IAM role for Amazon S3 or a service principal for Azure Storage). Storage credentials are access-controlled to determine which users can use the credential.
     /// - `databricks.ExternalLocation` are objects that combine a cloud storage path with a Storage Credential that can be used to access the location.
     /// 
-    /// &gt; This resource can only be used with a workspace-level provider!
+    /// &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `WorkspaceId` set.
     /// 
     /// ## Example Usage
     /// 
@@ -222,6 +222,9 @@ namespace Pulumi.Databricks
         [Output("credentialName")]
         public Output<string> CredentialName { get; private set; } = null!;
 
+        /// <summary>
+        /// Whether file events are actually enabled, including when the workspace enabled them by default.
+        /// </summary>
         [Output("effectiveEnableFileEvents")]
         public Output<bool> EffectiveEnableFileEvents { get; private set; } = null!;
 
@@ -229,7 +232,7 @@ namespace Pulumi.Databricks
         public Output<Outputs.ExternalLocationEffectiveFileEventQueue> EffectiveFileEventQueue { get; private set; } = null!;
 
         /// <summary>
-        /// indicates if managed file events are enabled for this external location.  Requires `FileEventQueue` block.
+        /// Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `False` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `FileEventQueue` block. When enabling file events, provide the required `FileEventQueue` configuration. See `EffectiveEnableFileEvents` for the actual server-side status.
         /// </summary>
         [Output("enableFileEvents")]
         public Output<bool?> EnableFileEvents { get; private set; } = null!;
@@ -374,7 +377,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.ExternalLocationEffectiveFileEventQueueArgs>? EffectiveFileEventQueue { get; set; }
 
         /// <summary>
-        /// indicates if managed file events are enabled for this external location.  Requires `FileEventQueue` block.
+        /// Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `False` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `FileEventQueue` block. When enabling file events, provide the required `FileEventQueue` configuration. See `EffectiveEnableFileEvents` for the actual server-side status.
         /// </summary>
         [Input("enableFileEvents")]
         public Input<bool>? EnableFileEvents { get; set; }
@@ -486,6 +489,9 @@ namespace Pulumi.Databricks
         [Input("credentialName")]
         public Input<string>? CredentialName { get; set; }
 
+        /// <summary>
+        /// Whether file events are actually enabled, including when the workspace enabled them by default.
+        /// </summary>
         [Input("effectiveEnableFileEvents")]
         public Input<bool>? EffectiveEnableFileEvents { get; set; }
 
@@ -493,7 +499,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.ExternalLocationEffectiveFileEventQueueGetArgs>? EffectiveFileEventQueue { get; set; }
 
         /// <summary>
-        /// indicates if managed file events are enabled for this external location.  Requires `FileEventQueue` block.
+        /// Indicates whether managed file events are enabled for this external location. When omitted, the workspace may enable them by default. Set it explicitly to `False` to disable them, including after refresh or import of a location where they were enabled by default. Disabling does not require a `FileEventQueue` block. When enabling file events, provide the required `FileEventQueue` configuration. See `EffectiveEnableFileEvents` for the actual server-side status.
         /// </summary>
         [Input("enableFileEvents")]
         public Input<bool>? EnableFileEvents { get; set; }

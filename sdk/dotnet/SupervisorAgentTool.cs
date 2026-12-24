@@ -21,7 +21,7 @@ namespace Pulumi.Databricks
         public Output<Outputs.SupervisorAgentToolApp?> App { get; private set; } = null!;
 
         /// <summary>
-        /// Description of what this tool does (user-facing)
+        /// A description of what the tool does. It is shown to users of the Supervisor Agent
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -33,8 +33,9 @@ namespace Pulumi.Databricks
         public Output<Outputs.SupervisorAgentToolKnowledgeAssistant?> KnowledgeAssistant { get; private set; } = null!;
 
         /// <summary>
-        /// (string) - Full resource name:
-        /// supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+        /// (string) - The resource name of the Tool.
+        /// Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+        /// The server builds the name from the parent agent and the tool ID
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -53,13 +54,14 @@ namespace Pulumi.Databricks
         public Output<Outputs.SupervisorAgentToolProviderConfig> ProviderConfig { get; private set; } = null!;
 
         /// <summary>
-        /// User specified id of the Tool
+        /// The ID of the tool. It is the last segment of `Name`
         /// </summary>
         [Output("toolId")]
         public Output<string> ToolId { get; private set; } = null!;
 
         /// <summary>
-        /// Tool type. Must be one of: "GenieSpace", "KnowledgeAssistant", "UcFunction", "UcConnection", "UcMcp", "app", "volume", "dashboard", "ServingEndpoint", "table", "VectorSearchIndex", "catalog", "schema", "SupervisorAgent", "DatabricksWebSearch", "skill". The legacy values "LakeviewDashboard", "UcTable", and "WebSearch" are also accepted and remain equivalent to "dashboard", "table", and "DatabricksWebSearch" respectively. The "DatabricksWebSearch" ToolType maps to the `WebSearch` spec field
+        /// The type of tool to attach. It must match the spec field that is set in the same request:
+        /// "GenieSpace", "KnowledgeAssistant", "UcFunction", "UcConnection", "app", or "volume"
         /// </summary>
         [Output("toolType")]
         public Output<string> ToolType { get; private set; } = null!;
@@ -123,7 +125,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.SupervisorAgentToolAppArgs>? App { get; set; }
 
         /// <summary>
-        /// Description of what this tool does (user-facing)
+        /// A description of what the tool does. It is shown to users of the Supervisor Agent
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -148,13 +150,14 @@ namespace Pulumi.Databricks
         public Input<Inputs.SupervisorAgentToolProviderConfigArgs>? ProviderConfig { get; set; }
 
         /// <summary>
-        /// User specified id of the Tool
+        /// The ID of the tool. It is the last segment of `Name`
         /// </summary>
         [Input("toolId", required: true)]
         public Input<string> ToolId { get; set; } = null!;
 
         /// <summary>
-        /// Tool type. Must be one of: "GenieSpace", "KnowledgeAssistant", "UcFunction", "UcConnection", "UcMcp", "app", "volume", "dashboard", "ServingEndpoint", "table", "VectorSearchIndex", "catalog", "schema", "SupervisorAgent", "DatabricksWebSearch", "skill". The legacy values "LakeviewDashboard", "UcTable", and "WebSearch" are also accepted and remain equivalent to "dashboard", "table", and "DatabricksWebSearch" respectively. The "DatabricksWebSearch" ToolType maps to the `WebSearch` spec field
+        /// The type of tool to attach. It must match the spec field that is set in the same request:
+        /// "GenieSpace", "KnowledgeAssistant", "UcFunction", "UcConnection", "app", or "volume"
         /// </summary>
         [Input("toolType", required: true)]
         public Input<string> ToolType { get; set; } = null!;
@@ -180,7 +183,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.SupervisorAgentToolAppGetArgs>? App { get; set; }
 
         /// <summary>
-        /// Description of what this tool does (user-facing)
+        /// A description of what the tool does. It is shown to users of the Supervisor Agent
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -192,8 +195,9 @@ namespace Pulumi.Databricks
         public Input<Inputs.SupervisorAgentToolKnowledgeAssistantGetArgs>? KnowledgeAssistant { get; set; }
 
         /// <summary>
-        /// (string) - Full resource name:
-        /// supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+        /// (string) - The resource name of the Tool.
+        /// Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+        /// The server builds the name from the parent agent and the tool ID
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -212,13 +216,14 @@ namespace Pulumi.Databricks
         public Input<Inputs.SupervisorAgentToolProviderConfigGetArgs>? ProviderConfig { get; set; }
 
         /// <summary>
-        /// User specified id of the Tool
+        /// The ID of the tool. It is the last segment of `Name`
         /// </summary>
         [Input("toolId")]
         public Input<string>? ToolId { get; set; }
 
         /// <summary>
-        /// Tool type. Must be one of: "GenieSpace", "KnowledgeAssistant", "UcFunction", "UcConnection", "UcMcp", "app", "volume", "dashboard", "ServingEndpoint", "table", "VectorSearchIndex", "catalog", "schema", "SupervisorAgent", "DatabricksWebSearch", "skill". The legacy values "LakeviewDashboard", "UcTable", and "WebSearch" are also accepted and remain equivalent to "dashboard", "table", and "DatabricksWebSearch" respectively. The "DatabricksWebSearch" ToolType maps to the `WebSearch` spec field
+        /// The type of tool to attach. It must match the spec field that is set in the same request:
+        /// "GenieSpace", "KnowledgeAssistant", "UcFunction", "UcConnection", "app", or "volume"
         /// </summary>
         [Input("toolType")]
         public Input<string>? ToolType { get; set; }

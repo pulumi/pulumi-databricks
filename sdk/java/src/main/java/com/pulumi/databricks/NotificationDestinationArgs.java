@@ -8,6 +8,7 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.databricks.inputs.NotificationDestinationConfigArgs;
 import com.pulumi.databricks.inputs.NotificationDestinationProviderConfigArgs;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -31,6 +32,25 @@ public final class NotificationDestinationArgs extends com.pulumi.resources.Reso
      */
     public Optional<Output<NotificationDestinationConfigArgs>> config() {
         return Optional.ofNullable(this.config);
+    }
+
+    /**
+     * Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can&#39;t detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+     * 
+     * &gt; The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `configWoVersion` changes. Pulumi can&#39;t detect changes to these values made outside of Pulumi.
+     * 
+     */
+    @Import(name="configWoVersion")
+    private @Nullable Output<Integer> configWoVersion;
+
+    /**
+     * @return Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can&#39;t detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+     * 
+     * &gt; The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `configWoVersion` changes. Pulumi can&#39;t detect changes to these values made outside of Pulumi.
+     * 
+     */
+    public Optional<Output<Integer>> configWoVersion() {
+        return Optional.ofNullable(this.configWoVersion);
     }
 
     /**
@@ -97,6 +117,7 @@ public final class NotificationDestinationArgs extends com.pulumi.resources.Reso
 
     private NotificationDestinationArgs(NotificationDestinationArgs $) {
         this.config = $.config;
+        this.configWoVersion = $.configWoVersion;
         this.destinationType = $.destinationType;
         this.displayName = $.displayName;
         this.notificationDestinationId = $.notificationDestinationId;
@@ -140,6 +161,31 @@ public final class NotificationDestinationArgs extends com.pulumi.resources.Reso
          */
         public Builder config(NotificationDestinationConfigArgs config) {
             return config(Output.of(config));
+        }
+
+        /**
+         * @param configWoVersion Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can&#39;t detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+         * 
+         * &gt; The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `configWoVersion` changes. Pulumi can&#39;t detect changes to these values made outside of Pulumi.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder configWoVersion(@Nullable Output<Integer> configWoVersion) {
+            $.configWoVersion = configWoVersion;
+            return this;
+        }
+
+        /**
+         * @param configWoVersion Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can&#39;t detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+         * 
+         * &gt; The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `configWoVersion` changes. Pulumi can&#39;t detect changes to these values made outside of Pulumi.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder configWoVersion(Integer configWoVersion) {
+            return configWoVersion(Output.of(configWoVersion));
         }
 
         /**

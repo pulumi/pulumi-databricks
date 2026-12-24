@@ -14,118 +14,126 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetSupervisorAgentResult {
     /**
-     * @return (string) - Creation timestamp
+     * @return (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
      * 
      */
     private String createTime;
     /**
-     * @return (string) - The creator of the Supervisor Agent
+     * @return (string) - The email address of the user who created the Supervisor Agent
      * 
      */
     private String creator;
     /**
-     * @return (string) - Description of what this agent can do (user-facing)
+     * @return (string) - A summary of what the agent does. It is shown to users of the agent
      * 
      */
     private String description;
     /**
-     * @return (string) - The display name of the Supervisor Agent, unique at workspace level
+     * @return (string) - The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+     * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
      * 
      */
     private String displayName;
     /**
-     * @return (string) - The name of the supervisor agent&#39;s serving endpoint
+     * @return (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+     * chat with the agent
      * 
      */
     private String endpointName;
     /**
-     * @return (string) - The MLflow experiment ID
+     * @return (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
      * 
      */
     private String experimentId;
     /**
-     * @return (string, deprecated) - Deprecated: Use supervisorAgentId instead
+     * @return (string, deprecated) - Deprecated: Use supervisorAgentId instead. This field is no longer populated
      * 
      */
     private String id;
     /**
-     * @return (string) - Optional natural-language instructions for the supervisor agent
+     * @return (string) - Natural-language guidelines for how the supervisor should respond and how it should delegate
+     * requests to its tools and subagents
      * 
      */
     private String instructions;
     /**
-     * @return (string) - The resource name of the SupervisorAgent.
+     * @return (string) - The resource name of the Supervisor Agent.
      * Format: supervisor-agents/{supervisor_agent_id}
+     * The server assigns the name when the agent is created
      * 
      */
     private String name;
     private @Nullable GetSupervisorAgentProviderConfig providerConfig;
     /**
-     * @return (string) - The universally unique identifier (UUID) of the Supervisor Agent
+     * @return (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
      * 
      */
     private String supervisorAgentId;
 
     private GetSupervisorAgentResult() {}
     /**
-     * @return (string) - Creation timestamp
+     * @return (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return (string) - The creator of the Supervisor Agent
+     * @return (string) - The email address of the user who created the Supervisor Agent
      * 
      */
     public String creator() {
         return this.creator;
     }
     /**
-     * @return (string) - Description of what this agent can do (user-facing)
+     * @return (string) - A summary of what the agent does. It is shown to users of the agent
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return (string) - The display name of the Supervisor Agent, unique at workspace level
+     * @return (string) - The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+     * Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
      * 
      */
     public String displayName() {
         return this.displayName;
     }
     /**
-     * @return (string) - The name of the supervisor agent&#39;s serving endpoint
+     * @return (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+     * chat with the agent
      * 
      */
     public String endpointName() {
         return this.endpointName;
     }
     /**
-     * @return (string) - The MLflow experiment ID
+     * @return (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
      * 
      */
     public String experimentId() {
         return this.experimentId;
     }
     /**
-     * @return (string, deprecated) - Deprecated: Use supervisorAgentId instead
+     * @return (string, deprecated) - Deprecated: Use supervisorAgentId instead. This field is no longer populated
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (string) - Optional natural-language instructions for the supervisor agent
+     * @return (string) - Natural-language guidelines for how the supervisor should respond and how it should delegate
+     * requests to its tools and subagents
      * 
      */
     public String instructions() {
         return this.instructions;
     }
     /**
-     * @return (string) - The resource name of the SupervisorAgent.
+     * @return (string) - The resource name of the Supervisor Agent.
      * Format: supervisor-agents/{supervisor_agent_id}
+     * The server assigns the name when the agent is created
      * 
      */
     public String name() {
@@ -135,7 +143,7 @@ public final class GetSupervisorAgentResult {
         return Optional.ofNullable(this.providerConfig);
     }
     /**
-     * @return (string) - The universally unique identifier (UUID) of the Supervisor Agent
+     * @return (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
      * 
      */
     public String supervisorAgentId() {

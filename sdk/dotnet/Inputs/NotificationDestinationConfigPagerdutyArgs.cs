@@ -16,7 +16,7 @@ namespace Pulumi.Databricks.Inputs
         private Input<string>? _integrationKey;
 
         /// <summary>
-        /// The PagerDuty integration key.
+        /// The PagerDuty integration key. Exactly one of `IntegrationKey` or `IntegrationKeyWo` must be set.
         /// </summary>
         public Input<string>? IntegrationKey
         {
@@ -30,6 +30,23 @@ namespace Pulumi.Databricks.Inputs
 
         [Input("integrationKeySet")]
         public Input<bool>? IntegrationKeySet { get; set; }
+
+        [Input("integrationKeyWo")]
+        private Input<string>? _integrationKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only PagerDuty integration key, not stored in the Pulumi state. Requires `ConfigWoVersion`.
+        /// </summary>
+        public Input<string>? IntegrationKeyWo
+        {
+            get => _integrationKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _integrationKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         public NotificationDestinationConfigPagerdutyArgs()
         {

@@ -51,7 +51,9 @@ class GetAccountSettingUserPreferenceV2Result:
     @pulumi.getter(name="booleanVal")
     def boolean_val(self) -> 'outputs.GetAccountSettingUserPreferenceV2BooleanValResult':
         """
-        (BooleanMessage)
+        (BooleanMessage) - Holds the value that the user set for a boolean preference. Each preference uses either
+        `boolean_val` or `string_val`, depending on its type. Responses omit the user-set value when
+        the user has not set one
         """
         return pulumi.get(self, "boolean_val")
 
@@ -59,7 +61,9 @@ class GetAccountSettingUserPreferenceV2Result:
     @pulumi.getter(name="effectiveBooleanVal")
     def effective_boolean_val(self) -> 'outputs.GetAccountSettingUserPreferenceV2EffectiveBooleanValResult':
         """
-        (BooleanMessage)
+        (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+        user-set value and the preference's policy, so it can differ from `boolean_val`. When the user
+        has not set a value, it reflects the preference's default
         """
         return pulumi.get(self, "effective_boolean_val")
 
@@ -67,7 +71,7 @@ class GetAccountSettingUserPreferenceV2Result:
     @pulumi.getter(name="effectiveStringVal")
     def effective_string_val(self) -> 'outputs.GetAccountSettingUserPreferenceV2EffectiveStringValResult':
         """
-        (StringMessage)
+        (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
         """
         return pulumi.get(self, "effective_string_val")
 
@@ -75,7 +79,8 @@ class GetAccountSettingUserPreferenceV2Result:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        (string) - Name of the setting
+        (string) - Identifies the user preference. The "List user preferences and their metadata" method returns
+        the valid names
         """
         return pulumi.get(self, "name")
 
@@ -83,7 +88,7 @@ class GetAccountSettingUserPreferenceV2Result:
     @pulumi.getter(name="stringVal")
     def string_val(self) -> 'outputs.GetAccountSettingUserPreferenceV2StringValResult':
         """
-        (StringMessage)
+        (StringMessage) - Holds the value that the user set for a string preference
         """
         return pulumi.get(self, "string_val")
 
@@ -91,7 +96,8 @@ class GetAccountSettingUserPreferenceV2Result:
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.str:
         """
-        (string) - User ID of the user
+        (string) - Identifies the user that the preference belongs to. The value is the numeric account user ID
+        that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
         """
         return pulumi.get(self, "user_id")
 
@@ -121,8 +127,10 @@ def get_account_setting_user_preference_v2(name: Optional[_builtins.str] = None,
     This data source can be used to get a single account user preference setting.
 
 
-    :param _builtins.str name: Name of the setting
-    :param _builtins.str user_id: User ID of the user
+    :param _builtins.str name: Identifies the user preference. The "List user preferences and their metadata" method returns
+           the valid names
+    :param _builtins.str user_id: Identifies the user that the preference belongs to. The value is the numeric account user ID
+           that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
     """
     __args__ = dict()
     __args__['name'] = name
@@ -148,8 +156,10 @@ def get_account_setting_user_preference_v2_output(name: pulumi.Input[Optional[_b
     This data source can be used to get a single account user preference setting.
 
 
-    :param _builtins.str name: Name of the setting
-    :param _builtins.str user_id: User ID of the user
+    :param _builtins.str name: Identifies the user preference. The "List user preferences and their metadata" method returns
+           the valid names
+    :param _builtins.str user_id: Identifies the user that the preference belongs to. The value is the numeric account user ID
+           that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
     """
     __args__ = dict()
     __args__['name'] = name

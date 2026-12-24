@@ -15,6 +15,9 @@ namespace Pulumi.Databricks.Inputs
         [Input("dataframeSchema")]
         public Input<string>? DataframeSchema { get; set; }
 
+        [Input("datePartition")]
+        public Input<Inputs.FeatureEngineeringFeatureSourceStreamSourceDatePartitionGetArgs>? DatePartition { get; set; }
+
         [Input("filterCondition")]
         public Input<string>? FilterCondition { get; set; }
 

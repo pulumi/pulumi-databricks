@@ -26,11 +26,13 @@ export function getAccountSettingUserPreferenceV2(args: GetAccountSettingUserPre
  */
 export interface GetAccountSettingUserPreferenceV2Args {
     /**
-     * Name of the setting
+     * Identifies the user preference. The "List user preferences and their metadata" method returns
+     * the valid names
      */
     name: string;
     /**
-     * User ID of the user
+     * Identifies the user that the preference belongs to. The value is the numeric account user ID
+     * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
      */
     userId: string;
 }
@@ -40,27 +42,33 @@ export interface GetAccountSettingUserPreferenceV2Args {
  */
 export interface GetAccountSettingUserPreferenceV2Result {
     /**
-     * (BooleanMessage)
+     * (BooleanMessage) - Holds the value that the user set for a boolean preference. Each preference uses either
+     * `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+     * the user has not set one
      */
     readonly booleanVal: outputs.GetAccountSettingUserPreferenceV2BooleanVal;
     /**
-     * (BooleanMessage)
+     * (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+     * user-set value and the preference's policy, so it can differ from `booleanVal`. When the user
+     * has not set a value, it reflects the preference's default
      */
     readonly effectiveBooleanVal: outputs.GetAccountSettingUserPreferenceV2EffectiveBooleanVal;
     /**
-     * (StringMessage)
+     * (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
      */
     readonly effectiveStringVal: outputs.GetAccountSettingUserPreferenceV2EffectiveStringVal;
     /**
-     * (string) - Name of the setting
+     * (string) - Identifies the user preference. The "List user preferences and their metadata" method returns
+     * the valid names
      */
     readonly name: string;
     /**
-     * (StringMessage)
+     * (StringMessage) - Holds the value that the user set for a string preference
      */
     readonly stringVal: outputs.GetAccountSettingUserPreferenceV2StringVal;
     /**
-     * (string) - User ID of the user
+     * (string) - Identifies the user that the preference belongs to. The value is the numeric account user ID
+     * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
      */
     readonly userId: string;
 }
@@ -84,11 +92,13 @@ export function getAccountSettingUserPreferenceV2Output(args: GetAccountSettingU
  */
 export interface GetAccountSettingUserPreferenceV2OutputArgs {
     /**
-     * Name of the setting
+     * Identifies the user preference. The "List user preferences and their metadata" method returns
+     * the valid names
      */
     name: pulumi.Input<string>;
     /**
-     * User ID of the user
+     * Identifies the user that the preference belongs to. The value is the numeric account user ID
+     * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
      */
     userId: pulumi.Input<string>;
 }

@@ -35,13 +35,14 @@ class PolicyInfoArgs:
                  on_securable_type: pulumi.Input[Optional[_builtins.str]] = None,
                  provider_config: pulumi.Input[Optional['PolicyInfoProviderConfigArgs']] = None,
                  row_filter: pulumi.Input[Optional['PolicyInfoRowFilterArgs']] = None,
+                 service: pulumi.Input[Optional['PolicyInfoServiceArgs']] = None,
                  when_condition: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a PolicyInfo resource.
 
         :param pulumi.Input[_builtins.str] for_securable_type: Type of securables that the policy should take effect on.
                Required on create and optional on update. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
-        :param pulumi.Input[_builtins.str] policy_type: Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+        :param pulumi.Input[_builtins.str] policy_type: Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] to_principals: List of user or group names that the policy applies to.
                Required on create and optional on update
         :param pulumi.Input['PolicyInfoColumnMaskArgs'] column_mask: Options for column mask policies. Valid only if `policy_type` is `POLICY_TYPE_COLUMN_MASK`.
@@ -62,11 +63,19 @@ class PolicyInfoArgs:
                To rename the policy, set `name` to a different value on update
         :param pulumi.Input[_builtins.str] on_securable_fullname: Full name of the securable on which the policy is defined.
                Required on create
-        :param pulumi.Input[_builtins.str] on_securable_type: Type of the securable on which the policy is defined.
-               Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-               Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+        :param pulumi.Input[_builtins.str] on_securable_type: Type of the securable on which the policy is defined. Supported types depend on
+               `policy_type`:
+               - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+               - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+                 `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+               - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+                 `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+                 Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
         :param pulumi.Input['PolicyInfoProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input['PolicyInfoRowFilterArgs'] row_filter: Options for row filter policies. Valid only if `policy_type` is `POLICY_TYPE_ROW_FILTER`.
+               Required on create and optional on update. When specified on update,
+               the new options will replace the existing options as a whole
+        :param pulumi.Input['PolicyInfoServiceArgs'] service: Options for service policies. Valid only if `policy_type` is `POLICY_TYPE_SERVICE`.
                Required on create and optional on update. When specified on update,
                the new options will replace the existing options as a whole
         :param pulumi.Input[_builtins.str] when_condition: Optional condition when the policy should take effect
@@ -96,6 +105,8 @@ class PolicyInfoArgs:
             pulumi.set(__self__, "provider_config", provider_config)
         if row_filter is not None:
             pulumi.set(__self__, "row_filter", row_filter)
+        if service is not None:
+            pulumi.set(__self__, "service", service)
         if when_condition is not None:
             pulumi.set(__self__, "when_condition", when_condition)
 
@@ -116,7 +127,7 @@ class PolicyInfoArgs:
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+        Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
         """
         return pulumi.get(self, "policy_type")
 
@@ -247,9 +258,14 @@ class PolicyInfoArgs:
     @pulumi.getter(name="onSecurableType")
     def on_securable_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of the securable on which the policy is defined.
-        Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-        Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+        Type of the securable on which the policy is defined. Supported types depend on
+        `policy_type`:
+        - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+        - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+          `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+        - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+          `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+          Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
         """
         return pulumi.get(self, "on_securable_type")
 
@@ -284,6 +300,20 @@ class PolicyInfoArgs:
         pulumi.set(self, "row_filter", value)
 
     @_builtins.property
+    @pulumi.getter
+    def service(self) -> pulumi.Input[Optional['PolicyInfoServiceArgs']]:
+        """
+        Options for service policies. Valid only if `policy_type` is `POLICY_TYPE_SERVICE`.
+        Required on create and optional on update. When specified on update,
+        the new options will replace the existing options as a whole
+        """
+        return pulumi.get(self, "service")
+
+    @service.setter
+    def service(self, value: pulumi.Input[Optional['PolicyInfoServiceArgs']]):
+        pulumi.set(self, "service", value)
+
+    @_builtins.property
     @pulumi.getter(name="whenCondition")
     def when_condition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -315,6 +345,7 @@ class _PolicyInfoState:
                  policy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  provider_config: pulumi.Input[Optional['PolicyInfoProviderConfigArgs']] = None,
                  row_filter: pulumi.Input[Optional['PolicyInfoRowFilterArgs']] = None,
+                 service: pulumi.Input[Optional['PolicyInfoServiceArgs']] = None,
                  to_principals: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.int]] = None,
                  updated_by: pulumi.Input[Optional[_builtins.str]] = None,
@@ -345,12 +376,20 @@ class _PolicyInfoState:
                To rename the policy, set `name` to a different value on update
         :param pulumi.Input[_builtins.str] on_securable_fullname: Full name of the securable on which the policy is defined.
                Required on create
-        :param pulumi.Input[_builtins.str] on_securable_type: Type of the securable on which the policy is defined.
-               Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-               Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
-        :param pulumi.Input[_builtins.str] policy_type: Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+        :param pulumi.Input[_builtins.str] on_securable_type: Type of the securable on which the policy is defined. Supported types depend on
+               `policy_type`:
+               - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+               - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+                 `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+               - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+                 `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+                 Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+        :param pulumi.Input[_builtins.str] policy_type: Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
         :param pulumi.Input['PolicyInfoProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input['PolicyInfoRowFilterArgs'] row_filter: Options for row filter policies. Valid only if `policy_type` is `POLICY_TYPE_ROW_FILTER`.
+               Required on create and optional on update. When specified on update,
+               the new options will replace the existing options as a whole
+        :param pulumi.Input['PolicyInfoServiceArgs'] service: Options for service policies. Valid only if `policy_type` is `POLICY_TYPE_SERVICE`.
                Required on create and optional on update. When specified on update,
                the new options will replace the existing options as a whole
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] to_principals: List of user or group names that the policy applies to.
@@ -391,6 +430,8 @@ class _PolicyInfoState:
             pulumi.set(__self__, "provider_config", provider_config)
         if row_filter is not None:
             pulumi.set(__self__, "row_filter", row_filter)
+        if service is not None:
+            pulumi.set(__self__, "service", service)
         if to_principals is not None:
             pulumi.set(__self__, "to_principals", to_principals)
         if updated_at is not None:
@@ -559,9 +600,14 @@ class _PolicyInfoState:
     @pulumi.getter(name="onSecurableType")
     def on_securable_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of the securable on which the policy is defined.
-        Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-        Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+        Type of the securable on which the policy is defined. Supported types depend on
+        `policy_type`:
+        - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+        - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+          `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+        - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+          `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+          Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
         """
         return pulumi.get(self, "on_securable_type")
 
@@ -573,7 +619,7 @@ class _PolicyInfoState:
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+        Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
         """
         return pulumi.get(self, "policy_type")
 
@@ -606,6 +652,20 @@ class _PolicyInfoState:
     @row_filter.setter
     def row_filter(self, value: pulumi.Input[Optional['PolicyInfoRowFilterArgs']]):
         pulumi.set(self, "row_filter", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def service(self) -> pulumi.Input[Optional['PolicyInfoServiceArgs']]:
+        """
+        Options for service policies. Valid only if `policy_type` is `POLICY_TYPE_SERVICE`.
+        Required on create and optional on update. When specified on update,
+        the new options will replace the existing options as a whole
+        """
+        return pulumi.get(self, "service")
+
+    @service.setter
+    def service(self, value: pulumi.Input[Optional['PolicyInfoServiceArgs']]):
+        pulumi.set(self, "service", value)
 
     @_builtins.property
     @pulumi.getter(name="toPrincipals")
@@ -676,6 +736,7 @@ class PolicyInfo(pulumi.CustomResource):
                  policy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  provider_config: pulumi.Input[Optional[Union['PolicyInfoProviderConfigArgs', 'PolicyInfoProviderConfigArgsDict', 'outputs.PolicyInfoProviderConfig']]] = None,
                  row_filter: pulumi.Input[Optional[Union['PolicyInfoRowFilterArgs', 'PolicyInfoRowFilterArgsDict', 'outputs.PolicyInfoRowFilter']]] = None,
+                 service: pulumi.Input[Optional[Union['PolicyInfoServiceArgs', 'PolicyInfoServiceArgsDict', 'outputs.PolicyInfoService']]] = None,
                  to_principals: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  when_condition: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -767,12 +828,20 @@ class PolicyInfo(pulumi.CustomResource):
                To rename the policy, set `name` to a different value on update
         :param pulumi.Input[_builtins.str] on_securable_fullname: Full name of the securable on which the policy is defined.
                Required on create
-        :param pulumi.Input[_builtins.str] on_securable_type: Type of the securable on which the policy is defined.
-               Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-               Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
-        :param pulumi.Input[_builtins.str] policy_type: Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+        :param pulumi.Input[_builtins.str] on_securable_type: Type of the securable on which the policy is defined. Supported types depend on
+               `policy_type`:
+               - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+               - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+                 `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+               - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+                 `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+                 Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+        :param pulumi.Input[_builtins.str] policy_type: Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
         :param pulumi.Input[Union['PolicyInfoProviderConfigArgs', 'PolicyInfoProviderConfigArgsDict', 'outputs.PolicyInfoProviderConfig']] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[Union['PolicyInfoRowFilterArgs', 'PolicyInfoRowFilterArgsDict', 'outputs.PolicyInfoRowFilter']] row_filter: Options for row filter policies. Valid only if `policy_type` is `POLICY_TYPE_ROW_FILTER`.
+               Required on create and optional on update. When specified on update,
+               the new options will replace the existing options as a whole
+        :param pulumi.Input[Union['PolicyInfoServiceArgs', 'PolicyInfoServiceArgsDict', 'outputs.PolicyInfoService']] service: Options for service policies. Valid only if `policy_type` is `POLICY_TYPE_SERVICE`.
                Required on create and optional on update. When specified on update,
                the new options will replace the existing options as a whole
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] to_principals: List of user or group names that the policy applies to.
@@ -879,6 +948,7 @@ class PolicyInfo(pulumi.CustomResource):
                  policy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  provider_config: pulumi.Input[Optional[Union['PolicyInfoProviderConfigArgs', 'PolicyInfoProviderConfigArgsDict', 'outputs.PolicyInfoProviderConfig']]] = None,
                  row_filter: pulumi.Input[Optional[Union['PolicyInfoRowFilterArgs', 'PolicyInfoRowFilterArgsDict', 'outputs.PolicyInfoRowFilter']]] = None,
+                 service: pulumi.Input[Optional[Union['PolicyInfoServiceArgs', 'PolicyInfoServiceArgsDict', 'outputs.PolicyInfoService']]] = None,
                  to_principals: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  when_condition: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -907,6 +977,7 @@ class PolicyInfo(pulumi.CustomResource):
             __props__.__dict__["policy_type"] = policy_type
             __props__.__dict__["provider_config"] = provider_config
             __props__.__dict__["row_filter"] = row_filter
+            __props__.__dict__["service"] = service
             if to_principals is None and not opts.urn:
                 raise TypeError("Missing required property 'to_principals'")
             __props__.__dict__["to_principals"] = to_principals
@@ -942,6 +1013,7 @@ class PolicyInfo(pulumi.CustomResource):
             policy_type: pulumi.Input[Optional[_builtins.str]] = None,
             provider_config: pulumi.Input[Optional[Union['PolicyInfoProviderConfigArgs', 'PolicyInfoProviderConfigArgsDict', 'outputs.PolicyInfoProviderConfig']]] = None,
             row_filter: pulumi.Input[Optional[Union['PolicyInfoRowFilterArgs', 'PolicyInfoRowFilterArgsDict', 'outputs.PolicyInfoRowFilter']]] = None,
+            service: pulumi.Input[Optional[Union['PolicyInfoServiceArgs', 'PolicyInfoServiceArgsDict', 'outputs.PolicyInfoService']]] = None,
             to_principals: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.int]] = None,
             updated_by: pulumi.Input[Optional[_builtins.str]] = None,
@@ -976,12 +1048,20 @@ class PolicyInfo(pulumi.CustomResource):
                To rename the policy, set `name` to a different value on update
         :param pulumi.Input[_builtins.str] on_securable_fullname: Full name of the securable on which the policy is defined.
                Required on create
-        :param pulumi.Input[_builtins.str] on_securable_type: Type of the securable on which the policy is defined.
-               Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-               Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
-        :param pulumi.Input[_builtins.str] policy_type: Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+        :param pulumi.Input[_builtins.str] on_securable_type: Type of the securable on which the policy is defined. Supported types depend on
+               `policy_type`:
+               - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+               - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+                 `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+               - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+                 `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+                 Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+        :param pulumi.Input[_builtins.str] policy_type: Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
         :param pulumi.Input[Union['PolicyInfoProviderConfigArgs', 'PolicyInfoProviderConfigArgsDict', 'outputs.PolicyInfoProviderConfig']] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[Union['PolicyInfoRowFilterArgs', 'PolicyInfoRowFilterArgsDict', 'outputs.PolicyInfoRowFilter']] row_filter: Options for row filter policies. Valid only if `policy_type` is `POLICY_TYPE_ROW_FILTER`.
+               Required on create and optional on update. When specified on update,
+               the new options will replace the existing options as a whole
+        :param pulumi.Input[Union['PolicyInfoServiceArgs', 'PolicyInfoServiceArgsDict', 'outputs.PolicyInfoService']] service: Options for service policies. Valid only if `policy_type` is `POLICY_TYPE_SERVICE`.
                Required on create and optional on update. When specified on update,
                the new options will replace the existing options as a whole
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] to_principals: List of user or group names that the policy applies to.
@@ -1010,6 +1090,7 @@ class PolicyInfo(pulumi.CustomResource):
         __props__.__dict__["policy_type"] = policy_type
         __props__.__dict__["provider_config"] = provider_config
         __props__.__dict__["row_filter"] = row_filter
+        __props__.__dict__["service"] = service
         __props__.__dict__["to_principals"] = to_principals
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["updated_by"] = updated_by
@@ -1035,6 +1116,7 @@ class PolicyInfo(pulumi.CustomResource):
             policy_type: pulumi.Input[Optional[_builtins.str]] = None,
             provider_config: pulumi.Input[Optional[Union['PolicyInfoProviderConfigArgs', 'PolicyInfoProviderConfigArgsDict', 'outputs.PolicyInfoProviderConfig']]] = None,
             row_filter: pulumi.Input[Optional[Union['PolicyInfoRowFilterArgs', 'PolicyInfoRowFilterArgsDict', 'outputs.PolicyInfoRowFilter']]] = None,
+            service: pulumi.Input[Optional[Union['PolicyInfoServiceArgs', 'PolicyInfoServiceArgsDict', 'outputs.PolicyInfoService']]] = None,
             to_principals: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.int]] = None,
             updated_by: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1056,6 +1138,7 @@ class PolicyInfo(pulumi.CustomResource):
         __props__["policyType"] = policy_type
         __props__["providerConfig"] = provider_config
         __props__["rowFilter"] = row_filter
+        __props__["service"] = service
         __props__["toPrincipals"] = to_principals
         __props__["updatedAt"] = updated_at
         __props__["updatedBy"] = updated_by
@@ -1173,9 +1256,14 @@ class PolicyInfo(pulumi.CustomResource):
     @pulumi.getter(name="onSecurableType")
     def on_securable_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Type of the securable on which the policy is defined.
-        Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-        Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+        Type of the securable on which the policy is defined. Supported types depend on
+        `policy_type`:
+        - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+        - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+          `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+        - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+          `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+          Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
         """
         return pulumi.get(self, "on_securable_type")
 
@@ -1183,7 +1271,7 @@ class PolicyInfo(pulumi.CustomResource):
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+        Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
         """
         return pulumi.get(self, "policy_type")
 
@@ -1204,6 +1292,16 @@ class PolicyInfo(pulumi.CustomResource):
         the new options will replace the existing options as a whole
         """
         return pulumi.get(self, "row_filter")
+
+    @_builtins.property
+    @pulumi.getter
+    def service(self) -> pulumi.Output[Optional['outputs.PolicyInfoService']]:
+        """
+        Options for service policies. Valid only if `policy_type` is `POLICY_TYPE_SERVICE`.
+        Required on create and optional on update. When specified on update,
+        the new options will replace the existing options as a whole
+        """
+        return pulumi.get(self, "service")
 
     @_builtins.property
     @pulumi.getter(name="toPrincipals")

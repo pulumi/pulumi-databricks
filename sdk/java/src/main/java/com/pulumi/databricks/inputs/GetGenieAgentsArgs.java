@@ -53,7 +53,8 @@ public final class GetGenieAgentsArgs extends com.pulumi.resources.InvokeArgs {
 
     /**
      * The fields to return for each Genie Agent. Defaults to `GENIE_AGENT_VIEW_BASIC`. Use
-     * `GENIE_AGENT_VIEW_FULL` only when the agent bodies are needed, since it returns smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
+     * `GENIE_AGENT_VIEW_FULL` only when the Genie Agent definitions are needed, since it returns
+     * smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
      * 
      */
     @Import(name="view")
@@ -61,7 +62,8 @@ public final class GetGenieAgentsArgs extends com.pulumi.resources.InvokeArgs {
 
     /**
      * @return The fields to return for each Genie Agent. Defaults to `GENIE_AGENT_VIEW_BASIC`. Use
-     * `GENIE_AGENT_VIEW_FULL` only when the agent bodies are needed, since it returns smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
+     * `GENIE_AGENT_VIEW_FULL` only when the Genie Agent definitions are needed, since it returns
+     * smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
      * 
      */
     public Optional<Output<String>> view() {
@@ -142,7 +144,8 @@ public final class GetGenieAgentsArgs extends com.pulumi.resources.InvokeArgs {
 
         /**
          * @param view The fields to return for each Genie Agent. Defaults to `GENIE_AGENT_VIEW_BASIC`. Use
-         * `GENIE_AGENT_VIEW_FULL` only when the agent bodies are needed, since it returns smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
+         * `GENIE_AGENT_VIEW_FULL` only when the Genie Agent definitions are needed, since it returns
+         * smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
          * 
          * @return builder
          * 
@@ -154,7 +157,8 @@ public final class GetGenieAgentsArgs extends com.pulumi.resources.InvokeArgs {
 
         /**
          * @param view The fields to return for each Genie Agent. Defaults to `GENIE_AGENT_VIEW_BASIC`. Use
-         * `GENIE_AGENT_VIEW_FULL` only when the agent bodies are needed, since it returns smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
+         * `GENIE_AGENT_VIEW_FULL` only when the Genie Agent definitions are needed, since it returns
+         * smaller pages. Possible values are: `GENIE_AGENT_VIEW_BASIC`, `GENIE_AGENT_VIEW_FULL`
          * 
          * @return builder
          * 

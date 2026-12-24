@@ -5,6 +5,7 @@ package com.pulumi.databricks;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.databricks.inputs.AccountNetworkPolicyCrossWorkspacePolicyArgs;
 import com.pulumi.databricks.inputs.AccountNetworkPolicyEgressArgs;
 import com.pulumi.databricks.inputs.AccountNetworkPolicyIngressArgs;
 import com.pulumi.databricks.inputs.AccountNetworkPolicyIngressDryRunArgs;
@@ -31,6 +32,21 @@ public final class AccountNetworkPolicyArgs extends com.pulumi.resources.Resourc
      */
     public Optional<Output<String>> accountId() {
         return Optional.ofNullable(this.accountId);
+    }
+
+    /**
+     * Access between workspaces, controlled independently from internet access
+     * 
+     */
+    @Import(name="crossWorkspacePolicy")
+    private @Nullable Output<AccountNetworkPolicyCrossWorkspacePolicyArgs> crossWorkspacePolicy;
+
+    /**
+     * @return Access between workspaces, controlled independently from internet access
+     * 
+     */
+    public Optional<Output<AccountNetworkPolicyCrossWorkspacePolicyArgs>> crossWorkspacePolicy() {
+        return Optional.ofNullable(this.crossWorkspacePolicy);
     }
 
     /**
@@ -101,6 +117,7 @@ public final class AccountNetworkPolicyArgs extends com.pulumi.resources.Resourc
 
     private AccountNetworkPolicyArgs(AccountNetworkPolicyArgs $) {
         this.accountId = $.accountId;
+        this.crossWorkspacePolicy = $.crossWorkspacePolicy;
         this.egress = $.egress;
         this.ingress = $.ingress;
         this.ingressDryRun = $.ingressDryRun;
@@ -144,6 +161,27 @@ public final class AccountNetworkPolicyArgs extends com.pulumi.resources.Resourc
          */
         public Builder accountId(String accountId) {
             return accountId(Output.of(accountId));
+        }
+
+        /**
+         * @param crossWorkspacePolicy Access between workspaces, controlled independently from internet access
+         * 
+         * @return builder
+         * 
+         */
+        public Builder crossWorkspacePolicy(@Nullable Output<AccountNetworkPolicyCrossWorkspacePolicyArgs> crossWorkspacePolicy) {
+            $.crossWorkspacePolicy = crossWorkspacePolicy;
+            return this;
+        }
+
+        /**
+         * @param crossWorkspacePolicy Access between workspaces, controlled independently from internet access
+         * 
+         * @return builder
+         * 
+         */
+        public Builder crossWorkspacePolicy(AccountNetworkPolicyCrossWorkspacePolicyArgs crossWorkspacePolicy) {
+            return crossWorkspacePolicy(Output.of(crossWorkspacePolicy));
         }
 
         /**

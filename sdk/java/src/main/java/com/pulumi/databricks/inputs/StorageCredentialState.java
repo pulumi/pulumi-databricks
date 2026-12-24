@@ -160,14 +160,14 @@ public final class StorageCredentialState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+     * Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+     * @return Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
      * 
      */
     public Optional<Output<String>> name() {
@@ -475,7 +475,7 @@ public final class StorageCredentialState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+         * @param name Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
          * 
          * @return builder
          * 
@@ -486,7 +486,7 @@ public final class StorageCredentialState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+         * @param name Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
          * 
          * @return builder
          * 

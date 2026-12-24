@@ -16,7 +16,7 @@ import (
 //
 // This resource allows you to manage [Databricks Git folders](https://docs.databricks.com/en/repos/index.html) (formerly known as Databricks Repos).
 //
-// > This resource can only be used with a workspace-level provider!
+// > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
 //
 // > To create a Git folder from a private repository you need to configure Git token as described in the [documentation](https://docs.databricks.com/en/repos/index.html#configure-your-git-integration-with-databricks).  To set this token you can use GitCredential resource.
 //
@@ -69,7 +69,7 @@ type Repo struct {
 
 	// name of the branch for initial checkout. If not specified, the default branch of the repository will be used.  Conflicts with `tag`.  If `branch` is removed, and `tag` isn't specified, then the repository will stay at the previously checked out state.
 	Branch pulumi.StringOutput `pulumi:"branch"`
-	// Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+	// Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
 	CommitHash pulumi.StringOutput `pulumi:"commitHash"`
 	// The ID of the Git credential (`GitCredential`) to use for authentication with the Git provider remote.
 	GitCredentialId pulumi.IntPtrOutput `pulumi:"gitCredentialId"`
@@ -122,7 +122,7 @@ func GetRepo(ctx *pulumi.Context,
 type repoState struct {
 	// name of the branch for initial checkout. If not specified, the default branch of the repository will be used.  Conflicts with `tag`.  If `branch` is removed, and `tag` isn't specified, then the repository will stay at the previously checked out state.
 	Branch *string `pulumi:"branch"`
-	// Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+	// Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
 	CommitHash *string `pulumi:"commitHash"`
 	// The ID of the Git credential (`GitCredential`) to use for authentication with the Git provider remote.
 	GitCredentialId *int `pulumi:"gitCredentialId"`
@@ -143,7 +143,7 @@ type repoState struct {
 type RepoState struct {
 	// name of the branch for initial checkout. If not specified, the default branch of the repository will be used.  Conflicts with `tag`.  If `branch` is removed, and `tag` isn't specified, then the repository will stay at the previously checked out state.
 	Branch pulumi.StringPtrInput
-	// Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+	// Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
 	CommitHash pulumi.StringPtrInput
 	// The ID of the Git credential (`GitCredential`) to use for authentication with the Git provider remote.
 	GitCredentialId pulumi.IntPtrInput
@@ -174,7 +174,7 @@ func RepoExists(ctx *pulumi.Context,
 type repoArgs struct {
 	// name of the branch for initial checkout. If not specified, the default branch of the repository will be used.  Conflicts with `tag`.  If `branch` is removed, and `tag` isn't specified, then the repository will stay at the previously checked out state.
 	Branch *string `pulumi:"branch"`
-	// Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+	// Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
 	CommitHash *string `pulumi:"commitHash"`
 	// The ID of the Git credential (`GitCredential`) to use for authentication with the Git provider remote.
 	GitCredentialId *int `pulumi:"gitCredentialId"`
@@ -194,7 +194,7 @@ type repoArgs struct {
 type RepoArgs struct {
 	// name of the branch for initial checkout. If not specified, the default branch of the repository will be used.  Conflicts with `tag`.  If `branch` is removed, and `tag` isn't specified, then the repository will stay at the previously checked out state.
 	Branch pulumi.StringPtrInput
-	// Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+	// Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
 	CommitHash pulumi.StringPtrInput
 	// The ID of the Git credential (`GitCredential`) to use for authentication with the Git provider remote.
 	GitCredentialId pulumi.IntPtrInput
@@ -302,7 +302,7 @@ func (o RepoOutput) Branch() pulumi.StringOutput {
 	return o.ApplyT(func(v *Repo) pulumi.StringOutput { return v.Branch }).(pulumi.StringOutput)
 }
 
-// Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+// Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
 func (o RepoOutput) CommitHash() pulumi.StringOutput {
 	return o.ApplyT(func(v *Repo) pulumi.StringOutput { return v.CommitHash }).(pulumi.StringOutput)
 }

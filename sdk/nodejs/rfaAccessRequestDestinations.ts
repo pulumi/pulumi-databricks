@@ -106,7 +106,7 @@ export class RfaAccessRequestDestinations extends pulumi.CustomResource {
      */
     declare public readonly destinations: pulumi.Output<outputs.RfaAccessRequestDestinationsDestination[] | undefined>;
     /**
-     * (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+     * (string) - The full name of the securable, repeated from **securable**
      */
     declare public /*out*/ readonly fullName: pulumi.Output<string>;
     /**
@@ -118,9 +118,21 @@ export class RfaAccessRequestDestinations extends pulumi.CustomResource {
      */
     declare public readonly securable: pulumi.Output<outputs.RfaAccessRequestDestinationsSecurable>;
     /**
-     * (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+     * (string) - The type of the securable, repeated from **securable** as a plain string
      */
     declare public /*out*/ readonly securableType: pulumi.Output<string>;
+    /**
+     * The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+     * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+     * default owner email destination, and they take precedence over metastore destinations.
+     *
+     * A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+     * Saving a **dynamic_url** while they are on requires a metastore admin.
+     *
+     * Setting this field removes the metastore destinations in this workspace. The first save also removes the
+     * metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+     */
+    declare public readonly urlConfiguration: pulumi.Output<outputs.RfaAccessRequestDestinationsUrlConfiguration | undefined>;
 
     /**
      * Create a RfaAccessRequestDestinations resource with the given unique name, arguments, and options.
@@ -142,6 +154,7 @@ export class RfaAccessRequestDestinations extends pulumi.CustomResource {
             resourceInputs["providerConfig"] = state?.providerConfig;
             resourceInputs["securable"] = state?.securable;
             resourceInputs["securableType"] = state?.securableType;
+            resourceInputs["urlConfiguration"] = state?.urlConfiguration;
         } else {
             const args = argsOrState as RfaAccessRequestDestinationsArgs | undefined;
             if (args?.securable === undefined && !opts.urn) {
@@ -150,6 +163,7 @@ export class RfaAccessRequestDestinations extends pulumi.CustomResource {
             resourceInputs["destinations"] = args?.destinations;
             resourceInputs["providerConfig"] = args?.providerConfig;
             resourceInputs["securable"] = args?.securable;
+            resourceInputs["urlConfiguration"] = args?.urlConfiguration;
             resourceInputs["areAnyDestinationsHidden"] = undefined /*out*/;
             resourceInputs["destinationSourceSecurable"] = undefined /*out*/;
             resourceInputs["fullName"] = undefined /*out*/;
@@ -179,7 +193,7 @@ export interface RfaAccessRequestDestinationsState {
      */
     destinations?: pulumi.Input<pulumi.Input<inputs.RfaAccessRequestDestinationsDestination>[] | undefined>;
     /**
-     * (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+     * (string) - The full name of the securable, repeated from **securable**
      */
     fullName?: pulumi.Input<string | undefined>;
     /**
@@ -191,9 +205,21 @@ export interface RfaAccessRequestDestinationsState {
      */
     securable?: pulumi.Input<inputs.RfaAccessRequestDestinationsSecurable | undefined>;
     /**
-     * (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+     * (string) - The type of the securable, repeated from **securable** as a plain string
      */
     securableType?: pulumi.Input<string | undefined>;
+    /**
+     * The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+     * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+     * default owner email destination, and they take precedence over metastore destinations.
+     *
+     * A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+     * Saving a **dynamic_url** while they are on requires a metastore admin.
+     *
+     * Setting this field removes the metastore destinations in this workspace. The first save also removes the
+     * metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+     */
+    urlConfiguration?: pulumi.Input<inputs.RfaAccessRequestDestinationsUrlConfiguration | undefined>;
 }
 
 /**
@@ -212,4 +238,16 @@ export interface RfaAccessRequestDestinationsArgs {
      * The securable for which the access request destinations are being modified or read
      */
     securable: pulumi.Input<inputs.RfaAccessRequestDestinationsSecurable>;
+    /**
+     * The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+     * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+     * default owner email destination, and they take precedence over metastore destinations.
+     *
+     * A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+     * Saving a **dynamic_url** while they are on requires a metastore admin.
+     *
+     * Setting this field removes the metastore destinations in this workspace. The first save also removes the
+     * metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+     */
+    urlConfiguration?: pulumi.Input<inputs.RfaAccessRequestDestinationsUrlConfiguration | undefined>;
 }

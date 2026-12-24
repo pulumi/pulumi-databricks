@@ -50,6 +50,7 @@ export interface GetWarehousesDefaultWarehouseOverrideArgs {
     /**
      * The resource name of the default warehouse override.
      * Format: default-warehouse-overrides/{default_warehouse_override_id}
+     * Responses always contain the numeric user ID, even when the request used `me`
      */
     name: string;
     /**
@@ -63,12 +64,13 @@ export interface GetWarehousesDefaultWarehouseOverrideArgs {
  */
 export interface GetWarehousesDefaultWarehouseOverrideResult {
     /**
-     * (string) - The ID component of the resource name (user ID)
+     * (string) - The numeric ID of the user that the override applies to. It is the last component of `name`
      */
     readonly defaultWarehouseOverrideId: string;
     /**
      * (string) - The resource name of the default warehouse override.
      * Format: default-warehouse-overrides/{default_warehouse_override_id}
+     * Responses always contain the numeric user ID, even when the request used `me`
      */
     readonly name: string;
     readonly providerConfig?: outputs.GetWarehousesDefaultWarehouseOverrideProviderConfig;
@@ -77,8 +79,8 @@ export interface GetWarehousesDefaultWarehouseOverrideResult {
      */
     readonly type: string;
     /**
-     * (string) - The specific warehouse ID when type is CUSTOM.
-     * Not set for LAST_SELECTED type
+     * (string) - The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+     * and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
      */
     readonly warehouseId: string;
 }
@@ -126,6 +128,7 @@ export interface GetWarehousesDefaultWarehouseOverrideOutputArgs {
     /**
      * The resource name of the default warehouse override.
      * Format: default-warehouse-overrides/{default_warehouse_override_id}
+     * Responses always contain the numeric user ID, even when the request used `me`
      */
     name: pulumi.Input<string>;
     /**

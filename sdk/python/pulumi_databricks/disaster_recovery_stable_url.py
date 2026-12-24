@@ -104,7 +104,9 @@ class _DisasterRecoveryStableUrlState:
                requests to associate the stable URL with a workspace. Not returned in
                responses
         :param pulumi.Input[_builtins.str] name: (string) - Fully qualified resource name.
-               Format: accounts/{account_id}/stable-urls/{stable_url_id}
+               Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+               The server builds the name from `stable_url_id` on create and ignores any
+               value set in the create request
         :param pulumi.Input[_builtins.str] parent: The parent resource. Format: accounts/{account_id}
         :param pulumi.Input[_builtins.str] stable_url_id: Client-provided identifier for the stable URL. Used to construct the
                resource name as {parent}/stable-urls/{stable_url_id}
@@ -185,7 +187,9 @@ class _DisasterRecoveryStableUrlState:
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (string) - Fully qualified resource name.
-        Format: accounts/{account_id}/stable-urls/{stable_url_id}
+        Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+        The server builds the name from `stable_url_id` on create and ignores any
+        value set in the create request
         """
         return pulumi.get(self, "name")
 
@@ -404,7 +408,9 @@ class DisasterRecoveryStableUrl(pulumi.CustomResource):
                requests to associate the stable URL with a workspace. Not returned in
                responses
         :param pulumi.Input[_builtins.str] name: (string) - Fully qualified resource name.
-               Format: accounts/{account_id}/stable-urls/{stable_url_id}
+               Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+               The server builds the name from `stable_url_id` on create and ignores any
+               value set in the create request
         :param pulumi.Input[_builtins.str] parent: The parent resource. Format: accounts/{account_id}
         :param pulumi.Input[_builtins.str] stable_url_id: Client-provided identifier for the stable URL. Used to construct the
                resource name as {parent}/stable-urls/{stable_url_id}
@@ -492,7 +498,9 @@ class DisasterRecoveryStableUrl(pulumi.CustomResource):
     def name(self) -> pulumi.Output[_builtins.str]:
         """
         (string) - Fully qualified resource name.
-        Format: accounts/{account_id}/stable-urls/{stable_url_id}
+        Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+        The server builds the name from `stable_url_id` on create and ignores any
+        value set in the create request
         """
         return pulumi.get(self, "name")
 

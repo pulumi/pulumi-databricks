@@ -13,6 +13,7 @@ namespace Pulumi.Databricks.Outputs
     [OutputType]
     public sealed class PipelineIngestionDefinitionObjectTableConnectorOptions
     {
+        public readonly Outputs.PipelineIngestionDefinitionObjectTableConnectorOptionsAdobeAnalyticsOptions? AdobeAnalyticsOptions;
         public readonly Outputs.PipelineIngestionDefinitionObjectTableConnectorOptionsApiSourceConnectorOptions? ApiSourceConnectorOptions;
         public readonly Outputs.PipelineIngestionDefinitionObjectTableConnectorOptionsConfluenceOptions? ConfluenceOptions;
         public readonly Outputs.PipelineIngestionDefinitionObjectTableConnectorOptionsGdriveOptions? GdriveOptions;
@@ -33,6 +34,8 @@ namespace Pulumi.Databricks.Outputs
 
         [OutputConstructor]
         private PipelineIngestionDefinitionObjectTableConnectorOptions(
+            Outputs.PipelineIngestionDefinitionObjectTableConnectorOptionsAdobeAnalyticsOptions? adobeAnalyticsOptions,
+
             Outputs.PipelineIngestionDefinitionObjectTableConnectorOptionsApiSourceConnectorOptions? apiSourceConnectorOptions,
 
             Outputs.PipelineIngestionDefinitionObjectTableConnectorOptionsConfluenceOptions? confluenceOptions,
@@ -67,6 +70,7 @@ namespace Pulumi.Databricks.Outputs
 
             Outputs.PipelineIngestionDefinitionObjectTableConnectorOptionsZendeskSupportOptions? zendeskSupportOptions)
         {
+            AdobeAnalyticsOptions = adobeAnalyticsOptions;
             ApiSourceConnectorOptions = apiSourceConnectorOptions;
             ConfluenceOptions = confluenceOptions;
             GdriveOptions = gdriveOptions;

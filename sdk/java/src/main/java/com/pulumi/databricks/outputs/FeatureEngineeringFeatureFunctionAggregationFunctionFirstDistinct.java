@@ -5,16 +5,23 @@ package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinct {
+    private @Nullable Boolean ignoreNulls;
     private String input;
     private Integer n;
 
     private FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinct() {}
+    public Optional<Boolean> ignoreNulls() {
+        return Optional.ofNullable(this.ignoreNulls);
+    }
     public String input() {
         return this.input;
     }
@@ -31,15 +38,23 @@ public final class FeatureEngineeringFeatureFunctionAggregationFunctionFirstDist
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean ignoreNulls;
         private String input;
         private Integer n;
         public Builder() {}
         public Builder(FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinct defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.ignoreNulls = defaults.ignoreNulls;
     	      this.input = defaults.input;
     	      this.n = defaults.n;
         }
 
+        @CustomType.Setter
+        public Builder ignoreNulls(@Nullable Boolean ignoreNulls) {
+
+            this.ignoreNulls = ignoreNulls;
+            return this;
+        }
         @CustomType.Setter
         public Builder input(String input) {
             if (input == null) {
@@ -58,6 +73,7 @@ public final class FeatureEngineeringFeatureFunctionAggregationFunctionFirstDist
         }
         public FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinct build() {
             final var _resultValue = new FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinct();
+            _resultValue.ignoreNulls = ignoreNulls;
             _resultValue.input = input;
             _resultValue.n = n;
             return _resultValue;

@@ -33,22 +33,28 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The definition of the Genie Agent: its sample questions, data sources, instructions, and
-     * benchmarks. Must set at least one field. Returned on get and on list with
-     * `GENIE_AGENT_VIEW_FULL`. Create and update return a submitted definition unchanged; one the
-     * service would store differently, or with a column config the workspace can&#39;t keep (unknown
-     * column, or a display name while those are disabled), is rejected with INVALID_PARAMETER_VALUE
+     * The definition of the Genie Agent: its sample questions, resources, instructions,
+     * benchmarks, and skills. Create requires at least one table, volume, MCP connection, or sub-agent in
+     * `resources`. Returned on get and on list with `GENIE_AGENT_VIEW_FULL`. Update preserves
+     * stored skills when `skills` is omitted and keeps attached sub-agents when their list
+     * is empty or omitted. Empty `skills` clears the list and is omitted from the response.
+     * Values the service cannot store as submitted are rejected with INVALID_PARAMETER_VALUE,
+     * for example a column config for a column that doesn&#39;t exist or a column display name
+     * when display names are disabled for the workspace
      * 
      */
     @Import(name="definition")
     private @Nullable Output<GenieAgentDefinitionArgs> definition;
 
     /**
-     * @return The definition of the Genie Agent: its sample questions, data sources, instructions, and
-     * benchmarks. Must set at least one field. Returned on get and on list with
-     * `GENIE_AGENT_VIEW_FULL`. Create and update return a submitted definition unchanged; one the
-     * service would store differently, or with a column config the workspace can&#39;t keep (unknown
-     * column, or a display name while those are disabled), is rejected with INVALID_PARAMETER_VALUE
+     * @return The definition of the Genie Agent: its sample questions, resources, instructions,
+     * benchmarks, and skills. Create requires at least one table, volume, MCP connection, or sub-agent in
+     * `resources`. Returned on get and on list with `GENIE_AGENT_VIEW_FULL`. Update preserves
+     * stored skills when `skills` is omitted and keeps attached sub-agents when their list
+     * is empty or omitted. Empty `skills` clears the list and is omitted from the response.
+     * Values the service cannot store as submitted are rejected with INVALID_PARAMETER_VALUE,
+     * for example a column config for a column that doesn&#39;t exist or a column display name
+     * when display names are disabled for the workspace
      * 
      */
     public Optional<Output<GenieAgentDefinitionArgs>> definition() {
@@ -77,7 +83,7 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+     * Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
      * create, rename, or move that would collide with an existing Genie Agent&#39;s name in the target
      * folder is rejected with ALREADY_EXISTS.
      * 
@@ -89,7 +95,7 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> displayName;
 
     /**
-     * @return Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+     * @return Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
      * create, rename, or move that would collide with an existing Genie Agent&#39;s name in the target
      * folder is rejected with ALREADY_EXISTS.
      * 
@@ -136,8 +142,8 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
     /**
      * The ID for the new Genie Agent: 32 lowercase hexadecimal characters (a UUID without dashes), not
      * all zeros. Assigned by the server if omitted. Fails with ALREADY_EXISTS if the ID is in use in
-     * the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the caller
-     * cannot view the Genie Agent using it
+     * the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the ID belongs
+     * to a Genie Agent the caller can&#39;t view
      * 
      */
     @Import(name="genieAgentId")
@@ -146,8 +152,8 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The ID for the new Genie Agent: 32 lowercase hexadecimal characters (a UUID without dashes), not
      * all zeros. Assigned by the server if omitted. Fails with ALREADY_EXISTS if the ID is in use in
-     * the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the caller
-     * cannot view the Genie Agent using it
+     * the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the ID belongs
+     * to a Genie Agent the caller can&#39;t view
      * 
      */
     public Optional<Output<String>> genieAgentId() {
@@ -172,7 +178,8 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
     /**
      * The workspace folder to create the Genie Agent in. If omitted, the caller&#39;s home folder is
      * used. Returned exactly as submitted; see `effectiveParentPath` for the current folder. On
-     * update, setting it moves the Genie Agent and clearing it does not. At most 4,096 characters
+     * update, setting it moves the Genie Agent and clearing it does not. The maximum length is 4,096
+     * characters
      * 
      */
     @Import(name="parentPath")
@@ -181,7 +188,8 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The workspace folder to create the Genie Agent in. If omitted, the caller&#39;s home folder is
      * used. Returned exactly as submitted; see `effectiveParentPath` for the current folder. On
-     * update, setting it moves the Genie Agent and clearing it does not. At most 4,096 characters
+     * update, setting it moves the Genie Agent and clearing it does not. The maximum length is 4,096
+     * characters
      * 
      */
     public Optional<Output<String>> parentPath() {
@@ -219,14 +227,14 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Warehouse associated with the Genie Agent
+     * The ID of the SQL warehouse the Genie Agent uses to run queries
      * 
      */
     @Import(name="warehouseId")
     private @Nullable Output<String> warehouseId;
 
     /**
-     * @return Warehouse associated with the Genie Agent
+     * @return The ID of the SQL warehouse the Genie Agent uses to run queries
      * 
      */
     public Optional<Output<String>> warehouseId() {
@@ -290,11 +298,14 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param definition The definition of the Genie Agent: its sample questions, data sources, instructions, and
-         * benchmarks. Must set at least one field. Returned on get and on list with
-         * `GENIE_AGENT_VIEW_FULL`. Create and update return a submitted definition unchanged; one the
-         * service would store differently, or with a column config the workspace can&#39;t keep (unknown
-         * column, or a display name while those are disabled), is rejected with INVALID_PARAMETER_VALUE
+         * @param definition The definition of the Genie Agent: its sample questions, resources, instructions,
+         * benchmarks, and skills. Create requires at least one table, volume, MCP connection, or sub-agent in
+         * `resources`. Returned on get and on list with `GENIE_AGENT_VIEW_FULL`. Update preserves
+         * stored skills when `skills` is omitted and keeps attached sub-agents when their list
+         * is empty or omitted. Empty `skills` clears the list and is omitted from the response.
+         * Values the service cannot store as submitted are rejected with INVALID_PARAMETER_VALUE,
+         * for example a column config for a column that doesn&#39;t exist or a column display name
+         * when display names are disabled for the workspace
          * 
          * @return builder
          * 
@@ -305,11 +316,14 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param definition The definition of the Genie Agent: its sample questions, data sources, instructions, and
-         * benchmarks. Must set at least one field. Returned on get and on list with
-         * `GENIE_AGENT_VIEW_FULL`. Create and update return a submitted definition unchanged; one the
-         * service would store differently, or with a column config the workspace can&#39;t keep (unknown
-         * column, or a display name while those are disabled), is rejected with INVALID_PARAMETER_VALUE
+         * @param definition The definition of the Genie Agent: its sample questions, resources, instructions,
+         * benchmarks, and skills. Create requires at least one table, volume, MCP connection, or sub-agent in
+         * `resources`. Returned on get and on list with `GENIE_AGENT_VIEW_FULL`. Update preserves
+         * stored skills when `skills` is omitted and keeps attached sub-agents when their list
+         * is empty or omitted. Empty `skills` clears the list and is omitted from the response.
+         * Values the service cannot store as submitted are rejected with INVALID_PARAMETER_VALUE,
+         * for example a column config for a column that doesn&#39;t exist or a column display name
+         * when display names are disabled for the workspace
          * 
          * @return builder
          * 
@@ -346,7 +360,7 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param displayName Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+         * @param displayName Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
          * create, rename, or move that would collide with an existing Genie Agent&#39;s name in the target
          * folder is rejected with ALREADY_EXISTS.
          * 
@@ -362,7 +376,7 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param displayName Display name of the Genie Agent. Must be unique within its folder (effective_parent_path): a
+         * @param displayName Display name of the Genie Agent. Must be unique within its folder (`effectiveParentPath`): a
          * create, rename, or move that would collide with an existing Genie Agent&#39;s name in the target
          * folder is rejected with ALREADY_EXISTS.
          * 
@@ -423,8 +437,8 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param genieAgentId The ID for the new Genie Agent: 32 lowercase hexadecimal characters (a UUID without dashes), not
          * all zeros. Assigned by the server if omitted. Fails with ALREADY_EXISTS if the ID is in use in
-         * the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the caller
-         * cannot view the Genie Agent using it
+         * the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the ID belongs
+         * to a Genie Agent the caller can&#39;t view
          * 
          * @return builder
          * 
@@ -437,8 +451,8 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param genieAgentId The ID for the new Genie Agent: 32 lowercase hexadecimal characters (a UUID without dashes), not
          * all zeros. Assigned by the server if omitted. Fails with ALREADY_EXISTS if the ID is in use in
-         * the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the caller
-         * cannot view the Genie Agent using it
+         * the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the ID belongs
+         * to a Genie Agent the caller can&#39;t view
          * 
          * @return builder
          * 
@@ -471,7 +485,8 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param parentPath The workspace folder to create the Genie Agent in. If omitted, the caller&#39;s home folder is
          * used. Returned exactly as submitted; see `effectiveParentPath` for the current folder. On
-         * update, setting it moves the Genie Agent and clearing it does not. At most 4,096 characters
+         * update, setting it moves the Genie Agent and clearing it does not. The maximum length is 4,096
+         * characters
          * 
          * @return builder
          * 
@@ -484,7 +499,8 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param parentPath The workspace folder to create the Genie Agent in. If omitted, the caller&#39;s home folder is
          * used. Returned exactly as submitted; see `effectiveParentPath` for the current folder. On
-         * update, setting it moves the Genie Agent and clearing it does not. At most 4,096 characters
+         * update, setting it moves the Genie Agent and clearing it does not. The maximum length is 4,096
+         * characters
          * 
          * @return builder
          * 
@@ -536,7 +552,7 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param warehouseId Warehouse associated with the Genie Agent
+         * @param warehouseId The ID of the SQL warehouse the Genie Agent uses to run queries
          * 
          * @return builder
          * 
@@ -547,7 +563,7 @@ public final class GenieAgentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param warehouseId Warehouse associated with the Genie Agent
+         * @param warehouseId The ID of the SQL warehouse the Genie Agent uses to run queries
          * 
          * @return builder
          * 

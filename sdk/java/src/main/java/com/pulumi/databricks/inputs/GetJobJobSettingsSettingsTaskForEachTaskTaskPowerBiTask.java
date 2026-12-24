@@ -4,6 +4,7 @@
 package com.pulumi.databricks.inputs;
 
 import com.pulumi.core.annotations.Import;
+import com.pulumi.databricks.inputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig;
 import com.pulumi.databricks.inputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskPowerBiModel;
 import com.pulumi.databricks.inputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskTable;
 import java.lang.Boolean;
@@ -23,6 +24,13 @@ public final class GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask exten
 
     public Optional<String> connectionResourceName() {
         return Optional.ofNullable(this.connectionResourceName);
+    }
+
+    @Import(name="incrementalRefreshConfig")
+    private @Nullable GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig incrementalRefreshConfig;
+
+    public Optional<GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig> incrementalRefreshConfig() {
+        return Optional.ofNullable(this.incrementalRefreshConfig);
     }
 
     @Import(name="powerBiModel")
@@ -57,6 +65,7 @@ public final class GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask exten
 
     private GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask(GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask $) {
         this.connectionResourceName = $.connectionResourceName;
+        this.incrementalRefreshConfig = $.incrementalRefreshConfig;
         this.powerBiModel = $.powerBiModel;
         this.refreshAfterUpdate = $.refreshAfterUpdate;
         this.tables = $.tables;
@@ -83,6 +92,11 @@ public final class GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTask exten
 
         public Builder connectionResourceName(@Nullable String connectionResourceName) {
             $.connectionResourceName = connectionResourceName;
+            return this;
+        }
+
+        public Builder incrementalRefreshConfig(@Nullable GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig incrementalRefreshConfig) {
+            $.incrementalRefreshConfig = incrementalRefreshConfig;
             return this;
         }
 

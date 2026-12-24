@@ -15,6 +15,12 @@ namespace Pulumi.Databricks.Inputs
         [Input("catalog")]
         public string? Catalog { get; set; }
 
+        [Input("detectDataChangesColumn")]
+        public string? DetectDataChangesColumn { get; set; }
+
+        [Input("incrementalRefreshDatetimeColumn")]
+        public string? IncrementalRefreshDatetimeColumn { get; set; }
+
         /// <summary>
         /// the job name of databricks.Job if the resource was matched by id.
         /// </summary>

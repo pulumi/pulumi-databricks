@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.databricks.inputs.AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginExcludedIpRangesArgs;
 import com.pulumi.databricks.inputs.AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginIncludedIpRangesArgs;
+import com.pulumi.databricks.inputs.AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginManagedClientApplicationArgs;
 import java.lang.Boolean;
 import java.util.Objects;
 import java.util.Optional;
@@ -62,12 +63,36 @@ public final class AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginAr
         return Optional.ofNullable(this.includedIpRanges);
     }
 
+    /**
+     * A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+     * OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+     * and are supported in workspace-attached policies only. IP-based partners are matched by
+     * their published ranges and are supported in both workspace-attached policies and the
+     * account-policy. Supported in allow rules only
+     * 
+     */
+    @Import(name="managedClientApplication")
+    private @Nullable Output<AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginManagedClientApplicationArgs> managedClientApplication;
+
+    /**
+     * @return A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+     * OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+     * and are supported in workspace-attached policies only. IP-based partners are matched by
+     * their published ranges and are supported in both workspace-attached policies and the
+     * account-policy. Supported in allow rules only
+     * 
+     */
+    public Optional<Output<AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginManagedClientApplicationArgs>> managedClientApplication() {
+        return Optional.ofNullable(this.managedClientApplication);
+    }
+
     private AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginArgs() {}
 
     private AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginArgs(AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginArgs $) {
         this.allIpRanges = $.allIpRanges;
         this.excludedIpRanges = $.excludedIpRanges;
         this.includedIpRanges = $.includedIpRanges;
+        this.managedClientApplication = $.managedClientApplication;
     }
 
     public static Builder builder() {
@@ -149,6 +174,35 @@ public final class AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginAr
          */
         public Builder includedIpRanges(AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginIncludedIpRangesArgs includedIpRanges) {
             return includedIpRanges(Output.of(includedIpRanges));
+        }
+
+        /**
+         * @param managedClientApplication A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+         * OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+         * and are supported in workspace-attached policies only. IP-based partners are matched by
+         * their published ranges and are supported in both workspace-attached policies and the
+         * account-policy. Supported in allow rules only
+         * 
+         * @return builder
+         * 
+         */
+        public Builder managedClientApplication(@Nullable Output<AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginManagedClientApplicationArgs> managedClientApplication) {
+            $.managedClientApplication = managedClientApplication;
+            return this;
+        }
+
+        /**
+         * @param managedClientApplication A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+         * OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+         * and are supported in workspace-attached policies only. IP-based partners are matched by
+         * their published ranges and are supported in both workspace-attached policies and the
+         * account-policy. Supported in allow rules only
+         * 
+         * @return builder
+         * 
+         */
+        public Builder managedClientApplication(AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginManagedClientApplicationArgs managedClientApplication) {
+            return managedClientApplication(Output.of(managedClientApplication));
         }
 
         public AccountNetworkPolicyIngressDryRunPublicAccessDenyRuleOriginArgs build() {

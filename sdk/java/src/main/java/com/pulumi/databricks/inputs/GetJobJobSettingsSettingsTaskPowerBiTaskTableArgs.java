@@ -22,6 +22,20 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTaskTableArgs extends com
         return Optional.ofNullable(this.catalog);
     }
 
+    @Import(name="detectDataChangesColumn")
+    private @Nullable Output<String> detectDataChangesColumn;
+
+    public Optional<Output<String>> detectDataChangesColumn() {
+        return Optional.ofNullable(this.detectDataChangesColumn);
+    }
+
+    @Import(name="incrementalRefreshDatetimeColumn")
+    private @Nullable Output<String> incrementalRefreshDatetimeColumn;
+
+    public Optional<Output<String>> incrementalRefreshDatetimeColumn() {
+        return Optional.ofNullable(this.incrementalRefreshDatetimeColumn);
+    }
+
     /**
      * the job name of databricks.Job if the resource was matched by id.
      * 
@@ -55,6 +69,8 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTaskTableArgs extends com
 
     private GetJobJobSettingsSettingsTaskPowerBiTaskTableArgs(GetJobJobSettingsSettingsTaskPowerBiTaskTableArgs $) {
         this.catalog = $.catalog;
+        this.detectDataChangesColumn = $.detectDataChangesColumn;
+        this.incrementalRefreshDatetimeColumn = $.incrementalRefreshDatetimeColumn;
         this.name = $.name;
         this.schema = $.schema;
         this.storageMode = $.storageMode;
@@ -85,6 +101,24 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTaskTableArgs extends com
 
         public Builder catalog(String catalog) {
             return catalog(Output.of(catalog));
+        }
+
+        public Builder detectDataChangesColumn(@Nullable Output<String> detectDataChangesColumn) {
+            $.detectDataChangesColumn = detectDataChangesColumn;
+            return this;
+        }
+
+        public Builder detectDataChangesColumn(String detectDataChangesColumn) {
+            return detectDataChangesColumn(Output.of(detectDataChangesColumn));
+        }
+
+        public Builder incrementalRefreshDatetimeColumn(@Nullable Output<String> incrementalRefreshDatetimeColumn) {
+            $.incrementalRefreshDatetimeColumn = incrementalRefreshDatetimeColumn;
+            return this;
+        }
+
+        public Builder incrementalRefreshDatetimeColumn(String incrementalRefreshDatetimeColumn) {
+            return incrementalRefreshDatetimeColumn(Output.of(incrementalRefreshDatetimeColumn));
         }
 
         /**

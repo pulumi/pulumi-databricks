@@ -27,10 +27,13 @@ class GetAccountNetworkPolicyResult:
     """
     A collection of values returned by getAccountNetworkPolicy.
     """
-    def __init__(__self__, account_id=None, egress=None, ingress=None, ingress_dry_run=None, network_policy_id=None):
+    def __init__(__self__, account_id=None, cross_workspace_policy=None, egress=None, ingress=None, ingress_dry_run=None, network_policy_id=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
+        if cross_workspace_policy and not isinstance(cross_workspace_policy, dict):
+            raise TypeError("Expected argument 'cross_workspace_policy' to be a dict")
+        pulumi.set(__self__, "cross_workspace_policy", cross_workspace_policy)
         if egress and not isinstance(egress, dict):
             raise TypeError("Expected argument 'egress' to be a dict")
         pulumi.set(__self__, "egress", egress)
@@ -51,6 +54,14 @@ class GetAccountNetworkPolicyResult:
         (string) - The associated account ID for this Network Policy object
         """
         return pulumi.get(self, "account_id")
+
+    @_builtins.property
+    @pulumi.getter(name="crossWorkspacePolicy")
+    def cross_workspace_policy(self) -> 'outputs.GetAccountNetworkPolicyCrossWorkspacePolicyResult':
+        """
+        (CrossWorkspacePolicy) - Access between workspaces, controlled independently from internet access
+        """
+        return pulumi.get(self, "cross_workspace_policy")
 
     @_builtins.property
     @pulumi.getter
@@ -94,6 +105,7 @@ class AwaitableGetAccountNetworkPolicyResult(GetAccountNetworkPolicyResult):
             yield self
         return GetAccountNetworkPolicyResult(
             account_id=self.account_id,
+            cross_workspace_policy=self.cross_workspace_policy,
             egress=self.egress,
             ingress=self.ingress,
             ingress_dry_run=self.ingress_dry_run,
@@ -132,6 +144,7 @@ def get_account_network_policy(network_policy_id: Optional[_builtins.str] = None
 
     return AwaitableGetAccountNetworkPolicyResult(
         account_id=pulumi.get(__ret__, 'account_id'),
+        cross_workspace_policy=pulumi.get(__ret__, 'cross_workspace_policy'),
         egress=pulumi.get(__ret__, 'egress'),
         ingress=pulumi.get(__ret__, 'ingress'),
         ingress_dry_run=pulumi.get(__ret__, 'ingress_dry_run'),
@@ -167,6 +180,7 @@ def get_account_network_policy_output(network_policy_id: pulumi.Input[Optional[_
     __ret__ = pulumi.runtime.invoke_output('databricks:index/getAccountNetworkPolicy:getAccountNetworkPolicy', __args__, opts=opts, typ=GetAccountNetworkPolicyResult)
     return __ret__.apply(lambda __response__: GetAccountNetworkPolicyResult(
         account_id=pulumi.get(__response__, 'account_id'),
+        cross_workspace_policy=pulumi.get(__response__, 'cross_workspace_policy'),
         egress=pulumi.get(__response__, 'egress'),
         ingress=pulumi.get(__response__, 'ingress'),
         ingress_dry_run=pulumi.get(__response__, 'ingress_dry_run'),

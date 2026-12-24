@@ -4,6 +4,7 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.databricks.outputs.FeatureEngineeringFeatureSourceStreamSourceDatePartition;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
@@ -13,6 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class FeatureEngineeringFeatureSourceStreamSource {
     private @Nullable String dataframeSchema;
+    private @Nullable FeatureEngineeringFeatureSourceStreamSourceDatePartition datePartition;
     private @Nullable String filterCondition;
     /**
      * @return The full three-part name (catalog, schema, name) of the feature
@@ -24,6 +26,9 @@ public final class FeatureEngineeringFeatureSourceStreamSource {
     private FeatureEngineeringFeatureSourceStreamSource() {}
     public Optional<String> dataframeSchema() {
         return Optional.ofNullable(this.dataframeSchema);
+    }
+    public Optional<FeatureEngineeringFeatureSourceStreamSourceDatePartition> datePartition() {
+        return Optional.ofNullable(this.datePartition);
     }
     public Optional<String> filterCondition() {
         return Optional.ofNullable(this.filterCondition);
@@ -49,6 +54,7 @@ public final class FeatureEngineeringFeatureSourceStreamSource {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String dataframeSchema;
+        private @Nullable FeatureEngineeringFeatureSourceStreamSourceDatePartition datePartition;
         private @Nullable String filterCondition;
         private String fullName;
         private @Nullable String transformationSql;
@@ -56,6 +62,7 @@ public final class FeatureEngineeringFeatureSourceStreamSource {
         public Builder(FeatureEngineeringFeatureSourceStreamSource defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.dataframeSchema = defaults.dataframeSchema;
+    	      this.datePartition = defaults.datePartition;
     	      this.filterCondition = defaults.filterCondition;
     	      this.fullName = defaults.fullName;
     	      this.transformationSql = defaults.transformationSql;
@@ -65,6 +72,12 @@ public final class FeatureEngineeringFeatureSourceStreamSource {
         public Builder dataframeSchema(@Nullable String dataframeSchema) {
 
             this.dataframeSchema = dataframeSchema;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder datePartition(@Nullable FeatureEngineeringFeatureSourceStreamSourceDatePartition datePartition) {
+
+            this.datePartition = datePartition;
             return this;
         }
         @CustomType.Setter
@@ -90,6 +103,7 @@ public final class FeatureEngineeringFeatureSourceStreamSource {
         public FeatureEngineeringFeatureSourceStreamSource build() {
             final var _resultValue = new FeatureEngineeringFeatureSourceStreamSource();
             _resultValue.dataframeSchema = dataframeSchema;
+            _resultValue.datePartition = datePartition;
             _resultValue.filterCondition = filterCondition;
             _resultValue.fullName = fullName;
             _resultValue.transformationSql = transformationSql;

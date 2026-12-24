@@ -29,7 +29,7 @@ class AccessControlRuleSetArgs:
         The set of arguments for constructing a AccessControlRuleSet resource.
 
         :param pulumi.Input[_builtins.str] api: Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
-        :param pulumi.Input[Sequence[pulumi.Input['AccessControlRuleSetGrantRuleArgs']]] grant_rules: The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+        :param pulumi.Input[Sequence[pulumi.Input['AccessControlRuleSetGrantRuleArgs']]] grant_rules: The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grant_rules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
                
                > Name uniquely identifies a rule set resource. Ensure all the grant_rules blocks for a rule set name are present in one `AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
         :param pulumi.Input[_builtins.str] name: Unique identifier of a rule set. The name determines the resource to which the rule set applies. **Changing the name recreates the resource!**. Currently, only default rule sets are supported. The following rule set formats are supported:
@@ -64,7 +64,7 @@ class AccessControlRuleSetArgs:
     @pulumi.getter(name="grantRules")
     def grant_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AccessControlRuleSetGrantRuleArgs']]]]:
         """
-        The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+        The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grant_rules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
 
         > Name uniquely identifies a rule set resource. Ensure all the grant_rules blocks for a rule set name are present in one `AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
         """
@@ -113,7 +113,7 @@ class _AccessControlRuleSetState:
         Input properties used for looking up and filtering AccessControlRuleSet resources.
 
         :param pulumi.Input[_builtins.str] api: Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
-        :param pulumi.Input[Sequence[pulumi.Input['AccessControlRuleSetGrantRuleArgs']]] grant_rules: The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+        :param pulumi.Input[Sequence[pulumi.Input['AccessControlRuleSetGrantRuleArgs']]] grant_rules: The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grant_rules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
                
                > Name uniquely identifies a rule set resource. Ensure all the grant_rules blocks for a rule set name are present in one `AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
         :param pulumi.Input[_builtins.str] name: Unique identifier of a rule set. The name determines the resource to which the rule set applies. **Changing the name recreates the resource!**. Currently, only default rule sets are supported. The following rule set formats are supported:
@@ -159,7 +159,7 @@ class _AccessControlRuleSetState:
     @pulumi.getter(name="grantRules")
     def grant_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AccessControlRuleSetGrantRuleArgs']]]]:
         """
-        The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+        The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grant_rules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
 
         > Name uniquely identifies a rule set resource. Ensure all the grant_rules blocks for a rule set name are present in one `AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
         """
@@ -436,7 +436,7 @@ class AccessControlRuleSet(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] api: Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AccessControlRuleSetGrantRuleArgs', 'AccessControlRuleSetGrantRuleArgsDict', 'outputs.AccessControlRuleSetGrantRule']]]] grant_rules: The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AccessControlRuleSetGrantRuleArgs', 'AccessControlRuleSetGrantRuleArgsDict', 'outputs.AccessControlRuleSetGrantRule']]]] grant_rules: The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grant_rules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
                
                > Name uniquely identifies a rule set resource. Ensure all the grant_rules blocks for a rule set name are present in one `AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
         :param pulumi.Input[_builtins.str] name: Unique identifier of a rule set. The name determines the resource to which the rule set applies. **Changing the name recreates the resource!**. Currently, only default rule sets are supported. The following rule set formats are supported:
@@ -734,7 +734,7 @@ class AccessControlRuleSet(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] api: Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AccessControlRuleSetGrantRuleArgs', 'AccessControlRuleSetGrantRuleArgsDict', 'outputs.AccessControlRuleSetGrantRule']]]] grant_rules: The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AccessControlRuleSetGrantRuleArgs', 'AccessControlRuleSetGrantRuleArgsDict', 'outputs.AccessControlRuleSetGrantRule']]]] grant_rules: The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grant_rules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
                
                > Name uniquely identifies a rule set resource. Ensure all the grant_rules blocks for a rule set name are present in one `AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
         :param pulumi.Input[_builtins.str] name: Unique identifier of a rule set. The name determines the resource to which the rule set applies. **Changing the name recreates the resource!**. Currently, only default rule sets are supported. The following rule set formats are supported:
@@ -788,7 +788,7 @@ class AccessControlRuleSet(pulumi.CustomResource):
     @pulumi.getter(name="grantRules")
     def grant_rules(self) -> pulumi.Output[Optional[Sequence['outputs.AccessControlRuleSetGrantRule']]]:
         """
-        The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them.
+        The access control rules to be granted by this rule set, consisting of a set of principals and roles to be granted to them. A rule set without `grant_rules` blocks has no rules, so applying it removes every grant in this rule set. Grants that the object inherits from a parent rule set, such as the account's, still apply.
 
         > Name uniquely identifies a rule set resource. Ensure all the grant_rules blocks for a rule set name are present in one `AccessControlRuleSet` resource block. Otherwise, after applying changes, users might lose their role assignment even if that was not intended.
         """

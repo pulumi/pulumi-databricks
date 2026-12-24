@@ -22,6 +22,7 @@ __all__ = ['AccountNetworkPolicyArgs', 'AccountNetworkPolicy']
 class AccountNetworkPolicyArgs:
     def __init__(__self__, *,
                  account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cross_workspace_policy: pulumi.Input[Optional['AccountNetworkPolicyCrossWorkspacePolicyArgs']] = None,
                  egress: pulumi.Input[Optional['AccountNetworkPolicyEgressArgs']] = None,
                  ingress: pulumi.Input[Optional['AccountNetworkPolicyIngressArgs']] = None,
                  ingress_dry_run: pulumi.Input[Optional['AccountNetworkPolicyIngressDryRunArgs']] = None,
@@ -30,6 +31,7 @@ class AccountNetworkPolicyArgs:
         The set of arguments for constructing a AccountNetworkPolicy resource.
 
         :param pulumi.Input[_builtins.str] account_id: (string) - The associated account ID for this Network Policy object
+        :param pulumi.Input['AccountNetworkPolicyCrossWorkspacePolicyArgs'] cross_workspace_policy: Access between workspaces, controlled independently from internet access
         :param pulumi.Input['AccountNetworkPolicyEgressArgs'] egress: The network policies applying for egress traffic
         :param pulumi.Input['AccountNetworkPolicyIngressArgs'] ingress: The network policies applying for ingress traffic
         :param pulumi.Input['AccountNetworkPolicyIngressDryRunArgs'] ingress_dry_run: The ingress policy for dry run mode. Dry run will always run even if the request
@@ -39,6 +41,8 @@ class AccountNetworkPolicyArgs:
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
+        if cross_workspace_policy is not None:
+            pulumi.set(__self__, "cross_workspace_policy", cross_workspace_policy)
         if egress is not None:
             pulumi.set(__self__, "egress", egress)
         if ingress is not None:
@@ -59,6 +63,18 @@ class AccountNetworkPolicyArgs:
     @account_id.setter
     def account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "account_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="crossWorkspacePolicy")
+    def cross_workspace_policy(self) -> pulumi.Input[Optional['AccountNetworkPolicyCrossWorkspacePolicyArgs']]:
+        """
+        Access between workspaces, controlled independently from internet access
+        """
+        return pulumi.get(self, "cross_workspace_policy")
+
+    @cross_workspace_policy.setter
+    def cross_workspace_policy(self, value: pulumi.Input[Optional['AccountNetworkPolicyCrossWorkspacePolicyArgs']]):
+        pulumi.set(self, "cross_workspace_policy", value)
 
     @_builtins.property
     @pulumi.getter
@@ -115,6 +131,7 @@ class AccountNetworkPolicyArgs:
 class _AccountNetworkPolicyState:
     def __init__(__self__, *,
                  account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cross_workspace_policy: pulumi.Input[Optional['AccountNetworkPolicyCrossWorkspacePolicyArgs']] = None,
                  egress: pulumi.Input[Optional['AccountNetworkPolicyEgressArgs']] = None,
                  ingress: pulumi.Input[Optional['AccountNetworkPolicyIngressArgs']] = None,
                  ingress_dry_run: pulumi.Input[Optional['AccountNetworkPolicyIngressDryRunArgs']] = None,
@@ -123,6 +140,7 @@ class _AccountNetworkPolicyState:
         Input properties used for looking up and filtering AccountNetworkPolicy resources.
 
         :param pulumi.Input[_builtins.str] account_id: (string) - The associated account ID for this Network Policy object
+        :param pulumi.Input['AccountNetworkPolicyCrossWorkspacePolicyArgs'] cross_workspace_policy: Access between workspaces, controlled independently from internet access
         :param pulumi.Input['AccountNetworkPolicyEgressArgs'] egress: The network policies applying for egress traffic
         :param pulumi.Input['AccountNetworkPolicyIngressArgs'] ingress: The network policies applying for ingress traffic
         :param pulumi.Input['AccountNetworkPolicyIngressDryRunArgs'] ingress_dry_run: The ingress policy for dry run mode. Dry run will always run even if the request
@@ -132,6 +150,8 @@ class _AccountNetworkPolicyState:
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
+        if cross_workspace_policy is not None:
+            pulumi.set(__self__, "cross_workspace_policy", cross_workspace_policy)
         if egress is not None:
             pulumi.set(__self__, "egress", egress)
         if ingress is not None:
@@ -152,6 +172,18 @@ class _AccountNetworkPolicyState:
     @account_id.setter
     def account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "account_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="crossWorkspacePolicy")
+    def cross_workspace_policy(self) -> pulumi.Input[Optional['AccountNetworkPolicyCrossWorkspacePolicyArgs']]:
+        """
+        Access between workspaces, controlled independently from internet access
+        """
+        return pulumi.get(self, "cross_workspace_policy")
+
+    @cross_workspace_policy.setter
+    def cross_workspace_policy(self, value: pulumi.Input[Optional['AccountNetworkPolicyCrossWorkspacePolicyArgs']]):
+        pulumi.set(self, "cross_workspace_policy", value)
 
     @_builtins.property
     @pulumi.getter
@@ -211,6 +243,7 @@ class AccountNetworkPolicy(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cross_workspace_policy: pulumi.Input[Optional[Union['AccountNetworkPolicyCrossWorkspacePolicyArgs', 'AccountNetworkPolicyCrossWorkspacePolicyArgsDict', 'outputs.AccountNetworkPolicyCrossWorkspacePolicy']]] = None,
                  egress: pulumi.Input[Optional[Union['AccountNetworkPolicyEgressArgs', 'AccountNetworkPolicyEgressArgsDict', 'outputs.AccountNetworkPolicyEgress']]] = None,
                  ingress: pulumi.Input[Optional[Union['AccountNetworkPolicyIngressArgs', 'AccountNetworkPolicyIngressArgsDict', 'outputs.AccountNetworkPolicyIngress']]] = None,
                  ingress_dry_run: pulumi.Input[Optional[Union['AccountNetworkPolicyIngressDryRunArgs', 'AccountNetworkPolicyIngressDryRunArgsDict', 'outputs.AccountNetworkPolicyIngressDryRun']]] = None,
@@ -286,6 +319,7 @@ class AccountNetworkPolicy(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_id: (string) - The associated account ID for this Network Policy object
+        :param pulumi.Input[Union['AccountNetworkPolicyCrossWorkspacePolicyArgs', 'AccountNetworkPolicyCrossWorkspacePolicyArgsDict', 'outputs.AccountNetworkPolicyCrossWorkspacePolicy']] cross_workspace_policy: Access between workspaces, controlled independently from internet access
         :param pulumi.Input[Union['AccountNetworkPolicyEgressArgs', 'AccountNetworkPolicyEgressArgsDict', 'outputs.AccountNetworkPolicyEgress']] egress: The network policies applying for egress traffic
         :param pulumi.Input[Union['AccountNetworkPolicyIngressArgs', 'AccountNetworkPolicyIngressArgsDict', 'outputs.AccountNetworkPolicyIngress']] ingress: The network policies applying for ingress traffic
         :param pulumi.Input[Union['AccountNetworkPolicyIngressDryRunArgs', 'AccountNetworkPolicyIngressDryRunArgsDict', 'outputs.AccountNetworkPolicyIngressDryRun']] ingress_dry_run: The ingress policy for dry run mode. Dry run will always run even if the request
@@ -382,6 +416,7 @@ class AccountNetworkPolicy(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cross_workspace_policy: pulumi.Input[Optional[Union['AccountNetworkPolicyCrossWorkspacePolicyArgs', 'AccountNetworkPolicyCrossWorkspacePolicyArgsDict', 'outputs.AccountNetworkPolicyCrossWorkspacePolicy']]] = None,
                  egress: pulumi.Input[Optional[Union['AccountNetworkPolicyEgressArgs', 'AccountNetworkPolicyEgressArgsDict', 'outputs.AccountNetworkPolicyEgress']]] = None,
                  ingress: pulumi.Input[Optional[Union['AccountNetworkPolicyIngressArgs', 'AccountNetworkPolicyIngressArgsDict', 'outputs.AccountNetworkPolicyIngress']]] = None,
                  ingress_dry_run: pulumi.Input[Optional[Union['AccountNetworkPolicyIngressDryRunArgs', 'AccountNetworkPolicyIngressDryRunArgsDict', 'outputs.AccountNetworkPolicyIngressDryRun']]] = None,
@@ -396,6 +431,7 @@ class AccountNetworkPolicy(pulumi.CustomResource):
             __props__ = AccountNetworkPolicyArgs.__new__(AccountNetworkPolicyArgs)
 
             __props__.__dict__["account_id"] = account_id
+            __props__.__dict__["cross_workspace_policy"] = cross_workspace_policy
             __props__.__dict__["egress"] = egress
             __props__.__dict__["ingress"] = ingress
             __props__.__dict__["ingress_dry_run"] = ingress_dry_run
@@ -411,6 +447,7 @@ class AccountNetworkPolicy(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             account_id: pulumi.Input[Optional[_builtins.str]] = None,
+            cross_workspace_policy: pulumi.Input[Optional[Union['AccountNetworkPolicyCrossWorkspacePolicyArgs', 'AccountNetworkPolicyCrossWorkspacePolicyArgsDict', 'outputs.AccountNetworkPolicyCrossWorkspacePolicy']]] = None,
             egress: pulumi.Input[Optional[Union['AccountNetworkPolicyEgressArgs', 'AccountNetworkPolicyEgressArgsDict', 'outputs.AccountNetworkPolicyEgress']]] = None,
             ingress: pulumi.Input[Optional[Union['AccountNetworkPolicyIngressArgs', 'AccountNetworkPolicyIngressArgsDict', 'outputs.AccountNetworkPolicyIngress']]] = None,
             ingress_dry_run: pulumi.Input[Optional[Union['AccountNetworkPolicyIngressDryRunArgs', 'AccountNetworkPolicyIngressDryRunArgsDict', 'outputs.AccountNetworkPolicyIngressDryRun']]] = None,
@@ -423,6 +460,7 @@ class AccountNetworkPolicy(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_id: (string) - The associated account ID for this Network Policy object
+        :param pulumi.Input[Union['AccountNetworkPolicyCrossWorkspacePolicyArgs', 'AccountNetworkPolicyCrossWorkspacePolicyArgsDict', 'outputs.AccountNetworkPolicyCrossWorkspacePolicy']] cross_workspace_policy: Access between workspaces, controlled independently from internet access
         :param pulumi.Input[Union['AccountNetworkPolicyEgressArgs', 'AccountNetworkPolicyEgressArgsDict', 'outputs.AccountNetworkPolicyEgress']] egress: The network policies applying for egress traffic
         :param pulumi.Input[Union['AccountNetworkPolicyIngressArgs', 'AccountNetworkPolicyIngressArgsDict', 'outputs.AccountNetworkPolicyIngress']] ingress: The network policies applying for ingress traffic
         :param pulumi.Input[Union['AccountNetworkPolicyIngressDryRunArgs', 'AccountNetworkPolicyIngressDryRunArgsDict', 'outputs.AccountNetworkPolicyIngressDryRun']] ingress_dry_run: The ingress policy for dry run mode. Dry run will always run even if the request
@@ -435,6 +473,7 @@ class AccountNetworkPolicy(pulumi.CustomResource):
         __props__ = _AccountNetworkPolicyState.__new__(_AccountNetworkPolicyState)
 
         __props__.__dict__["account_id"] = account_id
+        __props__.__dict__["cross_workspace_policy"] = cross_workspace_policy
         __props__.__dict__["egress"] = egress
         __props__.__dict__["ingress"] = ingress
         __props__.__dict__["ingress_dry_run"] = ingress_dry_run
@@ -445,12 +484,14 @@ class AccountNetworkPolicy(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             account_id: pulumi.Input[Optional[_builtins.str]] = None,
+            cross_workspace_policy: pulumi.Input[Optional[Union['AccountNetworkPolicyCrossWorkspacePolicyArgs', 'AccountNetworkPolicyCrossWorkspacePolicyArgsDict', 'outputs.AccountNetworkPolicyCrossWorkspacePolicy']]] = None,
             egress: pulumi.Input[Optional[Union['AccountNetworkPolicyEgressArgs', 'AccountNetworkPolicyEgressArgsDict', 'outputs.AccountNetworkPolicyEgress']]] = None,
             ingress: pulumi.Input[Optional[Union['AccountNetworkPolicyIngressArgs', 'AccountNetworkPolicyIngressArgsDict', 'outputs.AccountNetworkPolicyIngress']]] = None,
             ingress_dry_run: pulumi.Input[Optional[Union['AccountNetworkPolicyIngressDryRunArgs', 'AccountNetworkPolicyIngressDryRunArgsDict', 'outputs.AccountNetworkPolicyIngressDryRun']]] = None,
             network_policy_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["accountId"] = account_id
+        __props__["crossWorkspacePolicy"] = cross_workspace_policy
         __props__["egress"] = egress
         __props__["ingress"] = ingress
         __props__["ingressDryRun"] = ingress_dry_run
@@ -464,6 +505,14 @@ class AccountNetworkPolicy(pulumi.CustomResource):
         (string) - The associated account ID for this Network Policy object
         """
         return pulumi.get(self, "account_id")
+
+    @_builtins.property
+    @pulumi.getter(name="crossWorkspacePolicy")
+    def cross_workspace_policy(self) -> pulumi.Output[Optional['outputs.AccountNetworkPolicyCrossWorkspacePolicy']]:
+        """
+        Access between workspaces, controlled independently from internet access
+        """
+        return pulumi.get(self, "cross_workspace_policy")
 
     @_builtins.property
     @pulumi.getter

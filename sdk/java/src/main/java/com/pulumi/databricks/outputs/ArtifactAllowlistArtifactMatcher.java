@@ -18,6 +18,8 @@ public final class ArtifactAllowlistArtifactMatcher {
     /**
      * @return The pattern matching type of the artifact. Only `PREFIX_MATCH` is supported.
      * 
+     * The following arguments are optional:
+     * 
      */
     private String matchType;
 
@@ -31,6 +33,8 @@ public final class ArtifactAllowlistArtifactMatcher {
     }
     /**
      * @return The pattern matching type of the artifact. Only `PREFIX_MATCH` is supported.
+     * 
+     * The following arguments are optional:
      * 
      */
     public String matchType() {

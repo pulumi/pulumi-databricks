@@ -18,7 +18,7 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string AccessConnectorId;
         /// <summary>
-        /// Unique ID of the credential.
+        /// The Databricks internal ID that represents this service account.
         /// </summary>
         public readonly string? CredentialId;
         /// <summary>

@@ -4,6 +4,8 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import java.lang.Double;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -12,18 +14,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetSandboxesSandboxSpecCompute {
     /**
-     * @return (string) - Idle duration after which the sandbox is automatically terminated
+     * @return (number) - Number of vCPUs, set at creation. See
+     * [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+     * 
+     */
+    private @Nullable Double cpu;
+    /**
+     * @return (string) - Idle time after which the sandbox is automatically stopped. Unset or 0 disables inactivity
+     * auto-stop. Otherwise the minimum is 30s; shorter and negative values are rejected. Can be
+     * changed on an existing sandbox with UpdateSandbox
      * 
      */
     private @Nullable String inactivityTimeout;
+    /**
+     * @return (integer) - Memory in MiB, set at creation. See
+     * [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+     * 
+     */
+    private @Nullable Integer memoryMib;
 
     private GetSandboxesSandboxSpecCompute() {}
     /**
-     * @return (string) - Idle duration after which the sandbox is automatically terminated
+     * @return (number) - Number of vCPUs, set at creation. See
+     * [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+     * 
+     */
+    public Optional<Double> cpu() {
+        return Optional.ofNullable(this.cpu);
+    }
+    /**
+     * @return (string) - Idle time after which the sandbox is automatically stopped. Unset or 0 disables inactivity
+     * auto-stop. Otherwise the minimum is 30s; shorter and negative values are rejected. Can be
+     * changed on an existing sandbox with UpdateSandbox
      * 
      */
     public Optional<String> inactivityTimeout() {
         return Optional.ofNullable(this.inactivityTimeout);
+    }
+    /**
+     * @return (integer) - Memory in MiB, set at creation. See
+     * [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+     * 
+     */
+    public Optional<Integer> memoryMib() {
+        return Optional.ofNullable(this.memoryMib);
     }
 
     public static Builder builder() {
@@ -35,22 +69,40 @@ public final class GetSandboxesSandboxSpecCompute {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Double cpu;
         private @Nullable String inactivityTimeout;
+        private @Nullable Integer memoryMib;
         public Builder() {}
         public Builder(GetSandboxesSandboxSpecCompute defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.cpu = defaults.cpu;
     	      this.inactivityTimeout = defaults.inactivityTimeout;
+    	      this.memoryMib = defaults.memoryMib;
         }
 
+        @CustomType.Setter
+        public Builder cpu(@Nullable Double cpu) {
+
+            this.cpu = cpu;
+            return this;
+        }
         @CustomType.Setter
         public Builder inactivityTimeout(@Nullable String inactivityTimeout) {
 
             this.inactivityTimeout = inactivityTimeout;
             return this;
         }
+        @CustomType.Setter
+        public Builder memoryMib(@Nullable Integer memoryMib) {
+
+            this.memoryMib = memoryMib;
+            return this;
+        }
         public GetSandboxesSandboxSpecCompute build() {
             final var _resultValue = new GetSandboxesSandboxSpecCompute();
+            _resultValue.cpu = cpu;
             _resultValue.inactivityTimeout = inactivityTimeout;
+            _resultValue.memoryMib = memoryMib;
             return _resultValue;
         }
     }

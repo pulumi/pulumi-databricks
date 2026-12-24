@@ -106,14 +106,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="databricks:index/warehousesDefaultWarehouseOverride:WarehousesDefaultWarehouseOverride")
 public class WarehousesDefaultWarehouseOverride extends com.pulumi.resources.CustomResource {
     /**
-     * The ID component of the resource name (user ID)
+     * The numeric ID of the user that the override applies to. It is the last component of `name`
      * 
      */
     @Export(name="defaultWarehouseOverrideId", refs={String.class}, tree="[0]")
     private Output<String> defaultWarehouseOverrideId;
 
     /**
-     * @return The ID component of the resource name (user ID)
+     * @return The numeric ID of the user that the override applies to. It is the last component of `name`
      * 
      */
     public Output<String> defaultWarehouseOverrideId() {
@@ -122,6 +122,7 @@ public class WarehousesDefaultWarehouseOverride extends com.pulumi.resources.Cus
     /**
      * (string) - The resource name of the default warehouse override.
      * Format: default-warehouse-overrides/{default_warehouse_override_id}
+     * Responses always contain the numeric user ID, even when the request used `me`
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
@@ -130,6 +131,7 @@ public class WarehousesDefaultWarehouseOverride extends com.pulumi.resources.Cus
     /**
      * @return (string) - The resource name of the default warehouse override.
      * Format: default-warehouse-overrides/{default_warehouse_override_id}
+     * Responses always contain the numeric user ID, even when the request used `me`
      * 
      */
     public Output<String> name() {
@@ -164,16 +166,16 @@ public class WarehousesDefaultWarehouseOverride extends com.pulumi.resources.Cus
         return this.type;
     }
     /**
-     * The specific warehouse ID when type is CUSTOM.
-     * Not set for LAST_SELECTED type
+     * The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+     * and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
      * 
      */
     @Export(name="warehouseId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> warehouseId;
 
     /**
-     * @return The specific warehouse ID when type is CUSTOM.
-     * Not set for LAST_SELECTED type
+     * @return The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+     * and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
      * 
      */
     public Output<Optional<String>> warehouseId() {

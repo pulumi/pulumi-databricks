@@ -5,6 +5,7 @@ package com.pulumi.databricks.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.databricks.inputs.FeatureEngineeringFeatureSourceSdpSourceDatePartitionArgs;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -23,6 +24,13 @@ public final class FeatureEngineeringFeatureSourceSdpSourceArgs extends com.pulu
         return Optional.ofNullable(this.dataframeSchema);
     }
 
+    @Import(name="datePartition")
+    private @Nullable Output<FeatureEngineeringFeatureSourceSdpSourceDatePartitionArgs> datePartition;
+
+    public Optional<Output<FeatureEngineeringFeatureSourceSdpSourceDatePartitionArgs>> datePartition() {
+        return Optional.ofNullable(this.datePartition);
+    }
+
     @Import(name="filterCondition")
     private @Nullable Output<String> filterCondition;
 
@@ -34,7 +42,7 @@ public final class FeatureEngineeringFeatureSourceSdpSourceArgs extends com.pulu
      * The full three-part names of the tables the pipeline reads from. Required to materialize this
      * feature with a TableTrigger, which starts a run when these tables update. Each table must exist
      * when the feature is created. Feature Store doesn&#39;t confirm that the pipeline reads from these
-     * tables. At most 100 tables
+     * tables. At most 25 tables
      * 
      */
     @Import(name="inputTables")
@@ -44,7 +52,7 @@ public final class FeatureEngineeringFeatureSourceSdpSourceArgs extends com.pulu
      * @return The full three-part names of the tables the pipeline reads from. Required to materialize this
      * feature with a TableTrigger, which starts a run when these tables update. Each table must exist
      * when the feature is created. Feature Store doesn&#39;t confirm that the pipeline reads from these
-     * tables. At most 100 tables
+     * tables. At most 25 tables
      * 
      */
     public Optional<Output<List<String>>> inputTables() {
@@ -119,6 +127,7 @@ public final class FeatureEngineeringFeatureSourceSdpSourceArgs extends com.pulu
 
     private FeatureEngineeringFeatureSourceSdpSourceArgs(FeatureEngineeringFeatureSourceSdpSourceArgs $) {
         this.dataframeSchema = $.dataframeSchema;
+        this.datePartition = $.datePartition;
         this.filterCondition = $.filterCondition;
         this.inputTables = $.inputTables;
         this.outputTable = $.outputTable;
@@ -154,6 +163,15 @@ public final class FeatureEngineeringFeatureSourceSdpSourceArgs extends com.pulu
             return dataframeSchema(Output.of(dataframeSchema));
         }
 
+        public Builder datePartition(@Nullable Output<FeatureEngineeringFeatureSourceSdpSourceDatePartitionArgs> datePartition) {
+            $.datePartition = datePartition;
+            return this;
+        }
+
+        public Builder datePartition(FeatureEngineeringFeatureSourceSdpSourceDatePartitionArgs datePartition) {
+            return datePartition(Output.of(datePartition));
+        }
+
         public Builder filterCondition(@Nullable Output<String> filterCondition) {
             $.filterCondition = filterCondition;
             return this;
@@ -167,7 +185,7 @@ public final class FeatureEngineeringFeatureSourceSdpSourceArgs extends com.pulu
          * @param inputTables The full three-part names of the tables the pipeline reads from. Required to materialize this
          * feature with a TableTrigger, which starts a run when these tables update. Each table must exist
          * when the feature is created. Feature Store doesn&#39;t confirm that the pipeline reads from these
-         * tables. At most 100 tables
+         * tables. At most 25 tables
          * 
          * @return builder
          * 
@@ -181,7 +199,7 @@ public final class FeatureEngineeringFeatureSourceSdpSourceArgs extends com.pulu
          * @param inputTables The full three-part names of the tables the pipeline reads from. Required to materialize this
          * feature with a TableTrigger, which starts a run when these tables update. Each table must exist
          * when the feature is created. Feature Store doesn&#39;t confirm that the pipeline reads from these
-         * tables. At most 100 tables
+         * tables. At most 25 tables
          * 
          * @return builder
          * 
@@ -194,7 +212,7 @@ public final class FeatureEngineeringFeatureSourceSdpSourceArgs extends com.pulu
          * @param inputTables The full three-part names of the tables the pipeline reads from. Required to materialize this
          * feature with a TableTrigger, which starts a run when these tables update. Each table must exist
          * when the feature is created. Feature Store doesn&#39;t confirm that the pipeline reads from these
-         * tables. At most 100 tables
+         * tables. At most 25 tables
          * 
          * @return builder
          * 

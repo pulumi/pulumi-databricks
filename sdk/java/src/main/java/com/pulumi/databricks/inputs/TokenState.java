@@ -6,8 +6,10 @@ package com.pulumi.databricks.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.databricks.inputs.TokenProviderConfigArgs;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -37,6 +39,36 @@ public final class TokenState extends com.pulumi.resources.ResourceArgs {
 
     public Optional<Output<Integer>> creationTime() {
         return Optional.ofNullable(this.creationTime);
+    }
+
+    /**
+     * When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+     * 
+     */
+    @Import(name="disableAutoscoping")
+    private @Nullable Output<Boolean> disableAutoscoping;
+
+    /**
+     * @return When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+     * 
+     */
+    public Optional<Output<Boolean>> disableAutoscoping() {
+        return Optional.ofNullable(this.disableAutoscoping);
+    }
+
+    /**
+     * The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effectiveScopes` alone never replaces the token.
+     * 
+     */
+    @Import(name="effectiveScopes")
+    private @Nullable Output<List<String>> effectiveScopes;
+
+    /**
+     * @return The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effectiveScopes` alone never replaces the token.
+     * 
+     */
+    public Optional<Output<List<String>>> effectiveScopes() {
+        return Optional.ofNullable(this.effectiveScopes);
     }
 
     @Import(name="expiryTime")
@@ -76,6 +108,21 @@ public final class TokenState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.providerConfig);
     }
 
+    /**
+     * The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { createBeforeDestroy = true }`.
+     * 
+     */
+    @Import(name="scopes")
+    private @Nullable Output<List<String>> scopes;
+
+    /**
+     * @return The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { createBeforeDestroy = true }`.
+     * 
+     */
+    public Optional<Output<List<String>>> scopes() {
+        return Optional.ofNullable(this.scopes);
+    }
+
     @Import(name="tokenId")
     private @Nullable Output<String> tokenId;
 
@@ -103,9 +150,12 @@ public final class TokenState extends com.pulumi.resources.ResourceArgs {
     private TokenState(TokenState $) {
         this.comment = $.comment;
         this.creationTime = $.creationTime;
+        this.disableAutoscoping = $.disableAutoscoping;
+        this.effectiveScopes = $.effectiveScopes;
         this.expiryTime = $.expiryTime;
         this.lifetimeSeconds = $.lifetimeSeconds;
         this.providerConfig = $.providerConfig;
+        this.scopes = $.scopes;
         this.tokenId = $.tokenId;
         this.tokenValue = $.tokenValue;
     }
@@ -158,6 +208,58 @@ public final class TokenState extends com.pulumi.resources.ResourceArgs {
             return creationTime(Output.of(creationTime));
         }
 
+        /**
+         * @param disableAutoscoping When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disableAutoscoping(@Nullable Output<Boolean> disableAutoscoping) {
+            $.disableAutoscoping = disableAutoscoping;
+            return this;
+        }
+
+        /**
+         * @param disableAutoscoping When true, the provider asks the workspace not to reduce unused token scopes. The provider sends this field only when true. When false or omitted and `scopes` is unset, the workspace default applies. Changing this field forces a new token. This setting has no effect when `scopes` is set, because the workspace never reduces explicitly configured scopes. The workspace may ignore this setting for short-lived tokens or when autoscoping is unavailable. Create responses do not reliably report whether the workspace stored this setting, and reads never report it. The provider cannot confirm the setting or detect changes made outside Pulumi.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disableAutoscoping(Boolean disableAutoscoping) {
+            return disableAutoscoping(Output.of(disableAutoscoping));
+        }
+
+        /**
+         * @param effectiveScopes The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effectiveScopes` alone never replaces the token.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder effectiveScopes(@Nullable Output<List<String>> effectiveScopes) {
+            $.effectiveScopes = effectiveScopes;
+            return this;
+        }
+
+        /**
+         * @param effectiveScopes The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effectiveScopes` alone never replaces the token.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder effectiveScopes(List<String> effectiveScopes) {
+            return effectiveScopes(Output.of(effectiveScopes));
+        }
+
+        /**
+         * @param effectiveScopes The API scopes enforced by the workspace, when reported. These can be narrower than `scopes`. A change in `effectiveScopes` alone never replaces the token.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder effectiveScopes(String... effectiveScopes) {
+            return effectiveScopes(List.of(effectiveScopes));
+        }
+
         public Builder expiryTime(@Nullable Output<Integer> expiryTime) {
             $.expiryTime = expiryTime;
             return this;
@@ -207,6 +309,37 @@ public final class TokenState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder providerConfig(TokenProviderConfigArgs providerConfig) {
             return providerConfig(Output.of(providerConfig));
+        }
+
+        /**
+         * @param scopes The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { createBeforeDestroy = true }`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder scopes(@Nullable Output<List<String>> scopes) {
+            $.scopes = scopes;
+            return this;
+        }
+
+        /**
+         * @param scopes The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { createBeforeDestroy = true }`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder scopes(List<String> scopes) {
+            return scopes(Output.of(scopes));
+        }
+
+        /**
+         * @param scopes The API scopes the token was created with, as reported by the workspace. An empty list is rejected. Omit `scopes` to create a token without declared scopes. Use the exact scope names the workspace stores, for example `sql:restricted-query`, not `sql:query`. A change forces a new token. The workspace can report scopes that differ from the configuration. The provider then replaces the token, even when the configuration omits `scopes`. If the create response has different scopes, apply fails and the provider attempts to delete the token. If deletion fails, revoke the token using the ID in the error. When Pulumi replaces a token, it deletes the old token first by default. To keep the old token if the new create fails, add `lifecycle { createBeforeDestroy = true }`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder scopes(String... scopes) {
+            return scopes(List.of(scopes));
         }
 
         public Builder tokenId(@Nullable Output<String> tokenId) {

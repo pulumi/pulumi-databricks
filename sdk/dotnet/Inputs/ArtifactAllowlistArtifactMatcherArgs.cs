@@ -20,6 +20,8 @@ namespace Pulumi.Databricks.Inputs
 
         /// <summary>
         /// The pattern matching type of the artifact. Only `PREFIX_MATCH` is supported.
+        /// 
+        /// The following arguments are optional:
         /// </summary>
         [Input("matchType", required: true)]
         public Input<string> MatchType { get; set; } = null!;

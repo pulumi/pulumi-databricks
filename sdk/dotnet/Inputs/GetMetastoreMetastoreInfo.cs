@@ -12,6 +12,9 @@ namespace Pulumi.Databricks.Inputs
 
     public sealed class GetMetastoreMetastoreInfoArgs : global::Pulumi.InvokeArgs
     {
+        [Input("cleanRoomSecureConnectEnablement")]
+        public string? CleanRoomSecureConnectEnablement { get; set; }
+
         /// <summary>
         /// Cloud vendor of the metastore home shard (e.g., `Aws`, `Azure`, `Gcp`).
         /// </summary>
@@ -53,6 +56,9 @@ namespace Pulumi.Databricks.Inputs
         /// </summary>
         [Input("deltaSharingScope")]
         public string? DeltaSharingScope { get; set; }
+
+        [Input("deltaSharingSecureConnectEnablement")]
+        public string? DeltaSharingSecureConnectEnablement { get; set; }
 
         /// <summary>
         /// Whether to allow non-DBR clients to directly access entities under the metastore.

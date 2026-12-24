@@ -36,35 +36,17 @@ namespace Pulumi.Databricks.Inputs
             set => _joinSpecs = value;
         }
 
-        [Input("sqlFunctions")]
-        private InputList<Inputs.GenieAgentDefinitionInstructionsSqlFunctionGetArgs>? _sqlFunctions;
-
-        /// <summary>
-        /// Unity Catalog SQL functions the generated SQL may call
-        /// </summary>
-        public InputList<Inputs.GenieAgentDefinitionInstructionsSqlFunctionGetArgs> SqlFunctions
-        {
-            get => _sqlFunctions ?? (_sqlFunctions = new InputList<Inputs.GenieAgentDefinitionInstructionsSqlFunctionGetArgs>());
-            set => _sqlFunctions = value;
-        }
-
         /// <summary>
         /// Reusable SQL filters, expressions, and measures
         /// </summary>
         [Input("sqlSnippets")]
         public Input<Inputs.GenieAgentDefinitionInstructionsSqlSnippetsGetArgs>? SqlSnippets { get; set; }
 
-        [Input("textInstructions")]
-        private InputList<Inputs.GenieAgentDefinitionInstructionsTextInstructionGetArgs>? _textInstructions;
-
         /// <summary>
-        /// General text instructions. At most one text instruction is supported
+        /// The general text instruction
         /// </summary>
-        public InputList<Inputs.GenieAgentDefinitionInstructionsTextInstructionGetArgs> TextInstructions
-        {
-            get => _textInstructions ?? (_textInstructions = new InputList<Inputs.GenieAgentDefinitionInstructionsTextInstructionGetArgs>());
-            set => _textInstructions = value;
-        }
+        [Input("textInstruction")]
+        public Input<Inputs.GenieAgentDefinitionInstructionsTextInstructionGetArgs>? TextInstruction { get; set; }
 
         public GenieAgentDefinitionInstructionsGetArgs()
         {

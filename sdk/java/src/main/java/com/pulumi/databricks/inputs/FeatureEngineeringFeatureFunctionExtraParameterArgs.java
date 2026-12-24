@@ -14,17 +14,9 @@ public final class FeatureEngineeringFeatureFunctionExtraParameterArgs extends c
 
     public static final FeatureEngineeringFeatureFunctionExtraParameterArgs Empty = new FeatureEngineeringFeatureFunctionExtraParameterArgs();
 
-    /**
-     * The name of the parameter
-     * 
-     */
     @Import(name="key", required=true)
     private Output<String> key;
 
-    /**
-     * @return The name of the parameter
-     * 
-     */
     public Output<String> key() {
         return this.key;
     }
@@ -69,23 +61,11 @@ public final class FeatureEngineeringFeatureFunctionExtraParameterArgs extends c
             $ = new FeatureEngineeringFeatureFunctionExtraParameterArgs(Objects.requireNonNull(defaults));
         }
 
-        /**
-         * @param key The name of the parameter
-         * 
-         * @return builder
-         * 
-         */
         public Builder key(Output<String> key) {
             $.key = key;
             return this;
         }
 
-        /**
-         * @param key The name of the parameter
-         * 
-         * @return builder
-         * 
-         */
         public Builder key(String key) {
             return key(Output.of(key));
         }

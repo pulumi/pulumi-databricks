@@ -15,14 +15,14 @@ public final class SupervisorAgentToolAppArgs extends com.pulumi.resources.Resou
     public static final SupervisorAgentToolAppArgs Empty = new SupervisorAgentToolAppArgs();
 
     /**
-     * App name
+     * The name of the Databricks app
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return App name
+     * @return The name of the Databricks app
      * 
      */
     public Output<String> name() {
@@ -54,7 +54,7 @@ public final class SupervisorAgentToolAppArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param name App name
+         * @param name The name of the Databricks app
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class SupervisorAgentToolAppArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param name App name
+         * @param name The name of the Databricks app
          * 
          * @return builder
          * 

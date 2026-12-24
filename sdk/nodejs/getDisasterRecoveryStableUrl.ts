@@ -39,7 +39,9 @@ export function getDisasterRecoveryStableUrl(args: GetDisasterRecoveryStableUrlA
 export interface GetDisasterRecoveryStableUrlArgs {
     /**
      * Fully qualified resource name.
-     * Format: accounts/{account_id}/stable-urls/{stable_url_id}
+     * Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+     * The server builds the name from `stableUrlId` on create and ignores any
+     * value set in the create request
      */
     name: string;
 }
@@ -72,7 +74,9 @@ export interface GetDisasterRecoveryStableUrlResult {
     readonly initialWorkspaceId: string;
     /**
      * (string) - Fully qualified resource name.
-     * Format: accounts/{account_id}/stable-urls/{stable_url_id}
+     * Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+     * The server builds the name from `stableUrlId` on create and ignores any
+     * value set in the create request
      */
     readonly name: string;
     /**
@@ -125,7 +129,9 @@ export function getDisasterRecoveryStableUrlOutput(args: GetDisasterRecoveryStab
 export interface GetDisasterRecoveryStableUrlOutputArgs {
     /**
      * Fully qualified resource name.
-     * Format: accounts/{account_id}/stable-urls/{stable_url_id}
+     * Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+     * The server builds the name from `stableUrlId` on create and ignores any
+     * value set in the create request
      */
     name: pulumi.Input<string>;
 }

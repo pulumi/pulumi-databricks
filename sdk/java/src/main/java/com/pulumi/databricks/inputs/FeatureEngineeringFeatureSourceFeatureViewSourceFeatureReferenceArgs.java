@@ -14,17 +14,9 @@ public final class FeatureEngineeringFeatureSourceFeatureViewSourceFeatureRefere
 
     public static final FeatureEngineeringFeatureSourceFeatureViewSourceFeatureReferenceArgs Empty = new FeatureEngineeringFeatureSourceFeatureViewSourceFeatureReferenceArgs();
 
-    /**
-     * The three-part full name of the upstream Feature
-     * 
-     */
     @Import(name="feature", required=true)
     private Output<String> feature;
 
-    /**
-     * @return The three-part full name of the upstream Feature
-     * 
-     */
     public Output<String> feature() {
         return this.feature;
     }
@@ -53,23 +45,11 @@ public final class FeatureEngineeringFeatureSourceFeatureViewSourceFeatureRefere
             $ = new FeatureEngineeringFeatureSourceFeatureViewSourceFeatureReferenceArgs(Objects.requireNonNull(defaults));
         }
 
-        /**
-         * @param feature The three-part full name of the upstream Feature
-         * 
-         * @return builder
-         * 
-         */
         public Builder feature(Output<String> feature) {
             $.feature = feature;
             return this;
         }
 
-        /**
-         * @param feature The three-part full name of the upstream Feature
-         * 
-         * @return builder
-         * 
-         */
         public Builder feature(String feature) {
             return feature(Output.of(feature));
         }

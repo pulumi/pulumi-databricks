@@ -30,11 +30,39 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * ### Client secret with a bounded lifetime
+ *
+ * The client secret returned on create is valid for 730 days. To issue a secret with a shorter lifetime and rotate it, create a databricks.ServicePrincipalSecret for the service principal behind the integration:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as databricks from "@pulumi/databricks";
+ * import * as time from "@pulumiverse/time";
+ *
+ * const _this = new databricks.CustomAppIntegration("this", {
+ *     name: "custom_integration_name",
+ *     confidential: true,
+ *     redirectUrls: ["https://example.com"],
+ *     scopes: ["all-apis"],
+ * });
+ * const thisRotating = new time.Rotating("this", {rotationDays: 30});
+ * const thisServicePrincipalSecret = new databricks.ServicePrincipalSecret("this", {
+ *     servicePrincipalId: _this.principalId,
+ *     lifetime: "5184000s",
+ *     timeRotating: pulumi.interpolate`Pulumi (created: ${thisRotating.rfc3339})`,
+ * });
+ * ```
+ *
+ * Use `databricks_custom_app_integration.this.client_id` with `databricks_service_principal_secret.this.secret` to authenticate the app.
+ *
+ * > The `clientSecret` generated when the integration is created stays valid until `clientSecretExpireTime`, and Pulumi keeps it in state. To rely only on the bounded secret, rotate or delete the initial secret outside Pulumi.
+ *
  * ## Related Resources
  *
  * The following resources are used in the context:
  *
  * * databricks.MwsWorkspaces to set up Databricks workspaces.
+ * * databricks.ServicePrincipalSecret to issue client secrets with a bounded lifetime.
  */
 export class CustomAppIntegration extends pulumi.CustomResource {
     /**
@@ -84,6 +112,10 @@ export class CustomAppIntegration extends pulumi.CustomResource {
      */
     declare public readonly clientSecret: pulumi.Output<string>;
     /**
+     * Expiration time of `clientSecret`, as an RFC 3339 timestamp. Only set when the integration is created by this provider version or later. It is empty after import.
+     */
+    declare public /*out*/ readonly clientSecretExpireTime: pulumi.Output<string>;
+    /**
      * Indicates whether an OAuth client secret is required to authenticate this client. Default to `false`. Change requires a new resource.
      */
     declare public readonly confidential: pulumi.Output<boolean | undefined>;
@@ -99,11 +131,15 @@ export class CustomAppIntegration extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
+     * ID of the service principal that backs the OAuth app. Use it as `servicePrincipalId` in databricks.ServicePrincipalSecret to issue additional client secrets.
+     */
+    declare public /*out*/ readonly principalId: pulumi.Output<string>;
+    /**
      * List of OAuth redirect urls.
      */
     declare public readonly redirectUrls: pulumi.Output<string[] | undefined>;
     /**
-     * OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+     * OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn't check scope names and passes them to the API as given.
      */
     declare public readonly scopes: pulumi.Output<string[] | undefined>;
     declare public readonly tokenAccessPolicy: pulumi.Output<outputs.CustomAppIntegrationTokenAccessPolicy | undefined>;
@@ -124,12 +160,14 @@ export class CustomAppIntegration extends pulumi.CustomResource {
             const state = argsOrState as CustomAppIntegrationState | undefined;
             resourceInputs["clientId"] = state?.clientId;
             resourceInputs["clientSecret"] = state?.clientSecret;
+            resourceInputs["clientSecretExpireTime"] = state?.clientSecretExpireTime;
             resourceInputs["confidential"] = state?.confidential;
             resourceInputs["createTime"] = state?.createTime;
             resourceInputs["createdBy"] = state?.createdBy;
             resourceInputs["creatorUsername"] = state?.creatorUsername;
             resourceInputs["integrationId"] = state?.integrationId;
             resourceInputs["name"] = state?.name;
+            resourceInputs["principalId"] = state?.principalId;
             resourceInputs["redirectUrls"] = state?.redirectUrls;
             resourceInputs["scopes"] = state?.scopes;
             resourceInputs["tokenAccessPolicy"] = state?.tokenAccessPolicy;
@@ -148,6 +186,8 @@ export class CustomAppIntegration extends pulumi.CustomResource {
             resourceInputs["scopes"] = args?.scopes;
             resourceInputs["tokenAccessPolicy"] = args?.tokenAccessPolicy;
             resourceInputs["userAuthorizedScopes"] = args?.userAuthorizedScopes;
+            resourceInputs["clientSecretExpireTime"] = undefined /*out*/;
+            resourceInputs["principalId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["clientSecret"] };
@@ -169,6 +209,10 @@ export interface CustomAppIntegrationState {
      */
     clientSecret?: pulumi.Input<string | undefined>;
     /**
+     * Expiration time of `clientSecret`, as an RFC 3339 timestamp. Only set when the integration is created by this provider version or later. It is empty after import.
+     */
+    clientSecretExpireTime?: pulumi.Input<string | undefined>;
+    /**
      * Indicates whether an OAuth client secret is required to authenticate this client. Default to `false`. Change requires a new resource.
      */
     confidential?: pulumi.Input<boolean | undefined>;
@@ -184,11 +228,15 @@ export interface CustomAppIntegrationState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
+     * ID of the service principal that backs the OAuth app. Use it as `servicePrincipalId` in databricks.ServicePrincipalSecret to issue additional client secrets.
+     */
+    principalId?: pulumi.Input<string | undefined>;
+    /**
      * List of OAuth redirect urls.
      */
     redirectUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+     * OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn't check scope names and passes them to the API as given.
      */
     scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     tokenAccessPolicy?: pulumi.Input<inputs.CustomAppIntegrationTokenAccessPolicy | undefined>;
@@ -227,7 +275,7 @@ export interface CustomAppIntegrationArgs {
      */
     redirectUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+     * OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn't check scope names and passes them to the API as given.
      */
     scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     tokenAccessPolicy?: pulumi.Input<inputs.CustomAppIntegrationTokenAccessPolicy | undefined>;

@@ -83,24 +83,32 @@ type AccountSettingV2 struct {
 	EffectiveOperationalEmailCustomRecipient AccountSettingV2EffectiveOperationalEmailCustomRecipientOutput `pulumi:"effectiveOperationalEmailCustomRecipient"`
 	// Effective setting value for personalCompute setting. This is the final effective value of setting. To set a value use personal_compute
 	EffectivePersonalCompute AccountSettingV2EffectivePersonalComputePtrOutput `pulumi:"effectivePersonalCompute"`
+	// (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+	EffectiveRepoAllowlistPermission AccountSettingV2EffectiveRepoAllowlistPermissionOutput `pulumi:"effectiveRepoAllowlistPermission"`
 	// Effective setting value for restrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
 	EffectiveRestrictWorkspaceAdmins AccountSettingV2EffectiveRestrictWorkspaceAdminsPtrOutput `pulumi:"effectiveRestrictWorkspaceAdmins"`
 	// (StringMessage) - Effective setting value for string type setting. This is the final effective value of setting. To set a value use string_val
 	EffectiveStringVal AccountSettingV2EffectiveStringValOutput `pulumi:"effectiveStringVal"`
+	// (DashboardTheme) - Effective setting value for the workspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+	EffectiveWorkspaceDashboardTheme AccountSettingV2EffectiveWorkspaceDashboardThemeOutput `pulumi:"effectiveWorkspaceDashboardTheme"`
 	// Effective setting value for workspaceLabel setting. This is the final effective value of setting. To set a value use workspace_label
 	EffectiveWorkspaceLabel AccountSettingV2EffectiveWorkspaceLabelPtrOutput `pulumi:"effectiveWorkspaceLabel"`
 	// Setting value for integer type setting. This is the setting value set by consumers, check effectiveIntegerVal for final setting value
 	IntegerVal AccountSettingV2IntegerValPtrOutput `pulumi:"integerVal"`
-	// Name of the setting
+	// Name of the setting. The settings metadata endpoint lists the names available at each scope
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Setting value for operationalEmailCustomRecipient setting. This is the setting value set by consumers, check effectiveOperationalEmailCustomRecipient for final setting value
 	OperationalEmailCustomRecipient AccountSettingV2OperationalEmailCustomRecipientPtrOutput `pulumi:"operationalEmailCustomRecipient"`
 	// Setting value for personalCompute setting. This is the setting value set by consumers, check effectivePersonalCompute for final setting value
 	PersonalCompute AccountSettingV2PersonalComputePtrOutput `pulumi:"personalCompute"`
+	// Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+	RepoAllowlistPermission AccountSettingV2RepoAllowlistPermissionPtrOutput `pulumi:"repoAllowlistPermission"`
 	// Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
 	RestrictWorkspaceAdmins AccountSettingV2RestrictWorkspaceAdminsPtrOutput `pulumi:"restrictWorkspaceAdmins"`
 	// Setting value for string type setting. This is the setting value set by consumers, check effectiveStringVal for final setting value
 	StringVal AccountSettingV2StringValPtrOutput `pulumi:"stringVal"`
+	// Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+	WorkspaceDashboardTheme AccountSettingV2WorkspaceDashboardThemePtrOutput `pulumi:"workspaceDashboardTheme"`
 	// Setting value for workspaceLabel setting. This is the setting value set by consumers, check effectiveWorkspaceLabel for final setting value
 	WorkspaceLabel AccountSettingV2WorkspaceLabelPtrOutput `pulumi:"workspaceLabel"`
 }
@@ -165,24 +173,32 @@ type accountSettingV2State struct {
 	EffectiveOperationalEmailCustomRecipient *AccountSettingV2EffectiveOperationalEmailCustomRecipient `pulumi:"effectiveOperationalEmailCustomRecipient"`
 	// Effective setting value for personalCompute setting. This is the final effective value of setting. To set a value use personal_compute
 	EffectivePersonalCompute *AccountSettingV2EffectivePersonalCompute `pulumi:"effectivePersonalCompute"`
+	// (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+	EffectiveRepoAllowlistPermission *AccountSettingV2EffectiveRepoAllowlistPermission `pulumi:"effectiveRepoAllowlistPermission"`
 	// Effective setting value for restrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
 	EffectiveRestrictWorkspaceAdmins *AccountSettingV2EffectiveRestrictWorkspaceAdmins `pulumi:"effectiveRestrictWorkspaceAdmins"`
 	// (StringMessage) - Effective setting value for string type setting. This is the final effective value of setting. To set a value use string_val
 	EffectiveStringVal *AccountSettingV2EffectiveStringVal `pulumi:"effectiveStringVal"`
+	// (DashboardTheme) - Effective setting value for the workspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+	EffectiveWorkspaceDashboardTheme *AccountSettingV2EffectiveWorkspaceDashboardTheme `pulumi:"effectiveWorkspaceDashboardTheme"`
 	// Effective setting value for workspaceLabel setting. This is the final effective value of setting. To set a value use workspace_label
 	EffectiveWorkspaceLabel *AccountSettingV2EffectiveWorkspaceLabel `pulumi:"effectiveWorkspaceLabel"`
 	// Setting value for integer type setting. This is the setting value set by consumers, check effectiveIntegerVal for final setting value
 	IntegerVal *AccountSettingV2IntegerVal `pulumi:"integerVal"`
-	// Name of the setting
+	// Name of the setting. The settings metadata endpoint lists the names available at each scope
 	Name *string `pulumi:"name"`
 	// Setting value for operationalEmailCustomRecipient setting. This is the setting value set by consumers, check effectiveOperationalEmailCustomRecipient for final setting value
 	OperationalEmailCustomRecipient *AccountSettingV2OperationalEmailCustomRecipient `pulumi:"operationalEmailCustomRecipient"`
 	// Setting value for personalCompute setting. This is the setting value set by consumers, check effectivePersonalCompute for final setting value
 	PersonalCompute *AccountSettingV2PersonalCompute `pulumi:"personalCompute"`
+	// Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+	RepoAllowlistPermission *AccountSettingV2RepoAllowlistPermission `pulumi:"repoAllowlistPermission"`
 	// Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
 	RestrictWorkspaceAdmins *AccountSettingV2RestrictWorkspaceAdmins `pulumi:"restrictWorkspaceAdmins"`
 	// Setting value for string type setting. This is the setting value set by consumers, check effectiveStringVal for final setting value
 	StringVal *AccountSettingV2StringVal `pulumi:"stringVal"`
+	// Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+	WorkspaceDashboardTheme *AccountSettingV2WorkspaceDashboardTheme `pulumi:"workspaceDashboardTheme"`
 	// Setting value for workspaceLabel setting. This is the setting value set by consumers, check effectiveWorkspaceLabel for final setting value
 	WorkspaceLabel *AccountSettingV2WorkspaceLabel `pulumi:"workspaceLabel"`
 }
@@ -218,24 +234,32 @@ type AccountSettingV2State struct {
 	EffectiveOperationalEmailCustomRecipient AccountSettingV2EffectiveOperationalEmailCustomRecipientPtrInput
 	// Effective setting value for personalCompute setting. This is the final effective value of setting. To set a value use personal_compute
 	EffectivePersonalCompute AccountSettingV2EffectivePersonalComputePtrInput
+	// (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+	EffectiveRepoAllowlistPermission AccountSettingV2EffectiveRepoAllowlistPermissionPtrInput
 	// Effective setting value for restrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
 	EffectiveRestrictWorkspaceAdmins AccountSettingV2EffectiveRestrictWorkspaceAdminsPtrInput
 	// (StringMessage) - Effective setting value for string type setting. This is the final effective value of setting. To set a value use string_val
 	EffectiveStringVal AccountSettingV2EffectiveStringValPtrInput
+	// (DashboardTheme) - Effective setting value for the workspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+	EffectiveWorkspaceDashboardTheme AccountSettingV2EffectiveWorkspaceDashboardThemePtrInput
 	// Effective setting value for workspaceLabel setting. This is the final effective value of setting. To set a value use workspace_label
 	EffectiveWorkspaceLabel AccountSettingV2EffectiveWorkspaceLabelPtrInput
 	// Setting value for integer type setting. This is the setting value set by consumers, check effectiveIntegerVal for final setting value
 	IntegerVal AccountSettingV2IntegerValPtrInput
-	// Name of the setting
+	// Name of the setting. The settings metadata endpoint lists the names available at each scope
 	Name pulumi.StringPtrInput
 	// Setting value for operationalEmailCustomRecipient setting. This is the setting value set by consumers, check effectiveOperationalEmailCustomRecipient for final setting value
 	OperationalEmailCustomRecipient AccountSettingV2OperationalEmailCustomRecipientPtrInput
 	// Setting value for personalCompute setting. This is the setting value set by consumers, check effectivePersonalCompute for final setting value
 	PersonalCompute AccountSettingV2PersonalComputePtrInput
+	// Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+	RepoAllowlistPermission AccountSettingV2RepoAllowlistPermissionPtrInput
 	// Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
 	RestrictWorkspaceAdmins AccountSettingV2RestrictWorkspaceAdminsPtrInput
 	// Setting value for string type setting. This is the setting value set by consumers, check effectiveStringVal for final setting value
 	StringVal AccountSettingV2StringValPtrInput
+	// Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+	WorkspaceDashboardTheme AccountSettingV2WorkspaceDashboardThemePtrInput
 	// Setting value for workspaceLabel setting. This is the setting value set by consumers, check effectiveWorkspaceLabel for final setting value
 	WorkspaceLabel AccountSettingV2WorkspaceLabelPtrInput
 }
@@ -277,16 +301,20 @@ type accountSettingV2Args struct {
 	EffectiveWorkspaceLabel *AccountSettingV2EffectiveWorkspaceLabel `pulumi:"effectiveWorkspaceLabel"`
 	// Setting value for integer type setting. This is the setting value set by consumers, check effectiveIntegerVal for final setting value
 	IntegerVal *AccountSettingV2IntegerVal `pulumi:"integerVal"`
-	// Name of the setting
+	// Name of the setting. The settings metadata endpoint lists the names available at each scope
 	Name *string `pulumi:"name"`
 	// Setting value for operationalEmailCustomRecipient setting. This is the setting value set by consumers, check effectiveOperationalEmailCustomRecipient for final setting value
 	OperationalEmailCustomRecipient *AccountSettingV2OperationalEmailCustomRecipient `pulumi:"operationalEmailCustomRecipient"`
 	// Setting value for personalCompute setting. This is the setting value set by consumers, check effectivePersonalCompute for final setting value
 	PersonalCompute *AccountSettingV2PersonalCompute `pulumi:"personalCompute"`
+	// Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+	RepoAllowlistPermission *AccountSettingV2RepoAllowlistPermission `pulumi:"repoAllowlistPermission"`
 	// Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
 	RestrictWorkspaceAdmins *AccountSettingV2RestrictWorkspaceAdmins `pulumi:"restrictWorkspaceAdmins"`
 	// Setting value for string type setting. This is the setting value set by consumers, check effectiveStringVal for final setting value
 	StringVal *AccountSettingV2StringVal `pulumi:"stringVal"`
+	// Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+	WorkspaceDashboardTheme *AccountSettingV2WorkspaceDashboardTheme `pulumi:"workspaceDashboardTheme"`
 	// Setting value for workspaceLabel setting. This is the setting value set by consumers, check effectiveWorkspaceLabel for final setting value
 	WorkspaceLabel *AccountSettingV2WorkspaceLabel `pulumi:"workspaceLabel"`
 }
@@ -319,16 +347,20 @@ type AccountSettingV2Args struct {
 	EffectiveWorkspaceLabel AccountSettingV2EffectiveWorkspaceLabelPtrInput
 	// Setting value for integer type setting. This is the setting value set by consumers, check effectiveIntegerVal for final setting value
 	IntegerVal AccountSettingV2IntegerValPtrInput
-	// Name of the setting
+	// Name of the setting. The settings metadata endpoint lists the names available at each scope
 	Name pulumi.StringPtrInput
 	// Setting value for operationalEmailCustomRecipient setting. This is the setting value set by consumers, check effectiveOperationalEmailCustomRecipient for final setting value
 	OperationalEmailCustomRecipient AccountSettingV2OperationalEmailCustomRecipientPtrInput
 	// Setting value for personalCompute setting. This is the setting value set by consumers, check effectivePersonalCompute for final setting value
 	PersonalCompute AccountSettingV2PersonalComputePtrInput
+	// Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+	RepoAllowlistPermission AccountSettingV2RepoAllowlistPermissionPtrInput
 	// Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
 	RestrictWorkspaceAdmins AccountSettingV2RestrictWorkspaceAdminsPtrInput
 	// Setting value for string type setting. This is the setting value set by consumers, check effectiveStringVal for final setting value
 	StringVal AccountSettingV2StringValPtrInput
+	// Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+	WorkspaceDashboardTheme AccountSettingV2WorkspaceDashboardThemePtrInput
 	// Setting value for workspaceLabel setting. This is the setting value set by consumers, check effectiveWorkspaceLabel for final setting value
 	WorkspaceLabel AccountSettingV2WorkspaceLabelPtrInput
 }
@@ -519,6 +551,13 @@ func (o AccountSettingV2Output) EffectivePersonalCompute() AccountSettingV2Effec
 	}).(AccountSettingV2EffectivePersonalComputePtrOutput)
 }
 
+// (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+func (o AccountSettingV2Output) EffectiveRepoAllowlistPermission() AccountSettingV2EffectiveRepoAllowlistPermissionOutput {
+	return o.ApplyT(func(v *AccountSettingV2) AccountSettingV2EffectiveRepoAllowlistPermissionOutput {
+		return v.EffectiveRepoAllowlistPermission
+	}).(AccountSettingV2EffectiveRepoAllowlistPermissionOutput)
+}
+
 // Effective setting value for restrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
 func (o AccountSettingV2Output) EffectiveRestrictWorkspaceAdmins() AccountSettingV2EffectiveRestrictWorkspaceAdminsPtrOutput {
 	return o.ApplyT(func(v *AccountSettingV2) AccountSettingV2EffectiveRestrictWorkspaceAdminsPtrOutput {
@@ -529,6 +568,13 @@ func (o AccountSettingV2Output) EffectiveRestrictWorkspaceAdmins() AccountSettin
 // (StringMessage) - Effective setting value for string type setting. This is the final effective value of setting. To set a value use string_val
 func (o AccountSettingV2Output) EffectiveStringVal() AccountSettingV2EffectiveStringValOutput {
 	return o.ApplyT(func(v *AccountSettingV2) AccountSettingV2EffectiveStringValOutput { return v.EffectiveStringVal }).(AccountSettingV2EffectiveStringValOutput)
+}
+
+// (DashboardTheme) - Effective setting value for the workspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+func (o AccountSettingV2Output) EffectiveWorkspaceDashboardTheme() AccountSettingV2EffectiveWorkspaceDashboardThemeOutput {
+	return o.ApplyT(func(v *AccountSettingV2) AccountSettingV2EffectiveWorkspaceDashboardThemeOutput {
+		return v.EffectiveWorkspaceDashboardTheme
+	}).(AccountSettingV2EffectiveWorkspaceDashboardThemeOutput)
 }
 
 // Effective setting value for workspaceLabel setting. This is the final effective value of setting. To set a value use workspace_label
@@ -543,7 +589,7 @@ func (o AccountSettingV2Output) IntegerVal() AccountSettingV2IntegerValPtrOutput
 	return o.ApplyT(func(v *AccountSettingV2) AccountSettingV2IntegerValPtrOutput { return v.IntegerVal }).(AccountSettingV2IntegerValPtrOutput)
 }
 
-// Name of the setting
+// Name of the setting. The settings metadata endpoint lists the names available at each scope
 func (o AccountSettingV2Output) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccountSettingV2) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -560,6 +606,13 @@ func (o AccountSettingV2Output) PersonalCompute() AccountSettingV2PersonalComput
 	return o.ApplyT(func(v *AccountSettingV2) AccountSettingV2PersonalComputePtrOutput { return v.PersonalCompute }).(AccountSettingV2PersonalComputePtrOutput)
 }
 
+// Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+func (o AccountSettingV2Output) RepoAllowlistPermission() AccountSettingV2RepoAllowlistPermissionPtrOutput {
+	return o.ApplyT(func(v *AccountSettingV2) AccountSettingV2RepoAllowlistPermissionPtrOutput {
+		return v.RepoAllowlistPermission
+	}).(AccountSettingV2RepoAllowlistPermissionPtrOutput)
+}
+
 // Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
 func (o AccountSettingV2Output) RestrictWorkspaceAdmins() AccountSettingV2RestrictWorkspaceAdminsPtrOutput {
 	return o.ApplyT(func(v *AccountSettingV2) AccountSettingV2RestrictWorkspaceAdminsPtrOutput {
@@ -570,6 +623,13 @@ func (o AccountSettingV2Output) RestrictWorkspaceAdmins() AccountSettingV2Restri
 // Setting value for string type setting. This is the setting value set by consumers, check effectiveStringVal for final setting value
 func (o AccountSettingV2Output) StringVal() AccountSettingV2StringValPtrOutput {
 	return o.ApplyT(func(v *AccountSettingV2) AccountSettingV2StringValPtrOutput { return v.StringVal }).(AccountSettingV2StringValPtrOutput)
+}
+
+// Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+func (o AccountSettingV2Output) WorkspaceDashboardTheme() AccountSettingV2WorkspaceDashboardThemePtrOutput {
+	return o.ApplyT(func(v *AccountSettingV2) AccountSettingV2WorkspaceDashboardThemePtrOutput {
+		return v.WorkspaceDashboardTheme
+	}).(AccountSettingV2WorkspaceDashboardThemePtrOutput)
 }
 
 // Setting value for workspaceLabel setting. This is the setting value set by consumers, check effectiveWorkspaceLabel for final setting value

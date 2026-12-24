@@ -436,21 +436,17 @@ func Provider() tfbridge.ProviderInfo {
 
 	// This is another instance of pulumi/pulumi-terraform-bridge#2803 where
 	// generated nested field metadata lands on .Fields instead of .Elem.Fields.
-	// The "ids" traversal above creates the ingress and ingress_dry_run
-	// SchemaInfo paths by visiting their nested principal_id fields.
-	prov.P.ResourcesMap().Range(func(key string, _ shim.Resource) bool {
-		if key != "databricks_account_network_policy" {
-			return true
+	// The ID traversals create these paths for nested principal_id and workspace_id fields.
+	for key, fields := range map[string][]string{
+		"databricks_account_network_policy": {"ingress", "ingress_dry_run", "cross_workspace_policy"},
+		"databricks_lakewatch_alert_config": {"system_alert_export_config", "security_alert_export_config"},
+	} {
+		if resInfo := prov.Resources[key]; resInfo != nil {
+			for _, fieldName := range fields {
+				moveFieldsToElemRecursive(resInfo.Fields[fieldName])
+			}
 		}
-		resInfo, ok := prov.Resources[key]
-		if !ok {
-			return true
-		}
-		for _, fieldName := range []string{"ingress", "ingress_dry_run"} {
-			moveFieldsToElemRecursive(resInfo.Fields[fieldName])
-		}
-		return true
-	})
+	}
 
 	return prov
 }

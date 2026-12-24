@@ -20,8 +20,10 @@ import com.pulumi.databricks.inputs.AccountSettingV2EffectiveWorkspaceLabelArgs;
 import com.pulumi.databricks.inputs.AccountSettingV2IntegerValArgs;
 import com.pulumi.databricks.inputs.AccountSettingV2OperationalEmailCustomRecipientArgs;
 import com.pulumi.databricks.inputs.AccountSettingV2PersonalComputeArgs;
+import com.pulumi.databricks.inputs.AccountSettingV2RepoAllowlistPermissionArgs;
 import com.pulumi.databricks.inputs.AccountSettingV2RestrictWorkspaceAdminsArgs;
 import com.pulumi.databricks.inputs.AccountSettingV2StringValArgs;
+import com.pulumi.databricks.inputs.AccountSettingV2WorkspaceDashboardThemeArgs;
 import com.pulumi.databricks.inputs.AccountSettingV2WorkspaceLabelArgs;
 import java.lang.String;
 import java.util.Objects;
@@ -229,14 +231,14 @@ public final class AccountSettingV2Args extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Name of the setting
+     * Name of the setting. The settings metadata endpoint lists the names available at each scope
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of the setting
+     * @return Name of the setting. The settings metadata endpoint lists the names available at each scope
      * 
      */
     public Optional<Output<String>> name() {
@@ -274,6 +276,21 @@ public final class AccountSettingV2Args extends com.pulumi.resources.ResourceArg
     }
 
     /**
+     * Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+     * 
+     */
+    @Import(name="repoAllowlistPermission")
+    private @Nullable Output<AccountSettingV2RepoAllowlistPermissionArgs> repoAllowlistPermission;
+
+    /**
+     * @return Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+     * 
+     */
+    public Optional<Output<AccountSettingV2RepoAllowlistPermissionArgs>> repoAllowlistPermission() {
+        return Optional.ofNullable(this.repoAllowlistPermission);
+    }
+
+    /**
      * Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
      * 
      */
@@ -301,6 +318,21 @@ public final class AccountSettingV2Args extends com.pulumi.resources.ResourceArg
      */
     public Optional<Output<AccountSettingV2StringValArgs>> stringVal() {
         return Optional.ofNullable(this.stringVal);
+    }
+
+    /**
+     * Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+     * 
+     */
+    @Import(name="workspaceDashboardTheme")
+    private @Nullable Output<AccountSettingV2WorkspaceDashboardThemeArgs> workspaceDashboardTheme;
+
+    /**
+     * @return Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+     * 
+     */
+    public Optional<Output<AccountSettingV2WorkspaceDashboardThemeArgs>> workspaceDashboardTheme() {
+        return Optional.ofNullable(this.workspaceDashboardTheme);
     }
 
     /**
@@ -337,8 +369,10 @@ public final class AccountSettingV2Args extends com.pulumi.resources.ResourceArg
         this.name = $.name;
         this.operationalEmailCustomRecipient = $.operationalEmailCustomRecipient;
         this.personalCompute = $.personalCompute;
+        this.repoAllowlistPermission = $.repoAllowlistPermission;
         this.restrictWorkspaceAdmins = $.restrictWorkspaceAdmins;
         this.stringVal = $.stringVal;
+        this.workspaceDashboardTheme = $.workspaceDashboardTheme;
         this.workspaceLabel = $.workspaceLabel;
     }
 
@@ -634,7 +668,7 @@ public final class AccountSettingV2Args extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name Name of the setting
+         * @param name Name of the setting. The settings metadata endpoint lists the names available at each scope
          * 
          * @return builder
          * 
@@ -645,7 +679,7 @@ public final class AccountSettingV2Args extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name Name of the setting
+         * @param name Name of the setting. The settings metadata endpoint lists the names available at each scope
          * 
          * @return builder
          * 
@@ -697,6 +731,27 @@ public final class AccountSettingV2Args extends com.pulumi.resources.ResourceArg
         }
 
         /**
+         * @param repoAllowlistPermission Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+         * 
+         * @return builder
+         * 
+         */
+        public Builder repoAllowlistPermission(@Nullable Output<AccountSettingV2RepoAllowlistPermissionArgs> repoAllowlistPermission) {
+            $.repoAllowlistPermission = repoAllowlistPermission;
+            return this;
+        }
+
+        /**
+         * @param repoAllowlistPermission Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+         * 
+         * @return builder
+         * 
+         */
+        public Builder repoAllowlistPermission(AccountSettingV2RepoAllowlistPermissionArgs repoAllowlistPermission) {
+            return repoAllowlistPermission(Output.of(repoAllowlistPermission));
+        }
+
+        /**
          * @param restrictWorkspaceAdmins Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
          * 
          * @return builder
@@ -736,6 +791,27 @@ public final class AccountSettingV2Args extends com.pulumi.resources.ResourceArg
          */
         public Builder stringVal(AccountSettingV2StringValArgs stringVal) {
             return stringVal(Output.of(stringVal));
+        }
+
+        /**
+         * @param workspaceDashboardTheme Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+         * 
+         * @return builder
+         * 
+         */
+        public Builder workspaceDashboardTheme(@Nullable Output<AccountSettingV2WorkspaceDashboardThemeArgs> workspaceDashboardTheme) {
+            $.workspaceDashboardTheme = workspaceDashboardTheme;
+            return this;
+        }
+
+        /**
+         * @param workspaceDashboardTheme Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+         * 
+         * @return builder
+         * 
+         */
+        public Builder workspaceDashboardTheme(AccountSettingV2WorkspaceDashboardThemeArgs workspaceDashboardTheme) {
+            return workspaceDashboardTheme(Output.of(workspaceDashboardTheme));
         }
 
         /**

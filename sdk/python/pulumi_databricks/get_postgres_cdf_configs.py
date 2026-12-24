@@ -99,7 +99,8 @@ def get_postgres_cdf_configs(page_size: Optional[_builtins.int] = None,
     ```
 
 
-    :param _builtins.int page_size: Maximum number of CdfConfigs to return
+    :param _builtins.int page_size: Maximum number of CdfConfigs to return. Defaults to 50 when unset or zero,
+           and larger values are capped at 50. Negative values are rejected
     :param _builtins.str parent: The parent database to list CdfConfigs for.
            Format: projects/{project}/branches/{branch}/databases/{database}
     :param Union['GetPostgresCdfConfigsProviderConfigArgs', 'GetPostgresCdfConfigsProviderConfigArgsDict', 'outputs.GetPostgresCdfConfigsProviderConfigResult'] provider_config: Configure the provider for management through account provider.
@@ -140,7 +141,8 @@ def get_postgres_cdf_configs_output(page_size: pulumi.Input[Optional[_builtins.i
     ```
 
 
-    :param _builtins.int page_size: Maximum number of CdfConfigs to return
+    :param _builtins.int page_size: Maximum number of CdfConfigs to return. Defaults to 50 when unset or zero,
+           and larger values are capped at 50. Negative values are rejected
     :param _builtins.str parent: The parent database to list CdfConfigs for.
            Format: projects/{project}/branches/{branch}/databases/{database}
     :param Union['GetPostgresCdfConfigsProviderConfigArgs', 'GetPostgresCdfConfigsProviderConfigArgsDict', 'outputs.GetPostgresCdfConfigsProviderConfigResult'] provider_config: Configure the provider for management through account provider.

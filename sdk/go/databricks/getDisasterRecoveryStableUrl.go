@@ -61,7 +61,9 @@ func LookupDisasterRecoveryStableUrl(ctx *pulumi.Context, args *LookupDisasterRe
 // A collection of arguments for invoking getDisasterRecoveryStableUrl.
 type LookupDisasterRecoveryStableUrlArgs struct {
 	// Fully qualified resource name.
-	// Format: accounts/{account_id}/stable-urls/{stable_url_id}
+	// Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+	// The server builds the name from `stableUrlId` on create and ignores any
+	// value set in the create request
 	Name string `pulumi:"name"`
 }
 
@@ -84,7 +86,9 @@ type LookupDisasterRecoveryStableUrlResult struct {
 	// responses
 	InitialWorkspaceId string `pulumi:"initialWorkspaceId"`
 	// (string) - Fully qualified resource name.
-	// Format: accounts/{account_id}/stable-urls/{stable_url_id}
+	// Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+	// The server builds the name from `stableUrlId` on create and ignores any
+	// value set in the create request
 	Name string `pulumi:"name"`
 	// (string) - The stable workspace ID for this stable URL. Generated on creation and
 	// immutable thereafter; identifies the URL across failovers and is the same
@@ -106,7 +110,9 @@ func LookupDisasterRecoveryStableUrlOutput(ctx *pulumi.Context, args LookupDisas
 // A collection of arguments for invoking getDisasterRecoveryStableUrl.
 type LookupDisasterRecoveryStableUrlOutputArgs struct {
 	// Fully qualified resource name.
-	// Format: accounts/{account_id}/stable-urls/{stable_url_id}
+	// Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+	// The server builds the name from `stableUrlId` on create and ignores any
+	// value set in the create request
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -155,7 +161,9 @@ func (o LookupDisasterRecoveryStableUrlResultOutput) InitialWorkspaceId() pulumi
 }
 
 // (string) - Fully qualified resource name.
-// Format: accounts/{account_id}/stable-urls/{stable_url_id}
+// Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+// The server builds the name from `stableUrlId` on create and ignores any
+// value set in the create request
 func (o LookupDisasterRecoveryStableUrlResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDisasterRecoveryStableUrlResult) string { return v.Name }).(pulumi.StringOutput)
 }

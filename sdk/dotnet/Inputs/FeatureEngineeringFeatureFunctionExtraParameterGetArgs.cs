@@ -12,9 +12,6 @@ namespace Pulumi.Databricks.Inputs
 
     public sealed class FeatureEngineeringFeatureFunctionExtraParameterGetArgs : global::Pulumi.ResourceArgs
     {
-        /// <summary>
-        /// The name of the parameter
-        /// </summary>
         [Input("key", required: true)]
         public Input<string> Key { get; set; } = null!;
 

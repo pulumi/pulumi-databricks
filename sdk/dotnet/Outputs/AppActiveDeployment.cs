@@ -40,6 +40,12 @@ namespace Pulumi.Databricks.Outputs
         /// The deployment mode (`AUTO_SYNC` or `SNAPSHOT`).
         /// </summary>
         public readonly string? Mode;
+        public readonly bool? ScanIntegrityProtected;
+        public readonly bool? ScanOmittedCountIsLowerBound;
+        public readonly int? ScanOmittedFindingsCount;
+        public readonly string? ScanStatus;
+        public readonly int? ScanSuppressedFindingsCount;
+        public readonly string? ScanVulnerabilityDbUpdateTime;
         /// <summary>
         /// Workspace filesystem path of the source code to deploy from, as an alternative to Git-based deployment (`GitRepository`/`GitSource`). This value is not returned by the service; the workspace path of the last active deployment is exported as `DefaultSourceCodePath`.
         /// </summary>
@@ -73,6 +79,18 @@ namespace Pulumi.Databricks.Outputs
 
             string? mode,
 
+            bool? scanIntegrityProtected,
+
+            bool? scanOmittedCountIsLowerBound,
+
+            int? scanOmittedFindingsCount,
+
+            string? scanStatus,
+
+            int? scanSuppressedFindingsCount,
+
+            string? scanVulnerabilityDbUpdateTime,
+
             string? sourceCodePath,
 
             Outputs.AppActiveDeploymentStatus? status,
@@ -88,6 +106,12 @@ namespace Pulumi.Databricks.Outputs
             GitSource = gitSource;
             HealthCheck = healthCheck;
             Mode = mode;
+            ScanIntegrityProtected = scanIntegrityProtected;
+            ScanOmittedCountIsLowerBound = scanOmittedCountIsLowerBound;
+            ScanOmittedFindingsCount = scanOmittedFindingsCount;
+            ScanStatus = scanStatus;
+            ScanSuppressedFindingsCount = scanSuppressedFindingsCount;
+            ScanVulnerabilityDbUpdateTime = scanVulnerabilityDbUpdateTime;
             SourceCodePath = sourceCodePath;
             Status = status;
             UpdateTime = updateTime;

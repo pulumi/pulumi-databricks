@@ -6,14 +6,24 @@ package com.pulumi.databricks.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinctArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinctArgs Empty = new FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinctArgs();
+
+    @Import(name="ignoreNulls")
+    private @Nullable Output<Boolean> ignoreNulls;
+
+    public Optional<Output<Boolean>> ignoreNulls() {
+        return Optional.ofNullable(this.ignoreNulls);
+    }
 
     @Import(name="input", required=true)
     private Output<String> input;
@@ -32,6 +42,7 @@ public final class FeatureEngineeringFeatureFunctionAggregationFunctionFirstDist
     private FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinctArgs() {}
 
     private FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinctArgs(FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinctArgs $) {
+        this.ignoreNulls = $.ignoreNulls;
         this.input = $.input;
         this.n = $.n;
     }
@@ -52,6 +63,15 @@ public final class FeatureEngineeringFeatureFunctionAggregationFunctionFirstDist
 
         public Builder(FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinctArgs defaults) {
             $ = new FeatureEngineeringFeatureFunctionAggregationFunctionFirstDistinctArgs(Objects.requireNonNull(defaults));
+        }
+
+        public Builder ignoreNulls(@Nullable Output<Boolean> ignoreNulls) {
+            $.ignoreNulls = ignoreNulls;
+            return this;
+        }
+
+        public Builder ignoreNulls(Boolean ignoreNulls) {
+            return ignoreNulls(Output.of(ignoreNulls));
         }
 
         public Builder input(Output<String> input) {

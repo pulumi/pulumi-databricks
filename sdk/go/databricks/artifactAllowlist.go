@@ -16,9 +16,11 @@ import (
 //
 // In Databricks Runtime 13.3 and above, you can add libraries and init scripts to the allowlist in UC so that users can leverage these artifacts on compute configured with shared access mode.
 //
-// > It is required to define all allowlist for an artifact type in a single resource, otherwise Pulumi cannot guarantee config drift prevention.
+// An artifact allowlist belongs to the Unity Catalog metastore, not to a workspace, so every workspace assigned to the metastore shares it. Define one `ArtifactAllowlist` resource per metastore and artifact type, and list all of that type's matchers in it.
 //
-// > This resource can only be used with a workspace-level provider!
+// > Each apply replaces the whole allowlist for the artifact type. If the same metastore and artifact type is defined in more than one resource, for example in the configurations of several workspaces on one metastore, each apply overwrites the others and Pulumi reports drift.
+//
+// > This resource calls the API of a workspace assigned to the metastore. Use it with a workspace-level provider, or with an account-level provider and `providerConfig`.
 //
 // ## Example Usage
 //

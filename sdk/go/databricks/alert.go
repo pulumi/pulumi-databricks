@@ -16,7 +16,7 @@ import (
 //
 // This resource allows you to manage [Databricks SQL Alerts](https://docs.databricks.com/en/sql/user/alerts/index.html).  It supersedes SqlAlert resource - see migration guide below for more details.
 //
-// > This resource can only be used with a workspace-level provider!
+// > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
 //
 // ## Example Usage
 //
@@ -258,7 +258,7 @@ type Alert struct {
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
 	// The workspace state of the alert. Used for tracking trashed status. (Possible values are `ACTIVE` or `TRASHED`).
 	LifecycleState pulumi.StringOutput `pulumi:"lifecycleState"`
-	// Whether to notify alert subscribers when alert returns back to normal.
+	// Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
 	NotifyOnOk pulumi.BoolPtrOutput `pulumi:"notifyOnOk"`
 	// Alert owner's username.
 	OwnerUserName pulumi.StringPtrOutput `pulumi:"ownerUserName"`
@@ -329,7 +329,7 @@ type alertState struct {
 	DisplayName *string `pulumi:"displayName"`
 	// The workspace state of the alert. Used for tracking trashed status. (Possible values are `ACTIVE` or `TRASHED`).
 	LifecycleState *string `pulumi:"lifecycleState"`
-	// Whether to notify alert subscribers when alert returns back to normal.
+	// Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
 	NotifyOnOk *bool `pulumi:"notifyOnOk"`
 	// Alert owner's username.
 	OwnerUserName *string `pulumi:"ownerUserName"`
@@ -362,7 +362,7 @@ type AlertState struct {
 	DisplayName pulumi.StringPtrInput
 	// The workspace state of the alert. Used for tracking trashed status. (Possible values are `ACTIVE` or `TRASHED`).
 	LifecycleState pulumi.StringPtrInput
-	// Whether to notify alert subscribers when alert returns back to normal.
+	// Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
 	NotifyOnOk pulumi.BoolPtrInput
 	// Alert owner's username.
 	OwnerUserName pulumi.StringPtrInput
@@ -401,7 +401,7 @@ type alertArgs struct {
 	CustomSubject *string `pulumi:"customSubject"`
 	// Name of the alert.
 	DisplayName string `pulumi:"displayName"`
-	// Whether to notify alert subscribers when alert returns back to normal.
+	// Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
 	NotifyOnOk *bool `pulumi:"notifyOnOk"`
 	// Alert owner's username.
 	OwnerUserName *string `pulumi:"ownerUserName"`
@@ -425,7 +425,7 @@ type AlertArgs struct {
 	CustomSubject pulumi.StringPtrInput
 	// Name of the alert.
 	DisplayName pulumi.StringInput
-	// Whether to notify alert subscribers when alert returns back to normal.
+	// Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
 	NotifyOnOk pulumi.BoolPtrInput
 	// Alert owner's username.
 	OwnerUserName pulumi.StringPtrInput
@@ -556,7 +556,7 @@ func (o AlertOutput) LifecycleState() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringOutput { return v.LifecycleState }).(pulumi.StringOutput)
 }
 
-// Whether to notify alert subscribers when alert returns back to normal.
+// Whether to notify alert subscribers when alert returns back to normal. Default is `true`.
 func (o AlertOutput) NotifyOnOk() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Alert) pulumi.BoolPtrOutput { return v.NotifyOnOk }).(pulumi.BoolPtrOutput)
 }

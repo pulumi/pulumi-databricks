@@ -28,11 +28,11 @@ class WarehousesDefaultWarehouseOverrideArgs:
         """
         The set of arguments for constructing a WarehousesDefaultWarehouseOverride resource.
 
-        :param pulumi.Input[_builtins.str] default_warehouse_override_id: The ID component of the resource name (user ID)
+        :param pulumi.Input[_builtins.str] default_warehouse_override_id: The numeric ID of the user that the override applies to. It is the last component of `name`
         :param pulumi.Input[_builtins.str] type: The type of override behavior. Possible values are: `CUSTOM`, `LAST_SELECTED`
         :param pulumi.Input['WarehousesDefaultWarehouseOverrideProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
-        :param pulumi.Input[_builtins.str] warehouse_id: The specific warehouse ID when type is CUSTOM.
-               Not set for LAST_SELECTED type
+        :param pulumi.Input[_builtins.str] warehouse_id: The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+               and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
         """
         pulumi.set(__self__, "default_warehouse_override_id", default_warehouse_override_id)
         pulumi.set(__self__, "type", type)
@@ -45,7 +45,7 @@ class WarehousesDefaultWarehouseOverrideArgs:
     @pulumi.getter(name="defaultWarehouseOverrideId")
     def default_warehouse_override_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID component of the resource name (user ID)
+        The numeric ID of the user that the override applies to. It is the last component of `name`
         """
         return pulumi.get(self, "default_warehouse_override_id")
 
@@ -81,8 +81,8 @@ class WarehousesDefaultWarehouseOverrideArgs:
     @pulumi.getter(name="warehouseId")
     def warehouse_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The specific warehouse ID when type is CUSTOM.
-        Not set for LAST_SELECTED type
+        The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+        and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
         """
         return pulumi.get(self, "warehouse_id")
 
@@ -102,13 +102,14 @@ class _WarehousesDefaultWarehouseOverrideState:
         """
         Input properties used for looking up and filtering WarehousesDefaultWarehouseOverride resources.
 
-        :param pulumi.Input[_builtins.str] default_warehouse_override_id: The ID component of the resource name (user ID)
+        :param pulumi.Input[_builtins.str] default_warehouse_override_id: The numeric ID of the user that the override applies to. It is the last component of `name`
         :param pulumi.Input[_builtins.str] name: (string) - The resource name of the default warehouse override.
                Format: default-warehouse-overrides/{default_warehouse_override_id}
+               Responses always contain the numeric user ID, even when the request used `me`
         :param pulumi.Input['WarehousesDefaultWarehouseOverrideProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[_builtins.str] type: The type of override behavior. Possible values are: `CUSTOM`, `LAST_SELECTED`
-        :param pulumi.Input[_builtins.str] warehouse_id: The specific warehouse ID when type is CUSTOM.
-               Not set for LAST_SELECTED type
+        :param pulumi.Input[_builtins.str] warehouse_id: The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+               and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
         """
         if default_warehouse_override_id is not None:
             pulumi.set(__self__, "default_warehouse_override_id", default_warehouse_override_id)
@@ -125,7 +126,7 @@ class _WarehousesDefaultWarehouseOverrideState:
     @pulumi.getter(name="defaultWarehouseOverrideId")
     def default_warehouse_override_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID component of the resource name (user ID)
+        The numeric ID of the user that the override applies to. It is the last component of `name`
         """
         return pulumi.get(self, "default_warehouse_override_id")
 
@@ -139,6 +140,7 @@ class _WarehousesDefaultWarehouseOverrideState:
         """
         (string) - The resource name of the default warehouse override.
         Format: default-warehouse-overrides/{default_warehouse_override_id}
+        Responses always contain the numeric user ID, even when the request used `me`
         """
         return pulumi.get(self, "name")
 
@@ -174,8 +176,8 @@ class _WarehousesDefaultWarehouseOverrideState:
     @pulumi.getter(name="warehouseId")
     def warehouse_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The specific warehouse ID when type is CUSTOM.
-        Not set for LAST_SELECTED type
+        The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+        and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
         """
         return pulumi.get(self, "warehouse_id")
 
@@ -239,11 +241,11 @@ class WarehousesDefaultWarehouseOverride(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] default_warehouse_override_id: The ID component of the resource name (user ID)
+        :param pulumi.Input[_builtins.str] default_warehouse_override_id: The numeric ID of the user that the override applies to. It is the last component of `name`
         :param pulumi.Input[Union['WarehousesDefaultWarehouseOverrideProviderConfigArgs', 'WarehousesDefaultWarehouseOverrideProviderConfigArgsDict', 'outputs.WarehousesDefaultWarehouseOverrideProviderConfig']] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[_builtins.str] type: The type of override behavior. Possible values are: `CUSTOM`, `LAST_SELECTED`
-        :param pulumi.Input[_builtins.str] warehouse_id: The specific warehouse ID when type is CUSTOM.
-               Not set for LAST_SELECTED type
+        :param pulumi.Input[_builtins.str] warehouse_id: The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+               and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
         """
         ...
     @overload
@@ -352,13 +354,14 @@ class WarehousesDefaultWarehouseOverride(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] default_warehouse_override_id: The ID component of the resource name (user ID)
+        :param pulumi.Input[_builtins.str] default_warehouse_override_id: The numeric ID of the user that the override applies to. It is the last component of `name`
         :param pulumi.Input[_builtins.str] name: (string) - The resource name of the default warehouse override.
                Format: default-warehouse-overrides/{default_warehouse_override_id}
+               Responses always contain the numeric user ID, even when the request used `me`
         :param pulumi.Input[Union['WarehousesDefaultWarehouseOverrideProviderConfigArgs', 'WarehousesDefaultWarehouseOverrideProviderConfigArgsDict', 'outputs.WarehousesDefaultWarehouseOverrideProviderConfig']] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[_builtins.str] type: The type of override behavior. Possible values are: `CUSTOM`, `LAST_SELECTED`
-        :param pulumi.Input[_builtins.str] warehouse_id: The specific warehouse ID when type is CUSTOM.
-               Not set for LAST_SELECTED type
+        :param pulumi.Input[_builtins.str] warehouse_id: The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+               and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -391,7 +394,7 @@ class WarehousesDefaultWarehouseOverride(pulumi.CustomResource):
     @pulumi.getter(name="defaultWarehouseOverrideId")
     def default_warehouse_override_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID component of the resource name (user ID)
+        The numeric ID of the user that the override applies to. It is the last component of `name`
         """
         return pulumi.get(self, "default_warehouse_override_id")
 
@@ -401,6 +404,7 @@ class WarehousesDefaultWarehouseOverride(pulumi.CustomResource):
         """
         (string) - The resource name of the default warehouse override.
         Format: default-warehouse-overrides/{default_warehouse_override_id}
+        Responses always contain the numeric user ID, even when the request used `me`
         """
         return pulumi.get(self, "name")
 
@@ -424,8 +428,8 @@ class WarehousesDefaultWarehouseOverride(pulumi.CustomResource):
     @pulumi.getter(name="warehouseId")
     def warehouse_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The specific warehouse ID when type is CUSTOM.
-        Not set for LAST_SELECTED type
+        The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+        and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
         """
         return pulumi.get(self, "warehouse_id")
 

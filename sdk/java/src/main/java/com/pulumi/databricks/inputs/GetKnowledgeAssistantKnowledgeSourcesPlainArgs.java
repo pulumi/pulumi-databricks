@@ -17,9 +17,21 @@ public final class GetKnowledgeAssistantKnowledgeSourcesPlainArgs extends com.pu
 
     public static final GetKnowledgeAssistantKnowledgeSourcesPlainArgs Empty = new GetKnowledgeAssistantKnowledgeSourcesPlainArgs();
 
+    /**
+     * The maximum number of knowledge sources to return.
+     * If unspecified, at most 100 knowledge sources will be returned.
+     * The maximum value is 100; values above 100 will be coerced to 100
+     * 
+     */
     @Import(name="pageSize")
     private @Nullable Integer pageSize;
 
+    /**
+     * @return The maximum number of knowledge sources to return.
+     * If unspecified, at most 100 knowledge sources will be returned.
+     * The maximum value is 100; values above 100 will be coerced to 100
+     * 
+     */
     public Optional<Integer> pageSize() {
         return Optional.ofNullable(this.pageSize);
     }
@@ -82,6 +94,14 @@ public final class GetKnowledgeAssistantKnowledgeSourcesPlainArgs extends com.pu
             $ = new GetKnowledgeAssistantKnowledgeSourcesPlainArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param pageSize The maximum number of knowledge sources to return.
+         * If unspecified, at most 100 knowledge sources will be returned.
+         * The maximum value is 100; values above 100 will be coerced to 100
+         * 
+         * @return builder
+         * 
+         */
         public Builder pageSize(@Nullable Integer pageSize) {
             $.pageSize = pageSize;
             return this;

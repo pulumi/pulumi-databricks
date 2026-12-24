@@ -18,12 +18,98 @@ public final class SchemaProviderConfigArgs extends com.pulumi.resources.Resourc
     /**
      * Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
      * 
+     * Omitting `secretStorage` on create or removing a previously configured block selects the Databricks-managed default. Removing an external storage block disconnects the schema from its external secret manager. Imported secrets become unavailable through the schema. Their values remain in the external secret manager.
+     * 
+     * A schema must contain no secrets before switching from managed to external storage. If a connection is renamed, Pulumi plans to restore the configured name. Update the configuration to follow the rename. If another connection takes the old name, applying the plan can bind the schema to that connection.
+     * 
+     * For example, to import secrets through an existing secret-manager connection:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.Schema;
+     * import com.pulumi.databricks.SchemaArgs;
+     * import com.pulumi.databricks.inputs.SchemaSecretStorageArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var secrets = new Schema("secrets", SchemaArgs.builder()
+     *             .catalogName(sandbox.get("name"))
+     *             .name("application_secrets")
+     *             .secretStorage(SchemaSecretStorageArgs.builder()
+     *                 .storageType("STORAGE_TYPE_EXTERNAL")
+     *                 .connectionName(secretManager.get("name"))
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
      */
     @Import(name="workspaceId")
     private @Nullable Output<String> workspaceId;
 
     /**
      * @return Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+     * 
+     * Omitting `secretStorage` on create or removing a previously configured block selects the Databricks-managed default. Removing an external storage block disconnects the schema from its external secret manager. Imported secrets become unavailable through the schema. Their values remain in the external secret manager.
+     * 
+     * A schema must contain no secrets before switching from managed to external storage. If a connection is renamed, Pulumi plans to restore the configured name. Update the configuration to follow the rename. If another connection takes the old name, applying the plan can bind the schema to that connection.
+     * 
+     * For example, to import secrets through an existing secret-manager connection:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.Schema;
+     * import com.pulumi.databricks.SchemaArgs;
+     * import com.pulumi.databricks.inputs.SchemaSecretStorageArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var secrets = new Schema("secrets", SchemaArgs.builder()
+     *             .catalogName(sandbox.get("name"))
+     *             .name("application_secrets")
+     *             .secretStorage(SchemaSecretStorageArgs.builder()
+     *                 .storageType("STORAGE_TYPE_EXTERNAL")
+     *                 .connectionName(secretManager.get("name"))
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
      * 
      */
     public Optional<Output<String>> workspaceId() {
@@ -57,6 +143,49 @@ public final class SchemaProviderConfigArgs extends com.pulumi.resources.Resourc
         /**
          * @param workspaceId Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
          * 
+         * Omitting `secretStorage` on create or removing a previously configured block selects the Databricks-managed default. Removing an external storage block disconnects the schema from its external secret manager. Imported secrets become unavailable through the schema. Their values remain in the external secret manager.
+         * 
+         * A schema must contain no secrets before switching from managed to external storage. If a connection is renamed, Pulumi plans to restore the configured name. Update the configuration to follow the rename. If another connection takes the old name, applying the plan can bind the schema to that connection.
+         * 
+         * For example, to import secrets through an existing secret-manager connection:
+         * 
+         * <pre>
+         * {@code
+         * package generated_program;
+         * 
+         * import com.pulumi.Context;
+         * import com.pulumi.Pulumi;
+         * import com.pulumi.core.Output;
+         * import com.pulumi.databricks.Schema;
+         * import com.pulumi.databricks.SchemaArgs;
+         * import com.pulumi.databricks.inputs.SchemaSecretStorageArgs;
+         * import java.util.ArrayList;
+         * import java.util.Arrays;
+         * import java.util.Map;
+         * import java.io.File;
+         * import java.nio.file.Files;
+         * import java.nio.file.Paths;
+         * 
+         * public class App {
+         *     public static void main(String[] args) {
+         *         Pulumi.run(App::stack);
+         *     }
+         * 
+         *     public static void stack(Context ctx) {
+         *         var secrets = new Schema("secrets", SchemaArgs.builder()
+         *             .catalogName(sandbox.get("name"))
+         *             .name("application_secrets")
+         *             .secretStorage(SchemaSecretStorageArgs.builder()
+         *                 .storageType("STORAGE_TYPE_EXTERNAL")
+         *                 .connectionName(secretManager.get("name"))
+         *                 .build())
+         *             .build());
+         * 
+         *     }
+         * }
+         * }
+         * </pre>
+         * 
          * @return builder
          * 
          */
@@ -67,6 +196,49 @@ public final class SchemaProviderConfigArgs extends com.pulumi.resources.Resourc
 
         /**
          * @param workspaceId Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
+         * 
+         * Omitting `secretStorage` on create or removing a previously configured block selects the Databricks-managed default. Removing an external storage block disconnects the schema from its external secret manager. Imported secrets become unavailable through the schema. Their values remain in the external secret manager.
+         * 
+         * A schema must contain no secrets before switching from managed to external storage. If a connection is renamed, Pulumi plans to restore the configured name. Update the configuration to follow the rename. If another connection takes the old name, applying the plan can bind the schema to that connection.
+         * 
+         * For example, to import secrets through an existing secret-manager connection:
+         * 
+         * <pre>
+         * {@code
+         * package generated_program;
+         * 
+         * import com.pulumi.Context;
+         * import com.pulumi.Pulumi;
+         * import com.pulumi.core.Output;
+         * import com.pulumi.databricks.Schema;
+         * import com.pulumi.databricks.SchemaArgs;
+         * import com.pulumi.databricks.inputs.SchemaSecretStorageArgs;
+         * import java.util.ArrayList;
+         * import java.util.Arrays;
+         * import java.util.Map;
+         * import java.io.File;
+         * import java.nio.file.Files;
+         * import java.nio.file.Paths;
+         * 
+         * public class App {
+         *     public static void main(String[] args) {
+         *         Pulumi.run(App::stack);
+         *     }
+         * 
+         *     public static void stack(Context ctx) {
+         *         var secrets = new Schema("secrets", SchemaArgs.builder()
+         *             .catalogName(sandbox.get("name"))
+         *             .name("application_secrets")
+         *             .secretStorage(SchemaSecretStorageArgs.builder()
+         *                 .storageType("STORAGE_TYPE_EXTERNAL")
+         *                 .connectionName(secretManager.get("name"))
+         *                 .build())
+         *             .build());
+         * 
+         *     }
+         * }
+         * }
+         * </pre>
          * 
          * @return builder
          * 

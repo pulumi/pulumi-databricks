@@ -82,14 +82,24 @@ type RfaAccessRequestDestinations struct {
 	DestinationSourceSecurable RfaAccessRequestDestinationsDestinationSourceSecurableOutput `pulumi:"destinationSourceSecurable"`
 	// The access request destinations for the securable
 	Destinations RfaAccessRequestDestinationsDestinationArrayOutput `pulumi:"destinations"`
-	// (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+	// (string) - The full name of the securable, repeated from **securable**
 	FullName pulumi.StringOutput `pulumi:"fullName"`
 	// Configure the provider for management through account provider.
 	ProviderConfig RfaAccessRequestDestinationsProviderConfigOutput `pulumi:"providerConfig"`
 	// The securable for which the access request destinations are being modified or read
 	Securable RfaAccessRequestDestinationsSecurableOutput `pulumi:"securable"`
-	// (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+	// (string) - The type of the securable, repeated from **securable** as a plain string
 	SecurableType pulumi.StringOutput `pulumi:"securableType"`
+	// The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+	// These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+	// default owner email destination, and they take precedence over metastore destinations.
+	//
+	// A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+	// Saving a **dynamic_url** while they are on requires a metastore admin.
+	//
+	// Setting this field removes the metastore destinations in this workspace. The first save also removes the
+	// metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+	UrlConfiguration RfaAccessRequestDestinationsUrlConfigurationPtrOutput `pulumi:"urlConfiguration"`
 }
 
 // NewRfaAccessRequestDestinations registers a new resource with the given unique name, arguments, and options.
@@ -133,14 +143,24 @@ type rfaAccessRequestDestinationsState struct {
 	DestinationSourceSecurable *RfaAccessRequestDestinationsDestinationSourceSecurable `pulumi:"destinationSourceSecurable"`
 	// The access request destinations for the securable
 	Destinations []RfaAccessRequestDestinationsDestination `pulumi:"destinations"`
-	// (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+	// (string) - The full name of the securable, repeated from **securable**
 	FullName *string `pulumi:"fullName"`
 	// Configure the provider for management through account provider.
 	ProviderConfig *RfaAccessRequestDestinationsProviderConfig `pulumi:"providerConfig"`
 	// The securable for which the access request destinations are being modified or read
 	Securable *RfaAccessRequestDestinationsSecurable `pulumi:"securable"`
-	// (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+	// (string) - The type of the securable, repeated from **securable** as a plain string
 	SecurableType *string `pulumi:"securableType"`
+	// The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+	// These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+	// default owner email destination, and they take precedence over metastore destinations.
+	//
+	// A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+	// Saving a **dynamic_url** while they are on requires a metastore admin.
+	//
+	// Setting this field removes the metastore destinations in this workspace. The first save also removes the
+	// metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+	UrlConfiguration *RfaAccessRequestDestinationsUrlConfiguration `pulumi:"urlConfiguration"`
 }
 
 type RfaAccessRequestDestinationsState struct {
@@ -152,14 +172,24 @@ type RfaAccessRequestDestinationsState struct {
 	DestinationSourceSecurable RfaAccessRequestDestinationsDestinationSourceSecurablePtrInput
 	// The access request destinations for the securable
 	Destinations RfaAccessRequestDestinationsDestinationArrayInput
-	// (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+	// (string) - The full name of the securable, repeated from **securable**
 	FullName pulumi.StringPtrInput
 	// Configure the provider for management through account provider.
 	ProviderConfig RfaAccessRequestDestinationsProviderConfigPtrInput
 	// The securable for which the access request destinations are being modified or read
 	Securable RfaAccessRequestDestinationsSecurablePtrInput
-	// (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+	// (string) - The type of the securable, repeated from **securable** as a plain string
 	SecurableType pulumi.StringPtrInput
+	// The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+	// These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+	// default owner email destination, and they take precedence over metastore destinations.
+	//
+	// A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+	// Saving a **dynamic_url** while they are on requires a metastore admin.
+	//
+	// Setting this field removes the metastore destinations in this workspace. The first save also removes the
+	// metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+	UrlConfiguration RfaAccessRequestDestinationsUrlConfigurationPtrInput
 }
 
 func (RfaAccessRequestDestinationsState) ElementType() reflect.Type {
@@ -179,6 +209,16 @@ type rfaAccessRequestDestinationsArgs struct {
 	ProviderConfig *RfaAccessRequestDestinationsProviderConfig `pulumi:"providerConfig"`
 	// The securable for which the access request destinations are being modified or read
 	Securable RfaAccessRequestDestinationsSecurable `pulumi:"securable"`
+	// The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+	// These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+	// default owner email destination, and they take precedence over metastore destinations.
+	//
+	// A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+	// Saving a **dynamic_url** while they are on requires a metastore admin.
+	//
+	// Setting this field removes the metastore destinations in this workspace. The first save also removes the
+	// metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+	UrlConfiguration *RfaAccessRequestDestinationsUrlConfiguration `pulumi:"urlConfiguration"`
 }
 
 // The set of arguments for constructing a RfaAccessRequestDestinations resource.
@@ -189,6 +229,16 @@ type RfaAccessRequestDestinationsArgs struct {
 	ProviderConfig RfaAccessRequestDestinationsProviderConfigPtrInput
 	// The securable for which the access request destinations are being modified or read
 	Securable RfaAccessRequestDestinationsSecurableInput
+	// The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+	// These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+	// default owner email destination, and they take precedence over metastore destinations.
+	//
+	// A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+	// Saving a **dynamic_url** while they are on requires a metastore admin.
+	//
+	// Setting this field removes the metastore destinations in this workspace. The first save also removes the
+	// metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+	UrlConfiguration RfaAccessRequestDestinationsUrlConfigurationPtrInput
 }
 
 func (RfaAccessRequestDestinationsArgs) ElementType() reflect.Type {
@@ -299,7 +349,7 @@ func (o RfaAccessRequestDestinationsOutput) Destinations() RfaAccessRequestDesti
 	}).(RfaAccessRequestDestinationsDestinationArrayOutput)
 }
 
-// (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+// (string) - The full name of the securable, repeated from **securable**
 func (o RfaAccessRequestDestinationsOutput) FullName() pulumi.StringOutput {
 	return o.ApplyT(func(v *RfaAccessRequestDestinations) pulumi.StringOutput { return v.FullName }).(pulumi.StringOutput)
 }
@@ -316,9 +366,24 @@ func (o RfaAccessRequestDestinationsOutput) Securable() RfaAccessRequestDestinat
 	return o.ApplyT(func(v *RfaAccessRequestDestinations) RfaAccessRequestDestinationsSecurableOutput { return v.Securable }).(RfaAccessRequestDestinationsSecurableOutput)
 }
 
-// (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+// (string) - The type of the securable, repeated from **securable** as a plain string
 func (o RfaAccessRequestDestinationsOutput) SecurableType() pulumi.StringOutput {
 	return o.ApplyT(func(v *RfaAccessRequestDestinations) pulumi.StringOutput { return v.SecurableType }).(pulumi.StringOutput)
+}
+
+// The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+// These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+// default owner email destination, and they take precedence over metastore destinations.
+//
+// A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+// Saving a **dynamic_url** while they are on requires a metastore admin.
+//
+// Setting this field removes the metastore destinations in this workspace. The first save also removes the
+// metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+func (o RfaAccessRequestDestinationsOutput) UrlConfiguration() RfaAccessRequestDestinationsUrlConfigurationPtrOutput {
+	return o.ApplyT(func(v *RfaAccessRequestDestinations) RfaAccessRequestDestinationsUrlConfigurationPtrOutput {
+		return v.UrlConfiguration
+	}).(RfaAccessRequestDestinationsUrlConfigurationPtrOutput)
 }
 
 type RfaAccessRequestDestinationsArrayOutput struct{ *pulumi.OutputState }

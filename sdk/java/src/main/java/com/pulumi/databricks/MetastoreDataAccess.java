@@ -29,6 +29,8 @@ import javax.annotation.Nullable;
  * 
  * Optionally, each databricks.Metastore can have a default databricks.StorageCredential defined as `databricks.MetastoreDataAccess`. This will be used by Unity Catalog to access data in the root storage location if defined.
  * 
+ * &gt; A default data access configuration (`isDefault = true`) is the metastore&#39;s root credential, and Databricks refuses to delete it unless the delete is forced. Set `forceDestroy = true` when you create it if you plan to destroy it with Pulumi. The resource can&#39;t be updated in place, so changing `forceDestroy` on an existing resource replaces it, and the delete in that replacement still uses the old value and fails.
+ * 
  * ## Example Usage
  * 
  * For AWS
@@ -189,9 +191,17 @@ public class MetastoreDataAccess extends com.pulumi.resources.CustomResource {
     public Output<MetastoreDataAccessDatabricksGcpServiceAccount> databricksGcpServiceAccount() {
         return this.databricksGcpServiceAccount;
     }
+    /**
+     * Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`isDefault = true`). Change forces creation of a new resource.
+     * 
+     */
     @Export(name="forceDestroy", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> forceDestroy;
 
+    /**
+     * @return Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`isDefault = true`). Change forces creation of a new resource.
+     * 
+     */
     public Output<Optional<Boolean>> forceDestroy() {
         return Codegen.optional(this.forceDestroy);
     }

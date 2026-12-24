@@ -14,6 +14,7 @@ namespace Pulumi.Databricks.Outputs
     public sealed class FeatureEngineeringFeatureSourceStreamSource
     {
         public readonly string? DataframeSchema;
+        public readonly Outputs.FeatureEngineeringFeatureSourceStreamSourceDatePartition? DatePartition;
         public readonly string? FilterCondition;
         /// <summary>
         /// The full three-part name (catalog, schema, name) of the feature
@@ -25,6 +26,8 @@ namespace Pulumi.Databricks.Outputs
         private FeatureEngineeringFeatureSourceStreamSource(
             string? dataframeSchema,
 
+            Outputs.FeatureEngineeringFeatureSourceStreamSourceDatePartition? datePartition,
+
             string? filterCondition,
 
             string fullName,
@@ -32,6 +35,7 @@ namespace Pulumi.Databricks.Outputs
             string? transformationSql)
         {
             DataframeSchema = dataframeSchema;
+            DatePartition = datePartition;
             FilterCondition = filterCondition;
             FullName = fullName;
             TransformationSql = transformationSql;

@@ -26,8 +26,9 @@ func LookupSupervisorAgentTool(ctx *pulumi.Context, args *LookupSupervisorAgentT
 
 // A collection of arguments for invoking getSupervisorAgentTool.
 type LookupSupervisorAgentToolArgs struct {
-	// Full resource name:
-	// supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+	// The resource name of the Tool.
+	// Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+	// The server builds the name from the parent agent and the tool ID
 	Name string `pulumi:"name"`
 	// Configure the provider for management through account provider.
 	ProviderConfig *GetSupervisorAgentToolProviderConfig `pulumi:"providerConfig"`
@@ -37,21 +38,21 @@ type LookupSupervisorAgentToolArgs struct {
 type LookupSupervisorAgentToolResult struct {
 	// (App)
 	App GetSupervisorAgentToolApp `pulumi:"app"`
-	// (string) - Description of what this tool does (user-facing)
+	// (string) - A description of what the tool does. It is shown to users of the Supervisor Agent
 	Description string `pulumi:"description"`
 	// (GenieSpace)
 	GenieSpace GetSupervisorAgentToolGenieSpace `pulumi:"genieSpace"`
-	// (string, deprecated) - Deprecated: use spaceId instead. Still REQUIRED for backward compatibility
-	// until a future API version removes it
+	// (string, deprecated) - Deprecated: The ID of the Genie space to attach
 	Id string `pulumi:"id"`
 	// (KnowledgeAssistant)
 	KnowledgeAssistant GetSupervisorAgentToolKnowledgeAssistant `pulumi:"knowledgeAssistant"`
-	// (string) - Full uc volume name
+	// (string) - The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
 	Name           string                                `pulumi:"name"`
 	ProviderConfig *GetSupervisorAgentToolProviderConfig `pulumi:"providerConfig"`
-	// (string) - User specified id of the Tool
+	// (string) - The ID of the tool. It is the last segment of `name`
 	ToolId string `pulumi:"toolId"`
-	// (string) - Tool type. Must be one of: "genieSpace", "knowledgeAssistant", "ucFunction", "ucConnection", "ucMcp", "app", "volume", "dashboard", "servingEndpoint", "table", "vectorSearchIndex", "catalog", "schema", "supervisorAgent", "databricksWebSearch", "skill". The legacy values "lakeviewDashboard", "ucTable", and "webSearch" are also accepted and remain equivalent to "dashboard", "table", and "databricksWebSearch" respectively. The "databricksWebSearch" toolType maps to the `webSearch` spec field
+	// (string) - The type of tool to attach. It must match the spec field that is set in the same request:
+	// "genieSpace", "knowledgeAssistant", "ucFunction", "ucConnection", "app", or "volume"
 	ToolType string `pulumi:"toolType"`
 	// (UcConnection)
 	UcConnection GetSupervisorAgentToolUcConnection `pulumi:"ucConnection"`
@@ -68,8 +69,9 @@ func LookupSupervisorAgentToolOutput(ctx *pulumi.Context, args LookupSupervisorA
 
 // A collection of arguments for invoking getSupervisorAgentTool.
 type LookupSupervisorAgentToolOutputArgs struct {
-	// Full resource name:
-	// supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+	// The resource name of the Tool.
+	// Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+	// The server builds the name from the parent agent and the tool ID
 	Name pulumi.StringInput `pulumi:"name"`
 	// Configure the provider for management through account provider.
 	ProviderConfig GetSupervisorAgentToolProviderConfigPtrInput `pulumi:"providerConfig"`
@@ -99,7 +101,7 @@ func (o LookupSupervisorAgentToolResultOutput) App() GetSupervisorAgentToolAppOu
 	return o.ApplyT(func(v LookupSupervisorAgentToolResult) GetSupervisorAgentToolApp { return v.App }).(GetSupervisorAgentToolAppOutput)
 }
 
-// (string) - Description of what this tool does (user-facing)
+// (string) - A description of what the tool does. It is shown to users of the Supervisor Agent
 func (o LookupSupervisorAgentToolResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentToolResult) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -109,8 +111,7 @@ func (o LookupSupervisorAgentToolResultOutput) GenieSpace() GetSupervisorAgentTo
 	return o.ApplyT(func(v LookupSupervisorAgentToolResult) GetSupervisorAgentToolGenieSpace { return v.GenieSpace }).(GetSupervisorAgentToolGenieSpaceOutput)
 }
 
-// (string, deprecated) - Deprecated: use spaceId instead. Still REQUIRED for backward compatibility
-// until a future API version removes it
+// (string, deprecated) - Deprecated: The ID of the Genie space to attach
 func (o LookupSupervisorAgentToolResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentToolResult) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -122,7 +123,7 @@ func (o LookupSupervisorAgentToolResultOutput) KnowledgeAssistant() GetSuperviso
 	}).(GetSupervisorAgentToolKnowledgeAssistantOutput)
 }
 
-// (string) - Full uc volume name
+// (string) - The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
 func (o LookupSupervisorAgentToolResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentToolResult) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -131,12 +132,13 @@ func (o LookupSupervisorAgentToolResultOutput) ProviderConfig() GetSupervisorAge
 	return o.ApplyT(func(v LookupSupervisorAgentToolResult) *GetSupervisorAgentToolProviderConfig { return v.ProviderConfig }).(GetSupervisorAgentToolProviderConfigPtrOutput)
 }
 
-// (string) - User specified id of the Tool
+// (string) - The ID of the tool. It is the last segment of `name`
 func (o LookupSupervisorAgentToolResultOutput) ToolId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentToolResult) string { return v.ToolId }).(pulumi.StringOutput)
 }
 
-// (string) - Tool type. Must be one of: "genieSpace", "knowledgeAssistant", "ucFunction", "ucConnection", "ucMcp", "app", "volume", "dashboard", "servingEndpoint", "table", "vectorSearchIndex", "catalog", "schema", "supervisorAgent", "databricksWebSearch", "skill". The legacy values "lakeviewDashboard", "ucTable", and "webSearch" are also accepted and remain equivalent to "dashboard", "table", and "databricksWebSearch" respectively. The "databricksWebSearch" toolType maps to the `webSearch` spec field
+// (string) - The type of tool to attach. It must match the spec field that is set in the same request:
+// "genieSpace", "knowledgeAssistant", "ucFunction", "ucConnection", "app", or "volume"
 func (o LookupSupervisorAgentToolResultOutput) ToolType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentToolResult) string { return v.ToolType }).(pulumi.StringOutput)
 }

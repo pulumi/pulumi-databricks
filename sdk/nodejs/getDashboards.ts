@@ -16,13 +16,15 @@ import * as utilities from "./utilities";
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as databricks from "@pulumi/databricks";
+ * import * as std from "@pulumi/std";
  *
  * export = async () => {
  *     const all = await databricks.getDashboards({});
  *     const dashboardsPermissions: databricks.Permissions[] = [];
- *     for (const range of all.dashboards!.map(__item => __item.dashboardId).map((v, k) => ({key: k, value: v}))) {
+ *     for (const range of std.toset({
+ *         input: all.dashboards!.map(__item => __item.dashboardId),
+ *     }).result.map((v, k) => ({key: k, value: v}))) {
  *         dashboardsPermissions.push(new databricks.Permissions(`dashboards_permissions-${range.key}`, {
- *             depends: [all],
  *             dashboardId: range.value,
  *             accessControls: [{
  *                 groupName: "Example Group",
@@ -74,13 +76,15 @@ export interface GetDashboardsResult {
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as databricks from "@pulumi/databricks";
+ * import * as std from "@pulumi/std";
  *
  * export = async () => {
  *     const all = await databricks.getDashboards({});
  *     const dashboardsPermissions: databricks.Permissions[] = [];
- *     for (const range of all.dashboards!.map(__item => __item.dashboardId).map((v, k) => ({key: k, value: v}))) {
+ *     for (const range of std.toset({
+ *         input: all.dashboards!.map(__item => __item.dashboardId),
+ *     }).result.map((v, k) => ({key: k, value: v}))) {
  *         dashboardsPermissions.push(new databricks.Permissions(`dashboards_permissions-${range.key}`, {
- *             depends: [all],
  *             dashboardId: range.value,
  *             accessControls: [{
  *                 groupName: "Example Group",

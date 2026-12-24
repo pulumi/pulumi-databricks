@@ -61,6 +61,23 @@ public final class NotificationDestinationConfigMicrosoftTeamsArgs extends com.p
     }
 
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret for Microsoft Teams App authentication, not stored in the Pulumi state. Conflicts with `authSecret`. Requires `configWoVersion`. The API accepts a secret only together with `appId`, `channelUrl` and `tenantId`.
+     * 
+     */
+    @Import(name="authSecretWo")
+    private @Nullable Output<String> authSecretWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret for Microsoft Teams App authentication, not stored in the Pulumi state. Conflicts with `authSecret`. Requires `configWoVersion`. The API accepts a secret only together with `appId`, `channelUrl` and `tenantId`.
+     * 
+     */
+    public Optional<Output<String>> authSecretWo() {
+        return Optional.ofNullable(this.authSecretWo);
+    }
+
+    /**
      * Channel URL for Microsoft Teams App.
      * 
      */
@@ -105,14 +122,14 @@ public final class NotificationDestinationConfigMicrosoftTeamsArgs extends com.p
     }
 
     /**
-     * The Microsoft Teams webhook URL.
+     * The Microsoft Teams webhook URL. Exactly one of `url` or `urlWo` must be set.
      * 
      */
     @Import(name="url")
     private @Nullable Output<String> url;
 
     /**
-     * @return The Microsoft Teams webhook URL.
+     * @return The Microsoft Teams webhook URL. Exactly one of `url` or `urlWo` must be set.
      * 
      */
     public Optional<Output<String>> url() {
@@ -126,6 +143,23 @@ public final class NotificationDestinationConfigMicrosoftTeamsArgs extends com.p
         return Optional.ofNullable(this.urlSet);
     }
 
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Microsoft Teams webhook URL, not stored in the Pulumi state. Requires `configWoVersion`.
+     * 
+     */
+    @Import(name="urlWo")
+    private @Nullable Output<String> urlWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Microsoft Teams webhook URL, not stored in the Pulumi state. Requires `configWoVersion`.
+     * 
+     */
+    public Optional<Output<String>> urlWo() {
+        return Optional.ofNullable(this.urlWo);
+    }
+
     private NotificationDestinationConfigMicrosoftTeamsArgs() {}
 
     private NotificationDestinationConfigMicrosoftTeamsArgs(NotificationDestinationConfigMicrosoftTeamsArgs $) {
@@ -133,12 +167,14 @@ public final class NotificationDestinationConfigMicrosoftTeamsArgs extends com.p
         this.appIdSet = $.appIdSet;
         this.authSecret = $.authSecret;
         this.authSecretSet = $.authSecretSet;
+        this.authSecretWo = $.authSecretWo;
         this.channelUrl = $.channelUrl;
         this.channelUrlSet = $.channelUrlSet;
         this.tenantId = $.tenantId;
         this.tenantIdSet = $.tenantIdSet;
         this.url = $.url;
         this.urlSet = $.urlSet;
+        this.urlWo = $.urlWo;
     }
 
     public static Builder builder() {
@@ -220,6 +256,29 @@ public final class NotificationDestinationConfigMicrosoftTeamsArgs extends com.p
         }
 
         /**
+         * @param authSecretWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only secret for Microsoft Teams App authentication, not stored in the Pulumi state. Conflicts with `authSecret`. Requires `configWoVersion`. The API accepts a secret only together with `appId`, `channelUrl` and `tenantId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authSecretWo(@Nullable Output<String> authSecretWo) {
+            $.authSecretWo = authSecretWo;
+            return this;
+        }
+
+        /**
+         * @param authSecretWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only secret for Microsoft Teams App authentication, not stored in the Pulumi state. Conflicts with `authSecret`. Requires `configWoVersion`. The API accepts a secret only together with `appId`, `channelUrl` and `tenantId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authSecretWo(String authSecretWo) {
+            return authSecretWo(Output.of(authSecretWo));
+        }
+
+        /**
          * @param channelUrl Channel URL for Microsoft Teams App.
          * 
          * @return builder
@@ -280,7 +339,7 @@ public final class NotificationDestinationConfigMicrosoftTeamsArgs extends com.p
         }
 
         /**
-         * @param url The Microsoft Teams webhook URL.
+         * @param url The Microsoft Teams webhook URL. Exactly one of `url` or `urlWo` must be set.
          * 
          * @return builder
          * 
@@ -291,7 +350,7 @@ public final class NotificationDestinationConfigMicrosoftTeamsArgs extends com.p
         }
 
         /**
-         * @param url The Microsoft Teams webhook URL.
+         * @param url The Microsoft Teams webhook URL. Exactly one of `url` or `urlWo` must be set.
          * 
          * @return builder
          * 
@@ -307,6 +366,29 @@ public final class NotificationDestinationConfigMicrosoftTeamsArgs extends com.p
 
         public Builder urlSet(Boolean urlSet) {
             return urlSet(Output.of(urlSet));
+        }
+
+        /**
+         * @param urlWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only Microsoft Teams webhook URL, not stored in the Pulumi state. Requires `configWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlWo(@Nullable Output<String> urlWo) {
+            $.urlWo = urlWo;
+            return this;
+        }
+
+        /**
+         * @param urlWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only Microsoft Teams webhook URL, not stored in the Pulumi state. Requires `configWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlWo(String urlWo) {
+            return urlWo(Output.of(urlWo));
         }
 
         public NotificationDestinationConfigMicrosoftTeamsArgs build() {

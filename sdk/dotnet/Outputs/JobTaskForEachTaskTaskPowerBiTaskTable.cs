@@ -17,6 +17,8 @@ namespace Pulumi.Databricks.Outputs
         /// The catalog name in Databricks
         /// </summary>
         public readonly string? Catalog;
+        public readonly string? DetectDataChangesColumn;
+        public readonly string? IncrementalRefreshDatetimeColumn;
         /// <summary>
         /// The table name in Databricks. If empty, all tables under the schema are selected.
         /// </summary>
@@ -34,6 +36,10 @@ namespace Pulumi.Databricks.Outputs
         private JobTaskForEachTaskTaskPowerBiTaskTable(
             string? catalog,
 
+            string? detectDataChangesColumn,
+
+            string? incrementalRefreshDatetimeColumn,
+
             string? name,
 
             string? schema,
@@ -41,6 +47,8 @@ namespace Pulumi.Databricks.Outputs
             string? storageMode)
         {
             Catalog = catalog;
+            DetectDataChangesColumn = detectDataChangesColumn;
+            IncrementalRefreshDatetimeColumn = incrementalRefreshDatetimeColumn;
             Name = name;
             Schema = schema;
             StorageMode = storageMode;

@@ -25,43 +25,38 @@ import (
 //	"fmt"
 //
 //	"github.com/pulumi/pulumi-databricks/sdk/go/databricks"
+//	"github.com/pulumi/pulumi-std/sdk/go/std"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			all, err := databricks.GetDashboards(ctx, &databricks.GetDashboardsArgs{}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			splat0 := []interface{}{}
-//			for _, val0 := range all.Dashboards {
-//				splat0 = append(splat0, val0.DashboardId)
-//			}
-//			var dashboardsPermissions []*databricks.Permissions
-//			for key0, val0 := range splat0 {
-//				__res, err := databricks.NewPermissions(ctx, fmt.Sprintf("dashboards_permissions-%v", key0), &databricks.PermissionsArgs{
-//					Depends: []interface{}{
-//						all,
-//					},
-//					DashboardId: pulumi.String(val0),
-//					AccessControls: databricks.PermissionsAccessControlArray{
-//						&databricks.PermissionsAccessControlArgs{
-//							GroupName:       pulumi.String("Example Group"),
-//							PermissionLevel: pulumi.String("CAN_MANAGE"),
-//						},
-//					},
-//				})
-//				if err != nil {
-//					return err
-//				}
-//				dashboardsPermissions = append(dashboardsPermissions, __res)
-//			}
-//			return nil
-//		})
-//	}
-//
+// func main() {
+// pulumi.Run(func(ctx *pulumi.Context) error {
+// all, err := databricks.GetDashboards(ctx, &databricks.GetDashboardsArgs{
+// }, nil);
+// if err != nil {
+// return err
+// }
+// var dashboardsPermissions []*databricks.Permissions
+// for key0, val0 := range []interface{}(std.Toset(ctx, &std.TosetArgs{
+// Input: %!v(PANIC=Format method: fatal: A failure has occurred: unlowered splat expression @ example.pp:6,15-44),
+// }, nil).Result) {
+// __res, err := databricks.NewPermissions(ctx, fmt.Sprintf("dashboards_permissions-%v", key0), &databricks.PermissionsArgs{
+// DashboardId: pulumi.Any(val0),
+// AccessControls: databricks.PermissionsAccessControlArray{
+// &databricks.PermissionsAccessControlArgs{
+// GroupName: pulumi.String("Example Group"),
+// PermissionLevel: pulumi.String("CAN_MANAGE"),
+// },
+// },
+// })
+// if err != nil {
+// return err
+// }
+// dashboardsPermissions = append(dashboardsPermissions, __res)
+// }
+// return nil
+// })
+// }
 // ```
 func GetDashboards(ctx *pulumi.Context, args *GetDashboardsArgs, opts ...pulumi.InvokeOption) (*GetDashboardsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)

@@ -146,6 +146,10 @@ namespace Pulumi.Databricks
         /// </summary>
         public readonly string AccountId;
         /// <summary>
+        /// (CrossWorkspacePolicy) - Access between workspaces, controlled independently from internet access
+        /// </summary>
+        public readonly Outputs.GetAccountNetworkPolicyCrossWorkspacePolicyResult CrossWorkspacePolicy;
+        /// <summary>
         /// (NetworkPolicyEgress) - The network policies applying for egress traffic
         /// </summary>
         public readonly Outputs.GetAccountNetworkPolicyEgressResult Egress;
@@ -168,6 +172,8 @@ namespace Pulumi.Databricks
         private GetAccountNetworkPolicyResult(
             string accountId,
 
+            Outputs.GetAccountNetworkPolicyCrossWorkspacePolicyResult crossWorkspacePolicy,
+
             Outputs.GetAccountNetworkPolicyEgressResult egress,
 
             Outputs.GetAccountNetworkPolicyIngressResult ingress,
@@ -177,6 +183,7 @@ namespace Pulumi.Databricks
             string networkPolicyId)
         {
             AccountId = accountId;
+            CrossWorkspacePolicy = crossWorkspacePolicy;
             Egress = egress;
             Ingress = ingress;
             IngressDryRun = ingressDryRun;

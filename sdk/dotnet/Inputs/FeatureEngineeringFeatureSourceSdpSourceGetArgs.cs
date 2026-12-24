@@ -15,6 +15,9 @@ namespace Pulumi.Databricks.Inputs
         [Input("dataframeSchema")]
         public Input<string>? DataframeSchema { get; set; }
 
+        [Input("datePartition")]
+        public Input<Inputs.FeatureEngineeringFeatureSourceSdpSourceDatePartitionGetArgs>? DatePartition { get; set; }
+
         [Input("filterCondition")]
         public Input<string>? FilterCondition { get; set; }
 
@@ -25,7 +28,7 @@ namespace Pulumi.Databricks.Inputs
         /// The full three-part names of the tables the pipeline reads from. Required to materialize this
         /// feature with a TableTrigger, which starts a run when these tables update. Each table must exist
         /// when the feature is created. Feature Store doesn't confirm that the pipeline reads from these
-        /// tables. At most 100 tables
+        /// tables. At most 25 tables
         /// </summary>
         public InputList<string> InputTables
         {

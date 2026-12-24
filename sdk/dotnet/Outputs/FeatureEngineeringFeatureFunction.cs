@@ -30,6 +30,14 @@ namespace Pulumi.Databricks.Outputs
         /// Possible values are: `APPROX_COUNT_DISTINCT`, `APPROX_PERCENTILE`, `AVG`, `COUNT`, `FIRST`, `FUNCTION_TYPE_UNSPECIFIED`, `LAST`, `MAX`, `MIN`, `STDDEV_POP`, `STDDEV_SAMP`, `SUM`, `VAR_POP`, `VAR_SAMP`
         /// </summary>
         public readonly string? FunctionType;
+        /// <summary>
+        /// Looks up an upstream Feature using entity values from other Features or the request
+        /// </summary>
+        public readonly Outputs.FeatureEngineeringFeatureFunctionLookup? Lookup;
+        /// <summary>
+        /// Selects the secondary key values an upstream Feature has stored for the request's entity
+        /// </summary>
+        public readonly Outputs.FeatureEngineeringFeatureFunctionSecondaryKeys? SecondaryKeys;
 
         [OutputConstructor]
         private FeatureEngineeringFeatureFunction(
@@ -41,13 +49,19 @@ namespace Pulumi.Databricks.Outputs
 
             ImmutableArray<Outputs.FeatureEngineeringFeatureFunctionExtraParameter> extraParameters,
 
-            string? functionType)
+            string? functionType,
+
+            Outputs.FeatureEngineeringFeatureFunctionLookup? lookup,
+
+            Outputs.FeatureEngineeringFeatureFunctionSecondaryKeys? secondaryKeys)
         {
             AggregationFunction = aggregationFunction;
             ColumnSelection = columnSelection;
             CustomUdf = customUdf;
             ExtraParameters = extraParameters;
             FunctionType = functionType;
+            Lookup = lookup;
+            SecondaryKeys = secondaryKeys;
         }
     }
 }

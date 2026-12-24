@@ -66,11 +66,22 @@ export class KnowledgeAssistantKnowledgeSource extends pulumi.CustomResource {
      * When updating a Knowledge Source, optional unless included in update_mask
      */
     declare public readonly displayName: pulumi.Output<string>;
+    /**
+     * Specification for a Unity Catalog table that contains file content
+     */
     declare public readonly fileTable: pulumi.Output<outputs.KnowledgeAssistantKnowledgeSourceFileTable | undefined>;
+    /**
+     * Specification for a Unity Catalog volume path that contains files
+     */
     declare public readonly files: pulumi.Output<outputs.KnowledgeAssistantKnowledgeSourceFiles | undefined>;
+    /**
+     * Specification for a Vector Search index source
+     */
     declare public readonly index: pulumi.Output<outputs.KnowledgeAssistantKnowledgeSourceIndex | undefined>;
     /**
-     * (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+     * (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+     * been ingested. The server sets this field as ingestion progresses; it is not the time
+     * the source was created
      */
     declare public /*out*/ readonly knowledgeCutoffTime: pulumi.Output<string>;
     /**
@@ -89,12 +100,14 @@ export class KnowledgeAssistantKnowledgeSource extends pulumi.CustomResource {
     declare public readonly providerConfig: pulumi.Output<outputs.KnowledgeAssistantKnowledgeSourceProviderConfig>;
     /**
      * The type of the source: "index", "files", or "fileTable".
+     * It must match the spec field that is set in the same request.
      * Required when creating a Knowledge Source.
      * When updating a Knowledge Source, this field is ignored
      */
     declare public readonly sourceType: pulumi.Output<string>;
     /**
-     * (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+     * (string) - The ingestion state of the knowledge source.
+     * The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
      */
     declare public /*out*/ readonly state: pulumi.Output<string>;
 
@@ -175,11 +188,22 @@ export interface KnowledgeAssistantKnowledgeSourceState {
      * When updating a Knowledge Source, optional unless included in update_mask
      */
     displayName?: pulumi.Input<string | undefined>;
+    /**
+     * Specification for a Unity Catalog table that contains file content
+     */
     fileTable?: pulumi.Input<inputs.KnowledgeAssistantKnowledgeSourceFileTable | undefined>;
+    /**
+     * Specification for a Unity Catalog volume path that contains files
+     */
     files?: pulumi.Input<inputs.KnowledgeAssistantKnowledgeSourceFiles | undefined>;
+    /**
+     * Specification for a Vector Search index source
+     */
     index?: pulumi.Input<inputs.KnowledgeAssistantKnowledgeSourceIndex | undefined>;
     /**
-     * (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+     * (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+     * been ingested. The server sets this field as ingestion progresses; it is not the time
+     * the source was created
      */
     knowledgeCutoffTime?: pulumi.Input<string | undefined>;
     /**
@@ -198,12 +222,14 @@ export interface KnowledgeAssistantKnowledgeSourceState {
     providerConfig?: pulumi.Input<inputs.KnowledgeAssistantKnowledgeSourceProviderConfig | undefined>;
     /**
      * The type of the source: "index", "files", or "fileTable".
+     * It must match the spec field that is set in the same request.
      * Required when creating a Knowledge Source.
      * When updating a Knowledge Source, this field is ignored
      */
     sourceType?: pulumi.Input<string | undefined>;
     /**
-     * (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+     * (string) - The ingestion state of the knowledge source.
+     * The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
      */
     state?: pulumi.Input<string | undefined>;
 }
@@ -224,8 +250,17 @@ export interface KnowledgeAssistantKnowledgeSourceArgs {
      * When updating a Knowledge Source, optional unless included in update_mask
      */
     displayName: pulumi.Input<string>;
+    /**
+     * Specification for a Unity Catalog table that contains file content
+     */
     fileTable?: pulumi.Input<inputs.KnowledgeAssistantKnowledgeSourceFileTable | undefined>;
+    /**
+     * Specification for a Unity Catalog volume path that contains files
+     */
     files?: pulumi.Input<inputs.KnowledgeAssistantKnowledgeSourceFiles | undefined>;
+    /**
+     * Specification for a Vector Search index source
+     */
     index?: pulumi.Input<inputs.KnowledgeAssistantKnowledgeSourceIndex | undefined>;
     /**
      * Parent resource where this source will be created.
@@ -238,6 +273,7 @@ export interface KnowledgeAssistantKnowledgeSourceArgs {
     providerConfig?: pulumi.Input<inputs.KnowledgeAssistantKnowledgeSourceProviderConfig | undefined>;
     /**
      * The type of the source: "index", "files", or "fileTable".
+     * It must match the spec field that is set in the same request.
      * Required when creating a Knowledge Source.
      * When updating a Knowledge Source, this field is ignored
      */

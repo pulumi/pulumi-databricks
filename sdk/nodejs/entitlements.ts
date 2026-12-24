@@ -11,7 +11,7 @@ import * as utilities from "./utilities";
  *
  * This resource allows you to set entitlements to existing databricks_users, databricks.Group or databricks_service_principal.
  *
- * > This resource can only be used with a workspace-level provider!
+ * > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
  *
  * > You must define entitlements of a principal using either `databricks.Entitlements` or directly within one of databricks_users, databricks.Group or databricks_service_principal. Having entitlements defined in both resources will result in non-deterministic behaviour.
  *
@@ -151,7 +151,7 @@ export class Entitlements extends pulumi.CustomResource {
      */
     declare public readonly workspaceAccess: pulumi.Output<boolean | undefined>;
     /**
-     * This is a field to allow the principal to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  Couldn't be used with `workspaceAccess` or `databricksSqlAccess`.
+     * This is a field to allow the principal to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
      */
     declare public readonly workspaceConsume: pulumi.Output<boolean | undefined>;
 
@@ -233,7 +233,7 @@ export interface EntitlementsState {
      */
     workspaceAccess?: pulumi.Input<boolean | undefined>;
     /**
-     * This is a field to allow the principal to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  Couldn't be used with `workspaceAccess` or `databricksSqlAccess`.
+     * This is a field to allow the principal to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
      */
     workspaceConsume?: pulumi.Input<boolean | undefined>;
 }
@@ -277,7 +277,7 @@ export interface EntitlementsArgs {
      */
     workspaceAccess?: pulumi.Input<boolean | undefined>;
     /**
-     * This is a field to allow the principal to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  Couldn't be used with `workspaceAccess` or `databricksSqlAccess`.
+     * This is a field to allow the principal to have access only to [Databricks One](https://docs.databricks.com/aws/en/workspace/databricks-one#who-can-access-databricks-one).  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
      */
     workspaceConsume?: pulumi.Input<boolean | undefined>;
 }

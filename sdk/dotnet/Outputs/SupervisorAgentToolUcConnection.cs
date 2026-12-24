@@ -14,8 +14,9 @@ namespace Pulumi.Databricks.Outputs
     public sealed class SupervisorAgentToolUcConnection
     {
         /// <summary>
-        /// (string) - Full resource name:
-        /// supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+        /// (string) - The resource name of the Tool.
+        /// Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+        /// The server builds the name from the parent agent and the tool ID
         /// </summary>
         public readonly string Name;
 

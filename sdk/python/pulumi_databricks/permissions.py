@@ -27,9 +27,12 @@ class PermissionsArgs:
                  authorization: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 compute_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
                  database_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
                  database_project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_compute_policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_serverless_compute: pulumi.Input[Optional[_builtins.str]] = None,
                  directory_id: pulumi.Input[Optional[_builtins.str]] = None,
                  directory_path: pulumi.Input[Optional[_builtins.str]] = None,
                  experiment_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -44,6 +47,7 @@ class PermissionsArgs:
                  registered_model_id: pulumi.Input[Optional[_builtins.str]] = None,
                  repo_id: pulumi.Input[Optional[_builtins.str]] = None,
                  repo_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 serverless_compute_id: pulumi.Input[Optional[_builtins.str]] = None,
                  serving_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sql_alert_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sql_dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -69,12 +73,18 @@ class PermissionsArgs:
             pulumi.set(__self__, "cluster_id", cluster_id)
         if cluster_policy_id is not None:
             pulumi.set(__self__, "cluster_policy_id", cluster_policy_id)
+        if compute_policy_id is not None:
+            pulumi.set(__self__, "compute_policy_id", compute_policy_id)
         if dashboard_id is not None:
             pulumi.set(__self__, "dashboard_id", dashboard_id)
         if database_instance_name is not None:
             pulumi.set(__self__, "database_instance_name", database_instance_name)
         if database_project_name is not None:
             pulumi.set(__self__, "database_project_name", database_project_name)
+        if default_compute_policy is not None:
+            pulumi.set(__self__, "default_compute_policy", default_compute_policy)
+        if default_serverless_compute is not None:
+            pulumi.set(__self__, "default_serverless_compute", default_serverless_compute)
         if directory_id is not None:
             pulumi.set(__self__, "directory_id", directory_id)
         if directory_path is not None:
@@ -103,6 +113,8 @@ class PermissionsArgs:
             pulumi.set(__self__, "repo_id", repo_id)
         if repo_path is not None:
             pulumi.set(__self__, "repo_path", repo_path)
+        if serverless_compute_id is not None:
+            pulumi.set(__self__, "serverless_compute_id", serverless_compute_id)
         if serving_endpoint_id is not None:
             pulumi.set(__self__, "serving_endpoint_id", serving_endpoint_id)
         if sql_alert_id is not None:
@@ -177,6 +189,15 @@ class PermissionsArgs:
         pulumi.set(self, "cluster_policy_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="computePolicyId")
+    def compute_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "compute_policy_id")
+
+    @compute_policy_id.setter
+    def compute_policy_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "compute_policy_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="dashboardId")
     def dashboard_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "dashboard_id")
@@ -202,6 +223,24 @@ class PermissionsArgs:
     @database_project_name.setter
     def database_project_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database_project_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultComputePolicy")
+    def default_compute_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_compute_policy")
+
+    @default_compute_policy.setter
+    def default_compute_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_compute_policy", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultServerlessCompute")
+    def default_serverless_compute(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_serverless_compute")
+
+    @default_serverless_compute.setter
+    def default_serverless_compute(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_serverless_compute", value)
 
     @_builtins.property
     @pulumi.getter(name="directoryId")
@@ -331,6 +370,15 @@ class PermissionsArgs:
     @repo_path.setter
     def repo_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repo_path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serverlessComputeId")
+    def serverless_compute_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "serverless_compute_id")
+
+    @serverless_compute_id.setter
+    def serverless_compute_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "serverless_compute_id", value)
 
     @_builtins.property
     @pulumi.getter(name="servingEndpointId")
@@ -423,9 +471,12 @@ class _PermissionsState:
                  authorization: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 compute_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
                  database_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
                  database_project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_compute_policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_serverless_compute: pulumi.Input[Optional[_builtins.str]] = None,
                  directory_id: pulumi.Input[Optional[_builtins.str]] = None,
                  directory_path: pulumi.Input[Optional[_builtins.str]] = None,
                  experiment_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -440,6 +491,7 @@ class _PermissionsState:
                  registered_model_id: pulumi.Input[Optional[_builtins.str]] = None,
                  repo_id: pulumi.Input[Optional[_builtins.str]] = None,
                  repo_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 serverless_compute_id: pulumi.Input[Optional[_builtins.str]] = None,
                  serving_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sql_alert_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sql_dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -466,12 +518,18 @@ class _PermissionsState:
             pulumi.set(__self__, "cluster_id", cluster_id)
         if cluster_policy_id is not None:
             pulumi.set(__self__, "cluster_policy_id", cluster_policy_id)
+        if compute_policy_id is not None:
+            pulumi.set(__self__, "compute_policy_id", compute_policy_id)
         if dashboard_id is not None:
             pulumi.set(__self__, "dashboard_id", dashboard_id)
         if database_instance_name is not None:
             pulumi.set(__self__, "database_instance_name", database_instance_name)
         if database_project_name is not None:
             pulumi.set(__self__, "database_project_name", database_project_name)
+        if default_compute_policy is not None:
+            pulumi.set(__self__, "default_compute_policy", default_compute_policy)
+        if default_serverless_compute is not None:
+            pulumi.set(__self__, "default_serverless_compute", default_serverless_compute)
         if directory_id is not None:
             pulumi.set(__self__, "directory_id", directory_id)
         if directory_path is not None:
@@ -500,6 +558,8 @@ class _PermissionsState:
             pulumi.set(__self__, "repo_id", repo_id)
         if repo_path is not None:
             pulumi.set(__self__, "repo_path", repo_path)
+        if serverless_compute_id is not None:
+            pulumi.set(__self__, "serverless_compute_id", serverless_compute_id)
         if serving_endpoint_id is not None:
             pulumi.set(__self__, "serving_endpoint_id", serving_endpoint_id)
         if sql_alert_id is not None:
@@ -574,6 +634,15 @@ class _PermissionsState:
         pulumi.set(self, "cluster_policy_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="computePolicyId")
+    def compute_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "compute_policy_id")
+
+    @compute_policy_id.setter
+    def compute_policy_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "compute_policy_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="dashboardId")
     def dashboard_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "dashboard_id")
@@ -599,6 +668,24 @@ class _PermissionsState:
     @database_project_name.setter
     def database_project_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database_project_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultComputePolicy")
+    def default_compute_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_compute_policy")
+
+    @default_compute_policy.setter
+    def default_compute_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_compute_policy", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultServerlessCompute")
+    def default_serverless_compute(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_serverless_compute")
+
+    @default_serverless_compute.setter
+    def default_serverless_compute(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_serverless_compute", value)
 
     @_builtins.property
     @pulumi.getter(name="directoryId")
@@ -728,6 +815,15 @@ class _PermissionsState:
     @repo_path.setter
     def repo_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repo_path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serverlessComputeId")
+    def serverless_compute_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "serverless_compute_id")
+
+    @serverless_compute_id.setter
+    def serverless_compute_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "serverless_compute_id", value)
 
     @_builtins.property
     @pulumi.getter(name="servingEndpointId")
@@ -823,9 +919,12 @@ class Permissions(pulumi.CustomResource):
                  authorization: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 compute_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
                  database_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
                  database_project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_compute_policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_serverless_compute: pulumi.Input[Optional[_builtins.str]] = None,
                  directory_id: pulumi.Input[Optional[_builtins.str]] = None,
                  directory_path: pulumi.Input[Optional[_builtins.str]] = None,
                  experiment_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -840,6 +939,7 @@ class Permissions(pulumi.CustomResource):
                  registered_model_id: pulumi.Input[Optional[_builtins.str]] = None,
                  repo_id: pulumi.Input[Optional[_builtins.str]] = None,
                  repo_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 serverless_compute_id: pulumi.Input[Optional[_builtins.str]] = None,
                  serving_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sql_alert_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sql_dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -855,7 +955,7 @@ class Permissions(pulumi.CustomResource):
 
         This resource allows you to generically manage [access control](https://docs.databricks.com/security/access-control/index.html) in Databricks workspaces. It ensures that only _admins_, _authenticated principal_ and those declared within `access_control` blocks would have specified access. It is not possible to remove management rights from _admins_ group.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         > This resource is _authoritative_ for permissions on objects. Configuring this resource for an object will **OVERWRITE** any existing permissions of the same type unless imported, and changes made outside of Pulumi will be reset.
 
@@ -1723,6 +1823,57 @@ class Permissions(pulumi.CustomResource):
                 },
             ])
         ```
+
+        ## Serverless compute usage
+
+        [Serverless compute](https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute) access controls decide who can run serverless workloads. Serverless computes and compute policies have two possible permissions: `CAN_USE` and `CAN_MANAGE`.
+
+        Every workspace has a Default Interactive Compute, for notebooks and Databricks Connect, and a Default Automated Compute, for jobs and pipelines. Interactive computes use the `serverless-compute` permissions object. Automated computes are managed as compute policies and use the `compute-policy` permissions object. Use `default_serverless_compute` and `default_compute_policy` to manage the two defaults by type, so that the same configuration works in every workspace without looking up their IDs:
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        ds = databricks.Group("ds", display_name="Data Science")
+        # Only Data Science can run serverless notebooks.
+        serverless_interactive = databricks.Permissions("serverless_interactive",
+            default_serverless_compute="INTERACTIVE",
+            access_controls=[{
+                "group_name": ds.display_name,
+                "permission_level": "CAN_USE",
+            }])
+        # Every workspace user can run serverless jobs and pipelines.
+        serverless_automated = databricks.Permissions("serverless_automated",
+            default_compute_policy="AUTOMATED",
+            access_controls=[{
+                "group_name": "users",
+                "permission_level": "CAN_USE",
+            }])
+        ```
+
+        Use `compute_policy_id` to manage a custom automated compute by its ID, or `serverless_compute_id` to manage an interactive compute by its ID:
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        team_compute = databricks.Permissions("team_compute",
+            compute_policy_id="00000000-0000-0000-0000-000000000000",
+            access_controls=[{
+                "group_name": ds["displayName"],
+                "permission_level": "CAN_USE",
+            }])
+        ```
+
+        > By default, the `users` group has `CAN_USE` on both default computes. This resource replaces the whole access control list, so leave out `users` to restrict access, or include it to keep serverless open to everyone. Workspace admins always keep `CAN_MANAGE`.
+
+        > Destroying a `Permissions` resource for serverless compute leaves only workspace admins and the applying user with access, so other users can no longer run serverless workloads on that compute. To return a default compute to all-users access, apply `group_name = "users"` with `CAN_USE` before removing the resource.
+
+        > Manage each compute with only one `Permissions` resource. A compute's `serverless-compute` and `compute-policy` permissions are the same access control list, so two resources for the same compute overwrite each other on every apply. For example, don't set `serverless_compute_id` in one resource and `compute_policy_id` with the same ID in another, or manage the Default Automated Compute with both `default_compute_policy` and its ID.
+
+        `default_serverless_compute` and `default_compute_policy` find the default computes through the serverless compute and compute policy list APIs. These APIs are in Private Preview and only work in workspaces enrolled in the serverless compute preview, so the lookups fail in other workspaces, while `serverless_compute_id` and `compute_policy_id` still work. The lists also only return computes the caller can use or manage, so a lookup can fail for a user who has no access to the default compute.
+
+        You don't need to import a default compute's permissions before managing them, because applying the resource replaces the existing access control list. If you do import, configure the resource with `serverless_compute_id` or `compute_policy_id` and import `/serverless-compute/<id>` or `/compute-policy/<id>`. Importing into a resource configured with `default_serverless_compute` or `default_compute_policy` makes Pulumi replace the resource on the next apply, which briefly removes access for everyone except admins.
 
         ## Instance Profiles
 
@@ -1764,7 +1915,7 @@ class Permissions(pulumi.CustomResource):
 
         This resource allows you to generically manage [access control](https://docs.databricks.com/security/access-control/index.html) in Databricks workspaces. It ensures that only _admins_, _authenticated principal_ and those declared within `access_control` blocks would have specified access. It is not possible to remove management rights from _admins_ group.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         > This resource is _authoritative_ for permissions on objects. Configuring this resource for an object will **OVERWRITE** any existing permissions of the same type unless imported, and changes made outside of Pulumi will be reset.
 
@@ -2632,6 +2783,57 @@ class Permissions(pulumi.CustomResource):
                 },
             ])
         ```
+
+        ## Serverless compute usage
+
+        [Serverless compute](https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute) access controls decide who can run serverless workloads. Serverless computes and compute policies have two possible permissions: `CAN_USE` and `CAN_MANAGE`.
+
+        Every workspace has a Default Interactive Compute, for notebooks and Databricks Connect, and a Default Automated Compute, for jobs and pipelines. Interactive computes use the `serverless-compute` permissions object. Automated computes are managed as compute policies and use the `compute-policy` permissions object. Use `default_serverless_compute` and `default_compute_policy` to manage the two defaults by type, so that the same configuration works in every workspace without looking up their IDs:
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        ds = databricks.Group("ds", display_name="Data Science")
+        # Only Data Science can run serverless notebooks.
+        serverless_interactive = databricks.Permissions("serverless_interactive",
+            default_serverless_compute="INTERACTIVE",
+            access_controls=[{
+                "group_name": ds.display_name,
+                "permission_level": "CAN_USE",
+            }])
+        # Every workspace user can run serverless jobs and pipelines.
+        serverless_automated = databricks.Permissions("serverless_automated",
+            default_compute_policy="AUTOMATED",
+            access_controls=[{
+                "group_name": "users",
+                "permission_level": "CAN_USE",
+            }])
+        ```
+
+        Use `compute_policy_id` to manage a custom automated compute by its ID, or `serverless_compute_id` to manage an interactive compute by its ID:
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        team_compute = databricks.Permissions("team_compute",
+            compute_policy_id="00000000-0000-0000-0000-000000000000",
+            access_controls=[{
+                "group_name": ds["displayName"],
+                "permission_level": "CAN_USE",
+            }])
+        ```
+
+        > By default, the `users` group has `CAN_USE` on both default computes. This resource replaces the whole access control list, so leave out `users` to restrict access, or include it to keep serverless open to everyone. Workspace admins always keep `CAN_MANAGE`.
+
+        > Destroying a `Permissions` resource for serverless compute leaves only workspace admins and the applying user with access, so other users can no longer run serverless workloads on that compute. To return a default compute to all-users access, apply `group_name = "users"` with `CAN_USE` before removing the resource.
+
+        > Manage each compute with only one `Permissions` resource. A compute's `serverless-compute` and `compute-policy` permissions are the same access control list, so two resources for the same compute overwrite each other on every apply. For example, don't set `serverless_compute_id` in one resource and `compute_policy_id` with the same ID in another, or manage the Default Automated Compute with both `default_compute_policy` and its ID.
+
+        `default_serverless_compute` and `default_compute_policy` find the default computes through the serverless compute and compute policy list APIs. These APIs are in Private Preview and only work in workspaces enrolled in the serverless compute preview, so the lookups fail in other workspaces, while `serverless_compute_id` and `compute_policy_id` still work. The lists also only return computes the caller can use or manage, so a lookup can fail for a user who has no access to the default compute.
+
+        You don't need to import a default compute's permissions before managing them, because applying the resource replaces the existing access control list. If you do import, configure the resource with `serverless_compute_id` or `compute_policy_id` and import `/serverless-compute/<id>` or `/compute-policy/<id>`. Importing into a resource configured with `default_serverless_compute` or `default_compute_policy` makes Pulumi replace the resource on the next apply, which briefly removes access for everyone except admins.
 
         ## Instance Profiles
 
@@ -2679,9 +2881,12 @@ class Permissions(pulumi.CustomResource):
                  authorization: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 compute_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
                  database_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
                  database_project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_compute_policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_serverless_compute: pulumi.Input[Optional[_builtins.str]] = None,
                  directory_id: pulumi.Input[Optional[_builtins.str]] = None,
                  directory_path: pulumi.Input[Optional[_builtins.str]] = None,
                  experiment_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2696,6 +2901,7 @@ class Permissions(pulumi.CustomResource):
                  registered_model_id: pulumi.Input[Optional[_builtins.str]] = None,
                  repo_id: pulumi.Input[Optional[_builtins.str]] = None,
                  repo_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 serverless_compute_id: pulumi.Input[Optional[_builtins.str]] = None,
                  serving_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sql_alert_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sql_dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2722,9 +2928,12 @@ class Permissions(pulumi.CustomResource):
             __props__.__dict__["authorization"] = authorization
             __props__.__dict__["cluster_id"] = cluster_id
             __props__.__dict__["cluster_policy_id"] = cluster_policy_id
+            __props__.__dict__["compute_policy_id"] = compute_policy_id
             __props__.__dict__["dashboard_id"] = dashboard_id
             __props__.__dict__["database_instance_name"] = database_instance_name
             __props__.__dict__["database_project_name"] = database_project_name
+            __props__.__dict__["default_compute_policy"] = default_compute_policy
+            __props__.__dict__["default_serverless_compute"] = default_serverless_compute
             __props__.__dict__["directory_id"] = directory_id
             __props__.__dict__["directory_path"] = directory_path
             __props__.__dict__["experiment_id"] = experiment_id
@@ -2739,6 +2948,7 @@ class Permissions(pulumi.CustomResource):
             __props__.__dict__["registered_model_id"] = registered_model_id
             __props__.__dict__["repo_id"] = repo_id
             __props__.__dict__["repo_path"] = repo_path
+            __props__.__dict__["serverless_compute_id"] = serverless_compute_id
             __props__.__dict__["serving_endpoint_id"] = serving_endpoint_id
             __props__.__dict__["sql_alert_id"] = sql_alert_id
             __props__.__dict__["sql_dashboard_id"] = sql_dashboard_id
@@ -2764,9 +2974,12 @@ class Permissions(pulumi.CustomResource):
             authorization: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            compute_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
             dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
             database_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
             database_project_name: pulumi.Input[Optional[_builtins.str]] = None,
+            default_compute_policy: pulumi.Input[Optional[_builtins.str]] = None,
+            default_serverless_compute: pulumi.Input[Optional[_builtins.str]] = None,
             directory_id: pulumi.Input[Optional[_builtins.str]] = None,
             directory_path: pulumi.Input[Optional[_builtins.str]] = None,
             experiment_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2781,6 +2994,7 @@ class Permissions(pulumi.CustomResource):
             registered_model_id: pulumi.Input[Optional[_builtins.str]] = None,
             repo_id: pulumi.Input[Optional[_builtins.str]] = None,
             repo_path: pulumi.Input[Optional[_builtins.str]] = None,
+            serverless_compute_id: pulumi.Input[Optional[_builtins.str]] = None,
             serving_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
             sql_alert_id: pulumi.Input[Optional[_builtins.str]] = None,
             sql_dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2809,9 +3023,12 @@ class Permissions(pulumi.CustomResource):
         __props__.__dict__["authorization"] = authorization
         __props__.__dict__["cluster_id"] = cluster_id
         __props__.__dict__["cluster_policy_id"] = cluster_policy_id
+        __props__.__dict__["compute_policy_id"] = compute_policy_id
         __props__.__dict__["dashboard_id"] = dashboard_id
         __props__.__dict__["database_instance_name"] = database_instance_name
         __props__.__dict__["database_project_name"] = database_project_name
+        __props__.__dict__["default_compute_policy"] = default_compute_policy
+        __props__.__dict__["default_serverless_compute"] = default_serverless_compute
         __props__.__dict__["directory_id"] = directory_id
         __props__.__dict__["directory_path"] = directory_path
         __props__.__dict__["experiment_id"] = experiment_id
@@ -2826,6 +3043,7 @@ class Permissions(pulumi.CustomResource):
         __props__.__dict__["registered_model_id"] = registered_model_id
         __props__.__dict__["repo_id"] = repo_id
         __props__.__dict__["repo_path"] = repo_path
+        __props__.__dict__["serverless_compute_id"] = serverless_compute_id
         __props__.__dict__["serving_endpoint_id"] = serving_endpoint_id
         __props__.__dict__["sql_alert_id"] = sql_alert_id
         __props__.__dict__["sql_dashboard_id"] = sql_dashboard_id
@@ -2846,9 +3064,12 @@ class Permissions(pulumi.CustomResource):
             authorization: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            compute_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
             dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
             database_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
             database_project_name: pulumi.Input[Optional[_builtins.str]] = None,
+            default_compute_policy: pulumi.Input[Optional[_builtins.str]] = None,
+            default_serverless_compute: pulumi.Input[Optional[_builtins.str]] = None,
             directory_id: pulumi.Input[Optional[_builtins.str]] = None,
             directory_path: pulumi.Input[Optional[_builtins.str]] = None,
             experiment_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2863,6 +3084,7 @@ class Permissions(pulumi.CustomResource):
             registered_model_id: pulumi.Input[Optional[_builtins.str]] = None,
             repo_id: pulumi.Input[Optional[_builtins.str]] = None,
             repo_path: pulumi.Input[Optional[_builtins.str]] = None,
+            serverless_compute_id: pulumi.Input[Optional[_builtins.str]] = None,
             serving_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
             sql_alert_id: pulumi.Input[Optional[_builtins.str]] = None,
             sql_dashboard_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2879,9 +3101,12 @@ class Permissions(pulumi.CustomResource):
         __props__["authorization"] = authorization
         __props__["clusterId"] = cluster_id
         __props__["clusterPolicyId"] = cluster_policy_id
+        __props__["computePolicyId"] = compute_policy_id
         __props__["dashboardId"] = dashboard_id
         __props__["databaseInstanceName"] = database_instance_name
         __props__["databaseProjectName"] = database_project_name
+        __props__["defaultComputePolicy"] = default_compute_policy
+        __props__["defaultServerlessCompute"] = default_serverless_compute
         __props__["directoryId"] = directory_id
         __props__["directoryPath"] = directory_path
         __props__["experimentId"] = experiment_id
@@ -2896,6 +3121,7 @@ class Permissions(pulumi.CustomResource):
         __props__["registeredModelId"] = registered_model_id
         __props__["repoId"] = repo_id
         __props__["repoPath"] = repo_path
+        __props__["serverlessComputeId"] = serverless_compute_id
         __props__["servingEndpointId"] = serving_endpoint_id
         __props__["sqlAlertId"] = sql_alert_id
         __props__["sqlDashboardId"] = sql_dashboard_id
@@ -2938,6 +3164,11 @@ class Permissions(pulumi.CustomResource):
         return pulumi.get(self, "cluster_policy_id")
 
     @_builtins.property
+    @pulumi.getter(name="computePolicyId")
+    def compute_policy_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "compute_policy_id")
+
+    @_builtins.property
     @pulumi.getter(name="dashboardId")
     def dashboard_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         return pulumi.get(self, "dashboard_id")
@@ -2951,6 +3182,16 @@ class Permissions(pulumi.CustomResource):
     @pulumi.getter(name="databaseProjectName")
     def database_project_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         return pulumi.get(self, "database_project_name")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultComputePolicy")
+    def default_compute_policy(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_compute_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultServerlessCompute")
+    def default_serverless_compute(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_serverless_compute")
 
     @_builtins.property
     @pulumi.getter(name="directoryId")
@@ -3024,6 +3265,11 @@ class Permissions(pulumi.CustomResource):
     @pulumi.getter(name="repoPath")
     def repo_path(self) -> pulumi.Output[Optional[_builtins.str]]:
         return pulumi.get(self, "repo_path")
+
+    @_builtins.property
+    @pulumi.getter(name="serverlessComputeId")
+    def serverless_compute_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "serverless_compute_id")
 
     @_builtins.property
     @pulumi.getter(name="servingEndpointId")

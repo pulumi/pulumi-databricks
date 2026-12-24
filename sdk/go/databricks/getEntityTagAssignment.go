@@ -92,7 +92,9 @@ func LookupEntityTagAssignment(ctx *pulumi.Context, args *LookupEntityTagAssignm
 type LookupEntityTagAssignmentArgs struct {
 	// The fully qualified name of the entity to which the tag is assigned
 	EntityName string `pulumi:"entityName"`
-	// The type of the entity to which the tag is assigned
+	// The type of the entity to which the tag is assigned. Canonical values are
+	// plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+	// "volumes", "model-versions", "model-services", "mcp-services"
 	EntityType string `pulumi:"entityType"`
 	// Configure the provider for management through account provider.
 	ProviderConfig *GetEntityTagAssignmentProviderConfig `pulumi:"providerConfig"`
@@ -104,7 +106,9 @@ type LookupEntityTagAssignmentArgs struct {
 type LookupEntityTagAssignmentResult struct {
 	// (string) - The fully qualified name of the entity to which the tag is assigned
 	EntityName string `pulumi:"entityName"`
-	// (string) - The type of the entity to which the tag is assigned
+	// (string) - The type of the entity to which the tag is assigned. Canonical values are
+	// plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+	// "volumes", "model-versions", "model-services", "mcp-services"
 	EntityType     string                                `pulumi:"entityType"`
 	ProviderConfig *GetEntityTagAssignmentProviderConfig `pulumi:"providerConfig"`
 	// (string) - The source type of the tag assignment, e.g., user-assigned or system-assigned. Possible values are: `TAG_ASSIGNMENT_SOURCE_TYPE_SYSTEM_DATA_CLASSIFICATION`
@@ -128,7 +132,9 @@ func LookupEntityTagAssignmentOutput(ctx *pulumi.Context, args LookupEntityTagAs
 type LookupEntityTagAssignmentOutputArgs struct {
 	// The fully qualified name of the entity to which the tag is assigned
 	EntityName pulumi.StringInput `pulumi:"entityName"`
-	// The type of the entity to which the tag is assigned
+	// The type of the entity to which the tag is assigned. Canonical values are
+	// plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+	// "volumes", "model-versions", "model-services", "mcp-services"
 	EntityType pulumi.StringInput `pulumi:"entityType"`
 	// Configure the provider for management through account provider.
 	ProviderConfig GetEntityTagAssignmentProviderConfigPtrInput `pulumi:"providerConfig"`
@@ -160,7 +166,9 @@ func (o LookupEntityTagAssignmentResultOutput) EntityName() pulumi.StringOutput 
 	return o.ApplyT(func(v LookupEntityTagAssignmentResult) string { return v.EntityName }).(pulumi.StringOutput)
 }
 
-// (string) - The type of the entity to which the tag is assigned
+// (string) - The type of the entity to which the tag is assigned. Canonical values are
+// plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+// "volumes", "model-versions", "model-services", "mcp-services"
 func (o LookupEntityTagAssignmentResultOutput) EntityType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupEntityTagAssignmentResult) string { return v.EntityType }).(pulumi.StringOutput)
 }

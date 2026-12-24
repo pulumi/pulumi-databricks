@@ -11,6 +11,7 @@ import com.pulumi.databricks.outputs.GetPolicyInfosPolicyGrant;
 import com.pulumi.databricks.outputs.GetPolicyInfosPolicyMatchColumn;
 import com.pulumi.databricks.outputs.GetPolicyInfosPolicyProviderConfig;
 import com.pulumi.databricks.outputs.GetPolicyInfosPolicyRowFilter;
+import com.pulumi.databricks.outputs.GetPolicyInfosPolicyService;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
@@ -102,7 +103,7 @@ public final class GetPolicyInfosPolicy {
      */
     private String onSecurableType;
     /**
-     * @return (string) - Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+     * @return (string) - Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
      * 
      */
     private String policyType;
@@ -118,6 +119,13 @@ public final class GetPolicyInfosPolicy {
      * 
      */
     private GetPolicyInfosPolicyRowFilter rowFilter;
+    /**
+     * @return (ServiceOptions) - Options for service policies. Valid only if `policyType` is `POLICY_TYPE_SERVICE`.
+     * Required on create and optional on update. When specified on update,
+     * the new options will replace the existing options as a whole
+     * 
+     */
+    private GetPolicyInfosPolicyService service;
     /**
      * @return (list of string) - List of user or group names that the policy applies to.
      * Required on create and optional on update
@@ -250,7 +258,7 @@ public final class GetPolicyInfosPolicy {
         return this.onSecurableType;
     }
     /**
-     * @return (string) - Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+     * @return (string) - Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
      * 
      */
     public String policyType() {
@@ -271,6 +279,15 @@ public final class GetPolicyInfosPolicy {
      */
     public GetPolicyInfosPolicyRowFilter rowFilter() {
         return this.rowFilter;
+    }
+    /**
+     * @return (ServiceOptions) - Options for service policies. Valid only if `policyType` is `POLICY_TYPE_SERVICE`.
+     * Required on create and optional on update. When specified on update,
+     * the new options will replace the existing options as a whole
+     * 
+     */
+    public GetPolicyInfosPolicyService service() {
+        return this.service;
     }
     /**
      * @return (list of string) - List of user or group names that the policy applies to.
@@ -328,6 +345,7 @@ public final class GetPolicyInfosPolicy {
         private String policyType;
         private @Nullable GetPolicyInfosPolicyProviderConfig providerConfig;
         private GetPolicyInfosPolicyRowFilter rowFilter;
+        private GetPolicyInfosPolicyService service;
         private List<String> toPrincipals;
         private Integer updatedAt;
         private String updatedBy;
@@ -352,6 +370,7 @@ public final class GetPolicyInfosPolicy {
     	      this.policyType = defaults.policyType;
     	      this.providerConfig = defaults.providerConfig;
     	      this.rowFilter = defaults.rowFilter;
+    	      this.service = defaults.service;
     	      this.toPrincipals = defaults.toPrincipals;
     	      this.updatedAt = defaults.updatedAt;
     	      this.updatedBy = defaults.updatedBy;
@@ -502,6 +521,14 @@ public final class GetPolicyInfosPolicy {
             return this;
         }
         @CustomType.Setter
+        public Builder service(GetPolicyInfosPolicyService service) {
+            if (service == null) {
+              throw new MissingRequiredPropertyException("GetPolicyInfosPolicy", "service");
+            }
+            this.service = service;
+            return this;
+        }
+        @CustomType.Setter
         public Builder toPrincipals(List<String> toPrincipals) {
             if (toPrincipals == null) {
               throw new MissingRequiredPropertyException("GetPolicyInfosPolicy", "toPrincipals");
@@ -555,6 +582,7 @@ public final class GetPolicyInfosPolicy {
             _resultValue.policyType = policyType;
             _resultValue.providerConfig = providerConfig;
             _resultValue.rowFilter = rowFilter;
+            _resultValue.service = service;
             _resultValue.toPrincipals = toPrincipals;
             _resultValue.updatedAt = updatedAt;
             _resultValue.updatedBy = updatedBy;

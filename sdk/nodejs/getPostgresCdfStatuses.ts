@@ -41,7 +41,9 @@ export function getPostgresCdfStatuses(args: GetPostgresCdfStatusesArgs, opts?: 
  */
 export interface GetPostgresCdfStatusesArgs {
     /**
-     * Maximum number of CdfStatuses to return
+     * Maximum number of CdfStatuses to return. Defaults to 100 when unset or zero,
+     * and larger values are capped at the server's maximum page size. Negative
+     * values are rejected
      */
     pageSize?: number;
     /**
@@ -99,7 +101,9 @@ export function getPostgresCdfStatusesOutput(args: GetPostgresCdfStatusesOutputA
  */
 export interface GetPostgresCdfStatusesOutputArgs {
     /**
-     * Maximum number of CdfStatuses to return
+     * Maximum number of CdfStatuses to return. Defaults to 100 when unset or zero,
+     * and larger values are capped at the server's maximum page size. Negative
+     * values are rejected
      */
     pageSize?: pulumi.Input<number | undefined>;
     /**

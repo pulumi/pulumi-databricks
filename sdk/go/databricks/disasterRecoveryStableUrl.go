@@ -70,7 +70,9 @@ type DisasterRecoveryStableUrl struct {
 	// responses
 	InitialWorkspaceId pulumi.StringOutput `pulumi:"initialWorkspaceId"`
 	// (string) - Fully qualified resource name.
-	// Format: accounts/{account_id}/stable-urls/{stable_url_id}
+	// Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+	// The server builds the name from `stableUrlId` on create and ignores any
+	// value set in the create request
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The parent resource. Format: accounts/{account_id}
 	Parent pulumi.StringOutput `pulumi:"parent"`
@@ -145,7 +147,9 @@ type disasterRecoveryStableUrlState struct {
 	// responses
 	InitialWorkspaceId *string `pulumi:"initialWorkspaceId"`
 	// (string) - Fully qualified resource name.
-	// Format: accounts/{account_id}/stable-urls/{stable_url_id}
+	// Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+	// The server builds the name from `stableUrlId` on create and ignores any
+	// value set in the create request
 	Name *string `pulumi:"name"`
 	// The parent resource. Format: accounts/{account_id}
 	Parent *string `pulumi:"parent"`
@@ -182,7 +186,9 @@ type DisasterRecoveryStableUrlState struct {
 	// responses
 	InitialWorkspaceId pulumi.StringPtrInput
 	// (string) - Fully qualified resource name.
-	// Format: accounts/{account_id}/stable-urls/{stable_url_id}
+	// Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+	// The server builds the name from `stableUrlId` on create and ignores any
+	// value set in the create request
 	Name pulumi.StringPtrInput
 	// The parent resource. Format: accounts/{account_id}
 	Parent pulumi.StringPtrInput
@@ -349,7 +355,9 @@ func (o DisasterRecoveryStableUrlOutput) InitialWorkspaceId() pulumi.StringOutpu
 }
 
 // (string) - Fully qualified resource name.
-// Format: accounts/{account_id}/stable-urls/{stable_url_id}
+// Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+// The server builds the name from `stableUrlId` on create and ignores any
+// value set in the create request
 func (o DisasterRecoveryStableUrlOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *DisasterRecoveryStableUrl) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }

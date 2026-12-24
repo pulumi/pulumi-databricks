@@ -15,6 +15,9 @@ namespace Pulumi.Databricks.Inputs
         [Input("connectionResourceName")]
         public string? ConnectionResourceName { get; set; }
 
+        [Input("incrementalRefreshConfig")]
+        public Inputs.GetJobJobSettingsSettingsTaskPowerBiTaskIncrementalRefreshConfigArgs? IncrementalRefreshConfig { get; set; }
+
         [Input("powerBiModel")]
         public Inputs.GetJobJobSettingsSettingsTaskPowerBiTaskPowerBiModelArgs? PowerBiModel { get; set; }
 

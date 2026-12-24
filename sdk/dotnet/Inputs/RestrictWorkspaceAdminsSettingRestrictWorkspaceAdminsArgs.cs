@@ -12,6 +12,9 @@ namespace Pulumi.Databricks.Inputs
 
     public sealed class RestrictWorkspaceAdminsSettingRestrictWorkspaceAdminsArgs : global::Pulumi.ResourceArgs
     {
+        [Input("disableDomainCreation")]
+        public Input<bool>? DisableDomainCreation { get; set; }
+
         [Input("disableGovTagCreation")]
         public Input<bool>? DisableGovTagCreation { get; set; }
 

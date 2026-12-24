@@ -14,11 +14,12 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetAppSpaceResourceResult
     {
         /// <summary>
-        /// (AppResourceApp)
+        /// (AppResourceApp) - Another app in the workspace that this app is granted access to
         /// </summary>
         public readonly Outputs.GetAppSpaceResourceAppResult? App;
         /// <summary>
-        /// (string)
+        /// (string) - Resource name of the database within the branch, in the form
+        /// `projects/{project}/branches/{branch}/databases/{database}`
         /// </summary>
         public readonly Outputs.GetAppSpaceResourceDatabaseResult? Database;
         /// <summary>
@@ -26,40 +27,42 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// (AppResourceExperiment)
+        /// (AppResourceExperiment) - MLflow experiment the app is granted access to
         /// </summary>
         public readonly Outputs.GetAppSpaceResourceExperimentResult? Experiment;
         /// <summary>
-        /// (AppResourceGenieSpace)
+        /// (AppResourceGenieSpace) - Genie space the app is granted access to
         /// </summary>
         public readonly Outputs.GetAppSpaceResourceGenieSpaceResult? GenieSpace;
         /// <summary>
-        /// (AppResourceJob)
+        /// (AppResourceJob) - Lakeflow job the app is granted access to
         /// </summary>
         public readonly Outputs.GetAppSpaceResourceJobResult? Job;
         /// <summary>
         /// The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-        /// It must be unique within the workspace
+        /// It must be unique within the workspace.
+        /// It can't start or end with a hyphen, and it can't be changed after the space is created
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// (AppResourcePostgres)
+        /// (AppResourcePostgres) - Lakebase Autoscaling Postgres database the app is granted access to
         /// </summary>
         public readonly Outputs.GetAppSpaceResourcePostgresResult? Postgres;
         /// <summary>
-        /// (AppResourceSecret)
+        /// (AppResourceSecret) - Secret the app is granted access to
         /// </summary>
         public readonly Outputs.GetAppSpaceResourceSecretResult? Secret;
         /// <summary>
-        /// (AppResourceServingEndpoint)
+        /// (AppResourceServingEndpoint) - Model serving endpoint the app is granted access to
         /// </summary>
         public readonly Outputs.GetAppSpaceResourceServingEndpointResult? ServingEndpoint;
         /// <summary>
-        /// (AppResourceSqlWarehouse)
+        /// (AppResourceSqlWarehouse) - SQL warehouse the app is granted access to
         /// </summary>
         public readonly Outputs.GetAppSpaceResourceSqlWarehouseResult? SqlWarehouse;
         /// <summary>
-        /// (AppResourceUcSecurable)
+        /// (AppResourceUcSecurable) - Unity Catalog securable (volume, table, function, connection or model service) the app is
+        /// granted a privilege on
         /// </summary>
         public readonly Outputs.GetAppSpaceResourceUcSecurableResult? UcSecurable;
 

@@ -86,17 +86,18 @@ import (
 type WarehousesDefaultWarehouseOverride struct {
 	pulumi.CustomResourceState
 
-	// The ID component of the resource name (user ID)
+	// The numeric ID of the user that the override applies to. It is the last component of `name`
 	DefaultWarehouseOverrideId pulumi.StringOutput `pulumi:"defaultWarehouseOverrideId"`
 	// (string) - The resource name of the default warehouse override.
 	// Format: default-warehouse-overrides/{default_warehouse_override_id}
+	// Responses always contain the numeric user ID, even when the request used `me`
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Configure the provider for management through account provider.
 	ProviderConfig WarehousesDefaultWarehouseOverrideProviderConfigOutput `pulumi:"providerConfig"`
 	// The type of override behavior. Possible values are: `CUSTOM`, `LAST_SELECTED`
 	Type pulumi.StringOutput `pulumi:"type"`
-	// The specific warehouse ID when type is CUSTOM.
-	// Not set for LAST_SELECTED type
+	// The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+	// and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
 	WarehouseId pulumi.StringPtrOutput `pulumi:"warehouseId"`
 }
 
@@ -136,32 +137,34 @@ func GetWarehousesDefaultWarehouseOverride(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering WarehousesDefaultWarehouseOverride resources.
 type warehousesDefaultWarehouseOverrideState struct {
-	// The ID component of the resource name (user ID)
+	// The numeric ID of the user that the override applies to. It is the last component of `name`
 	DefaultWarehouseOverrideId *string `pulumi:"defaultWarehouseOverrideId"`
 	// (string) - The resource name of the default warehouse override.
 	// Format: default-warehouse-overrides/{default_warehouse_override_id}
+	// Responses always contain the numeric user ID, even when the request used `me`
 	Name *string `pulumi:"name"`
 	// Configure the provider for management through account provider.
 	ProviderConfig *WarehousesDefaultWarehouseOverrideProviderConfig `pulumi:"providerConfig"`
 	// The type of override behavior. Possible values are: `CUSTOM`, `LAST_SELECTED`
 	Type *string `pulumi:"type"`
-	// The specific warehouse ID when type is CUSTOM.
-	// Not set for LAST_SELECTED type
+	// The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+	// and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
 	WarehouseId *string `pulumi:"warehouseId"`
 }
 
 type WarehousesDefaultWarehouseOverrideState struct {
-	// The ID component of the resource name (user ID)
+	// The numeric ID of the user that the override applies to. It is the last component of `name`
 	DefaultWarehouseOverrideId pulumi.StringPtrInput
 	// (string) - The resource name of the default warehouse override.
 	// Format: default-warehouse-overrides/{default_warehouse_override_id}
+	// Responses always contain the numeric user ID, even when the request used `me`
 	Name pulumi.StringPtrInput
 	// Configure the provider for management through account provider.
 	ProviderConfig WarehousesDefaultWarehouseOverrideProviderConfigPtrInput
 	// The type of override behavior. Possible values are: `CUSTOM`, `LAST_SELECTED`
 	Type pulumi.StringPtrInput
-	// The specific warehouse ID when type is CUSTOM.
-	// Not set for LAST_SELECTED type
+	// The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+	// and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
 	WarehouseId pulumi.StringPtrInput
 }
 
@@ -176,27 +179,27 @@ func WarehousesDefaultWarehouseOverrideExists(ctx *pulumi.Context,
 }
 
 type warehousesDefaultWarehouseOverrideArgs struct {
-	// The ID component of the resource name (user ID)
+	// The numeric ID of the user that the override applies to. It is the last component of `name`
 	DefaultWarehouseOverrideId string `pulumi:"defaultWarehouseOverrideId"`
 	// Configure the provider for management through account provider.
 	ProviderConfig *WarehousesDefaultWarehouseOverrideProviderConfig `pulumi:"providerConfig"`
 	// The type of override behavior. Possible values are: `CUSTOM`, `LAST_SELECTED`
 	Type string `pulumi:"type"`
-	// The specific warehouse ID when type is CUSTOM.
-	// Not set for LAST_SELECTED type
+	// The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+	// and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
 	WarehouseId *string `pulumi:"warehouseId"`
 }
 
 // The set of arguments for constructing a WarehousesDefaultWarehouseOverride resource.
 type WarehousesDefaultWarehouseOverrideArgs struct {
-	// The ID component of the resource name (user ID)
+	// The numeric ID of the user that the override applies to. It is the last component of `name`
 	DefaultWarehouseOverrideId pulumi.StringInput
 	// Configure the provider for management through account provider.
 	ProviderConfig WarehousesDefaultWarehouseOverrideProviderConfigPtrInput
 	// The type of override behavior. Possible values are: `CUSTOM`, `LAST_SELECTED`
 	Type pulumi.StringInput
-	// The specific warehouse ID when type is CUSTOM.
-	// Not set for LAST_SELECTED type
+	// The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+	// and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
 	WarehouseId pulumi.StringPtrInput
 }
 
@@ -287,13 +290,14 @@ func (o WarehousesDefaultWarehouseOverrideOutput) ToWarehousesDefaultWarehouseOv
 	return o
 }
 
-// The ID component of the resource name (user ID)
+// The numeric ID of the user that the override applies to. It is the last component of `name`
 func (o WarehousesDefaultWarehouseOverrideOutput) DefaultWarehouseOverrideId() pulumi.StringOutput {
 	return o.ApplyT(func(v *WarehousesDefaultWarehouseOverride) pulumi.StringOutput { return v.DefaultWarehouseOverrideId }).(pulumi.StringOutput)
 }
 
 // (string) - The resource name of the default warehouse override.
 // Format: default-warehouse-overrides/{default_warehouse_override_id}
+// Responses always contain the numeric user ID, even when the request used `me`
 func (o WarehousesDefaultWarehouseOverrideOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *WarehousesDefaultWarehouseOverride) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -310,8 +314,8 @@ func (o WarehousesDefaultWarehouseOverrideOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *WarehousesDefaultWarehouseOverride) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
-// The specific warehouse ID when type is CUSTOM.
-// Not set for LAST_SELECTED type
+// The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+// and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
 func (o WarehousesDefaultWarehouseOverrideOutput) WarehouseId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WarehousesDefaultWarehouseOverride) pulumi.StringPtrOutput { return v.WarehouseId }).(pulumi.StringPtrOutput)
 }

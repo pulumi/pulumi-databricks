@@ -102,69 +102,97 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="databricks:index/accountSettingUserPreferenceV2:AccountSettingUserPreferenceV2")
 public class AccountSettingUserPreferenceV2 extends com.pulumi.resources.CustomResource {
+    /**
+     * Holds the value that the user set for a boolean preference. Each preference uses either
+     * `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+     * the user has not set one
+     * 
+     */
     @Export(name="booleanVal", refs={AccountSettingUserPreferenceV2BooleanVal.class}, tree="[0]")
     private Output</* @Nullable */ AccountSettingUserPreferenceV2BooleanVal> booleanVal;
 
+    /**
+     * @return Holds the value that the user set for a boolean preference. Each preference uses either
+     * `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+     * the user has not set one
+     * 
+     */
     public Output<Optional<AccountSettingUserPreferenceV2BooleanVal>> booleanVal() {
         return Codegen.optional(this.booleanVal);
     }
     /**
-     * (BooleanMessage)
+     * (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+     * user-set value and the preference&#39;s policy, so it can differ from `booleanVal`. When the user
+     * has not set a value, it reflects the preference&#39;s default
      * 
      */
     @Export(name="effectiveBooleanVal", refs={AccountSettingUserPreferenceV2EffectiveBooleanVal.class}, tree="[0]")
     private Output<AccountSettingUserPreferenceV2EffectiveBooleanVal> effectiveBooleanVal;
 
     /**
-     * @return (BooleanMessage)
+     * @return (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+     * user-set value and the preference&#39;s policy, so it can differ from `booleanVal`. When the user
+     * has not set a value, it reflects the preference&#39;s default
      * 
      */
     public Output<AccountSettingUserPreferenceV2EffectiveBooleanVal> effectiveBooleanVal() {
         return this.effectiveBooleanVal;
     }
     /**
-     * (StringMessage)
+     * (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
      * 
      */
     @Export(name="effectiveStringVal", refs={AccountSettingUserPreferenceV2EffectiveStringVal.class}, tree="[0]")
     private Output<AccountSettingUserPreferenceV2EffectiveStringVal> effectiveStringVal;
 
     /**
-     * @return (StringMessage)
+     * @return (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
      * 
      */
     public Output<AccountSettingUserPreferenceV2EffectiveStringVal> effectiveStringVal() {
         return this.effectiveStringVal;
     }
     /**
-     * Name of the setting
+     * Identifies the user preference. The &#34;List user preferences and their metadata&#34; method returns
+     * the valid names
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return Name of the setting
+     * @return Identifies the user preference. The &#34;List user preferences and their metadata&#34; method returns
+     * the valid names
      * 
      */
     public Output<String> name() {
         return this.name;
     }
+    /**
+     * Holds the value that the user set for a string preference
+     * 
+     */
     @Export(name="stringVal", refs={AccountSettingUserPreferenceV2StringVal.class}, tree="[0]")
     private Output</* @Nullable */ AccountSettingUserPreferenceV2StringVal> stringVal;
 
+    /**
+     * @return Holds the value that the user set for a string preference
+     * 
+     */
     public Output<Optional<AccountSettingUserPreferenceV2StringVal>> stringVal() {
         return Codegen.optional(this.stringVal);
     }
     /**
-     * User ID of the user
+     * Identifies the user that the preference belongs to. The value is the numeric account user ID
+     * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
      * 
      */
     @Export(name="userId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> userId;
 
     /**
-     * @return User ID of the user
+     * @return Identifies the user that the preference belongs to. The value is the numeric account user ID
+     * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
      * 
      */
     public Output<Optional<String>> userId() {

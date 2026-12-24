@@ -18,26 +18,30 @@ import (
 type SupervisorAgent struct {
 	pulumi.CustomResourceState
 
-	// (string) - Creation timestamp
+	// (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// (string) - The creator of the Supervisor Agent
+	// (string) - The email address of the user who created the Supervisor Agent
 	Creator pulumi.StringOutput `pulumi:"creator"`
-	// Description of what this agent can do (user-facing)
+	// A summary of what the agent does. It is shown to users of the agent
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The display name of the Supervisor Agent, unique at workspace level
+	// The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+	// Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
-	// (string) - The name of the supervisor agent's serving endpoint
+	// (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+	// chat with the agent
 	EndpointName pulumi.StringOutput `pulumi:"endpointName"`
-	// (string) - The MLflow experiment ID
+	// (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
 	ExperimentId pulumi.StringOutput `pulumi:"experimentId"`
-	// Optional natural-language instructions for the supervisor agent
+	// Natural-language guidelines for how the supervisor should respond and how it should delegate
+	// requests to its tools and subagents
 	Instructions pulumi.StringPtrOutput `pulumi:"instructions"`
-	// (string) - The resource name of the SupervisorAgent.
+	// (string) - The resource name of the Supervisor Agent.
 	// Format: supervisor-agents/{supervisor_agent_id}
+	// The server assigns the name when the agent is created
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Configure the provider for management through account provider.
 	ProviderConfig SupervisorAgentProviderConfigOutput `pulumi:"providerConfig"`
-	// (string) - The universally unique identifier (UUID) of the Supervisor Agent
+	// (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
 	SupervisorAgentId pulumi.StringOutput `pulumi:"supervisorAgentId"`
 }
 
@@ -74,50 +78,58 @@ func GetSupervisorAgent(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SupervisorAgent resources.
 type supervisorAgentState struct {
-	// (string) - Creation timestamp
+	// (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
 	CreateTime *string `pulumi:"createTime"`
-	// (string) - The creator of the Supervisor Agent
+	// (string) - The email address of the user who created the Supervisor Agent
 	Creator *string `pulumi:"creator"`
-	// Description of what this agent can do (user-facing)
+	// A summary of what the agent does. It is shown to users of the agent
 	Description *string `pulumi:"description"`
-	// The display name of the Supervisor Agent, unique at workspace level
+	// The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+	// Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
 	DisplayName *string `pulumi:"displayName"`
-	// (string) - The name of the supervisor agent's serving endpoint
+	// (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+	// chat with the agent
 	EndpointName *string `pulumi:"endpointName"`
-	// (string) - The MLflow experiment ID
+	// (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
 	ExperimentId *string `pulumi:"experimentId"`
-	// Optional natural-language instructions for the supervisor agent
+	// Natural-language guidelines for how the supervisor should respond and how it should delegate
+	// requests to its tools and subagents
 	Instructions *string `pulumi:"instructions"`
-	// (string) - The resource name of the SupervisorAgent.
+	// (string) - The resource name of the Supervisor Agent.
 	// Format: supervisor-agents/{supervisor_agent_id}
+	// The server assigns the name when the agent is created
 	Name *string `pulumi:"name"`
 	// Configure the provider for management through account provider.
 	ProviderConfig *SupervisorAgentProviderConfig `pulumi:"providerConfig"`
-	// (string) - The universally unique identifier (UUID) of the Supervisor Agent
+	// (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
 	SupervisorAgentId *string `pulumi:"supervisorAgentId"`
 }
 
 type SupervisorAgentState struct {
-	// (string) - Creation timestamp
+	// (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
 	CreateTime pulumi.StringPtrInput
-	// (string) - The creator of the Supervisor Agent
+	// (string) - The email address of the user who created the Supervisor Agent
 	Creator pulumi.StringPtrInput
-	// Description of what this agent can do (user-facing)
+	// A summary of what the agent does. It is shown to users of the agent
 	Description pulumi.StringPtrInput
-	// The display name of the Supervisor Agent, unique at workspace level
+	// The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+	// Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
 	DisplayName pulumi.StringPtrInput
-	// (string) - The name of the supervisor agent's serving endpoint
+	// (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+	// chat with the agent
 	EndpointName pulumi.StringPtrInput
-	// (string) - The MLflow experiment ID
+	// (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
 	ExperimentId pulumi.StringPtrInput
-	// Optional natural-language instructions for the supervisor agent
+	// Natural-language guidelines for how the supervisor should respond and how it should delegate
+	// requests to its tools and subagents
 	Instructions pulumi.StringPtrInput
-	// (string) - The resource name of the SupervisorAgent.
+	// (string) - The resource name of the Supervisor Agent.
 	// Format: supervisor-agents/{supervisor_agent_id}
+	// The server assigns the name when the agent is created
 	Name pulumi.StringPtrInput
 	// Configure the provider for management through account provider.
 	ProviderConfig SupervisorAgentProviderConfigPtrInput
-	// (string) - The universally unique identifier (UUID) of the Supervisor Agent
+	// (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
 	SupervisorAgentId pulumi.StringPtrInput
 }
 
@@ -132,11 +144,13 @@ func SupervisorAgentExists(ctx *pulumi.Context,
 }
 
 type supervisorAgentArgs struct {
-	// Description of what this agent can do (user-facing)
+	// A summary of what the agent does. It is shown to users of the agent
 	Description *string `pulumi:"description"`
-	// The display name of the Supervisor Agent, unique at workspace level
+	// The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+	// Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
 	DisplayName string `pulumi:"displayName"`
-	// Optional natural-language instructions for the supervisor agent
+	// Natural-language guidelines for how the supervisor should respond and how it should delegate
+	// requests to its tools and subagents
 	Instructions *string `pulumi:"instructions"`
 	// Configure the provider for management through account provider.
 	ProviderConfig *SupervisorAgentProviderConfig `pulumi:"providerConfig"`
@@ -144,11 +158,13 @@ type supervisorAgentArgs struct {
 
 // The set of arguments for constructing a SupervisorAgent resource.
 type SupervisorAgentArgs struct {
-	// Description of what this agent can do (user-facing)
+	// A summary of what the agent does. It is shown to users of the agent
 	Description pulumi.StringPtrInput
-	// The display name of the Supervisor Agent, unique at workspace level
+	// The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+	// Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
 	DisplayName pulumi.StringInput
-	// Optional natural-language instructions for the supervisor agent
+	// Natural-language guidelines for how the supervisor should respond and how it should delegate
+	// requests to its tools and subagents
 	Instructions pulumi.StringPtrInput
 	// Configure the provider for management through account provider.
 	ProviderConfig SupervisorAgentProviderConfigPtrInput
@@ -241,43 +257,47 @@ func (o SupervisorAgentOutput) ToSupervisorAgentOutputWithContext(ctx context.Co
 	return o
 }
 
-// (string) - Creation timestamp
+// (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
 func (o SupervisorAgentOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *SupervisorAgent) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// (string) - The creator of the Supervisor Agent
+// (string) - The email address of the user who created the Supervisor Agent
 func (o SupervisorAgentOutput) Creator() pulumi.StringOutput {
 	return o.ApplyT(func(v *SupervisorAgent) pulumi.StringOutput { return v.Creator }).(pulumi.StringOutput)
 }
 
-// Description of what this agent can do (user-facing)
+// A summary of what the agent does. It is shown to users of the agent
 func (o SupervisorAgentOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SupervisorAgent) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The display name of the Supervisor Agent, unique at workspace level
+// The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+// Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
 func (o SupervisorAgentOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v *SupervisorAgent) pulumi.StringOutput { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// (string) - The name of the supervisor agent's serving endpoint
+// (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+// chat with the agent
 func (o SupervisorAgentOutput) EndpointName() pulumi.StringOutput {
 	return o.ApplyT(func(v *SupervisorAgent) pulumi.StringOutput { return v.EndpointName }).(pulumi.StringOutput)
 }
 
-// (string) - The MLflow experiment ID
+// (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
 func (o SupervisorAgentOutput) ExperimentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SupervisorAgent) pulumi.StringOutput { return v.ExperimentId }).(pulumi.StringOutput)
 }
 
-// Optional natural-language instructions for the supervisor agent
+// Natural-language guidelines for how the supervisor should respond and how it should delegate
+// requests to its tools and subagents
 func (o SupervisorAgentOutput) Instructions() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SupervisorAgent) pulumi.StringPtrOutput { return v.Instructions }).(pulumi.StringPtrOutput)
 }
 
-// (string) - The resource name of the SupervisorAgent.
+// (string) - The resource name of the Supervisor Agent.
 // Format: supervisor-agents/{supervisor_agent_id}
+// The server assigns the name when the agent is created
 func (o SupervisorAgentOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *SupervisorAgent) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -287,7 +307,7 @@ func (o SupervisorAgentOutput) ProviderConfig() SupervisorAgentProviderConfigOut
 	return o.ApplyT(func(v *SupervisorAgent) SupervisorAgentProviderConfigOutput { return v.ProviderConfig }).(SupervisorAgentProviderConfigOutput)
 }
 
-// (string) - The universally unique identifier (UUID) of the Supervisor Agent
+// (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
 func (o SupervisorAgentOutput) SupervisorAgentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SupervisorAgent) pulumi.StringOutput { return v.SupervisorAgentId }).(pulumi.StringOutput)
 }

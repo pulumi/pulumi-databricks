@@ -14,7 +14,7 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetAiSearchEndpointsEndpointEndpointStatusResult
     {
         /// <summary>
-        /// (string) - Human-readable detail about the endpoint's current state or the reason for a state transition
+        /// (string) - Human-readable detail about the warning, when available
         /// </summary>
         public readonly string Message;
         /// <summary>

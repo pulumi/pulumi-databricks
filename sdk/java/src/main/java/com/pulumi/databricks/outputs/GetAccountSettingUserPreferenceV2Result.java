@@ -15,74 +15,86 @@ import java.util.Objects;
 @CustomType
 public final class GetAccountSettingUserPreferenceV2Result {
     /**
-     * @return (BooleanMessage)
+     * @return (BooleanMessage) - Holds the value that the user set for a boolean preference. Each preference uses either
+     * `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+     * the user has not set one
      * 
      */
     private GetAccountSettingUserPreferenceV2BooleanVal booleanVal;
     /**
-     * @return (BooleanMessage)
+     * @return (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+     * user-set value and the preference&#39;s policy, so it can differ from `booleanVal`. When the user
+     * has not set a value, it reflects the preference&#39;s default
      * 
      */
     private GetAccountSettingUserPreferenceV2EffectiveBooleanVal effectiveBooleanVal;
     /**
-     * @return (StringMessage)
+     * @return (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
      * 
      */
     private GetAccountSettingUserPreferenceV2EffectiveStringVal effectiveStringVal;
     /**
-     * @return (string) - Name of the setting
+     * @return (string) - Identifies the user preference. The &#34;List user preferences and their metadata&#34; method returns
+     * the valid names
      * 
      */
     private String name;
     /**
-     * @return (StringMessage)
+     * @return (StringMessage) - Holds the value that the user set for a string preference
      * 
      */
     private GetAccountSettingUserPreferenceV2StringVal stringVal;
     /**
-     * @return (string) - User ID of the user
+     * @return (string) - Identifies the user that the preference belongs to. The value is the numeric account user ID
+     * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
      * 
      */
     private String userId;
 
     private GetAccountSettingUserPreferenceV2Result() {}
     /**
-     * @return (BooleanMessage)
+     * @return (BooleanMessage) - Holds the value that the user set for a boolean preference. Each preference uses either
+     * `booleanVal` or `stringVal`, depending on its type. Responses omit the user-set value when
+     * the user has not set one
      * 
      */
     public GetAccountSettingUserPreferenceV2BooleanVal booleanVal() {
         return this.booleanVal;
     }
     /**
-     * @return (BooleanMessage)
+     * @return (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+     * user-set value and the preference&#39;s policy, so it can differ from `booleanVal`. When the user
+     * has not set a value, it reflects the preference&#39;s default
      * 
      */
     public GetAccountSettingUserPreferenceV2EffectiveBooleanVal effectiveBooleanVal() {
         return this.effectiveBooleanVal;
     }
     /**
-     * @return (StringMessage)
+     * @return (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
      * 
      */
     public GetAccountSettingUserPreferenceV2EffectiveStringVal effectiveStringVal() {
         return this.effectiveStringVal;
     }
     /**
-     * @return (string) - Name of the setting
+     * @return (string) - Identifies the user preference. The &#34;List user preferences and their metadata&#34; method returns
+     * the valid names
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return (StringMessage)
+     * @return (StringMessage) - Holds the value that the user set for a string preference
      * 
      */
     public GetAccountSettingUserPreferenceV2StringVal stringVal() {
         return this.stringVal;
     }
     /**
-     * @return (string) - User ID of the user
+     * @return (string) - Identifies the user that the preference belongs to. The value is the numeric account user ID
+     * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
      * 
      */
     public String userId() {

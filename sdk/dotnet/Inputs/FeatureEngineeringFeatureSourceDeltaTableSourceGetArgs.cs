@@ -15,6 +15,9 @@ namespace Pulumi.Databricks.Inputs
         [Input("dataframeSchema")]
         public Input<string>? DataframeSchema { get; set; }
 
+        [Input("datePartition")]
+        public Input<Inputs.FeatureEngineeringFeatureSourceDeltaTableSourceDatePartitionGetArgs>? DatePartition { get; set; }
+
         [Input("entityColumns")]
         private InputList<string>? _entityColumns;
         public InputList<string> EntityColumns

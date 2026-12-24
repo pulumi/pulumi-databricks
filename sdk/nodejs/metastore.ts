@@ -74,7 +74,7 @@ import * as utilities from "./utilities";
  *     name: "primary",
  *     storageRoot: `gs://${unityMetastore.name}`,
  *     owner: "uc admins",
- *     region: us_east1,
+ *     region: "us-east1",
  *     forceDestroy: true,
  * });
  * const thisMetastoreAssignment = new databricks.MetastoreAssignment("this", {
@@ -126,6 +126,7 @@ export class Metastore extends pulumi.CustomResource {
      * Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
      */
     declare public readonly api: pulumi.Output<string | undefined>;
+    declare public readonly cleanRoomSecureConnectEnablement: pulumi.Output<string | undefined>;
     /**
      * Cloud vendor of the metastore home shard (e.g., `aws`, `azure`, `gcp`).
      */
@@ -154,6 +155,7 @@ export class Metastore extends pulumi.CustomResource {
      * Required along with `deltaSharingRecipientTokenLifetimeInSeconds`. Used to enable delta sharing on the metastore. Valid values: `INTERNAL`, `INTERNAL_AND_EXTERNAL`.  `INTERNAL` only allows sharing within the same account, and `INTERNAL_AND_EXTERNAL` allows cross account sharing and token based sharing.
      */
     declare public readonly deltaSharingScope: pulumi.Output<string | undefined>;
+    declare public readonly deltaSharingSecureConnectEnablement: pulumi.Output<string | undefined>;
     /**
      * Whether to allow non-DBR clients to directly access entities under the metastore.
      */
@@ -225,6 +227,7 @@ export class Metastore extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as MetastoreState | undefined;
             resourceInputs["api"] = state?.api;
+            resourceInputs["cleanRoomSecureConnectEnablement"] = state?.cleanRoomSecureConnectEnablement;
             resourceInputs["cloud"] = state?.cloud;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["createdBy"] = state?.createdBy;
@@ -232,6 +235,7 @@ export class Metastore extends pulumi.CustomResource {
             resourceInputs["deltaSharingOrganizationName"] = state?.deltaSharingOrganizationName;
             resourceInputs["deltaSharingRecipientTokenLifetimeInSeconds"] = state?.deltaSharingRecipientTokenLifetimeInSeconds;
             resourceInputs["deltaSharingScope"] = state?.deltaSharingScope;
+            resourceInputs["deltaSharingSecureConnectEnablement"] = state?.deltaSharingSecureConnectEnablement;
             resourceInputs["externalAccessEnabled"] = state?.externalAccessEnabled;
             resourceInputs["forceDestroy"] = state?.forceDestroy;
             resourceInputs["globalMetastoreId"] = state?.globalMetastoreId;
@@ -249,10 +253,12 @@ export class Metastore extends pulumi.CustomResource {
         } else {
             const args = argsOrState as MetastoreArgs | undefined;
             resourceInputs["api"] = args?.api;
+            resourceInputs["cleanRoomSecureConnectEnablement"] = args?.cleanRoomSecureConnectEnablement;
             resourceInputs["defaultDataAccessConfigId"] = args?.defaultDataAccessConfigId;
             resourceInputs["deltaSharingOrganizationName"] = args?.deltaSharingOrganizationName;
             resourceInputs["deltaSharingRecipientTokenLifetimeInSeconds"] = args?.deltaSharingRecipientTokenLifetimeInSeconds;
             resourceInputs["deltaSharingScope"] = args?.deltaSharingScope;
+            resourceInputs["deltaSharingSecureConnectEnablement"] = args?.deltaSharingSecureConnectEnablement;
             resourceInputs["externalAccessEnabled"] = args?.externalAccessEnabled;
             resourceInputs["forceDestroy"] = args?.forceDestroy;
             resourceInputs["name"] = args?.name;
@@ -284,6 +290,7 @@ export interface MetastoreState {
      * Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
      */
     api?: pulumi.Input<string | undefined>;
+    cleanRoomSecureConnectEnablement?: pulumi.Input<string | undefined>;
     /**
      * Cloud vendor of the metastore home shard (e.g., `aws`, `azure`, `gcp`).
      */
@@ -312,6 +319,7 @@ export interface MetastoreState {
      * Required along with `deltaSharingRecipientTokenLifetimeInSeconds`. Used to enable delta sharing on the metastore. Valid values: `INTERNAL`, `INTERNAL_AND_EXTERNAL`.  `INTERNAL` only allows sharing within the same account, and `INTERNAL_AND_EXTERNAL` allows cross account sharing and token based sharing.
      */
     deltaSharingScope?: pulumi.Input<string | undefined>;
+    deltaSharingSecureConnectEnablement?: pulumi.Input<string | undefined>;
     /**
      * Whether to allow non-DBR clients to directly access entities under the metastore.
      */
@@ -378,6 +386,7 @@ export interface MetastoreArgs {
      * Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
      */
     api?: pulumi.Input<string | undefined>;
+    cleanRoomSecureConnectEnablement?: pulumi.Input<string | undefined>;
     /**
      * (Optional) Unique identifier of the metastore's default data access configuration.
      */
@@ -394,6 +403,7 @@ export interface MetastoreArgs {
      * Required along with `deltaSharingRecipientTokenLifetimeInSeconds`. Used to enable delta sharing on the metastore. Valid values: `INTERNAL`, `INTERNAL_AND_EXTERNAL`.  `INTERNAL` only allows sharing within the same account, and `INTERNAL_AND_EXTERNAL` allows cross account sharing and token based sharing.
      */
     deltaSharingScope?: pulumi.Input<string | undefined>;
+    deltaSharingSecureConnectEnablement?: pulumi.Input<string | undefined>;
     /**
      * Whether to allow non-DBR clients to directly access entities under the metastore.
      */

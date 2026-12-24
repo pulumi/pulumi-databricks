@@ -80,7 +80,7 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string OnSecurableType;
         /// <summary>
-        /// (string) - Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+        /// (string) - Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
         /// </summary>
         public readonly string PolicyType;
         /// <summary>
@@ -93,6 +93,12 @@ namespace Pulumi.Databricks.Outputs
         /// the new options will replace the existing options as a whole
         /// </summary>
         public readonly Outputs.GetPolicyInfosPolicyRowFilterResult RowFilter;
+        /// <summary>
+        /// (ServiceOptions) - Options for service policies. Valid only if `PolicyType` is `POLICY_TYPE_SERVICE`.
+        /// Required on create and optional on update. When specified on update,
+        /// the new options will replace the existing options as a whole
+        /// </summary>
+        public readonly Outputs.GetPolicyInfosPolicyServiceResult Service;
         /// <summary>
         /// (list of string) - List of user or group names that the policy applies to.
         /// Required on create and optional on update
@@ -147,6 +153,8 @@ namespace Pulumi.Databricks.Outputs
 
             Outputs.GetPolicyInfosPolicyRowFilterResult rowFilter,
 
+            Outputs.GetPolicyInfosPolicyServiceResult service,
+
             ImmutableArray<string> toPrincipals,
 
             int updatedAt,
@@ -172,6 +180,7 @@ namespace Pulumi.Databricks.Outputs
             PolicyType = policyType;
             ProviderConfig = providerConfig;
             RowFilter = rowFilter;
+            Service = service;
             ToPrincipals = toPrincipals;
             UpdatedAt = updatedAt;
             UpdatedBy = updatedBy;

@@ -23,6 +23,7 @@ class NotificationDestinationArgs:
     def __init__(__self__, *,
                  display_name: pulumi.Input[_builtins.str],
                  config: pulumi.Input[Optional['NotificationDestinationConfigArgs']] = None,
+                 config_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  destination_type: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_destination_id: pulumi.Input[Optional[_builtins.str]] = None,
                  provider_config: pulumi.Input[Optional['NotificationDestinationProviderConfigArgs']] = None):
@@ -31,6 +32,9 @@ class NotificationDestinationArgs:
 
         :param pulumi.Input[_builtins.str] display_name: The display name of the Notification Destination.
         :param pulumi.Input['NotificationDestinationConfigArgs'] config: The configuration of the Notification Destination. It must contain exactly one of the following blocks:
+        :param pulumi.Input[_builtins.int] config_wo_version: Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+               
+               > The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `config_wo_version` changes. Pulumi can't detect changes to these values made outside of Pulumi.
         :param pulumi.Input[_builtins.str] destination_type: the type of Notification Destination.
         :param pulumi.Input[_builtins.str] notification_destination_id: The unique ID of the Notification Destination.
         :param pulumi.Input['NotificationDestinationProviderConfigArgs'] provider_config: Configure the provider for management through account provider. This block consists of the following fields:
@@ -38,6 +42,8 @@ class NotificationDestinationArgs:
         pulumi.set(__self__, "display_name", display_name)
         if config is not None:
             pulumi.set(__self__, "config", config)
+        if config_wo_version is not None:
+            pulumi.set(__self__, "config_wo_version", config_wo_version)
         if destination_type is not None:
             pulumi.set(__self__, "destination_type", destination_type)
         if notification_destination_id is not None:
@@ -68,6 +74,20 @@ class NotificationDestinationArgs:
     @config.setter
     def config(self, value: pulumi.Input[Optional['NotificationDestinationConfigArgs']]):
         pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="configWoVersion")
+    def config_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+
+        > The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `config_wo_version` changes. Pulumi can't detect changes to these values made outside of Pulumi.
+        """
+        return pulumi.get(self, "config_wo_version")
+
+    @config_wo_version.setter
+    def config_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "config_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="destinationType")
@@ -110,6 +130,7 @@ class NotificationDestinationArgs:
 class _NotificationDestinationState:
     def __init__(__self__, *,
                  config: pulumi.Input[Optional['NotificationDestinationConfigArgs']] = None,
+                 config_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  destination_type: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_destination_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -118,6 +139,9 @@ class _NotificationDestinationState:
         Input properties used for looking up and filtering NotificationDestination resources.
 
         :param pulumi.Input['NotificationDestinationConfigArgs'] config: The configuration of the Notification Destination. It must contain exactly one of the following blocks:
+        :param pulumi.Input[_builtins.int] config_wo_version: Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+               
+               > The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `config_wo_version` changes. Pulumi can't detect changes to these values made outside of Pulumi.
         :param pulumi.Input[_builtins.str] destination_type: the type of Notification Destination.
         :param pulumi.Input[_builtins.str] display_name: The display name of the Notification Destination.
         :param pulumi.Input[_builtins.str] notification_destination_id: The unique ID of the Notification Destination.
@@ -125,6 +149,8 @@ class _NotificationDestinationState:
         """
         if config is not None:
             pulumi.set(__self__, "config", config)
+        if config_wo_version is not None:
+            pulumi.set(__self__, "config_wo_version", config_wo_version)
         if destination_type is not None:
             pulumi.set(__self__, "destination_type", destination_type)
         if display_name is not None:
@@ -145,6 +171,20 @@ class _NotificationDestinationState:
     @config.setter
     def config(self, value: pulumi.Input[Optional['NotificationDestinationConfigArgs']]):
         pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="configWoVersion")
+    def config_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+
+        > The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `config_wo_version` changes. Pulumi can't detect changes to these values made outside of Pulumi.
+        """
+        return pulumi.get(self, "config_wo_version")
+
+    @config_wo_version.setter
+    def config_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "config_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="destinationType")
@@ -202,6 +242,7 @@ class NotificationDestination(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  config: pulumi.Input[Optional[Union['NotificationDestinationConfigArgs', 'NotificationDestinationConfigArgsDict', 'outputs.NotificationDestinationConfig']]] = None,
+                 config_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  destination_type: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_destination_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -212,7 +253,9 @@ class NotificationDestination(pulumi.CustomResource):
 
         This resource allows you to manage [Notification Destinations](https://docs.databricks.com/api/workspace/notificationdestinations). Notification destinations are used to send notifications for query alerts and jobs to destinations outside of Databricks. Only workspace admins can create, update, and delete notification destinations.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
+
+        > **Note** Write-only arguments (`url_wo`, `username_wo`, `password_wo`, `oauth_token_wo`, `auth_secret_wo` and `integration_key_wo`) are available to supply webhook URLs, credentials and keys without storing them in the pulumi preview or state. Write-only arguments are supported in HashiCorp Pulumi 1.11.0 and later. Learn more.
 
         ## Example Usage
 
@@ -241,6 +284,37 @@ class NotificationDestination(pulumi.CustomResource):
             config={
                 "slack": {
                     "url": "https://hooks.slack.com/services/...",
+                },
+            })
+        ```
+        `Databricks app in Slack` notification destination (the Databricks app must already be installed in your Slack workspace and connected to your Databricks workspace):
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        ndresource = databricks.NotificationDestination("ndresource",
+            display_name="Notification Destination",
+            config={
+                "databricks_app_slack": {
+                    "team_id": "T0123456789",
+                    "channel_id": "C0123456789",
+                },
+            })
+        ```
+        `Databricks app in Microsoft Teams` notification destination (the Databricks app must already be installed in your Microsoft 365 tenant and connected to your Databricks workspace):
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        ndresource = databricks.NotificationDestination("ndresource",
+            display_name="Notification Destination",
+            config={
+                "databricks_app_teams": {
+                    "tenant_id": "00000000-0000-0000-0000-000000000000",
+                    "team_id": "00000000-0000-0000-0000-000000000000",
+                    "channel_id": "19:abc123@thread.tacv2",
                 },
             })
         ```
@@ -289,10 +363,15 @@ class NotificationDestination(pulumi.CustomResource):
             })
         ```
 
+        `Generic Webhook` notification destination with a write-only URL and password, read from an ephemeral resource such as AWS Secrets Manager, so they're never stored in the Pulumi state:
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['NotificationDestinationConfigArgs', 'NotificationDestinationConfigArgsDict', 'outputs.NotificationDestinationConfig']] config: The configuration of the Notification Destination. It must contain exactly one of the following blocks:
+        :param pulumi.Input[_builtins.int] config_wo_version: Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+               
+               > The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `config_wo_version` changes. Pulumi can't detect changes to these values made outside of Pulumi.
         :param pulumi.Input[_builtins.str] destination_type: the type of Notification Destination.
         :param pulumi.Input[_builtins.str] display_name: The display name of the Notification Destination.
         :param pulumi.Input[_builtins.str] notification_destination_id: The unique ID of the Notification Destination.
@@ -309,7 +388,9 @@ class NotificationDestination(pulumi.CustomResource):
 
         This resource allows you to manage [Notification Destinations](https://docs.databricks.com/api/workspace/notificationdestinations). Notification destinations are used to send notifications for query alerts and jobs to destinations outside of Databricks. Only workspace admins can create, update, and delete notification destinations.
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
+
+        > **Note** Write-only arguments (`url_wo`, `username_wo`, `password_wo`, `oauth_token_wo`, `auth_secret_wo` and `integration_key_wo`) are available to supply webhook URLs, credentials and keys without storing them in the pulumi preview or state. Write-only arguments are supported in HashiCorp Pulumi 1.11.0 and later. Learn more.
 
         ## Example Usage
 
@@ -338,6 +419,37 @@ class NotificationDestination(pulumi.CustomResource):
             config={
                 "slack": {
                     "url": "https://hooks.slack.com/services/...",
+                },
+            })
+        ```
+        `Databricks app in Slack` notification destination (the Databricks app must already be installed in your Slack workspace and connected to your Databricks workspace):
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        ndresource = databricks.NotificationDestination("ndresource",
+            display_name="Notification Destination",
+            config={
+                "databricks_app_slack": {
+                    "team_id": "T0123456789",
+                    "channel_id": "C0123456789",
+                },
+            })
+        ```
+        `Databricks app in Microsoft Teams` notification destination (the Databricks app must already be installed in your Microsoft 365 tenant and connected to your Databricks workspace):
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        ndresource = databricks.NotificationDestination("ndresource",
+            display_name="Notification Destination",
+            config={
+                "databricks_app_teams": {
+                    "tenant_id": "00000000-0000-0000-0000-000000000000",
+                    "team_id": "00000000-0000-0000-0000-000000000000",
+                    "channel_id": "19:abc123@thread.tacv2",
                 },
             })
         ```
@@ -385,6 +497,8 @@ class NotificationDestination(pulumi.CustomResource):
                 },
             })
         ```
+
+        `Generic Webhook` notification destination with a write-only URL and password, read from an ephemeral resource such as AWS Secrets Manager, so they're never stored in the Pulumi state:
 
 
         :param str resource_name: The name of the resource.
@@ -403,6 +517,7 @@ class NotificationDestination(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  config: pulumi.Input[Optional[Union['NotificationDestinationConfigArgs', 'NotificationDestinationConfigArgsDict', 'outputs.NotificationDestinationConfig']]] = None,
+                 config_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  destination_type: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_destination_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -417,6 +532,7 @@ class NotificationDestination(pulumi.CustomResource):
             __props__ = NotificationDestinationArgs.__new__(NotificationDestinationArgs)
 
             __props__.__dict__["config"] = config
+            __props__.__dict__["config_wo_version"] = config_wo_version
             __props__.__dict__["destination_type"] = destination_type
             if display_name is None and not opts.urn:
                 raise TypeError("Missing required property 'display_name'")
@@ -434,6 +550,7 @@ class NotificationDestination(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             config: pulumi.Input[Optional[Union['NotificationDestinationConfigArgs', 'NotificationDestinationConfigArgsDict', 'outputs.NotificationDestinationConfig']]] = None,
+            config_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             destination_type: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             notification_destination_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -446,6 +563,9 @@ class NotificationDestination(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['NotificationDestinationConfigArgs', 'NotificationDestinationConfigArgsDict', 'outputs.NotificationDestinationConfig']] config: The configuration of the Notification Destination. It must contain exactly one of the following blocks:
+        :param pulumi.Input[_builtins.int] config_wo_version: Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+               
+               > The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `config_wo_version` changes. Pulumi can't detect changes to these values made outside of Pulumi.
         :param pulumi.Input[_builtins.str] destination_type: the type of Notification Destination.
         :param pulumi.Input[_builtins.str] display_name: The display name of the Notification Destination.
         :param pulumi.Input[_builtins.str] notification_destination_id: The unique ID of the Notification Destination.
@@ -456,6 +576,7 @@ class NotificationDestination(pulumi.CustomResource):
         __props__ = _NotificationDestinationState.__new__(_NotificationDestinationState)
 
         __props__.__dict__["config"] = config
+        __props__.__dict__["config_wo_version"] = config_wo_version
         __props__.__dict__["destination_type"] = destination_type
         __props__.__dict__["display_name"] = display_name
         __props__.__dict__["notification_destination_id"] = notification_destination_id
@@ -466,12 +587,14 @@ class NotificationDestination(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             config: pulumi.Input[Optional[Union['NotificationDestinationConfigArgs', 'NotificationDestinationConfigArgsDict', 'outputs.NotificationDestinationConfig']]] = None,
+            config_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             destination_type: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             notification_destination_id: pulumi.Input[Optional[_builtins.str]] = None,
             provider_config: pulumi.Input[Optional[Union['NotificationDestinationProviderConfigArgs', 'NotificationDestinationProviderConfigArgsDict', 'outputs.NotificationDestinationProviderConfig']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["config"] = config
+        __props__["configWoVersion"] = config_wo_version
         __props__["destinationType"] = destination_type
         __props__["displayName"] = display_name
         __props__["notificationDestinationId"] = notification_destination_id
@@ -485,6 +608,16 @@ class NotificationDestination(pulumi.CustomResource):
         The configuration of the Notification Destination. It must contain exactly one of the following blocks:
         """
         return pulumi.get(self, "config")
+
+    @_builtins.property
+    @pulumi.getter(name="configWoVersion")
+    def config_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Version of the write-only `*_wo` arguments in `config`. Required when any of them is set. Pulumi can't detect changes to write-only values, so increment this value (starting at 1) to apply new ones. Changing it updates the notification destination in place, keeping its ID.
+
+        > The API replaces the whole configuration block on every update, so the provider sends the current write-only values from the configuration with every update of the notification destination, not only when `config_wo_version` changes. Pulumi can't detect changes to these values made outside of Pulumi.
+        """
+        return pulumi.get(self, "config_wo_version")
 
     @_builtins.property
     @pulumi.getter(name="destinationType")

@@ -7,6 +7,8 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class JobTriggerJobCompletionJob {
@@ -14,7 +16,7 @@ public final class JobTriggerJobCompletionJob {
      * @return (String) ID of the job
      * 
      */
-    private String jobId;
+    private @Nullable String jobId;
     /**
      * @return Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
      * 
@@ -26,8 +28,8 @@ public final class JobTriggerJobCompletionJob {
      * @return (String) ID of the job
      * 
      */
-    public String jobId() {
-        return this.jobId;
+    public Optional<String> jobId() {
+        return Optional.ofNullable(this.jobId);
     }
     /**
      * @return Workspace ID which the resource belongs to. This workspace must be part of the account which the provider is configured with.
@@ -46,7 +48,7 @@ public final class JobTriggerJobCompletionJob {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String jobId;
+        private @Nullable String jobId;
         private String workspaceId;
         public Builder() {}
         public Builder(JobTriggerJobCompletionJob defaults) {
@@ -56,10 +58,8 @@ public final class JobTriggerJobCompletionJob {
         }
 
         @CustomType.Setter
-        public Builder jobId(String jobId) {
-            if (jobId == null) {
-              throw new MissingRequiredPropertyException("JobTriggerJobCompletionJob", "jobId");
-            }
+        public Builder jobId(@Nullable String jobId) {
+
             this.jobId = jobId;
             return this;
         }

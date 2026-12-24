@@ -14,6 +14,7 @@ namespace Pulumi.Databricks.Outputs
     public sealed class JobTaskForEachTaskTaskAiRuntimeTaskDeploymentCompute
     {
         public readonly int AcceleratorCount;
+        public readonly string? AcceleratorPoolId;
         public readonly string AcceleratorType;
         public readonly string? ProvisionedCapacityId;
 
@@ -21,11 +22,14 @@ namespace Pulumi.Databricks.Outputs
         private JobTaskForEachTaskTaskAiRuntimeTaskDeploymentCompute(
             int acceleratorCount,
 
+            string? acceleratorPoolId,
+
             string acceleratorType,
 
             string? provisionedCapacityId)
         {
             AcceleratorCount = acceleratorCount;
+            AcceleratorPoolId = acceleratorPoolId;
             AcceleratorType = acceleratorType;
             ProvisionedCapacityId = provisionedCapacityId;
         }

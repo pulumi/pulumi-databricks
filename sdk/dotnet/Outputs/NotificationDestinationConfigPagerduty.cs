@@ -14,19 +14,27 @@ namespace Pulumi.Databricks.Outputs
     public sealed class NotificationDestinationConfigPagerduty
     {
         /// <summary>
-        /// The PagerDuty integration key.
+        /// The PagerDuty integration key. Exactly one of `IntegrationKey` or `IntegrationKeyWo` must be set.
         /// </summary>
         public readonly string? IntegrationKey;
         public readonly bool? IntegrationKeySet;
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only PagerDuty integration key, not stored in the Pulumi state. Requires `ConfigWoVersion`.
+        /// </summary>
+        public readonly string? IntegrationKeyWo;
 
         [OutputConstructor]
         private NotificationDestinationConfigPagerduty(
             string? integrationKey,
 
-            bool? integrationKeySet)
+            bool? integrationKeySet,
+
+            string? integrationKeyWo)
         {
             IntegrationKey = integrationKey;
             IntegrationKeySet = integrationKeySet;
+            IntegrationKeyWo = integrationKeyWo;
         }
     }
 }

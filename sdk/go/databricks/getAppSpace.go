@@ -15,7 +15,7 @@ import (
 //
 // [API Documentation](https://docs.databricks.com/api/workspace/apps)
 //
-// This data source can be used to get a single app space.
+// This data source can be used to get a single app space. Use the name `default-app-space` to read the workspace's built-in default app space.
 //
 // ## Example Usage
 //
@@ -57,7 +57,8 @@ func LookupAppSpace(ctx *pulumi.Context, args *LookupAppSpaceArgs, opts ...pulum
 // A collection of arguments for invoking getAppSpace.
 type LookupAppSpaceArgs struct {
 	// The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-	// It must be unique within the workspace
+	// It must be unique within the workspace.
+	// It can't start or end with a hyphen, and it can't be changed after the space is created
 	Name string `pulumi:"name"`
 	// Configure the provider for management through account provider.
 	ProviderConfig *GetAppSpaceProviderConfig `pulumi:"providerConfig"`
@@ -69,7 +70,7 @@ type LookupAppSpaceResult struct {
 	// set, user tokens assume the role of this group instead of doing regular obo token downscoping.
 	// Set only at space creation
 	AssumeGroupId string `pulumi:"assumeGroupId"`
-	// (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+	// (string) - The creation time of the app space. Formatted timestamp in ISO 8601
 	CreateTime string `pulumi:"createTime"`
 	// (string) - The email of the user that created the app space
 	Creator string `pulumi:"creator"`
@@ -86,21 +87,25 @@ type LookupAppSpaceResult struct {
 	ProviderConfig *GetAppSpaceProviderConfig `pulumi:"providerConfig"`
 	// (list of AppResource) - Resources for the app space. Resources configured at the space level are available to all apps in the space
 	Resources []GetAppSpaceResource `pulumi:"resources"`
-	// (string) - The service principal client ID for the app space
+	// (string) - OAuth client ID of the app space's service principal
 	ServicePrincipalClientId string `pulumi:"servicePrincipalClientId"`
-	// (integer) - The service principal ID for the app space
+	// (integer) - Numeric ID of the app space's service principal
 	ServicePrincipalId int `pulumi:"servicePrincipalId"`
-	// (string) - The service principal name for the app space
+	// (string) - Display name of the app space's service principal
 	ServicePrincipalName string `pulumi:"servicePrincipalName"`
+	// (string) - The kind of app space. A default space is available to every workspace user and can't be
+	// updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+	SpaceType string `pulumi:"spaceType"`
 	// (SpaceStatus) - The status of the app space
 	Status GetAppSpaceStatus `pulumi:"status"`
-	// (string) - The update time of the app space. Formatted timestamp in ISO 6801
+	// (string) - The update time of the app space. Formatted timestamp in ISO 8601
 	UpdateTime string `pulumi:"updateTime"`
 	// (string) - The email of the user that last updated the app space
 	Updater string `pulumi:"updater"`
 	// (string) - The usage policy ID for managing cost at the space level
 	UsagePolicyId string `pulumi:"usagePolicyId"`
-	// (list of string) - OAuth scopes for apps in the space
+	// (list of string) - API scopes that apps in the space can request for user authorization. See
+	// https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
 	UserApiScopes []string `pulumi:"userApiScopes"`
 }
 
@@ -112,7 +117,8 @@ func LookupAppSpaceOutput(ctx *pulumi.Context, args LookupAppSpaceOutputArgs, op
 // A collection of arguments for invoking getAppSpace.
 type LookupAppSpaceOutputArgs struct {
 	// The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-	// It must be unique within the workspace
+	// It must be unique within the workspace.
+	// It can't start or end with a hyphen, and it can't be changed after the space is created
 	Name pulumi.StringInput `pulumi:"name"`
 	// Configure the provider for management through account provider.
 	ProviderConfig GetAppSpaceProviderConfigPtrInput `pulumi:"providerConfig"`
@@ -144,7 +150,7 @@ func (o LookupAppSpaceResultOutput) AssumeGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAppSpaceResult) string { return v.AssumeGroupId }).(pulumi.StringOutput)
 }
 
-// (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+// (string) - The creation time of the app space. Formatted timestamp in ISO 8601
 func (o LookupAppSpaceResultOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAppSpaceResult) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -188,19 +194,25 @@ func (o LookupAppSpaceResultOutput) Resources() GetAppSpaceResourceArrayOutput {
 	return o.ApplyT(func(v LookupAppSpaceResult) []GetAppSpaceResource { return v.Resources }).(GetAppSpaceResourceArrayOutput)
 }
 
-// (string) - The service principal client ID for the app space
+// (string) - OAuth client ID of the app space's service principal
 func (o LookupAppSpaceResultOutput) ServicePrincipalClientId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAppSpaceResult) string { return v.ServicePrincipalClientId }).(pulumi.StringOutput)
 }
 
-// (integer) - The service principal ID for the app space
+// (integer) - Numeric ID of the app space's service principal
 func (o LookupAppSpaceResultOutput) ServicePrincipalId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupAppSpaceResult) int { return v.ServicePrincipalId }).(pulumi.IntOutput)
 }
 
-// (string) - The service principal name for the app space
+// (string) - Display name of the app space's service principal
 func (o LookupAppSpaceResultOutput) ServicePrincipalName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAppSpaceResult) string { return v.ServicePrincipalName }).(pulumi.StringOutput)
+}
+
+// (string) - The kind of app space. A default space is available to every workspace user and can't be
+// updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+func (o LookupAppSpaceResultOutput) SpaceType() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupAppSpaceResult) string { return v.SpaceType }).(pulumi.StringOutput)
 }
 
 // (SpaceStatus) - The status of the app space
@@ -208,7 +220,7 @@ func (o LookupAppSpaceResultOutput) Status() GetAppSpaceStatusOutput {
 	return o.ApplyT(func(v LookupAppSpaceResult) GetAppSpaceStatus { return v.Status }).(GetAppSpaceStatusOutput)
 }
 
-// (string) - The update time of the app space. Formatted timestamp in ISO 6801
+// (string) - The update time of the app space. Formatted timestamp in ISO 8601
 func (o LookupAppSpaceResultOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAppSpaceResult) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
@@ -223,7 +235,8 @@ func (o LookupAppSpaceResultOutput) UsagePolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAppSpaceResult) string { return v.UsagePolicyId }).(pulumi.StringOutput)
 }
 
-// (list of string) - OAuth scopes for apps in the space
+// (list of string) - API scopes that apps in the space can request for user authorization. See
+// https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
 func (o LookupAppSpaceResultOutput) UserApiScopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupAppSpaceResult) []string { return v.UserApiScopes }).(pulumi.StringArrayOutput)
 }

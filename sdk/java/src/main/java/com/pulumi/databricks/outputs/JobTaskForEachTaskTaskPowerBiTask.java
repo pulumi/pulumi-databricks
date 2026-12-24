@@ -4,6 +4,7 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.databricks.outputs.JobTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig;
 import com.pulumi.databricks.outputs.JobTaskForEachTaskTaskPowerBiTaskPowerBiModel;
 import com.pulumi.databricks.outputs.JobTaskForEachTaskTaskPowerBiTaskTable;
 import java.lang.Boolean;
@@ -20,6 +21,7 @@ public final class JobTaskForEachTaskTaskPowerBiTask {
      * 
      */
     private @Nullable String connectionResourceName;
+    private @Nullable JobTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig incrementalRefreshConfig;
     /**
      * @return The semantic model to update. Block consists of following fields:
      * 
@@ -48,6 +50,9 @@ public final class JobTaskForEachTaskTaskPowerBiTask {
      */
     public Optional<String> connectionResourceName() {
         return Optional.ofNullable(this.connectionResourceName);
+    }
+    public Optional<JobTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig> incrementalRefreshConfig() {
+        return Optional.ofNullable(this.incrementalRefreshConfig);
     }
     /**
      * @return The semantic model to update. Block consists of following fields:
@@ -88,6 +93,7 @@ public final class JobTaskForEachTaskTaskPowerBiTask {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String connectionResourceName;
+        private @Nullable JobTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig incrementalRefreshConfig;
         private @Nullable JobTaskForEachTaskTaskPowerBiTaskPowerBiModel powerBiModel;
         private @Nullable Boolean refreshAfterUpdate;
         private @Nullable List<JobTaskForEachTaskTaskPowerBiTaskTable> tables;
@@ -96,6 +102,7 @@ public final class JobTaskForEachTaskTaskPowerBiTask {
         public Builder(JobTaskForEachTaskTaskPowerBiTask defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.connectionResourceName = defaults.connectionResourceName;
+    	      this.incrementalRefreshConfig = defaults.incrementalRefreshConfig;
     	      this.powerBiModel = defaults.powerBiModel;
     	      this.refreshAfterUpdate = defaults.refreshAfterUpdate;
     	      this.tables = defaults.tables;
@@ -106,6 +113,12 @@ public final class JobTaskForEachTaskTaskPowerBiTask {
         public Builder connectionResourceName(@Nullable String connectionResourceName) {
 
             this.connectionResourceName = connectionResourceName;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder incrementalRefreshConfig(@Nullable JobTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfig incrementalRefreshConfig) {
+
+            this.incrementalRefreshConfig = incrementalRefreshConfig;
             return this;
         }
         @CustomType.Setter
@@ -138,6 +151,7 @@ public final class JobTaskForEachTaskTaskPowerBiTask {
         public JobTaskForEachTaskTaskPowerBiTask build() {
             final var _resultValue = new JobTaskForEachTaskTaskPowerBiTask();
             _resultValue.connectionResourceName = connectionResourceName;
+            _resultValue.incrementalRefreshConfig = incrementalRefreshConfig;
             _resultValue.powerBiModel = powerBiModel;
             _resultValue.refreshAfterUpdate = refreshAfterUpdate;
             _resultValue.tables = tables;

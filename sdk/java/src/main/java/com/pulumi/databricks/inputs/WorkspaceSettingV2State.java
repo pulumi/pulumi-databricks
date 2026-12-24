@@ -20,15 +20,19 @@ import com.pulumi.databricks.inputs.WorkspaceSettingV2EffectiveCollaborationPlat
 import com.pulumi.databricks.inputs.WorkspaceSettingV2EffectiveIntegerValArgs;
 import com.pulumi.databricks.inputs.WorkspaceSettingV2EffectiveOperationalEmailCustomRecipientArgs;
 import com.pulumi.databricks.inputs.WorkspaceSettingV2EffectivePersonalComputeArgs;
+import com.pulumi.databricks.inputs.WorkspaceSettingV2EffectiveRepoAllowlistPermissionArgs;
 import com.pulumi.databricks.inputs.WorkspaceSettingV2EffectiveRestrictWorkspaceAdminsArgs;
 import com.pulumi.databricks.inputs.WorkspaceSettingV2EffectiveStringValArgs;
+import com.pulumi.databricks.inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardThemeArgs;
 import com.pulumi.databricks.inputs.WorkspaceSettingV2EffectiveWorkspaceLabelArgs;
 import com.pulumi.databricks.inputs.WorkspaceSettingV2IntegerValArgs;
 import com.pulumi.databricks.inputs.WorkspaceSettingV2OperationalEmailCustomRecipientArgs;
 import com.pulumi.databricks.inputs.WorkspaceSettingV2PersonalComputeArgs;
 import com.pulumi.databricks.inputs.WorkspaceSettingV2ProviderConfigArgs;
+import com.pulumi.databricks.inputs.WorkspaceSettingV2RepoAllowlistPermissionArgs;
 import com.pulumi.databricks.inputs.WorkspaceSettingV2RestrictWorkspaceAdminsArgs;
 import com.pulumi.databricks.inputs.WorkspaceSettingV2StringValArgs;
+import com.pulumi.databricks.inputs.WorkspaceSettingV2WorkspaceDashboardThemeArgs;
 import com.pulumi.databricks.inputs.WorkspaceSettingV2WorkspaceLabelArgs;
 import java.lang.String;
 import java.util.Objects;
@@ -266,6 +270,21 @@ public final class WorkspaceSettingV2State extends com.pulumi.resources.Resource
     }
 
     /**
+     * (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+     * 
+     */
+    @Import(name="effectiveRepoAllowlistPermission")
+    private @Nullable Output<WorkspaceSettingV2EffectiveRepoAllowlistPermissionArgs> effectiveRepoAllowlistPermission;
+
+    /**
+     * @return (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+     * 
+     */
+    public Optional<Output<WorkspaceSettingV2EffectiveRepoAllowlistPermissionArgs>> effectiveRepoAllowlistPermission() {
+        return Optional.ofNullable(this.effectiveRepoAllowlistPermission);
+    }
+
+    /**
      * Effective setting value for restrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
      * 
      */
@@ -293,6 +312,21 @@ public final class WorkspaceSettingV2State extends com.pulumi.resources.Resource
      */
     public Optional<Output<WorkspaceSettingV2EffectiveStringValArgs>> effectiveStringVal() {
         return Optional.ofNullable(this.effectiveStringVal);
+    }
+
+    /**
+     * (DashboardTheme) - Effective setting value for the workspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+     * 
+     */
+    @Import(name="effectiveWorkspaceDashboardTheme")
+    private @Nullable Output<WorkspaceSettingV2EffectiveWorkspaceDashboardThemeArgs> effectiveWorkspaceDashboardTheme;
+
+    /**
+     * @return (DashboardTheme) - Effective setting value for the workspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+     * 
+     */
+    public Optional<Output<WorkspaceSettingV2EffectiveWorkspaceDashboardThemeArgs>> effectiveWorkspaceDashboardTheme() {
+        return Optional.ofNullable(this.effectiveWorkspaceDashboardTheme);
     }
 
     /**
@@ -326,14 +360,14 @@ public final class WorkspaceSettingV2State extends com.pulumi.resources.Resource
     }
 
     /**
-     * Name of the setting
+     * Name of the setting. The settings metadata endpoint lists the names available at each scope
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of the setting
+     * @return Name of the setting. The settings metadata endpoint lists the names available at each scope
      * 
      */
     public Optional<Output<String>> name() {
@@ -386,6 +420,21 @@ public final class WorkspaceSettingV2State extends com.pulumi.resources.Resource
     }
 
     /**
+     * Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+     * 
+     */
+    @Import(name="repoAllowlistPermission")
+    private @Nullable Output<WorkspaceSettingV2RepoAllowlistPermissionArgs> repoAllowlistPermission;
+
+    /**
+     * @return Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+     * 
+     */
+    public Optional<Output<WorkspaceSettingV2RepoAllowlistPermissionArgs>> repoAllowlistPermission() {
+        return Optional.ofNullable(this.repoAllowlistPermission);
+    }
+
+    /**
      * Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
      * 
      */
@@ -413,6 +462,21 @@ public final class WorkspaceSettingV2State extends com.pulumi.resources.Resource
      */
     public Optional<Output<WorkspaceSettingV2StringValArgs>> stringVal() {
         return Optional.ofNullable(this.stringVal);
+    }
+
+    /**
+     * Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+     * 
+     */
+    @Import(name="workspaceDashboardTheme")
+    private @Nullable Output<WorkspaceSettingV2WorkspaceDashboardThemeArgs> workspaceDashboardTheme;
+
+    /**
+     * @return Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+     * 
+     */
+    public Optional<Output<WorkspaceSettingV2WorkspaceDashboardThemeArgs>> workspaceDashboardTheme() {
+        return Optional.ofNullable(this.workspaceDashboardTheme);
     }
 
     /**
@@ -448,16 +512,20 @@ public final class WorkspaceSettingV2State extends com.pulumi.resources.Resource
         this.effectiveIntegerVal = $.effectiveIntegerVal;
         this.effectiveOperationalEmailCustomRecipient = $.effectiveOperationalEmailCustomRecipient;
         this.effectivePersonalCompute = $.effectivePersonalCompute;
+        this.effectiveRepoAllowlistPermission = $.effectiveRepoAllowlistPermission;
         this.effectiveRestrictWorkspaceAdmins = $.effectiveRestrictWorkspaceAdmins;
         this.effectiveStringVal = $.effectiveStringVal;
+        this.effectiveWorkspaceDashboardTheme = $.effectiveWorkspaceDashboardTheme;
         this.effectiveWorkspaceLabel = $.effectiveWorkspaceLabel;
         this.integerVal = $.integerVal;
         this.name = $.name;
         this.operationalEmailCustomRecipient = $.operationalEmailCustomRecipient;
         this.personalCompute = $.personalCompute;
         this.providerConfig = $.providerConfig;
+        this.repoAllowlistPermission = $.repoAllowlistPermission;
         this.restrictWorkspaceAdmins = $.restrictWorkspaceAdmins;
         this.stringVal = $.stringVal;
+        this.workspaceDashboardTheme = $.workspaceDashboardTheme;
         this.workspaceLabel = $.workspaceLabel;
     }
 
@@ -795,6 +863,27 @@ public final class WorkspaceSettingV2State extends com.pulumi.resources.Resource
         }
 
         /**
+         * @param effectiveRepoAllowlistPermission (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+         * 
+         * @return builder
+         * 
+         */
+        public Builder effectiveRepoAllowlistPermission(@Nullable Output<WorkspaceSettingV2EffectiveRepoAllowlistPermissionArgs> effectiveRepoAllowlistPermission) {
+            $.effectiveRepoAllowlistPermission = effectiveRepoAllowlistPermission;
+            return this;
+        }
+
+        /**
+         * @param effectiveRepoAllowlistPermission (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+         * 
+         * @return builder
+         * 
+         */
+        public Builder effectiveRepoAllowlistPermission(WorkspaceSettingV2EffectiveRepoAllowlistPermissionArgs effectiveRepoAllowlistPermission) {
+            return effectiveRepoAllowlistPermission(Output.of(effectiveRepoAllowlistPermission));
+        }
+
+        /**
          * @param effectiveRestrictWorkspaceAdmins Effective setting value for restrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
          * 
          * @return builder
@@ -834,6 +923,27 @@ public final class WorkspaceSettingV2State extends com.pulumi.resources.Resource
          */
         public Builder effectiveStringVal(WorkspaceSettingV2EffectiveStringValArgs effectiveStringVal) {
             return effectiveStringVal(Output.of(effectiveStringVal));
+        }
+
+        /**
+         * @param effectiveWorkspaceDashboardTheme (DashboardTheme) - Effective setting value for the workspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+         * 
+         * @return builder
+         * 
+         */
+        public Builder effectiveWorkspaceDashboardTheme(@Nullable Output<WorkspaceSettingV2EffectiveWorkspaceDashboardThemeArgs> effectiveWorkspaceDashboardTheme) {
+            $.effectiveWorkspaceDashboardTheme = effectiveWorkspaceDashboardTheme;
+            return this;
+        }
+
+        /**
+         * @param effectiveWorkspaceDashboardTheme (DashboardTheme) - Effective setting value for the workspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+         * 
+         * @return builder
+         * 
+         */
+        public Builder effectiveWorkspaceDashboardTheme(WorkspaceSettingV2EffectiveWorkspaceDashboardThemeArgs effectiveWorkspaceDashboardTheme) {
+            return effectiveWorkspaceDashboardTheme(Output.of(effectiveWorkspaceDashboardTheme));
         }
 
         /**
@@ -879,7 +989,7 @@ public final class WorkspaceSettingV2State extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param name Name of the setting
+         * @param name Name of the setting. The settings metadata endpoint lists the names available at each scope
          * 
          * @return builder
          * 
@@ -890,7 +1000,7 @@ public final class WorkspaceSettingV2State extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param name Name of the setting
+         * @param name Name of the setting. The settings metadata endpoint lists the names available at each scope
          * 
          * @return builder
          * 
@@ -963,6 +1073,27 @@ public final class WorkspaceSettingV2State extends com.pulumi.resources.Resource
         }
 
         /**
+         * @param repoAllowlistPermission Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+         * 
+         * @return builder
+         * 
+         */
+        public Builder repoAllowlistPermission(@Nullable Output<WorkspaceSettingV2RepoAllowlistPermissionArgs> repoAllowlistPermission) {
+            $.repoAllowlistPermission = repoAllowlistPermission;
+            return this;
+        }
+
+        /**
+         * @param repoAllowlistPermission Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+         * 
+         * @return builder
+         * 
+         */
+        public Builder repoAllowlistPermission(WorkspaceSettingV2RepoAllowlistPermissionArgs repoAllowlistPermission) {
+            return repoAllowlistPermission(Output.of(repoAllowlistPermission));
+        }
+
+        /**
          * @param restrictWorkspaceAdmins Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
          * 
          * @return builder
@@ -1002,6 +1133,27 @@ public final class WorkspaceSettingV2State extends com.pulumi.resources.Resource
          */
         public Builder stringVal(WorkspaceSettingV2StringValArgs stringVal) {
             return stringVal(Output.of(stringVal));
+        }
+
+        /**
+         * @param workspaceDashboardTheme Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+         * 
+         * @return builder
+         * 
+         */
+        public Builder workspaceDashboardTheme(@Nullable Output<WorkspaceSettingV2WorkspaceDashboardThemeArgs> workspaceDashboardTheme) {
+            $.workspaceDashboardTheme = workspaceDashboardTheme;
+            return this;
+        }
+
+        /**
+         * @param workspaceDashboardTheme Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+         * 
+         * @return builder
+         * 
+         */
+        public Builder workspaceDashboardTheme(WorkspaceSettingV2WorkspaceDashboardThemeArgs workspaceDashboardTheme) {
+            return workspaceDashboardTheme(Output.of(workspaceDashboardTheme));
         }
 
         /**

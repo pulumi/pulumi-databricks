@@ -19,6 +19,51 @@ public final class JobTaskPythonOperatorTaskParameter {
     /**
      * @return integer value used to compare to the given metric.
      * 
+     * The following example notifies the given address when a run takes longer than one hour:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.Job;
+     * import com.pulumi.databricks.JobArgs;
+     * import com.pulumi.databricks.inputs.JobHealthArgs;
+     * import com.pulumi.databricks.inputs.JobHealthRuleArgs;
+     * import com.pulumi.databricks.inputs.JobEmailNotificationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         var this_ = new Job("this", JobArgs.builder()
+     *             .health(JobHealthArgs.builder()
+     *                 .rules(JobHealthRuleArgs.builder()
+     *                     .metric("RUN_DURATION_SECONDS")
+     *                     .op("GREATER_THAN")
+     *                     .value(3600)
+     *                     .build())
+     *                 .build())
+     *             .emailNotifications(JobEmailNotificationsArgs.builder()
+     *                 .onDurationWarningThresholdExceededs("user}{@literal @}{@code example.com")
+     *                 .build())
+     *             .build());
+     * 
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
+     * 
      */
     private @Nullable String value;
 
@@ -32,6 +77,51 @@ public final class JobTaskPythonOperatorTaskParameter {
     }
     /**
      * @return integer value used to compare to the given metric.
+     * 
+     * The following example notifies the given address when a run takes longer than one hour:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.Job;
+     * import com.pulumi.databricks.JobArgs;
+     * import com.pulumi.databricks.inputs.JobHealthArgs;
+     * import com.pulumi.databricks.inputs.JobHealthRuleArgs;
+     * import com.pulumi.databricks.inputs.JobEmailNotificationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
+     *         Pulumi.run(App::stack);
+     *     }}{@code
+     * 
+     *     public static void stack(Context ctx) }{{@code
+     *         var this_ = new Job("this", JobArgs.builder()
+     *             .health(JobHealthArgs.builder()
+     *                 .rules(JobHealthRuleArgs.builder()
+     *                     .metric("RUN_DURATION_SECONDS")
+     *                     .op("GREATER_THAN")
+     *                     .value(3600)
+     *                     .build())
+     *                 .build())
+     *             .emailNotifications(JobEmailNotificationsArgs.builder()
+     *                 .onDurationWarningThresholdExceededs("user}{@literal @}{@code example.com")
+     *                 .build())
+     *             .build());
+     * 
+     *     }}{@code
+     * }}{@code
+     * }
+     * </pre>
      * 
      */
     public Optional<String> value() {

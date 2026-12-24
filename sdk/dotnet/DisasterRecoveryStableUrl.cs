@@ -74,7 +74,9 @@ namespace Pulumi.Databricks
 
         /// <summary>
         /// (string) - Fully qualified resource name.
-        /// Format: accounts/{account_id}/stable-urls/{stable_url_id}
+        /// Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+        /// The server builds the name from `StableUrlId` on create and ignores any
+        /// value set in the create request
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -215,7 +217,9 @@ namespace Pulumi.Databricks
 
         /// <summary>
         /// (string) - Fully qualified resource name.
-        /// Format: accounts/{account_id}/stable-urls/{stable_url_id}
+        /// Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+        /// The server builds the name from `StableUrlId` on create and ignores any
+        /// value set in the create request
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

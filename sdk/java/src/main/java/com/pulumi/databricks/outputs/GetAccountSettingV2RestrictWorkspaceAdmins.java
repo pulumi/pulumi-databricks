@@ -14,18 +14,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAccountSettingV2RestrictWorkspaceAdmins {
     /**
+     * @return (boolean) - When true, workspace admins cannot create discovery domains.
+     * ALLOW_ALL status does not override this; they are independent
+     * 
+     */
+    private @Nullable Boolean disableDomainCreation;
+    /**
      * @return (boolean) - When true, workspace admins cannot create governance tags.
      * ALLOW_ALL status does not override this; they are independent
      * 
      */
     private @Nullable Boolean disableGovTagCreation;
     /**
-     * @return (string) - Possible values are: `ALLOW_ALL`, `RESTRICT_TOKENS_AND_JOB_RUN_AS`
+     * @return (string) - Controls what workspace admins can do with service principal tokens and job identities. With
+     * ALLOW_ALL, workspace admins can create personal access tokens on behalf of any service principal
+     * in the workspace, change a job owner to any workspace user, and set a job&#39;s runAs identity to
+     * any workspace user or to a service principal they have the Service Principal User role on. With
+     * RESTRICT_TOKENS_AND_JOB_RUN_AS, they can only create tokens for service principals they have the
+     * Service Principal User role on, change a job owner to themselves, and set runAs to themselves
+     * or to a service principal they have that role on. Possible values are: `ALLOW_ALL`, `RESTRICT_TOKENS_AND_JOB_RUN_AS`
      * 
      */
     private String status;
 
     private GetAccountSettingV2RestrictWorkspaceAdmins() {}
+    /**
+     * @return (boolean) - When true, workspace admins cannot create discovery domains.
+     * ALLOW_ALL status does not override this; they are independent
+     * 
+     */
+    public Optional<Boolean> disableDomainCreation() {
+        return Optional.ofNullable(this.disableDomainCreation);
+    }
     /**
      * @return (boolean) - When true, workspace admins cannot create governance tags.
      * ALLOW_ALL status does not override this; they are independent
@@ -35,7 +55,13 @@ public final class GetAccountSettingV2RestrictWorkspaceAdmins {
         return Optional.ofNullable(this.disableGovTagCreation);
     }
     /**
-     * @return (string) - Possible values are: `ALLOW_ALL`, `RESTRICT_TOKENS_AND_JOB_RUN_AS`
+     * @return (string) - Controls what workspace admins can do with service principal tokens and job identities. With
+     * ALLOW_ALL, workspace admins can create personal access tokens on behalf of any service principal
+     * in the workspace, change a job owner to any workspace user, and set a job&#39;s runAs identity to
+     * any workspace user or to a service principal they have the Service Principal User role on. With
+     * RESTRICT_TOKENS_AND_JOB_RUN_AS, they can only create tokens for service principals they have the
+     * Service Principal User role on, change a job owner to themselves, and set runAs to themselves
+     * or to a service principal they have that role on. Possible values are: `ALLOW_ALL`, `RESTRICT_TOKENS_AND_JOB_RUN_AS`
      * 
      */
     public String status() {
@@ -51,15 +77,23 @@ public final class GetAccountSettingV2RestrictWorkspaceAdmins {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean disableDomainCreation;
         private @Nullable Boolean disableGovTagCreation;
         private String status;
         public Builder() {}
         public Builder(GetAccountSettingV2RestrictWorkspaceAdmins defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.disableDomainCreation = defaults.disableDomainCreation;
     	      this.disableGovTagCreation = defaults.disableGovTagCreation;
     	      this.status = defaults.status;
         }
 
+        @CustomType.Setter
+        public Builder disableDomainCreation(@Nullable Boolean disableDomainCreation) {
+
+            this.disableDomainCreation = disableDomainCreation;
+            return this;
+        }
         @CustomType.Setter
         public Builder disableGovTagCreation(@Nullable Boolean disableGovTagCreation) {
 
@@ -76,6 +110,7 @@ public final class GetAccountSettingV2RestrictWorkspaceAdmins {
         }
         public GetAccountSettingV2RestrictWorkspaceAdmins build() {
             final var _resultValue = new GetAccountSettingV2RestrictWorkspaceAdmins();
+            _resultValue.disableDomainCreation = disableDomainCreation;
             _resultValue.disableGovTagCreation = disableGovTagCreation;
             _resultValue.status = status;
             return _resultValue;

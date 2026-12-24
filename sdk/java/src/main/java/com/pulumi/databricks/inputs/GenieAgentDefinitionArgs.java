@@ -7,8 +7,8 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.databricks.inputs.GenieAgentDefinitionBenchmarksArgs;
 import com.pulumi.databricks.inputs.GenieAgentDefinitionConfigArgs;
-import com.pulumi.databricks.inputs.GenieAgentDefinitionDataSourcesArgs;
 import com.pulumi.databricks.inputs.GenieAgentDefinitionInstructionsArgs;
+import com.pulumi.databricks.inputs.GenieAgentDefinitionResourcesArgs;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -49,21 +49,6 @@ public final class GenieAgentDefinitionArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The data the Genie Agent can access
-     * 
-     */
-    @Import(name="dataSources")
-    private @Nullable Output<GenieAgentDefinitionDataSourcesArgs> dataSources;
-
-    /**
-     * @return The data the Genie Agent can access
-     * 
-     */
-    public Optional<Output<GenieAgentDefinitionDataSourcesArgs>> dataSources() {
-        return Optional.ofNullable(this.dataSources);
-    }
-
-    /**
      * Instructions and SQL that guide how the Genie Agent answers questions
      * 
      */
@@ -78,13 +63,28 @@ public final class GenieAgentDefinitionArgs extends com.pulumi.resources.Resourc
         return Optional.ofNullable(this.instructions);
     }
 
+    /**
+     * The resources the Genie Agent can use: data, SQL functions, connections, and sub-agents
+     * 
+     */
+    @Import(name="resources")
+    private @Nullable Output<GenieAgentDefinitionResourcesArgs> resources;
+
+    /**
+     * @return The resources the Genie Agent can use: data, SQL functions, connections, and sub-agents
+     * 
+     */
+    public Optional<Output<GenieAgentDefinitionResourcesArgs>> resources() {
+        return Optional.ofNullable(this.resources);
+    }
+
     private GenieAgentDefinitionArgs() {}
 
     private GenieAgentDefinitionArgs(GenieAgentDefinitionArgs $) {
         this.benchmarks = $.benchmarks;
         this.config = $.config;
-        this.dataSources = $.dataSources;
         this.instructions = $.instructions;
+        this.resources = $.resources;
     }
 
     public static Builder builder() {
@@ -148,27 +148,6 @@ public final class GenieAgentDefinitionArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param dataSources The data the Genie Agent can access
-         * 
-         * @return builder
-         * 
-         */
-        public Builder dataSources(@Nullable Output<GenieAgentDefinitionDataSourcesArgs> dataSources) {
-            $.dataSources = dataSources;
-            return this;
-        }
-
-        /**
-         * @param dataSources The data the Genie Agent can access
-         * 
-         * @return builder
-         * 
-         */
-        public Builder dataSources(GenieAgentDefinitionDataSourcesArgs dataSources) {
-            return dataSources(Output.of(dataSources));
-        }
-
-        /**
          * @param instructions Instructions and SQL that guide how the Genie Agent answers questions
          * 
          * @return builder
@@ -187,6 +166,27 @@ public final class GenieAgentDefinitionArgs extends com.pulumi.resources.Resourc
          */
         public Builder instructions(GenieAgentDefinitionInstructionsArgs instructions) {
             return instructions(Output.of(instructions));
+        }
+
+        /**
+         * @param resources The resources the Genie Agent can use: data, SQL functions, connections, and sub-agents
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resources(@Nullable Output<GenieAgentDefinitionResourcesArgs> resources) {
+            $.resources = resources;
+            return this;
+        }
+
+        /**
+         * @param resources The resources the Genie Agent can use: data, SQL functions, connections, and sub-agents
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resources(GenieAgentDefinitionResourcesArgs resources) {
+            return resources(Output.of(resources));
         }
 
         public GenieAgentDefinitionArgs build() {

@@ -13,6 +13,7 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class RestrictWorkspaceAdminsSettingRestrictWorkspaceAdmins {
+    private @Nullable Boolean disableDomainCreation;
     private @Nullable Boolean disableGovTagCreation;
     /**
      * @return The restrict workspace admins status for the workspace.
@@ -21,6 +22,9 @@ public final class RestrictWorkspaceAdminsSettingRestrictWorkspaceAdmins {
     private String status;
 
     private RestrictWorkspaceAdminsSettingRestrictWorkspaceAdmins() {}
+    public Optional<Boolean> disableDomainCreation() {
+        return Optional.ofNullable(this.disableDomainCreation);
+    }
     public Optional<Boolean> disableGovTagCreation() {
         return Optional.ofNullable(this.disableGovTagCreation);
     }
@@ -41,15 +45,23 @@ public final class RestrictWorkspaceAdminsSettingRestrictWorkspaceAdmins {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean disableDomainCreation;
         private @Nullable Boolean disableGovTagCreation;
         private String status;
         public Builder() {}
         public Builder(RestrictWorkspaceAdminsSettingRestrictWorkspaceAdmins defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.disableDomainCreation = defaults.disableDomainCreation;
     	      this.disableGovTagCreation = defaults.disableGovTagCreation;
     	      this.status = defaults.status;
         }
 
+        @CustomType.Setter
+        public Builder disableDomainCreation(@Nullable Boolean disableDomainCreation) {
+
+            this.disableDomainCreation = disableDomainCreation;
+            return this;
+        }
         @CustomType.Setter
         public Builder disableGovTagCreation(@Nullable Boolean disableGovTagCreation) {
 
@@ -66,6 +78,7 @@ public final class RestrictWorkspaceAdminsSettingRestrictWorkspaceAdmins {
         }
         public RestrictWorkspaceAdminsSettingRestrictWorkspaceAdmins build() {
             final var _resultValue = new RestrictWorkspaceAdminsSettingRestrictWorkspaceAdmins();
+            _resultValue.disableDomainCreation = disableDomainCreation;
             _resultValue.disableGovTagCreation = disableGovTagCreation;
             _resultValue.status = status;
             return _resultValue;

@@ -42,7 +42,9 @@ namespace Pulumi.Databricks
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Optional caller-selected memory entry ID. The service generates an ID when omitted
+        /// Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+        /// underscores, and it becomes the last segment of the entry's `Name`. The service generates a
+        /// UUID when it is omitted
         /// </summary>
         [Output("managedMemoryEntryId")]
         public Output<string> ManagedMemoryEntryId { get; private set; } = null!;
@@ -63,7 +65,8 @@ namespace Pulumi.Databricks
         public Output<string> Parent { get; private set; } = null!;
 
         /// <summary>
-        /// Absolute, case-sensitive path identifying the entry within its actor and optional session.
+        /// Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+        /// `SessionId` is not ignored, its optional session.
         /// Paths must begin with `/` and must not contain empty, `.` or `..` segments
         /// </summary>
         [Output("path")]
@@ -76,14 +79,16 @@ namespace Pulumi.Databricks
         public Output<Outputs.AgentKitManagedMemoryEntryProviderConfig> ProviderConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Optional identifier for the session associated with this memory entry. When omitted, the
+        /// Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+        /// field, writes store no session and responses omit it. Otherwise, an omitted value means the
         /// entry applies across the actor's sessions
         /// </summary>
         [Output("sessionId")]
         public Output<string?> SessionId { get; private set; } = null!;
 
         /// <summary>
-        /// Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+        /// Which writer created this entry. Caller sets this on Create; immutable after creation.
+        /// The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
         /// </summary>
         [Output("sourceType")]
         public Output<string?> SourceType { get; private set; } = null!;
@@ -159,7 +164,9 @@ namespace Pulumi.Databricks
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Optional caller-selected memory entry ID. The service generates an ID when omitted
+        /// Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+        /// underscores, and it becomes the last segment of the entry's `Name`. The service generates a
+        /// UUID when it is omitted
         /// </summary>
         [Input("managedMemoryEntryId")]
         public Input<string>? ManagedMemoryEntryId { get; set; }
@@ -172,7 +179,8 @@ namespace Pulumi.Databricks
         public Input<string> Parent { get; set; } = null!;
 
         /// <summary>
-        /// Absolute, case-sensitive path identifying the entry within its actor and optional session.
+        /// Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+        /// `SessionId` is not ignored, its optional session.
         /// Paths must begin with `/` and must not contain empty, `.` or `..` segments
         /// </summary>
         [Input("path", required: true)]
@@ -185,14 +193,16 @@ namespace Pulumi.Databricks
         public Input<Inputs.AgentKitManagedMemoryEntryProviderConfigArgs>? ProviderConfig { get; set; }
 
         /// <summary>
-        /// Optional identifier for the session associated with this memory entry. When omitted, the
+        /// Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+        /// field, writes store no session and responses omit it. Otherwise, an omitted value means the
         /// entry applies across the actor's sessions
         /// </summary>
         [Input("sessionId")]
         public Input<string>? SessionId { get; set; }
 
         /// <summary>
-        /// Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+        /// Which writer created this entry. Caller sets this on Create; immutable after creation.
+        /// The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
         /// </summary>
         [Input("sourceType")]
         public Input<string>? SourceType { get; set; }
@@ -230,7 +240,9 @@ namespace Pulumi.Databricks
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Optional caller-selected memory entry ID. The service generates an ID when omitted
+        /// Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+        /// underscores, and it becomes the last segment of the entry's `Name`. The service generates a
+        /// UUID when it is omitted
         /// </summary>
         [Input("managedMemoryEntryId")]
         public Input<string>? ManagedMemoryEntryId { get; set; }
@@ -251,7 +263,8 @@ namespace Pulumi.Databricks
         public Input<string>? Parent { get; set; }
 
         /// <summary>
-        /// Absolute, case-sensitive path identifying the entry within its actor and optional session.
+        /// Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+        /// `SessionId` is not ignored, its optional session.
         /// Paths must begin with `/` and must not contain empty, `.` or `..` segments
         /// </summary>
         [Input("path")]
@@ -264,14 +277,16 @@ namespace Pulumi.Databricks
         public Input<Inputs.AgentKitManagedMemoryEntryProviderConfigGetArgs>? ProviderConfig { get; set; }
 
         /// <summary>
-        /// Optional identifier for the session associated with this memory entry. When omitted, the
+        /// Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+        /// field, writes store no session and responses omit it. Otherwise, an omitted value means the
         /// entry applies across the actor's sessions
         /// </summary>
         [Input("sessionId")]
         public Input<string>? SessionId { get; set; }
 
         /// <summary>
-        /// Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+        /// Which writer created this entry. Caller sets this on Create; immutable after creation.
+        /// The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
         /// </summary>
         [Input("sourceType")]
         public Input<string>? SourceType { get; set; }

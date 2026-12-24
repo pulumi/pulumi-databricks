@@ -63,14 +63,18 @@ public final class AgentKitManagedMemoryEntryArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Optional caller-selected memory entry ID. The service generates an ID when omitted
+     * Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+     * underscores, and it becomes the last segment of the entry&#39;s `name`. The service generates a
+     * UUID when it is omitted
      * 
      */
     @Import(name="managedMemoryEntryId")
     private @Nullable Output<String> managedMemoryEntryId;
 
     /**
-     * @return Optional caller-selected memory entry ID. The service generates an ID when omitted
+     * @return Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+     * underscores, and it becomes the last segment of the entry&#39;s `name`. The service generates a
+     * UUID when it is omitted
      * 
      */
     public Optional<Output<String>> managedMemoryEntryId() {
@@ -95,7 +99,8 @@ public final class AgentKitManagedMemoryEntryArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Absolute, case-sensitive path identifying the entry within its actor and optional session.
+     * Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+     * `sessionId` is not ignored, its optional session.
      * Paths must begin with `/` and must not contain empty, `.` or `..` segments
      * 
      */
@@ -103,7 +108,8 @@ public final class AgentKitManagedMemoryEntryArgs extends com.pulumi.resources.R
     private Output<String> path;
 
     /**
-     * @return Absolute, case-sensitive path identifying the entry within its actor and optional session.
+     * @return Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+     * `sessionId` is not ignored, its optional session.
      * Paths must begin with `/` and must not contain empty, `.` or `..` segments
      * 
      */
@@ -127,7 +133,8 @@ public final class AgentKitManagedMemoryEntryArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Optional identifier for the session associated with this memory entry. When omitted, the
+     * Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+     * field, writes store no session and responses omit it. Otherwise, an omitted value means the
      * entry applies across the actor&#39;s sessions
      * 
      */
@@ -135,7 +142,8 @@ public final class AgentKitManagedMemoryEntryArgs extends com.pulumi.resources.R
     private @Nullable Output<String> sessionId;
 
     /**
-     * @return Optional identifier for the session associated with this memory entry. When omitted, the
+     * @return Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+     * field, writes store no session and responses omit it. Otherwise, an omitted value means the
      * entry applies across the actor&#39;s sessions
      * 
      */
@@ -144,14 +152,16 @@ public final class AgentKitManagedMemoryEntryArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+     * Which writer created this entry. Caller sets this on Create; immutable after creation.
+     * The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
      * 
      */
     @Import(name="sourceType")
     private @Nullable Output<String> sourceType;
 
     /**
-     * @return Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+     * @return Which writer created this entry. Caller sets this on Create; immutable after creation.
+     * The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
      * 
      */
     public Optional<Output<String>> sourceType() {
@@ -254,7 +264,9 @@ public final class AgentKitManagedMemoryEntryArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param managedMemoryEntryId Optional caller-selected memory entry ID. The service generates an ID when omitted
+         * @param managedMemoryEntryId Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+         * underscores, and it becomes the last segment of the entry&#39;s `name`. The service generates a
+         * UUID when it is omitted
          * 
          * @return builder
          * 
@@ -265,7 +277,9 @@ public final class AgentKitManagedMemoryEntryArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param managedMemoryEntryId Optional caller-selected memory entry ID. The service generates an ID when omitted
+         * @param managedMemoryEntryId Caller-selected memory entry ID. It must contain 1-255 letters, digits, hyphens, or
+         * underscores, and it becomes the last segment of the entry&#39;s `name`. The service generates a
+         * UUID when it is omitted
          * 
          * @return builder
          * 
@@ -298,7 +312,8 @@ public final class AgentKitManagedMemoryEntryArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param path Absolute, case-sensitive path identifying the entry within its actor and optional session.
+         * @param path Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+         * `sessionId` is not ignored, its optional session.
          * Paths must begin with `/` and must not contain empty, `.` or `..` segments
          * 
          * @return builder
@@ -310,7 +325,8 @@ public final class AgentKitManagedMemoryEntryArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param path Absolute, case-sensitive path identifying the entry within its actor and optional session.
+         * @param path Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+         * `sessionId` is not ignored, its optional session.
          * Paths must begin with `/` and must not contain empty, `.` or `..` segments
          * 
          * @return builder
@@ -342,7 +358,8 @@ public final class AgentKitManagedMemoryEntryArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param sessionId Optional identifier for the session associated with this memory entry. When omitted, the
+         * @param sessionId Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+         * field, writes store no session and responses omit it. Otherwise, an omitted value means the
          * entry applies across the actor&#39;s sessions
          * 
          * @return builder
@@ -354,7 +371,8 @@ public final class AgentKitManagedMemoryEntryArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param sessionId Optional identifier for the session associated with this memory entry. When omitted, the
+         * @param sessionId Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+         * field, writes store no session and responses omit it. Otherwise, an omitted value means the
          * entry applies across the actor&#39;s sessions
          * 
          * @return builder
@@ -365,7 +383,8 @@ public final class AgentKitManagedMemoryEntryArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param sourceType Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+         * @param sourceType Which writer created this entry. Caller sets this on Create; immutable after creation.
+         * The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
          * 
          * @return builder
          * 
@@ -376,7 +395,8 @@ public final class AgentKitManagedMemoryEntryArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param sourceType Which writer created this entry. Caller sets this on Create; immutable after creation. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
+         * @param sourceType Which writer created this entry. Caller sets this on Create; immutable after creation.
+         * The server may store an omitted or UNSPECIFIED value as AGENT. Possible values are: `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_AGENT`, `MANAGED_MEMORY_ENTRY_SOURCE_TYPE_DREAMER`
          * 
          * @return builder
          * 

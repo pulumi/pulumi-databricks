@@ -11,6 +11,7 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class JobTaskCompute {
+    private @Nullable String acceleratorPoolId;
     /**
      * @return Hardware accelerator configuration for Serverless GPU workloads. Supported values are:
      * * `GPU_1xA10`: GPU_1xA10: Single A10 GPU configuration.
@@ -20,6 +21,9 @@ public final class JobTaskCompute {
     private @Nullable String hardwareAccelerator;
 
     private JobTaskCompute() {}
+    public Optional<String> acceleratorPoolId() {
+        return Optional.ofNullable(this.acceleratorPoolId);
+    }
     /**
      * @return Hardware accelerator configuration for Serverless GPU workloads. Supported values are:
      * * `GPU_1xA10`: GPU_1xA10: Single A10 GPU configuration.
@@ -39,13 +43,21 @@ public final class JobTaskCompute {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable String acceleratorPoolId;
         private @Nullable String hardwareAccelerator;
         public Builder() {}
         public Builder(JobTaskCompute defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.acceleratorPoolId = defaults.acceleratorPoolId;
     	      this.hardwareAccelerator = defaults.hardwareAccelerator;
         }
 
+        @CustomType.Setter
+        public Builder acceleratorPoolId(@Nullable String acceleratorPoolId) {
+
+            this.acceleratorPoolId = acceleratorPoolId;
+            return this;
+        }
         @CustomType.Setter
         public Builder hardwareAccelerator(@Nullable String hardwareAccelerator) {
 
@@ -54,6 +66,7 @@ public final class JobTaskCompute {
         }
         public JobTaskCompute build() {
             final var _resultValue = new JobTaskCompute();
+            _resultValue.acceleratorPoolId = acceleratorPoolId;
             _resultValue.hardwareAccelerator = hardwareAccelerator;
             return _resultValue;
         }

@@ -17,9 +17,21 @@ public final class GetSupervisorAgentToolsPlainArgs extends com.pulumi.resources
 
     public static final GetSupervisorAgentToolsPlainArgs Empty = new GetSupervisorAgentToolsPlainArgs();
 
+    /**
+     * The maximum number of tools to return.
+     * If unspecified, at most 100 tools will be returned.
+     * The maximum value is 100; values above 100 will be coerced to 100
+     * 
+     */
     @Import(name="pageSize")
     private @Nullable Integer pageSize;
 
+    /**
+     * @return The maximum number of tools to return.
+     * If unspecified, at most 100 tools will be returned.
+     * The maximum value is 100; values above 100 will be coerced to 100
+     * 
+     */
     public Optional<Integer> pageSize() {
         return Optional.ofNullable(this.pageSize);
     }
@@ -82,6 +94,14 @@ public final class GetSupervisorAgentToolsPlainArgs extends com.pulumi.resources
             $ = new GetSupervisorAgentToolsPlainArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param pageSize The maximum number of tools to return.
+         * If unspecified, at most 100 tools will be returned.
+         * The maximum value is 100; values above 100 will be coerced to 100
+         * 
+         * @return builder
+         * 
+         */
         public Builder pageSize(@Nullable Integer pageSize) {
             $.pageSize = pageSize;
             return this;

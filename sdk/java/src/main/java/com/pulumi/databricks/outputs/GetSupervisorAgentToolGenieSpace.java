@@ -11,16 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetSupervisorAgentToolGenieSpace {
     /**
-     * @return (string, deprecated) - Deprecated: use spaceId instead. Still REQUIRED for backward compatibility
-     * until a future API version removes it
+     * @return (string, deprecated) - Deprecated: The ID of the Genie space to attach
      * 
      */
     private String id;
 
     private GetSupervisorAgentToolGenieSpace() {}
     /**
-     * @return (string, deprecated) - Deprecated: use spaceId instead. Still REQUIRED for backward compatibility
-     * until a future API version removes it
+     * @return (string, deprecated) - Deprecated: The ID of the Genie space to attach
      * 
      */
     public String id() {

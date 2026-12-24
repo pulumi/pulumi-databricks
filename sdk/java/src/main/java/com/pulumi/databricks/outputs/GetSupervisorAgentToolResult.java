@@ -25,7 +25,7 @@ public final class GetSupervisorAgentToolResult {
      */
     private GetSupervisorAgentToolApp app;
     /**
-     * @return (string) - Description of what this tool does (user-facing)
+     * @return (string) - A description of what the tool does. It is shown to users of the Supervisor Agent
      * 
      */
     private String description;
@@ -35,8 +35,7 @@ public final class GetSupervisorAgentToolResult {
      */
     private GetSupervisorAgentToolGenieSpace genieSpace;
     /**
-     * @return (string, deprecated) - Deprecated: use spaceId instead. Still REQUIRED for backward compatibility
-     * until a future API version removes it
+     * @return (string, deprecated) - Deprecated: The ID of the Genie space to attach
      * 
      */
     private String id;
@@ -46,18 +45,19 @@ public final class GetSupervisorAgentToolResult {
      */
     private GetSupervisorAgentToolKnowledgeAssistant knowledgeAssistant;
     /**
-     * @return (string) - Full uc volume name
+     * @return (string) - The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
      * 
      */
     private String name;
     private @Nullable GetSupervisorAgentToolProviderConfig providerConfig;
     /**
-     * @return (string) - User specified id of the Tool
+     * @return (string) - The ID of the tool. It is the last segment of `name`
      * 
      */
     private String toolId;
     /**
-     * @return (string) - Tool type. Must be one of: &#34;genieSpace&#34;, &#34;knowledgeAssistant&#34;, &#34;ucFunction&#34;, &#34;ucConnection&#34;, &#34;ucMcp&#34;, &#34;app&#34;, &#34;volume&#34;, &#34;dashboard&#34;, &#34;servingEndpoint&#34;, &#34;table&#34;, &#34;vectorSearchIndex&#34;, &#34;catalog&#34;, &#34;schema&#34;, &#34;supervisorAgent&#34;, &#34;databricksWebSearch&#34;, &#34;skill&#34;. The legacy values &#34;lakeviewDashboard&#34;, &#34;ucTable&#34;, and &#34;webSearch&#34; are also accepted and remain equivalent to &#34;dashboard&#34;, &#34;table&#34;, and &#34;databricksWebSearch&#34; respectively. The &#34;databricksWebSearch&#34; toolType maps to the `webSearch` spec field
+     * @return (string) - The type of tool to attach. It must match the spec field that is set in the same request:
+     * &#34;genieSpace&#34;, &#34;knowledgeAssistant&#34;, &#34;ucFunction&#34;, &#34;ucConnection&#34;, &#34;app&#34;, or &#34;volume&#34;
      * 
      */
     private String toolType;
@@ -86,7 +86,7 @@ public final class GetSupervisorAgentToolResult {
         return this.app;
     }
     /**
-     * @return (string) - Description of what this tool does (user-facing)
+     * @return (string) - A description of what the tool does. It is shown to users of the Supervisor Agent
      * 
      */
     public String description() {
@@ -100,8 +100,7 @@ public final class GetSupervisorAgentToolResult {
         return this.genieSpace;
     }
     /**
-     * @return (string, deprecated) - Deprecated: use spaceId instead. Still REQUIRED for backward compatibility
-     * until a future API version removes it
+     * @return (string, deprecated) - Deprecated: The ID of the Genie space to attach
      * 
      */
     public String id() {
@@ -115,7 +114,7 @@ public final class GetSupervisorAgentToolResult {
         return this.knowledgeAssistant;
     }
     /**
-     * @return (string) - Full uc volume name
+     * @return (string) - The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
      * 
      */
     public String name() {
@@ -125,14 +124,15 @@ public final class GetSupervisorAgentToolResult {
         return Optional.ofNullable(this.providerConfig);
     }
     /**
-     * @return (string) - User specified id of the Tool
+     * @return (string) - The ID of the tool. It is the last segment of `name`
      * 
      */
     public String toolId() {
         return this.toolId;
     }
     /**
-     * @return (string) - Tool type. Must be one of: &#34;genieSpace&#34;, &#34;knowledgeAssistant&#34;, &#34;ucFunction&#34;, &#34;ucConnection&#34;, &#34;ucMcp&#34;, &#34;app&#34;, &#34;volume&#34;, &#34;dashboard&#34;, &#34;servingEndpoint&#34;, &#34;table&#34;, &#34;vectorSearchIndex&#34;, &#34;catalog&#34;, &#34;schema&#34;, &#34;supervisorAgent&#34;, &#34;databricksWebSearch&#34;, &#34;skill&#34;. The legacy values &#34;lakeviewDashboard&#34;, &#34;ucTable&#34;, and &#34;webSearch&#34; are also accepted and remain equivalent to &#34;dashboard&#34;, &#34;table&#34;, and &#34;databricksWebSearch&#34; respectively. The &#34;databricksWebSearch&#34; toolType maps to the `webSearch` spec field
+     * @return (string) - The type of tool to attach. It must match the spec field that is set in the same request:
+     * &#34;genieSpace&#34;, &#34;knowledgeAssistant&#34;, &#34;ucFunction&#34;, &#34;ucConnection&#34;, &#34;app&#34;, or &#34;volume&#34;
      * 
      */
     public String toolType() {

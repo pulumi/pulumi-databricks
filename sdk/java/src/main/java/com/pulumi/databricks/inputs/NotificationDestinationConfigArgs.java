@@ -5,12 +5,15 @@ package com.pulumi.databricks.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.databricks.inputs.NotificationDestinationConfigAsanaArgs;
 import com.pulumi.databricks.inputs.NotificationDestinationConfigDatabricksAppSlackArgs;
 import com.pulumi.databricks.inputs.NotificationDestinationConfigDatabricksAppTeamsArgs;
 import com.pulumi.databricks.inputs.NotificationDestinationConfigEmailArgs;
+import com.pulumi.databricks.inputs.NotificationDestinationConfigEventBridgeArgs;
 import com.pulumi.databricks.inputs.NotificationDestinationConfigGenericWebhookArgs;
 import com.pulumi.databricks.inputs.NotificationDestinationConfigMicrosoftTeamsArgs;
 import com.pulumi.databricks.inputs.NotificationDestinationConfigPagerdutyArgs;
+import com.pulumi.databricks.inputs.NotificationDestinationConfigServiceNowArgs;
 import com.pulumi.databricks.inputs.NotificationDestinationConfigSlackArgs;
 import java.util.Objects;
 import java.util.Optional;
@@ -21,16 +24,39 @@ public final class NotificationDestinationConfigArgs extends com.pulumi.resource
 
     public static final NotificationDestinationConfigArgs Empty = new NotificationDestinationConfigArgs();
 
+    @Import(name="asana")
+    private @Nullable Output<NotificationDestinationConfigAsanaArgs> asana;
+
+    public Optional<Output<NotificationDestinationConfigAsanaArgs>> asana() {
+        return Optional.ofNullable(this.asana);
+    }
+
+    /**
+     * The configuration for a Slack channel reached through the Databricks app. The app must already be installed in the Slack workspace and connected to the Databricks workspace. It must contain the following:
+     * 
+     */
     @Import(name="databricksAppSlack")
     private @Nullable Output<NotificationDestinationConfigDatabricksAppSlackArgs> databricksAppSlack;
 
+    /**
+     * @return The configuration for a Slack channel reached through the Databricks app. The app must already be installed in the Slack workspace and connected to the Databricks workspace. It must contain the following:
+     * 
+     */
     public Optional<Output<NotificationDestinationConfigDatabricksAppSlackArgs>> databricksAppSlack() {
         return Optional.ofNullable(this.databricksAppSlack);
     }
 
+    /**
+     * The configuration for a Microsoft Teams channel reached through the Databricks app. The app must already be installed in the Microsoft 365 tenant and connected to the Databricks workspace. It must contain the following:
+     * 
+     */
     @Import(name="databricksAppTeams")
     private @Nullable Output<NotificationDestinationConfigDatabricksAppTeamsArgs> databricksAppTeams;
 
+    /**
+     * @return The configuration for a Microsoft Teams channel reached through the Databricks app. The app must already be installed in the Microsoft 365 tenant and connected to the Databricks workspace. It must contain the following:
+     * 
+     */
     public Optional<Output<NotificationDestinationConfigDatabricksAppTeamsArgs>> databricksAppTeams() {
         return Optional.ofNullable(this.databricksAppTeams);
     }
@@ -48,6 +74,13 @@ public final class NotificationDestinationConfigArgs extends com.pulumi.resource
      */
     public Optional<Output<NotificationDestinationConfigEmailArgs>> email() {
         return Optional.ofNullable(this.email);
+    }
+
+    @Import(name="eventBridge")
+    private @Nullable Output<NotificationDestinationConfigEventBridgeArgs> eventBridge;
+
+    public Optional<Output<NotificationDestinationConfigEventBridgeArgs>> eventBridge() {
+        return Optional.ofNullable(this.eventBridge);
     }
 
     /**
@@ -95,6 +128,13 @@ public final class NotificationDestinationConfigArgs extends com.pulumi.resource
         return Optional.ofNullable(this.pagerduty);
     }
 
+    @Import(name="serviceNow")
+    private @Nullable Output<NotificationDestinationConfigServiceNowArgs> serviceNow;
+
+    public Optional<Output<NotificationDestinationConfigServiceNowArgs>> serviceNow() {
+        return Optional.ofNullable(this.serviceNow);
+    }
+
     /**
      * The Slack configuration of the Notification Destination. It must contain the following:
      * 
@@ -113,12 +153,15 @@ public final class NotificationDestinationConfigArgs extends com.pulumi.resource
     private NotificationDestinationConfigArgs() {}
 
     private NotificationDestinationConfigArgs(NotificationDestinationConfigArgs $) {
+        this.asana = $.asana;
         this.databricksAppSlack = $.databricksAppSlack;
         this.databricksAppTeams = $.databricksAppTeams;
         this.email = $.email;
+        this.eventBridge = $.eventBridge;
         this.genericWebhook = $.genericWebhook;
         this.microsoftTeams = $.microsoftTeams;
         this.pagerduty = $.pagerduty;
+        this.serviceNow = $.serviceNow;
         this.slack = $.slack;
     }
 
@@ -140,20 +183,53 @@ public final class NotificationDestinationConfigArgs extends com.pulumi.resource
             $ = new NotificationDestinationConfigArgs(Objects.requireNonNull(defaults));
         }
 
+        public Builder asana(@Nullable Output<NotificationDestinationConfigAsanaArgs> asana) {
+            $.asana = asana;
+            return this;
+        }
+
+        public Builder asana(NotificationDestinationConfigAsanaArgs asana) {
+            return asana(Output.of(asana));
+        }
+
+        /**
+         * @param databricksAppSlack The configuration for a Slack channel reached through the Databricks app. The app must already be installed in the Slack workspace and connected to the Databricks workspace. It must contain the following:
+         * 
+         * @return builder
+         * 
+         */
         public Builder databricksAppSlack(@Nullable Output<NotificationDestinationConfigDatabricksAppSlackArgs> databricksAppSlack) {
             $.databricksAppSlack = databricksAppSlack;
             return this;
         }
 
+        /**
+         * @param databricksAppSlack The configuration for a Slack channel reached through the Databricks app. The app must already be installed in the Slack workspace and connected to the Databricks workspace. It must contain the following:
+         * 
+         * @return builder
+         * 
+         */
         public Builder databricksAppSlack(NotificationDestinationConfigDatabricksAppSlackArgs databricksAppSlack) {
             return databricksAppSlack(Output.of(databricksAppSlack));
         }
 
+        /**
+         * @param databricksAppTeams The configuration for a Microsoft Teams channel reached through the Databricks app. The app must already be installed in the Microsoft 365 tenant and connected to the Databricks workspace. It must contain the following:
+         * 
+         * @return builder
+         * 
+         */
         public Builder databricksAppTeams(@Nullable Output<NotificationDestinationConfigDatabricksAppTeamsArgs> databricksAppTeams) {
             $.databricksAppTeams = databricksAppTeams;
             return this;
         }
 
+        /**
+         * @param databricksAppTeams The configuration for a Microsoft Teams channel reached through the Databricks app. The app must already be installed in the Microsoft 365 tenant and connected to the Databricks workspace. It must contain the following:
+         * 
+         * @return builder
+         * 
+         */
         public Builder databricksAppTeams(NotificationDestinationConfigDatabricksAppTeamsArgs databricksAppTeams) {
             return databricksAppTeams(Output.of(databricksAppTeams));
         }
@@ -177,6 +253,15 @@ public final class NotificationDestinationConfigArgs extends com.pulumi.resource
          */
         public Builder email(NotificationDestinationConfigEmailArgs email) {
             return email(Output.of(email));
+        }
+
+        public Builder eventBridge(@Nullable Output<NotificationDestinationConfigEventBridgeArgs> eventBridge) {
+            $.eventBridge = eventBridge;
+            return this;
+        }
+
+        public Builder eventBridge(NotificationDestinationConfigEventBridgeArgs eventBridge) {
+            return eventBridge(Output.of(eventBridge));
         }
 
         /**
@@ -240,6 +325,15 @@ public final class NotificationDestinationConfigArgs extends com.pulumi.resource
          */
         public Builder pagerduty(NotificationDestinationConfigPagerdutyArgs pagerduty) {
             return pagerduty(Output.of(pagerduty));
+        }
+
+        public Builder serviceNow(@Nullable Output<NotificationDestinationConfigServiceNowArgs> serviceNow) {
+            $.serviceNow = serviceNow;
+            return this;
+        }
+
+        public Builder serviceNow(NotificationDestinationConfigServiceNowArgs serviceNow) {
+            return serviceNow(Output.of(serviceNow));
         }
 
         /**

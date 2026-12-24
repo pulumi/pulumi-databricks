@@ -13,11 +13,21 @@ import * as utilities from "./utilities";
  *
  * > This resource can only be used with an account-level provider!
  *
- * > This feature is available on Azure, and in Public Preview on AWS.
+ * > This feature is available on Azure, and in Public Preview on AWS. GCP support described below requires the Plugin Framework implementation and access to the corresponding GCP feature.
  *
  * ## Plugin Framework Opt-In
  *
  * A Plugin Framework implementation of this resource is available. The default remains the SDK V2 implementation; to opt in, set the environment variable `export DATABRICKS_TF_ENABLED_PF_RESOURCES="databricks.MwsNccPrivateEndpointRule"`. Once opted in, `pulumi up` waits for the rule to leave `CREATING` before returning: `PENDING` and `ESTABLISHED` succeed, while a `CREATE_FAILED`, `REJECTED`, `DISCONNECTED`, or `EXPIRED` connection state surfaces as an apply-time error instead of on the next plan.
+ *
+ * GCP support is provided only through Plugin Framework. The default SDKv2 implementation is unchanged and does not support updating GCP targets. Set the opt-in variable in every environment running Pulumi, including CI:
+ *
+ * ```sh
+ * export DATABRICKS_TF_ENABLED_PF_RESOURCES=databricks_mws_ncc_private_endpoint_rule
+ * ```
+ *
+ * This selects Plugin Framework for every `databricks.MwsNccPrivateEndpointRule` resource in the run, not for individual resource blocks. AWS and Azure remain supported.
+ *
+ * To opt an existing SDKv2-managed GCP rule into Plugin Framework, keep its Pulumi configuration and state, enable the opt-in, and run `pulumi preview` to review the result before applying. SDKv2 stored `allVpcScServices = false` and `serviceAttachment = ""` for selectors left out of the configuration, while Plugin Framework leaves them unset, so the first plan may show a one-time in-place update of those values to `null`. Applying it changes only Pulumi state: it sends no API request and never replaces the rule. Selectors set explicitly, including `allVpcScServices = false` or `serviceAttachment = ""`, are kept as written. No manual state editing or re-import is needed. Target validation is performed by the API when applying, not during planning.
  *
  * ## Example Usage
  *
@@ -68,6 +78,25 @@ import * as utilities from "./utilities";
  *     networkConnectivityConfigId: ncc.networkConnectivityConfigId,
  *     endpointService: "com.amazonaws.vpce.us-west-2.vpce-svc-xyz",
  *     domainNames: ["subdomain.internal.net"],
+ * });
+ * ```
+ *
+ * Create a GCP Private Service Connect rule for selected Google APIs after enabling Plugin Framework as shown above.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as databricks from "@pulumi/databricks";
+ *
+ * const googleApis = new databricks.MwsNccPrivateEndpointRule("google_apis", {
+ *     networkConnectivityConfigId: ncc.networkConnectivityConfigId,
+ *     gcpEndpoint: {
+ *         googleApiEndpoints: {
+ *             endpoints: [
+ *                 "storage.googleapis.com",
+ *                 "bigquery.googleapis.com",
+ *             ],
+ *         },
+ *     },
  * });
  * ```
  *
@@ -151,7 +180,7 @@ export class MwsNccPrivateEndpointRule extends pulumi.CustomResource {
      */
     declare public readonly domainNames: pulumi.Output<string[] | undefined>;
     /**
-     * Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+     * Activation status for AWS S3 endpoints and GCP Google API targets (`googleApiEndpoints` or `allVpcScServices = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
      */
     declare public readonly enabled: pulumi.Output<boolean>;
     /**
@@ -166,6 +195,9 @@ export class MwsNccPrivateEndpointRule extends pulumi.CustomResource {
      * Error message describing why the rule is in a `CREATE_FAILED` or otherwise failed state, if any.
      */
     declare public /*out*/ readonly errorMessage: pulumi.Output<string>;
+    /**
+     * Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `serviceAttachment` forces a new resource.
+     */
     declare public readonly gcpEndpoint: pulumi.Output<outputs.MwsNccPrivateEndpointRuleGcpEndpoint | undefined>;
     /**
      * Not used by customer-managed private endpoint services. The sub-resource type (group ID) of the target resource. Must be one of supported resource types (i.e., `blob`, `dfs`, `sqlServer` , etc. Consult the [Azure documentation](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview#private-link-resource) for full list of supported resources). Note that to connect to workspace root storage (root DBFS), you need two endpoints, one for `blob` and one for `dfs`. Change forces creation of a new resource. Conflicts with `domainNames`.
@@ -294,7 +326,7 @@ export interface MwsNccPrivateEndpointRuleState {
      */
     domainNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+     * Activation status for AWS S3 endpoints and GCP Google API targets (`googleApiEndpoints` or `allVpcScServices = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -309,6 +341,9 @@ export interface MwsNccPrivateEndpointRuleState {
      * Error message describing why the rule is in a `CREATE_FAILED` or otherwise failed state, if any.
      */
     errorMessage?: pulumi.Input<string | undefined>;
+    /**
+     * Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `serviceAttachment` forces a new resource.
+     */
     gcpEndpoint?: pulumi.Input<inputs.MwsNccPrivateEndpointRuleGcpEndpoint | undefined>;
     /**
      * Not used by customer-managed private endpoint services. The sub-resource type (group ID) of the target resource. Must be one of supported resource types (i.e., `blob`, `dfs`, `sqlServer` , etc. Consult the [Azure documentation](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview#private-link-resource) for full list of supported resources). Note that to connect to workspace root storage (root DBFS), you need two endpoints, one for `blob` and one for `dfs`. Change forces creation of a new resource. Conflicts with `domainNames`.
@@ -350,13 +385,16 @@ export interface MwsNccPrivateEndpointRuleArgs {
      */
     domainNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Activation status. Only used by private endpoints towards an AWS S3 service. Update this field to activate/deactivate this private endpoint to allow egress access from serverless compute resources. Can only be updated after a private endpoint rule towards an AWS S3 service is successfully created.
+     * Activation status for AWS S3 endpoints and GCP Google API targets (`googleApiEndpoints` or `allVpcScServices = true`). GCP requires Plugin Framework. Can only be updated after the private endpoint rule is successfully created.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
      * Example `com.amazonaws.vpce.us-east-1.vpce-svc-123abcc1298abc123`. The full target AWS endpoint service name that connects to the destination resources of the private endpoint. Change forces creation of a new resource.
      */
     endpointService?: pulumi.Input<string | undefined>;
+    /**
+     * Private Service Connect target. Select one of the following targets. The API validates the selection on apply. Google API target changes are sent as in-place updates. Changing `serviceAttachment` forces a new resource.
+     */
     gcpEndpoint?: pulumi.Input<inputs.MwsNccPrivateEndpointRuleGcpEndpoint | undefined>;
     /**
      * Not used by customer-managed private endpoint services. The sub-resource type (group ID) of the target resource. Must be one of supported resource types (i.e., `blob`, `dfs`, `sqlServer` , etc. Consult the [Azure documentation](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview#private-link-resource) for full list of supported resources). Note that to connect to workspace root storage (root DBFS), you need two endpoints, one for `blob` and one for `dfs`. Change forces creation of a new resource. Conflicts with `domainNames`.

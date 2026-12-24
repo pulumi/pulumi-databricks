@@ -28,7 +28,7 @@ class GetAiSearchEndpointResult:
     """
     A collection of values returned by getAiSearchEndpoint.
     """
-    def __init__(__self__, budget_policy_id=None, create_time=None, creator=None, custom_tags=None, effective_budget_policy_id=None, endpoint_status=None, endpoint_type=None, id=None, index_count=None, last_updated_user=None, name=None, provider_config=None, replica_count=None, scaling_info=None, target_qps=None, throughput_info=None, update_time=None, usage_policy_id=None):
+    def __init__(__self__, budget_policy_id=None, create_time=None, creator=None, custom_tags=None, effective_budget_policy_id=None, endpoint_status=None, endpoint_type=None, guidance=None, id=None, index_count=None, last_updated_user=None, name=None, provider_config=None, replica_count=None, scaling_info=None, target_qps=None, throughput_info=None, update_time=None, usage_policy_id=None, warnings=None):
         if budget_policy_id and not isinstance(budget_policy_id, str):
             raise TypeError("Expected argument 'budget_policy_id' to be a str")
         pulumi.set(__self__, "budget_policy_id", budget_policy_id)
@@ -50,6 +50,9 @@ class GetAiSearchEndpointResult:
         if endpoint_type and not isinstance(endpoint_type, str):
             raise TypeError("Expected argument 'endpoint_type' to be a str")
         pulumi.set(__self__, "endpoint_type", endpoint_type)
+        if guidance and not isinstance(guidance, dict):
+            raise TypeError("Expected argument 'guidance' to be a dict")
+        pulumi.set(__self__, "guidance", guidance)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -83,12 +86,18 @@ class GetAiSearchEndpointResult:
         if usage_policy_id and not isinstance(usage_policy_id, str):
             raise TypeError("Expected argument 'usage_policy_id' to be a str")
         pulumi.set(__self__, "usage_policy_id", usage_policy_id)
+        if warnings and not isinstance(warnings, list):
+            raise TypeError("Expected argument 'warnings' to be a list")
+        pulumi.set(__self__, "warnings", warnings)
 
     @_builtins.property
     @pulumi.getter(name="budgetPolicyId")
     def budget_policy_id(self) -> _builtins.str:
         """
-        (string) - The user-selected budget policy id for the endpoint
+        (string) - ID of the serverless budget policy to apply to the endpoint. The caller must have
+        permission to use the policy. Set either this field or `usage_policy_id`, not both.
+        Responses do not echo this field; they report the applied policy in
+        `effective_budget_policy_id`
         """
         return pulumi.get(self, "budget_policy_id")
 
@@ -104,7 +113,8 @@ class GetAiSearchEndpointResult:
     @pulumi.getter
     def creator(self) -> _builtins.str:
         """
-        (string) - Creator of the endpoint
+        (string) - User name of the principal that created the endpoint. For a user, it is the user's email
+        address; for any other principal, it is the principal's unique name
         """
         return pulumi.get(self, "creator")
 
@@ -112,7 +122,8 @@ class GetAiSearchEndpointResult:
     @pulumi.getter(name="customTags")
     def custom_tags(self) -> Sequence['outputs.GetAiSearchEndpointCustomTagResult']:
         """
-        (list of CustomTag) - The custom tags assigned to the endpoint
+        (list of CustomTag) - Custom tags assigned to the endpoint. On update, the list replaces all of the endpoint's
+        existing tags
         """
         return pulumi.get(self, "custom_tags")
 
@@ -120,7 +131,7 @@ class GetAiSearchEndpointResult:
     @pulumi.getter(name="effectiveBudgetPolicyId")
     def effective_budget_policy_id(self) -> _builtins.str:
         """
-        (string) - The budget policy id applied to the endpoint
+        (string) - ID of the budget policy that is currently applied to the endpoint
         """
         return pulumi.get(self, "effective_budget_policy_id")
 
@@ -128,7 +139,7 @@ class GetAiSearchEndpointResult:
     @pulumi.getter(name="endpointStatus")
     def endpoint_status(self) -> 'outputs.GetAiSearchEndpointEndpointStatusResult':
         """
-        (EndpointStatus) - Current status of the endpoint
+        (EndpointStatus) - Current lifecycle state of the endpoint, with an optional message that explains it
         """
         return pulumi.get(self, "endpoint_status")
 
@@ -142,9 +153,20 @@ class GetAiSearchEndpointResult:
 
     @_builtins.property
     @pulumi.getter
+    def guidance(self) -> 'outputs.GetAiSearchEndpointGuidanceResult':
+        """
+        (EndpointGuidance) - Guidance for this endpoint: the guidance types that can apply to it, when Target QPS was last
+        changed and, when the `GetEndpoint` request sets `include_target_qps_recommendation`, Target
+        QPS recommendations. Returned by `GetEndpoint` and `UpdateEndpoint` when endpoint guidance is
+        available in the workspace; unset otherwise
+        """
+        return pulumi.get(self, "guidance")
+
+    @_builtins.property
+    @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        (string) - Unique identifier of the endpoint
+        (string) - System-generated UUID that uniquely identifies the endpoint
         """
         return pulumi.get(self, "id")
 
@@ -160,7 +182,7 @@ class GetAiSearchEndpointResult:
     @pulumi.getter(name="lastUpdatedUser")
     def last_updated_user(self) -> _builtins.str:
         """
-        (string) - User who last updated the endpoint
+        (string) - User name of the principal that last updated the endpoint, in the same format as `creator`
         """
         return pulumi.get(self, "last_updated_user")
 
@@ -168,10 +190,9 @@ class GetAiSearchEndpointResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        (string) - Name of the AI Search endpoint. Server-assigned full resource path
-        (`workspaces/{workspace}/endpoints/{endpoint}`) on output. On create, the
-        user-supplied short name is conveyed via `CreateEndpointRequest.endpoint_id`;
-        the server composes the full `name` and returns it on the response
+        (string) - Full resource name of the endpoint, in the form
+        `workspaces/{workspace_id}/endpoints/{endpoint_id}`. On create, the server composes it
+        from `parent` and `endpoint_id` and ignores any value supplied in the request body
         """
         return pulumi.get(self, "name")
 
@@ -184,7 +205,8 @@ class GetAiSearchEndpointResult:
     @pulumi.getter(name="replicaCount")
     def replica_count(self) -> _builtins.int:
         """
-        (integer) - The client-supplied desired number of replicas for the endpoint, applied at
+        (integer, deprecated) - Deprecated: use `target_qps` to size the endpoint by query throughput instead.
+        The client-supplied desired number of replicas for the endpoint, applied at
         create/update time. Mutually exclusive with `target_qps`
         """
         return pulumi.get(self, "replica_count")
@@ -202,7 +224,8 @@ class GetAiSearchEndpointResult:
     def target_qps(self) -> _builtins.int:
         """
         (integer) - Target QPS for the endpoint. Mutually exclusive with `replica_count`. Best-effort;
-        the system does not guarantee this QPS will be achieved
+        the system does not guarantee this QPS will be achieved. Responses report the requested
+        value in `scaling_info.requested_target_qps`
         """
         return pulumi.get(self, "target_qps")
 
@@ -226,9 +249,20 @@ class GetAiSearchEndpointResult:
     @pulumi.getter(name="usagePolicyId")
     def usage_policy_id(self) -> _builtins.str:
         """
-        (string) - The usage policy id applied to the endpoint
+        (string) - ID of the usage policy to apply to the endpoint. The server treats it as the same setting
+        as `budget_policy_id`, so set only one of the two
         """
         return pulumi.get(self, "usage_policy_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def warnings(self) -> Sequence['outputs.GetAiSearchEndpointWarningResult']:
+        """
+        (list of EndpointWarning) - Advisory warnings about the endpoint's indexes that can limit its query throughput, covering
+        only the indexes the caller can access. Returned only by `GetEndpoint` when the request sets
+        `include_warnings`, and only for a Standard endpoint with a Target QPS set. Can be empty
+        """
+        return pulumi.get(self, "warnings")
 
 
 class AwaitableGetAiSearchEndpointResult(GetAiSearchEndpointResult):
@@ -244,6 +278,7 @@ class AwaitableGetAiSearchEndpointResult(GetAiSearchEndpointResult):
             effective_budget_policy_id=self.effective_budget_policy_id,
             endpoint_status=self.endpoint_status,
             endpoint_type=self.endpoint_type,
+            guidance=self.guidance,
             id=self.id,
             index_count=self.index_count,
             last_updated_user=self.last_updated_user,
@@ -254,14 +289,15 @@ class AwaitableGetAiSearchEndpointResult(GetAiSearchEndpointResult):
             target_qps=self.target_qps,
             throughput_info=self.throughput_info,
             update_time=self.update_time,
-            usage_policy_id=self.usage_policy_id)
+            usage_policy_id=self.usage_policy_id,
+            warnings=self.warnings)
 
 
 def get_ai_search_endpoint(name: Optional[_builtins.str] = None,
                            provider_config: Optional[Union['GetAiSearchEndpointProviderConfigArgs', 'GetAiSearchEndpointProviderConfigArgsDict', 'outputs.GetAiSearchEndpointProviderConfigResult']] = None,
                            opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAiSearchEndpointResult:
     """
-    [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+    [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
 
     [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
 
@@ -279,10 +315,9 @@ def get_ai_search_endpoint(name: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str name: Name of the AI Search endpoint. Server-assigned full resource path
-           (`workspaces/{workspace}/endpoints/{endpoint}`) on output. On create, the
-           user-supplied short name is conveyed via `CreateEndpointRequest.endpoint_id`;
-           the server composes the full `name` and returns it on the response
+    :param _builtins.str name: Full resource name of the endpoint, in the form
+           `workspaces/{workspace_id}/endpoints/{endpoint_id}`. On create, the server composes it
+           from `parent` and `endpoint_id` and ignores any value supplied in the request body
     :param Union['GetAiSearchEndpointProviderConfigArgs', 'GetAiSearchEndpointProviderConfigArgsDict', 'outputs.GetAiSearchEndpointProviderConfigResult'] provider_config: Configure the provider for management through account provider.
     """
     __args__ = dict()
@@ -299,6 +334,7 @@ def get_ai_search_endpoint(name: Optional[_builtins.str] = None,
         effective_budget_policy_id=pulumi.get(__ret__, 'effective_budget_policy_id'),
         endpoint_status=pulumi.get(__ret__, 'endpoint_status'),
         endpoint_type=pulumi.get(__ret__, 'endpoint_type'),
+        guidance=pulumi.get(__ret__, 'guidance'),
         id=pulumi.get(__ret__, 'id'),
         index_count=pulumi.get(__ret__, 'index_count'),
         last_updated_user=pulumi.get(__ret__, 'last_updated_user'),
@@ -309,12 +345,13 @@ def get_ai_search_endpoint(name: Optional[_builtins.str] = None,
         target_qps=pulumi.get(__ret__, 'target_qps'),
         throughput_info=pulumi.get(__ret__, 'throughput_info'),
         update_time=pulumi.get(__ret__, 'update_time'),
-        usage_policy_id=pulumi.get(__ret__, 'usage_policy_id'))
+        usage_policy_id=pulumi.get(__ret__, 'usage_policy_id'),
+        warnings=pulumi.get(__ret__, 'warnings'))
 def get_ai_search_endpoint_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                                   provider_config: pulumi.Input[Optional[Union['GetAiSearchEndpointProviderConfigArgs', 'GetAiSearchEndpointProviderConfigArgsDict', 'outputs.GetAiSearchEndpointProviderConfigResult']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAiSearchEndpointResult]:
     """
-    [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+    [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
 
     [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
 
@@ -332,10 +369,9 @@ def get_ai_search_endpoint_output(name: pulumi.Input[Optional[_builtins.str]] = 
     ```
 
 
-    :param _builtins.str name: Name of the AI Search endpoint. Server-assigned full resource path
-           (`workspaces/{workspace}/endpoints/{endpoint}`) on output. On create, the
-           user-supplied short name is conveyed via `CreateEndpointRequest.endpoint_id`;
-           the server composes the full `name` and returns it on the response
+    :param _builtins.str name: Full resource name of the endpoint, in the form
+           `workspaces/{workspace_id}/endpoints/{endpoint_id}`. On create, the server composes it
+           from `parent` and `endpoint_id` and ignores any value supplied in the request body
     :param Union['GetAiSearchEndpointProviderConfigArgs', 'GetAiSearchEndpointProviderConfigArgsDict', 'outputs.GetAiSearchEndpointProviderConfigResult'] provider_config: Configure the provider for management through account provider.
     """
     __args__ = dict()
@@ -351,6 +387,7 @@ def get_ai_search_endpoint_output(name: pulumi.Input[Optional[_builtins.str]] = 
         effective_budget_policy_id=pulumi.get(__response__, 'effective_budget_policy_id'),
         endpoint_status=pulumi.get(__response__, 'endpoint_status'),
         endpoint_type=pulumi.get(__response__, 'endpoint_type'),
+        guidance=pulumi.get(__response__, 'guidance'),
         id=pulumi.get(__response__, 'id'),
         index_count=pulumi.get(__response__, 'index_count'),
         last_updated_user=pulumi.get(__response__, 'last_updated_user'),
@@ -361,4 +398,5 @@ def get_ai_search_endpoint_output(name: pulumi.Input[Optional[_builtins.str]] = 
         target_qps=pulumi.get(__response__, 'target_qps'),
         throughput_info=pulumi.get(__response__, 'throughput_info'),
         update_time=pulumi.get(__response__, 'update_time'),
-        usage_policy_id=pulumi.get(__response__, 'usage_policy_id')))
+        usage_policy_id=pulumi.get(__response__, 'usage_policy_id'),
+        warnings=pulumi.get(__response__, 'warnings')))

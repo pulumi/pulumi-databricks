@@ -12,6 +12,7 @@ import com.pulumi.databricks.inputs.PolicyInfoGrantArgs;
 import com.pulumi.databricks.inputs.PolicyInfoMatchColumnArgs;
 import com.pulumi.databricks.inputs.PolicyInfoProviderConfigArgs;
 import com.pulumi.databricks.inputs.PolicyInfoRowFilterArgs;
+import com.pulumi.databricks.inputs.PolicyInfoServiceArgs;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -227,18 +228,28 @@ public final class PolicyInfoState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type of the securable on which the policy is defined.
-     * Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-     * Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+     * Type of the securable on which the policy is defined. Supported types depend on
+     * `policyType`:
+     * - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+     * - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+     *   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+     * - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+     *   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+     *   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
      * 
      */
     @Import(name="onSecurableType")
     private @Nullable Output<String> onSecurableType;
 
     /**
-     * @return Type of the securable on which the policy is defined.
-     * Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-     * Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+     * @return Type of the securable on which the policy is defined. Supported types depend on
+     * `policyType`:
+     * - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+     * - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+     *   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+     * - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+     *   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+     *   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
      * 
      */
     public Optional<Output<String>> onSecurableType() {
@@ -246,14 +257,14 @@ public final class PolicyInfoState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+     * Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
      * 
      */
     @Import(name="policyType")
     private @Nullable Output<String> policyType;
 
     /**
-     * @return Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+     * @return Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
      * 
      */
     public Optional<Output<String>> policyType() {
@@ -292,6 +303,25 @@ public final class PolicyInfoState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<PolicyInfoRowFilterArgs>> rowFilter() {
         return Optional.ofNullable(this.rowFilter);
+    }
+
+    /**
+     * Options for service policies. Valid only if `policyType` is `POLICY_TYPE_SERVICE`.
+     * Required on create and optional on update. When specified on update,
+     * the new options will replace the existing options as a whole
+     * 
+     */
+    @Import(name="service")
+    private @Nullable Output<PolicyInfoServiceArgs> service;
+
+    /**
+     * @return Options for service policies. Valid only if `policyType` is `POLICY_TYPE_SERVICE`.
+     * Required on create and optional on update. When specified on update,
+     * the new options will replace the existing options as a whole
+     * 
+     */
+    public Optional<Output<PolicyInfoServiceArgs>> service() {
+        return Optional.ofNullable(this.service);
     }
 
     /**
@@ -375,6 +405,7 @@ public final class PolicyInfoState extends com.pulumi.resources.ResourceArgs {
         this.policyType = $.policyType;
         this.providerConfig = $.providerConfig;
         this.rowFilter = $.rowFilter;
+        this.service = $.service;
         this.toPrincipals = $.toPrincipals;
         this.updatedAt = $.updatedAt;
         this.updatedBy = $.updatedBy;
@@ -706,9 +737,14 @@ public final class PolicyInfoState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param onSecurableType Type of the securable on which the policy is defined.
-         * Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-         * Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+         * @param onSecurableType Type of the securable on which the policy is defined. Supported types depend on
+         * `policyType`:
+         * - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+         * - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+         *   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+         * - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+         *   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+         *   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
          * 
          * @return builder
          * 
@@ -719,9 +755,14 @@ public final class PolicyInfoState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param onSecurableType Type of the securable on which the policy is defined.
-         * Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-         * Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+         * @param onSecurableType Type of the securable on which the policy is defined. Supported types depend on
+         * `policyType`:
+         * - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+         * - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+         *   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+         * - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+         *   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+         *   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
          * 
          * @return builder
          * 
@@ -731,7 +772,7 @@ public final class PolicyInfoState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyType Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+         * @param policyType Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
          * 
          * @return builder
          * 
@@ -742,7 +783,7 @@ public final class PolicyInfoState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyType Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+         * @param policyType Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
          * 
          * @return builder
          * 
@@ -795,6 +836,31 @@ public final class PolicyInfoState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder rowFilter(PolicyInfoRowFilterArgs rowFilter) {
             return rowFilter(Output.of(rowFilter));
+        }
+
+        /**
+         * @param service Options for service policies. Valid only if `policyType` is `POLICY_TYPE_SERVICE`.
+         * Required on create and optional on update. When specified on update,
+         * the new options will replace the existing options as a whole
+         * 
+         * @return builder
+         * 
+         */
+        public Builder service(@Nullable Output<PolicyInfoServiceArgs> service) {
+            $.service = service;
+            return this;
+        }
+
+        /**
+         * @param service Options for service policies. Valid only if `policyType` is `POLICY_TYPE_SERVICE`.
+         * Required on create and optional on update. When specified on update,
+         * the new options will replace the existing options as a whole
+         * 
+         * @return builder
+         * 
+         */
+        public Builder service(PolicyInfoServiceArgs service) {
+            return service(Output.of(service));
         }
 
         /**

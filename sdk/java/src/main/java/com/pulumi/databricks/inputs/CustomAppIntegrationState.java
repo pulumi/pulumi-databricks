@@ -50,6 +50,21 @@ public final class CustomAppIntegrationState extends com.pulumi.resources.Resour
     }
 
     /**
+     * Expiration time of `clientSecret`, as an RFC 3339 timestamp. Only set when the integration is created by this provider version or later. It is empty after import.
+     * 
+     */
+    @Import(name="clientSecretExpireTime")
+    private @Nullable Output<String> clientSecretExpireTime;
+
+    /**
+     * @return Expiration time of `clientSecret`, as an RFC 3339 timestamp. Only set when the integration is created by this provider version or later. It is empty after import.
+     * 
+     */
+    public Optional<Output<String>> clientSecretExpireTime() {
+        return Optional.ofNullable(this.clientSecretExpireTime);
+    }
+
+    /**
      * Indicates whether an OAuth client secret is required to authenticate this client. Default to `false`. Change requires a new resource.
      * 
      */
@@ -116,6 +131,21 @@ public final class CustomAppIntegrationState extends com.pulumi.resources.Resour
     }
 
     /**
+     * ID of the service principal that backs the OAuth app. Use it as `servicePrincipalId` in databricks.ServicePrincipalSecret to issue additional client secrets.
+     * 
+     */
+    @Import(name="principalId")
+    private @Nullable Output<String> principalId;
+
+    /**
+     * @return ID of the service principal that backs the OAuth app. Use it as `servicePrincipalId` in databricks.ServicePrincipalSecret to issue additional client secrets.
+     * 
+     */
+    public Optional<Output<String>> principalId() {
+        return Optional.ofNullable(this.principalId);
+    }
+
+    /**
      * List of OAuth redirect urls.
      * 
      */
@@ -131,14 +161,14 @@ public final class CustomAppIntegrationState extends com.pulumi.resources.Resour
     }
 
     /**
-     * OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+     * OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn&#39;t check scope names and passes them to the API as given.
      * 
      */
     @Import(name="scopes")
     private @Nullable Output<List<String>> scopes;
 
     /**
-     * @return OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+     * @return OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn&#39;t check scope names and passes them to the API as given.
      * 
      */
     public Optional<Output<List<String>>> scopes() {
@@ -164,12 +194,14 @@ public final class CustomAppIntegrationState extends com.pulumi.resources.Resour
     private CustomAppIntegrationState(CustomAppIntegrationState $) {
         this.clientId = $.clientId;
         this.clientSecret = $.clientSecret;
+        this.clientSecretExpireTime = $.clientSecretExpireTime;
         this.confidential = $.confidential;
         this.createTime = $.createTime;
         this.createdBy = $.createdBy;
         this.creatorUsername = $.creatorUsername;
         this.integrationId = $.integrationId;
         this.name = $.name;
+        this.principalId = $.principalId;
         this.redirectUrls = $.redirectUrls;
         this.scopes = $.scopes;
         this.tokenAccessPolicy = $.tokenAccessPolicy;
@@ -234,6 +266,27 @@ public final class CustomAppIntegrationState extends com.pulumi.resources.Resour
          */
         public Builder clientSecret(String clientSecret) {
             return clientSecret(Output.of(clientSecret));
+        }
+
+        /**
+         * @param clientSecretExpireTime Expiration time of `clientSecret`, as an RFC 3339 timestamp. Only set when the integration is created by this provider version or later. It is empty after import.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientSecretExpireTime(@Nullable Output<String> clientSecretExpireTime) {
+            $.clientSecretExpireTime = clientSecretExpireTime;
+            return this;
+        }
+
+        /**
+         * @param clientSecretExpireTime Expiration time of `clientSecret`, as an RFC 3339 timestamp. Only set when the integration is created by this provider version or later. It is empty after import.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clientSecretExpireTime(String clientSecretExpireTime) {
+            return clientSecretExpireTime(Output.of(clientSecretExpireTime));
         }
 
         /**
@@ -327,6 +380,27 @@ public final class CustomAppIntegrationState extends com.pulumi.resources.Resour
         }
 
         /**
+         * @param principalId ID of the service principal that backs the OAuth app. Use it as `servicePrincipalId` in databricks.ServicePrincipalSecret to issue additional client secrets.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder principalId(@Nullable Output<String> principalId) {
+            $.principalId = principalId;
+            return this;
+        }
+
+        /**
+         * @param principalId ID of the service principal that backs the OAuth app. Use it as `servicePrincipalId` in databricks.ServicePrincipalSecret to issue additional client secrets.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder principalId(String principalId) {
+            return principalId(Output.of(principalId));
+        }
+
+        /**
          * @param redirectUrls List of OAuth redirect urls.
          * 
          * @return builder
@@ -358,7 +432,7 @@ public final class CustomAppIntegrationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param scopes OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+         * @param scopes OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn&#39;t check scope names and passes them to the API as given.
          * 
          * @return builder
          * 
@@ -369,7 +443,7 @@ public final class CustomAppIntegrationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param scopes OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+         * @param scopes OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn&#39;t check scope names and passes them to the API as given.
          * 
          * @return builder
          * 
@@ -379,7 +453,7 @@ public final class CustomAppIntegrationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param scopes OAuth scopes granted to the application. Supported scopes: `all-apis`, `sql`, `offlineAccess`, `openid`, `profile`, `email`.
+         * @param scopes OAuth scopes granted to the application, for example `all-apis`, `sql`, `offlineAccess`, `openid`, `profile` and `email`. Fine-grained API scopes, such as `unity-catalog` or `jobs`, are also accepted. See [API scopes](https://docs.databricks.com/api/workspace/scopes) for the full list. The provider doesn&#39;t check scope names and passes them to the API as given.
          * 
          * @return builder
          * 

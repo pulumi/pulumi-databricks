@@ -132,6 +132,10 @@ export class WorkspaceSettingV2 extends pulumi.CustomResource {
      */
     declare public readonly effectivePersonalCompute: pulumi.Output<outputs.WorkspaceSettingV2EffectivePersonalCompute | undefined>;
     /**
+     * (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+     */
+    declare public /*out*/ readonly effectiveRepoAllowlistPermission: pulumi.Output<outputs.WorkspaceSettingV2EffectiveRepoAllowlistPermission>;
+    /**
      * Effective setting value for restrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
      */
     declare public readonly effectiveRestrictWorkspaceAdmins: pulumi.Output<outputs.WorkspaceSettingV2EffectiveRestrictWorkspaceAdmins | undefined>;
@@ -139,6 +143,10 @@ export class WorkspaceSettingV2 extends pulumi.CustomResource {
      * (StringMessage) - Effective setting value for string type setting. This is the final effective value of setting. To set a value use string_val
      */
     declare public /*out*/ readonly effectiveStringVal: pulumi.Output<outputs.WorkspaceSettingV2EffectiveStringVal>;
+    /**
+     * (DashboardTheme) - Effective setting value for the workspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+     */
+    declare public /*out*/ readonly effectiveWorkspaceDashboardTheme: pulumi.Output<outputs.WorkspaceSettingV2EffectiveWorkspaceDashboardTheme>;
     /**
      * Effective setting value for workspaceLabel setting. This is the final effective value of setting. To set a value use workspace_label
      */
@@ -148,7 +156,7 @@ export class WorkspaceSettingV2 extends pulumi.CustomResource {
      */
     declare public readonly integerVal: pulumi.Output<outputs.WorkspaceSettingV2IntegerVal | undefined>;
     /**
-     * Name of the setting
+     * Name of the setting. The settings metadata endpoint lists the names available at each scope
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -164,6 +172,10 @@ export class WorkspaceSettingV2 extends pulumi.CustomResource {
      */
     declare public readonly providerConfig: pulumi.Output<outputs.WorkspaceSettingV2ProviderConfig>;
     /**
+     * Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+     */
+    declare public readonly repoAllowlistPermission: pulumi.Output<outputs.WorkspaceSettingV2RepoAllowlistPermission | undefined>;
+    /**
      * Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
      */
     declare public readonly restrictWorkspaceAdmins: pulumi.Output<outputs.WorkspaceSettingV2RestrictWorkspaceAdmins | undefined>;
@@ -171,6 +183,10 @@ export class WorkspaceSettingV2 extends pulumi.CustomResource {
      * Setting value for string type setting. This is the setting value set by consumers, check effectiveStringVal for final setting value
      */
     declare public readonly stringVal: pulumi.Output<outputs.WorkspaceSettingV2StringVal | undefined>;
+    /**
+     * Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+     */
+    declare public readonly workspaceDashboardTheme: pulumi.Output<outputs.WorkspaceSettingV2WorkspaceDashboardTheme | undefined>;
     /**
      * Setting value for workspaceLabel setting. This is the setting value set by consumers, check effectiveWorkspaceLabel for final setting value
      */
@@ -204,16 +220,20 @@ export class WorkspaceSettingV2 extends pulumi.CustomResource {
             resourceInputs["effectiveIntegerVal"] = state?.effectiveIntegerVal;
             resourceInputs["effectiveOperationalEmailCustomRecipient"] = state?.effectiveOperationalEmailCustomRecipient;
             resourceInputs["effectivePersonalCompute"] = state?.effectivePersonalCompute;
+            resourceInputs["effectiveRepoAllowlistPermission"] = state?.effectiveRepoAllowlistPermission;
             resourceInputs["effectiveRestrictWorkspaceAdmins"] = state?.effectiveRestrictWorkspaceAdmins;
             resourceInputs["effectiveStringVal"] = state?.effectiveStringVal;
+            resourceInputs["effectiveWorkspaceDashboardTheme"] = state?.effectiveWorkspaceDashboardTheme;
             resourceInputs["effectiveWorkspaceLabel"] = state?.effectiveWorkspaceLabel;
             resourceInputs["integerVal"] = state?.integerVal;
             resourceInputs["name"] = state?.name;
             resourceInputs["operationalEmailCustomRecipient"] = state?.operationalEmailCustomRecipient;
             resourceInputs["personalCompute"] = state?.personalCompute;
             resourceInputs["providerConfig"] = state?.providerConfig;
+            resourceInputs["repoAllowlistPermission"] = state?.repoAllowlistPermission;
             resourceInputs["restrictWorkspaceAdmins"] = state?.restrictWorkspaceAdmins;
             resourceInputs["stringVal"] = state?.stringVal;
+            resourceInputs["workspaceDashboardTheme"] = state?.workspaceDashboardTheme;
             resourceInputs["workspaceLabel"] = state?.workspaceLabel;
         } else {
             const args = argsOrState as WorkspaceSettingV2Args | undefined;
@@ -234,15 +254,19 @@ export class WorkspaceSettingV2 extends pulumi.CustomResource {
             resourceInputs["operationalEmailCustomRecipient"] = args?.operationalEmailCustomRecipient;
             resourceInputs["personalCompute"] = args?.personalCompute;
             resourceInputs["providerConfig"] = args?.providerConfig;
+            resourceInputs["repoAllowlistPermission"] = args?.repoAllowlistPermission;
             resourceInputs["restrictWorkspaceAdmins"] = args?.restrictWorkspaceAdmins;
             resourceInputs["stringVal"] = args?.stringVal;
+            resourceInputs["workspaceDashboardTheme"] = args?.workspaceDashboardTheme;
             resourceInputs["workspaceLabel"] = args?.workspaceLabel;
             resourceInputs["effectiveAllowedAppsUserApiScopes"] = undefined /*out*/;
             resourceInputs["effectiveBooleanVal"] = undefined /*out*/;
             resourceInputs["effectiveCollaborationPlatformConnectivity"] = undefined /*out*/;
             resourceInputs["effectiveIntegerVal"] = undefined /*out*/;
             resourceInputs["effectiveOperationalEmailCustomRecipient"] = undefined /*out*/;
+            resourceInputs["effectiveRepoAllowlistPermission"] = undefined /*out*/;
             resourceInputs["effectiveStringVal"] = undefined /*out*/;
+            resourceInputs["effectiveWorkspaceDashboardTheme"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(WorkspaceSettingV2.__pulumiType, name, resourceInputs, opts);
@@ -314,6 +338,10 @@ export interface WorkspaceSettingV2State {
      */
     effectivePersonalCompute?: pulumi.Input<inputs.WorkspaceSettingV2EffectivePersonalCompute | undefined>;
     /**
+     * (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+     */
+    effectiveRepoAllowlistPermission?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveRepoAllowlistPermission | undefined>;
+    /**
      * Effective setting value for restrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
      */
     effectiveRestrictWorkspaceAdmins?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveRestrictWorkspaceAdmins | undefined>;
@@ -321,6 +349,10 @@ export interface WorkspaceSettingV2State {
      * (StringMessage) - Effective setting value for string type setting. This is the final effective value of setting. To set a value use string_val
      */
     effectiveStringVal?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveStringVal | undefined>;
+    /**
+     * (DashboardTheme) - Effective setting value for the workspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+     */
+    effectiveWorkspaceDashboardTheme?: pulumi.Input<inputs.WorkspaceSettingV2EffectiveWorkspaceDashboardTheme | undefined>;
     /**
      * Effective setting value for workspaceLabel setting. This is the final effective value of setting. To set a value use workspace_label
      */
@@ -330,7 +362,7 @@ export interface WorkspaceSettingV2State {
      */
     integerVal?: pulumi.Input<inputs.WorkspaceSettingV2IntegerVal | undefined>;
     /**
-     * Name of the setting
+     * Name of the setting. The settings metadata endpoint lists the names available at each scope
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -346,6 +378,10 @@ export interface WorkspaceSettingV2State {
      */
     providerConfig?: pulumi.Input<inputs.WorkspaceSettingV2ProviderConfig | undefined>;
     /**
+     * Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+     */
+    repoAllowlistPermission?: pulumi.Input<inputs.WorkspaceSettingV2RepoAllowlistPermission | undefined>;
+    /**
      * Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
      */
     restrictWorkspaceAdmins?: pulumi.Input<inputs.WorkspaceSettingV2RestrictWorkspaceAdmins | undefined>;
@@ -353,6 +389,10 @@ export interface WorkspaceSettingV2State {
      * Setting value for string type setting. This is the setting value set by consumers, check effectiveStringVal for final setting value
      */
     stringVal?: pulumi.Input<inputs.WorkspaceSettingV2StringVal | undefined>;
+    /**
+     * Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+     */
+    workspaceDashboardTheme?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardTheme | undefined>;
     /**
      * Setting value for workspaceLabel setting. This is the setting value set by consumers, check effectiveWorkspaceLabel for final setting value
      */
@@ -416,7 +456,7 @@ export interface WorkspaceSettingV2Args {
      */
     integerVal?: pulumi.Input<inputs.WorkspaceSettingV2IntegerVal | undefined>;
     /**
-     * Name of the setting
+     * Name of the setting. The settings metadata endpoint lists the names available at each scope
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -432,6 +472,10 @@ export interface WorkspaceSettingV2Args {
      */
     providerConfig?: pulumi.Input<inputs.WorkspaceSettingV2ProviderConfig | undefined>;
     /**
+     * Saved Git folder allowlist permission. Check effectiveRepoAllowlistPermission for the evaluated value
+     */
+    repoAllowlistPermission?: pulumi.Input<inputs.WorkspaceSettingV2RepoAllowlistPermission | undefined>;
+    /**
      * Setting value for restrictWorkspaceAdmins setting. This is the setting value set by consumers, check effectiveRestrictWorkspaceAdmins for final setting value
      */
     restrictWorkspaceAdmins?: pulumi.Input<inputs.WorkspaceSettingV2RestrictWorkspaceAdmins | undefined>;
@@ -439,6 +483,10 @@ export interface WorkspaceSettingV2Args {
      * Setting value for string type setting. This is the setting value set by consumers, check effectiveStringVal for final setting value
      */
     stringVal?: pulumi.Input<inputs.WorkspaceSettingV2StringVal | undefined>;
+    /**
+     * Setting value for the workspaceDashboardTheme setting. This is the setting value set by consumers. Check effectiveWorkspaceDashboardTheme for the final setting value
+     */
+    workspaceDashboardTheme?: pulumi.Input<inputs.WorkspaceSettingV2WorkspaceDashboardTheme | undefined>;
     /**
      * Setting value for workspaceLabel setting. This is the setting value set by consumers, check effectiveWorkspaceLabel for final setting value
      */

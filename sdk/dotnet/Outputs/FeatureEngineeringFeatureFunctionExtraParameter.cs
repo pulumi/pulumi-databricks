@@ -13,9 +13,6 @@ namespace Pulumi.Databricks.Outputs
     [OutputType]
     public sealed class FeatureEngineeringFeatureFunctionExtraParameter
     {
-        /// <summary>
-        /// The name of the parameter
-        /// </summary>
         public readonly string Key;
         /// <summary>
         /// The value of the parameter

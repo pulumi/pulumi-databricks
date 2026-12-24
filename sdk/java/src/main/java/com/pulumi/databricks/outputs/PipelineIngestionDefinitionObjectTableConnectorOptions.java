@@ -4,6 +4,7 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.databricks.outputs.PipelineIngestionDefinitionObjectTableConnectorOptionsAdobeAnalyticsOptions;
 import com.pulumi.databricks.outputs.PipelineIngestionDefinitionObjectTableConnectorOptionsApiSourceConnectorOptions;
 import com.pulumi.databricks.outputs.PipelineIngestionDefinitionObjectTableConnectorOptionsConfluenceOptions;
 import com.pulumi.databricks.outputs.PipelineIngestionDefinitionObjectTableConnectorOptionsGdriveOptions;
@@ -27,6 +28,7 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class PipelineIngestionDefinitionObjectTableConnectorOptions {
+    private @Nullable PipelineIngestionDefinitionObjectTableConnectorOptionsAdobeAnalyticsOptions adobeAnalyticsOptions;
     private @Nullable PipelineIngestionDefinitionObjectTableConnectorOptionsApiSourceConnectorOptions apiSourceConnectorOptions;
     private @Nullable PipelineIngestionDefinitionObjectTableConnectorOptionsConfluenceOptions confluenceOptions;
     private @Nullable PipelineIngestionDefinitionObjectTableConnectorOptionsGdriveOptions gdriveOptions;
@@ -46,6 +48,9 @@ public final class PipelineIngestionDefinitionObjectTableConnectorOptions {
     private @Nullable PipelineIngestionDefinitionObjectTableConnectorOptionsZendeskSupportOptions zendeskSupportOptions;
 
     private PipelineIngestionDefinitionObjectTableConnectorOptions() {}
+    public Optional<PipelineIngestionDefinitionObjectTableConnectorOptionsAdobeAnalyticsOptions> adobeAnalyticsOptions() {
+        return Optional.ofNullable(this.adobeAnalyticsOptions);
+    }
     public Optional<PipelineIngestionDefinitionObjectTableConnectorOptionsApiSourceConnectorOptions> apiSourceConnectorOptions() {
         return Optional.ofNullable(this.apiSourceConnectorOptions);
     }
@@ -107,6 +112,7 @@ public final class PipelineIngestionDefinitionObjectTableConnectorOptions {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable PipelineIngestionDefinitionObjectTableConnectorOptionsAdobeAnalyticsOptions adobeAnalyticsOptions;
         private @Nullable PipelineIngestionDefinitionObjectTableConnectorOptionsApiSourceConnectorOptions apiSourceConnectorOptions;
         private @Nullable PipelineIngestionDefinitionObjectTableConnectorOptionsConfluenceOptions confluenceOptions;
         private @Nullable PipelineIngestionDefinitionObjectTableConnectorOptionsGdriveOptions gdriveOptions;
@@ -127,6 +133,7 @@ public final class PipelineIngestionDefinitionObjectTableConnectorOptions {
         public Builder() {}
         public Builder(PipelineIngestionDefinitionObjectTableConnectorOptions defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.adobeAnalyticsOptions = defaults.adobeAnalyticsOptions;
     	      this.apiSourceConnectorOptions = defaults.apiSourceConnectorOptions;
     	      this.confluenceOptions = defaults.confluenceOptions;
     	      this.gdriveOptions = defaults.gdriveOptions;
@@ -146,6 +153,12 @@ public final class PipelineIngestionDefinitionObjectTableConnectorOptions {
     	      this.zendeskSupportOptions = defaults.zendeskSupportOptions;
         }
 
+        @CustomType.Setter
+        public Builder adobeAnalyticsOptions(@Nullable PipelineIngestionDefinitionObjectTableConnectorOptionsAdobeAnalyticsOptions adobeAnalyticsOptions) {
+
+            this.adobeAnalyticsOptions = adobeAnalyticsOptions;
+            return this;
+        }
         @CustomType.Setter
         public Builder apiSourceConnectorOptions(@Nullable PipelineIngestionDefinitionObjectTableConnectorOptionsApiSourceConnectorOptions apiSourceConnectorOptions) {
 
@@ -250,6 +263,7 @@ public final class PipelineIngestionDefinitionObjectTableConnectorOptions {
         }
         public PipelineIngestionDefinitionObjectTableConnectorOptions build() {
             final var _resultValue = new PipelineIngestionDefinitionObjectTableConnectorOptions();
+            _resultValue.adobeAnalyticsOptions = adobeAnalyticsOptions;
             _resultValue.apiSourceConnectorOptions = apiSourceConnectorOptions;
             _resultValue.confluenceOptions = confluenceOptions;
             _resultValue.gdriveOptions = gdriveOptions;

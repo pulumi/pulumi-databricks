@@ -11,16 +11,18 @@ import java.util.Objects;
 @CustomType
 public final class GetSupervisorAgentToolUcFunction {
     /**
-     * @return Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * @return The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      * 
      */
     private String name;
 
     private GetSupervisorAgentToolUcFunction() {}
     /**
-     * @return Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * @return The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      * 
      */
     public String name() {

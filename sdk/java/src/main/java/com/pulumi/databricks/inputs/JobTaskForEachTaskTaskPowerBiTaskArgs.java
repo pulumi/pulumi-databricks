@@ -5,6 +5,7 @@ package com.pulumi.databricks.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.databricks.inputs.JobTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfigArgs;
 import com.pulumi.databricks.inputs.JobTaskForEachTaskTaskPowerBiTaskPowerBiModelArgs;
 import com.pulumi.databricks.inputs.JobTaskForEachTaskTaskPowerBiTaskTableArgs;
 import java.lang.Boolean;
@@ -32,6 +33,13 @@ public final class JobTaskForEachTaskTaskPowerBiTaskArgs extends com.pulumi.reso
      */
     public Optional<Output<String>> connectionResourceName() {
         return Optional.ofNullable(this.connectionResourceName);
+    }
+
+    @Import(name="incrementalRefreshConfig")
+    private @Nullable Output<JobTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfigArgs> incrementalRefreshConfig;
+
+    public Optional<Output<JobTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfigArgs>> incrementalRefreshConfig() {
+        return Optional.ofNullable(this.incrementalRefreshConfig);
     }
 
     /**
@@ -98,6 +106,7 @@ public final class JobTaskForEachTaskTaskPowerBiTaskArgs extends com.pulumi.reso
 
     private JobTaskForEachTaskTaskPowerBiTaskArgs(JobTaskForEachTaskTaskPowerBiTaskArgs $) {
         this.connectionResourceName = $.connectionResourceName;
+        this.incrementalRefreshConfig = $.incrementalRefreshConfig;
         this.powerBiModel = $.powerBiModel;
         this.refreshAfterUpdate = $.refreshAfterUpdate;
         this.tables = $.tables;
@@ -141,6 +150,15 @@ public final class JobTaskForEachTaskTaskPowerBiTaskArgs extends com.pulumi.reso
          */
         public Builder connectionResourceName(String connectionResourceName) {
             return connectionResourceName(Output.of(connectionResourceName));
+        }
+
+        public Builder incrementalRefreshConfig(@Nullable Output<JobTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfigArgs> incrementalRefreshConfig) {
+            $.incrementalRefreshConfig = incrementalRefreshConfig;
+            return this;
+        }
+
+        public Builder incrementalRefreshConfig(JobTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfigArgs incrementalRefreshConfig) {
+            return incrementalRefreshConfig(Output.of(incrementalRefreshConfig));
         }
 
         /**

@@ -26,10 +26,11 @@ public final class GetAiGatewayMcpServicesMcpServiceConfigSourceConnection {
      */
     private String name;
     /**
-     * @return (object) - Options needed to build the U2M authorize request, returned as a flat map. When set, it
-     * includes: `authorizationEndpoint` (OAuth authorize URL), `tokenEndpoint` (token-exchange
-     * URL), `oauthScope` (space-separated scopes to request), `clientId` (OAuth client id), and
-     * `oauthProvider` (the OAuth provider)
+     * @return (object) - Read-only, non-secret connection options returned as a flat map. May include
+     * `authorizationEndpoint` (OAuth authorize URL), `tokenEndpoint` (token-exchange
+     * URL), `oauthScope` (space-separated scopes), `clientId` (OAuth client ID), and
+     * `oauthProvider` (the OAuth provider) for the U2M authorize request.
+     * Enterprise-managed authorization (EMA) also uses these keys:
      * 
      */
     private Map<String,String> options;
@@ -53,10 +54,11 @@ public final class GetAiGatewayMcpServicesMcpServiceConfigSourceConnection {
         return this.name;
     }
     /**
-     * @return (object) - Options needed to build the U2M authorize request, returned as a flat map. When set, it
-     * includes: `authorizationEndpoint` (OAuth authorize URL), `tokenEndpoint` (token-exchange
-     * URL), `oauthScope` (space-separated scopes to request), `clientId` (OAuth client id), and
-     * `oauthProvider` (the OAuth provider)
+     * @return (object) - Read-only, non-secret connection options returned as a flat map. May include
+     * `authorizationEndpoint` (OAuth authorize URL), `tokenEndpoint` (token-exchange
+     * URL), `oauthScope` (space-separated scopes), `clientId` (OAuth client ID), and
+     * `oauthProvider` (the OAuth provider) for the U2M authorize request.
+     * Enterprise-managed authorization (EMA) also uses these keys:
      * 
      */
     public Map<String,String> options() {

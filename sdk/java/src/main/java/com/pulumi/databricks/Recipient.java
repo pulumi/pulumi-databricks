@@ -24,7 +24,7 @@ import javax.annotation.Nullable;
 /**
  * [API Documentation](https://docs.databricks.com/api/workspace/recipients)
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  * In Delta Sharing, a recipient is an entity that receives shares from a provider. In Unity Catalog, a share is a securable object that represents an organization and associates it with a credential or secure sharing identifier that allows that organization to access one or more shares.
  * 
@@ -151,6 +151,57 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Sharing by email
+ * 
+ * Setting `authenticationType` to `EMAIL` invites a recipient by email address. When you grant the recipient
+ * access to a share, Databricks emails the invitee an activation link. The invitee chooses how to accept, from the
+ * methods listed in `allowedAcceptanceTypes`: `TOKEN` downloads a credential file, and `DATABRICKS` makes the
+ * share available in one of the invitee&#39;s own Unity Catalog metastores.
+ * 
+ * If the account hasn&#39;t enabled the OpenSharing By Email preview, creating an `EMAIL` recipient fails with
+ * `Email recipients are not enabled`.
+ * 
+ * Changing `email`, `allowedAcceptanceTypes` or `allowedDataRecipientGlobalMetastoreIds` replaces the
+ * recipient. Databricks deletes the old recipient with its share grants and accepted invitations, and emails the
+ * invitee again when you grant the new recipient a share. When you import a recipient created in the Databricks UI,
+ * copy its `allowedAcceptanceTypes` into the configuration: an empty set and a set of both types are different
+ * values to Pulumi.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.databricks.Recipient;
+ * import com.pulumi.databricks.RecipientArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
+ *         Pulumi.run(App::stack);
+ *     }}{@code
+ * 
+ *     public static void stack(Context ctx) }{{@code
+ *         var partner = new Recipient("partner", RecipientArgs.builder()
+ *             .name("partner-recipient")
+ *             .comment("Made by Pulumi")
+ *             .authenticationType("EMAIL")
+ *             .email("data-team}{@literal @}{@code partner.example.com")
+ *             .allowedAcceptanceTypes("DATABRICKS")
+ *             .build());
+ * 
+ *     }}{@code
+ * }}{@code
+ * }
+ * </pre>
+ * 
  * ## Related Resources
  * 
  * The following resources are often used in the same context:
@@ -183,14 +234,42 @@ public class Recipient extends com.pulumi.resources.CustomResource {
         return this.activationUrl;
     }
     /**
-     * The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+     * Only valid when `authenticationType` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+     * 
+     */
+    @Export(name="allowedAcceptanceTypes", refs={List.class,String.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<String>> allowedAcceptanceTypes;
+
+    /**
+     * @return Only valid when `authenticationType` is `EMAIL`. The set of methods the invitee can accept with: `TOKEN`, `DATABRICKS`, or both. Leave it empty to allow both. Change forces creation of a new resource.
+     * 
+     */
+    public Output<Optional<List<String>>> allowedAcceptanceTypes() {
+        return Codegen.optional(this.allowedAcceptanceTypes);
+    }
+    /**
+     * Only valid when `authenticationType` is `EMAIL`. The set of global metastore IDs, in the format `&lt;cloud&gt;:&lt;region&gt;:&lt;guid&gt;` with a lower-case `&lt;guid&gt;`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+     * 
+     */
+    @Export(name="allowedDataRecipientGlobalMetastoreIds", refs={List.class,String.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<String>> allowedDataRecipientGlobalMetastoreIds;
+
+    /**
+     * @return Only valid when `authenticationType` is `EMAIL`. The set of global metastore IDs, in the format `&lt;cloud&gt;:&lt;region&gt;:&lt;guid&gt;` with a lower-case `&lt;guid&gt;`, that the invitee can accept the invite in with `DATABRICKS`. Leave it empty to allow any metastore. Change forces creation of a new resource.
+     * 
+     */
+    public Output<Optional<List<String>>> allowedDataRecipientGlobalMetastoreIds() {
+        return Codegen.optional(this.allowedDataRecipientGlobalMetastoreIds);
+    }
+    /**
+     * The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
      * 
      */
     @Export(name="authenticationType", refs={String.class}, tree="[0]")
     private Output<String> authenticationType;
 
     /**
-     * @return The delta sharing authentication type. Valid values are `TOKEN` and `DATABRICKS`.
+     * @return The delta sharing authentication type. Valid values are `TOKEN`, `DATABRICKS` and `EMAIL`.
      * 
      */
     public Output<String> authenticationType() {
@@ -253,18 +332,32 @@ public class Recipient extends com.pulumi.resources.CustomResource {
         return this.createdBy;
     }
     /**
-     * Required when `authenticationType` is `DATABRICKS`.
+     * Required when `authenticationType` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowedDataRecipientGlobalMetastoreIds` instead.
      * 
      */
     @Export(name="dataRecipientGlobalMetastoreId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> dataRecipientGlobalMetastoreId;
 
     /**
-     * @return Required when `authenticationType` is `DATABRICKS`.
+     * @return Required when `authenticationType` is `DATABRICKS`. Not valid for `EMAIL` recipients, which use `allowedDataRecipientGlobalMetastoreIds` instead.
      * 
      */
     public Output<Optional<String>> dataRecipientGlobalMetastoreId() {
         return Codegen.optional(this.dataRecipientGlobalMetastoreId);
+    }
+    /**
+     * Required when `authenticationType` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+     * 
+     */
+    @Export(name="email", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> email;
+
+    /**
+     * @return Required when `authenticationType` is `EMAIL`, and only valid then. The email address to invite. The invitee must sign in to Databricks with this address to accept as `DATABRICKS`. A change other than letter case forces creation of a new resource.
+     * 
+     */
+    public Output<Optional<String>> email() {
+        return Codegen.optional(this.email);
     }
     /**
      * Expiration timestamp of the token in epoch milliseconds.
@@ -391,6 +484,12 @@ public class Recipient extends com.pulumi.resources.CustomResource {
      */
     public Output<String> region() {
         return this.region;
+    }
+    @Export(name="secureConnectEnablement", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> secureConnectEnablement;
+
+    public Output<Optional<String>> secureConnectEnablement() {
+        return Codegen.optional(this.secureConnectEnablement);
     }
     /**
      * The one-time sharing code provided by the data recipient.

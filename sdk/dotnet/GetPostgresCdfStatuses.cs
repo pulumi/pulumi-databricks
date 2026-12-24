@@ -130,7 +130,9 @@ namespace Pulumi.Databricks
     public sealed class GetPostgresCdfStatusesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Maximum number of CdfStatuses to return
+        /// Maximum number of CdfStatuses to return. Defaults to 100 when unset or zero,
+        /// and larger values are capped at the server's maximum page size. Negative
+        /// values are rejected
         /// </summary>
         [Input("pageSize")]
         public int? PageSize { get; set; }
@@ -157,7 +159,9 @@ namespace Pulumi.Databricks
     public sealed class GetPostgresCdfStatusesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Maximum number of CdfStatuses to return
+        /// Maximum number of CdfStatuses to return. Defaults to 100 when unset or zero,
+        /// and larger values are capped at the server's maximum page size. Negative
+        /// values are rejected
         /// </summary>
         [Input("pageSize")]
         public Input<int>? PageSize { get; set; }

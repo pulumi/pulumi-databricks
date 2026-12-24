@@ -28,7 +28,7 @@ class GetAppSpaceResult:
     """
     A collection of values returned by getAppSpace.
     """
-    def __init__(__self__, assume_group_id=None, create_time=None, creator=None, description=None, effective_usage_policy_id=None, effective_user_api_scopes=None, id=None, name=None, provider_config=None, resources=None, service_principal_client_id=None, service_principal_id=None, service_principal_name=None, status=None, update_time=None, updater=None, usage_policy_id=None, user_api_scopes=None):
+    def __init__(__self__, assume_group_id=None, create_time=None, creator=None, description=None, effective_usage_policy_id=None, effective_user_api_scopes=None, id=None, name=None, provider_config=None, resources=None, service_principal_client_id=None, service_principal_id=None, service_principal_name=None, space_type=None, status=None, update_time=None, updater=None, usage_policy_id=None, user_api_scopes=None):
         if assume_group_id and not isinstance(assume_group_id, str):
             raise TypeError("Expected argument 'assume_group_id' to be a str")
         pulumi.set(__self__, "assume_group_id", assume_group_id)
@@ -68,6 +68,9 @@ class GetAppSpaceResult:
         if service_principal_name and not isinstance(service_principal_name, str):
             raise TypeError("Expected argument 'service_principal_name' to be a str")
         pulumi.set(__self__, "service_principal_name", service_principal_name)
+        if space_type and not isinstance(space_type, str):
+            raise TypeError("Expected argument 'space_type' to be a str")
+        pulumi.set(__self__, "space_type", space_type)
         if status and not isinstance(status, dict):
             raise TypeError("Expected argument 'status' to be a dict")
         pulumi.set(__self__, "status", status)
@@ -98,7 +101,7 @@ class GetAppSpaceResult:
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+        (string) - The creation time of the app space. Formatted timestamp in ISO 8601
         """
         return pulumi.get(self, "create_time")
 
@@ -167,7 +170,7 @@ class GetAppSpaceResult:
     @pulumi.getter(name="servicePrincipalClientId")
     def service_principal_client_id(self) -> _builtins.str:
         """
-        (string) - The service principal client ID for the app space
+        (string) - OAuth client ID of the app space's service principal
         """
         return pulumi.get(self, "service_principal_client_id")
 
@@ -175,7 +178,7 @@ class GetAppSpaceResult:
     @pulumi.getter(name="servicePrincipalId")
     def service_principal_id(self) -> _builtins.int:
         """
-        (integer) - The service principal ID for the app space
+        (integer) - Numeric ID of the app space's service principal
         """
         return pulumi.get(self, "service_principal_id")
 
@@ -183,9 +186,18 @@ class GetAppSpaceResult:
     @pulumi.getter(name="servicePrincipalName")
     def service_principal_name(self) -> _builtins.str:
         """
-        (string) - The service principal name for the app space
+        (string) - Display name of the app space's service principal
         """
         return pulumi.get(self, "service_principal_name")
+
+    @_builtins.property
+    @pulumi.getter(name="spaceType")
+    def space_type(self) -> _builtins.str:
+        """
+        (string) - The kind of app space. A default space is available to every workspace user and can't be
+        updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+        """
+        return pulumi.get(self, "space_type")
 
     @_builtins.property
     @pulumi.getter
@@ -199,7 +211,7 @@ class GetAppSpaceResult:
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        (string) - The update time of the app space. Formatted timestamp in ISO 6801
+        (string) - The update time of the app space. Formatted timestamp in ISO 8601
         """
         return pulumi.get(self, "update_time")
 
@@ -223,7 +235,8 @@ class GetAppSpaceResult:
     @pulumi.getter(name="userApiScopes")
     def user_api_scopes(self) -> Sequence[_builtins.str]:
         """
-        (list of string) - OAuth scopes for apps in the space
+        (list of string) - API scopes that apps in the space can request for user authorization. See
+        https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
         """
         return pulumi.get(self, "user_api_scopes")
 
@@ -247,6 +260,7 @@ class AwaitableGetAppSpaceResult(GetAppSpaceResult):
             service_principal_client_id=self.service_principal_client_id,
             service_principal_id=self.service_principal_id,
             service_principal_name=self.service_principal_name,
+            space_type=self.space_type,
             status=self.status,
             update_time=self.update_time,
             updater=self.updater,
@@ -262,7 +276,7 @@ def get_app_space(name: Optional[_builtins.str] = None,
 
     [API Documentation](https://docs.databricks.com/api/workspace/apps)
 
-    This data source can be used to get a single app space.
+    This data source can be used to get a single app space. Use the name `default-app-space` to read the workspace's built-in default app space.
 
     ## Example Usage
 
@@ -277,7 +291,8 @@ def get_app_space(name: Optional[_builtins.str] = None,
 
 
     :param _builtins.str name: The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-           It must be unique within the workspace
+           It must be unique within the workspace.
+           It can't start or end with a hyphen, and it can't be changed after the space is created
     :param Union['GetAppSpaceProviderConfigArgs', 'GetAppSpaceProviderConfigArgsDict', 'outputs.GetAppSpaceProviderConfigResult'] provider_config: Configure the provider for management through account provider.
     """
     __args__ = dict()
@@ -300,6 +315,7 @@ def get_app_space(name: Optional[_builtins.str] = None,
         service_principal_client_id=pulumi.get(__ret__, 'service_principal_client_id'),
         service_principal_id=pulumi.get(__ret__, 'service_principal_id'),
         service_principal_name=pulumi.get(__ret__, 'service_principal_name'),
+        space_type=pulumi.get(__ret__, 'space_type'),
         status=pulumi.get(__ret__, 'status'),
         update_time=pulumi.get(__ret__, 'update_time'),
         updater=pulumi.get(__ret__, 'updater'),
@@ -313,7 +329,7 @@ def get_app_space_output(name: pulumi.Input[Optional[_builtins.str]] = None,
 
     [API Documentation](https://docs.databricks.com/api/workspace/apps)
 
-    This data source can be used to get a single app space.
+    This data source can be used to get a single app space. Use the name `default-app-space` to read the workspace's built-in default app space.
 
     ## Example Usage
 
@@ -328,7 +344,8 @@ def get_app_space_output(name: pulumi.Input[Optional[_builtins.str]] = None,
 
 
     :param _builtins.str name: The name of the app space. The name must contain only lowercase alphanumeric characters and hyphens.
-           It must be unique within the workspace
+           It must be unique within the workspace.
+           It can't start or end with a hyphen, and it can't be changed after the space is created
     :param Union['GetAppSpaceProviderConfigArgs', 'GetAppSpaceProviderConfigArgsDict', 'outputs.GetAppSpaceProviderConfigResult'] provider_config: Configure the provider for management through account provider.
     """
     __args__ = dict()
@@ -350,6 +367,7 @@ def get_app_space_output(name: pulumi.Input[Optional[_builtins.str]] = None,
         service_principal_client_id=pulumi.get(__response__, 'service_principal_client_id'),
         service_principal_id=pulumi.get(__response__, 'service_principal_id'),
         service_principal_name=pulumi.get(__response__, 'service_principal_name'),
+        space_type=pulumi.get(__response__, 'space_type'),
         status=pulumi.get(__response__, 'status'),
         update_time=pulumi.get(__response__, 'update_time'),
         updater=pulumi.get(__response__, 'updater'),

@@ -15,16 +15,18 @@ public final class SupervisorAgentToolUcConnectionArgs extends com.pulumi.resour
     public static final SupervisorAgentToolUcConnectionArgs Empty = new SupervisorAgentToolUcConnectionArgs();
 
     /**
-     * (string) - Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * (string) - The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return (string) - Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * @return (string) - The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      * 
      */
     public Output<String> name() {
@@ -56,8 +58,9 @@ public final class SupervisorAgentToolUcConnectionArgs extends com.pulumi.resour
         }
 
         /**
-         * @param name (string) - Full resource name:
-         * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+         * @param name (string) - The resource name of the Tool.
+         * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+         * The server builds the name from the parent agent and the tool ID
          * 
          * @return builder
          * 
@@ -68,8 +71,9 @@ public final class SupervisorAgentToolUcConnectionArgs extends com.pulumi.resour
         }
 
         /**
-         * @param name (string) - Full resource name:
-         * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+         * @param name (string) - The resource name of the Tool.
+         * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+         * The server builds the name from the parent agent and the tool ID
          * 
          * @return builder
          * 

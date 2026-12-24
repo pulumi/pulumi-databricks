@@ -13,21 +13,53 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class MwsNccPrivateEndpointRuleGcpEndpoint {
+    /**
+     * @return Set to `true` to select all supported services.
+     * 
+     */
     private @Nullable Boolean allVpcScServices;
+    /**
+     * @return Block containing an `endpoints` list of Google API hostnames. The list is optional in the Pulumi schema. The API requires a valid target on apply.
+     * 
+     */
     private @Nullable MwsNccPrivateEndpointRuleGcpEndpointGoogleApiEndpoints googleApiEndpoints;
+    /**
+     * @return (GCP, Plugin Framework only) URI of the Private Service Connect endpoint created by Databricks.
+     * 
+     */
     private @Nullable String pscEndpointUri;
+    /**
+     * @return Nonempty service attachment URL, for example `projects/my-project/regions/us-east4/serviceAttachments/my-attachment`.
+     * 
+     */
     private @Nullable String serviceAttachment;
 
     private MwsNccPrivateEndpointRuleGcpEndpoint() {}
+    /**
+     * @return Set to `true` to select all supported services.
+     * 
+     */
     public Optional<Boolean> allVpcScServices() {
         return Optional.ofNullable(this.allVpcScServices);
     }
+    /**
+     * @return Block containing an `endpoints` list of Google API hostnames. The list is optional in the Pulumi schema. The API requires a valid target on apply.
+     * 
+     */
     public Optional<MwsNccPrivateEndpointRuleGcpEndpointGoogleApiEndpoints> googleApiEndpoints() {
         return Optional.ofNullable(this.googleApiEndpoints);
     }
+    /**
+     * @return (GCP, Plugin Framework only) URI of the Private Service Connect endpoint created by Databricks.
+     * 
+     */
     public Optional<String> pscEndpointUri() {
         return Optional.ofNullable(this.pscEndpointUri);
     }
+    /**
+     * @return Nonempty service attachment URL, for example `projects/my-project/regions/us-east4/serviceAttachments/my-attachment`.
+     * 
+     */
     public Optional<String> serviceAttachment() {
         return Optional.ofNullable(this.serviceAttachment);
     }

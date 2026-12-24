@@ -33,6 +33,13 @@ public final class MetastoreArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.api);
     }
 
+    @Import(name="cleanRoomSecureConnectEnablement")
+    private @Nullable Output<String> cleanRoomSecureConnectEnablement;
+
+    public Optional<Output<String>> cleanRoomSecureConnectEnablement() {
+        return Optional.ofNullable(this.cleanRoomSecureConnectEnablement);
+    }
+
     /**
      * (Optional) Unique identifier of the metastore&#39;s default data access configuration.
      * 
@@ -91,6 +98,13 @@ public final class MetastoreArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> deltaSharingScope() {
         return Optional.ofNullable(this.deltaSharingScope);
+    }
+
+    @Import(name="deltaSharingSecureConnectEnablement")
+    private @Nullable Output<String> deltaSharingSecureConnectEnablement;
+
+    public Optional<Output<String>> deltaSharingSecureConnectEnablement() {
+        return Optional.ofNullable(this.deltaSharingSecureConnectEnablement);
     }
 
     /**
@@ -247,10 +261,12 @@ public final class MetastoreArgs extends com.pulumi.resources.ResourceArgs {
 
     private MetastoreArgs(MetastoreArgs $) {
         this.api = $.api;
+        this.cleanRoomSecureConnectEnablement = $.cleanRoomSecureConnectEnablement;
         this.defaultDataAccessConfigId = $.defaultDataAccessConfigId;
         this.deltaSharingOrganizationName = $.deltaSharingOrganizationName;
         this.deltaSharingRecipientTokenLifetimeInSeconds = $.deltaSharingRecipientTokenLifetimeInSeconds;
         this.deltaSharingScope = $.deltaSharingScope;
+        this.deltaSharingSecureConnectEnablement = $.deltaSharingSecureConnectEnablement;
         this.externalAccessEnabled = $.externalAccessEnabled;
         this.forceDestroy = $.forceDestroy;
         this.name = $.name;
@@ -300,6 +316,15 @@ public final class MetastoreArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder api(String api) {
             return api(Output.of(api));
+        }
+
+        public Builder cleanRoomSecureConnectEnablement(@Nullable Output<String> cleanRoomSecureConnectEnablement) {
+            $.cleanRoomSecureConnectEnablement = cleanRoomSecureConnectEnablement;
+            return this;
+        }
+
+        public Builder cleanRoomSecureConnectEnablement(String cleanRoomSecureConnectEnablement) {
+            return cleanRoomSecureConnectEnablement(Output.of(cleanRoomSecureConnectEnablement));
         }
 
         /**
@@ -384,6 +409,15 @@ public final class MetastoreArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder deltaSharingScope(String deltaSharingScope) {
             return deltaSharingScope(Output.of(deltaSharingScope));
+        }
+
+        public Builder deltaSharingSecureConnectEnablement(@Nullable Output<String> deltaSharingSecureConnectEnablement) {
+            $.deltaSharingSecureConnectEnablement = deltaSharingSecureConnectEnablement;
+            return this;
+        }
+
+        public Builder deltaSharingSecureConnectEnablement(String deltaSharingSecureConnectEnablement) {
+            return deltaSharingSecureConnectEnablement(Output.of(deltaSharingSecureConnectEnablement));
         }
 
         /**

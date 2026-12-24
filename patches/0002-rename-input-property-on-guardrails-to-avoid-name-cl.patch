@@ -5,10 +5,10 @@ Subject: [PATCH] rename input property on guardrails to avoid name clash
 
 
 diff --git a/internal/service/serving_tf/legacy_model.go b/internal/service/serving_tf/legacy_model.go
-index 3f9a1bf9dc87..30da76ec7e37 100644
+index 1bb4097ed659..72f9fa5422fc 100644
 --- a/internal/service/serving_tf/legacy_model.go
 +++ b/internal/service/serving_tf/legacy_model.go
-@@ -670,7 +670,7 @@ func (m AiGatewayGuardrailPiiBehavior_SdkV2) Type(ctx context.Context) attr.Type
+@@ -675,7 +675,7 @@ func (m AiGatewayGuardrailPiiBehavior_SdkV2) Type(ctx context.Context) attr.Type
  
  type AiGatewayGuardrails_SdkV2 struct {
  	// Configuration for input guardrail filters.
@@ -17,7 +17,7 @@ index 3f9a1bf9dc87..30da76ec7e37 100644
  	// Configuration for output guardrail filters.
  	Output types.List `tfsdk:"output"`
  }
-@@ -716,8 +716,8 @@ func (to *AiGatewayGuardrails_SdkV2) SyncFieldsDuringRead(ctx context.Context, f
+@@ -721,8 +721,8 @@ func (to *AiGatewayGuardrails_SdkV2) SyncFieldsDuringRead(ctx context.Context, f
  }
  
  func (m AiGatewayGuardrails_SdkV2) ApplySchemaCustomizations(attrs map[string]tfschema.AttributeBuilder) map[string]tfschema.AttributeBuilder {
@@ -28,18 +28,18 @@ index 3f9a1bf9dc87..30da76ec7e37 100644
  	attrs["output"] = attrs["output"].SetOptional()
  	attrs["output"] = attrs["output"].(tfschema.ListNestedAttributeBuilder).AddValidator(listvalidator.SizeAtMost(1)).(tfschema.AttributeBuilder)
  
-@@ -733,8 +733,8 @@ func (m AiGatewayGuardrails_SdkV2) ApplySchemaCustomizations(attrs map[string]tf
+@@ -738,8 +738,8 @@ func (m AiGatewayGuardrails_SdkV2) ApplySchemaCustomizations(attrs map[string]tf
  // SDK values.
  func (m AiGatewayGuardrails_SdkV2) GetComplexFieldTypes(ctx context.Context) map[string]reflect.Type {
  	return map[string]reflect.Type{
--		"input":  reflect.TypeOf(AiGatewayGuardrailParameters_SdkV2{}),
--		"output": reflect.TypeOf(AiGatewayGuardrailParameters_SdkV2{}),
-+		"input_properties": reflect.TypeOf(AiGatewayGuardrailParameters_SdkV2{}),
-+		"output":           reflect.TypeOf(AiGatewayGuardrailParameters_SdkV2{}),
+-		"input":  reflect.TypeFor[AiGatewayGuardrailParameters_SdkV2](),
+-		"output": reflect.TypeFor[AiGatewayGuardrailParameters_SdkV2](),
++		"input_properties": reflect.TypeFor[AiGatewayGuardrailParameters_SdkV2](),
++		"output":           reflect.TypeFor[AiGatewayGuardrailParameters_SdkV2](),
  	}
  }
  
-@@ -745,8 +745,8 @@ func (m AiGatewayGuardrails_SdkV2) ToObjectValue(ctx context.Context) basetypes.
+@@ -750,8 +750,8 @@ func (m AiGatewayGuardrails_SdkV2) ToObjectValue(ctx context.Context) basetypes.
  	return types.ObjectValueMust(
  		m.Type(ctx).(basetypes.ObjectType).AttrTypes,
  		map[string]attr.Value{
@@ -50,7 +50,7 @@ index 3f9a1bf9dc87..30da76ec7e37 100644
  		})
  }
  
-@@ -754,7 +754,7 @@ func (m AiGatewayGuardrails_SdkV2) ToObjectValue(ctx context.Context) basetypes.
+@@ -759,7 +759,7 @@ func (m AiGatewayGuardrails_SdkV2) ToObjectValue(ctx context.Context) basetypes.
  func (m AiGatewayGuardrails_SdkV2) Type(ctx context.Context) attr.Type {
  	return types.ObjectType{
  		AttrTypes: map[string]attr.Type{
@@ -59,17 +59,17 @@ index 3f9a1bf9dc87..30da76ec7e37 100644
  				ElemType: AiGatewayGuardrailParameters_SdkV2{}.Type(ctx),
  			},
  			"output": basetypes.ListType{
-@@ -786,7 +786,7 @@ func (m *AiGatewayGuardrails_SdkV2) GetInput(ctx context.Context) (AiGatewayGuar
+@@ -791,7 +791,7 @@ func (m *AiGatewayGuardrails_SdkV2) GetInput(ctx context.Context) (AiGatewayGuar
  // SetInput sets the value of the Input field in AiGatewayGuardrails_SdkV2.
  func (m *AiGatewayGuardrails_SdkV2) SetInput(ctx context.Context, v AiGatewayGuardrailParameters_SdkV2) {
  	vs := []attr.Value{v.ToObjectValue(ctx)}
 -	t := m.Type(ctx).(basetypes.ObjectType).AttrTypes["input"]
 +	t := m.Type(ctx).(basetypes.ObjectType).AttrTypes["input_properties"]
+ 	t = t.(attr.TypeWithElementType).ElementType()
  	m.Input = types.ListValueMust(t, vs)
  }
- 
 diff --git a/internal/service/serving_tf/model.go b/internal/service/serving_tf/model.go
-index 11cbccc52e28..7cd75b9c8037 100644
+index 1caf14cedd24..03e87b1043ad 100644
 --- a/internal/service/serving_tf/model.go
 +++ b/internal/service/serving_tf/model.go
 @@ -649,7 +649,7 @@ func (m AiGatewayGuardrailPiiBehavior) Type(ctx context.Context) attr.Type {
@@ -94,10 +94,10 @@ index 11cbccc52e28..7cd75b9c8037 100644
  // SDK values.
  func (m AiGatewayGuardrails) GetComplexFieldTypes(ctx context.Context) map[string]reflect.Type {
  	return map[string]reflect.Type{
--		"input":  reflect.TypeOf(AiGatewayGuardrailParameters{}),
--		"output": reflect.TypeOf(AiGatewayGuardrailParameters{}),
-+		"input_properties": reflect.TypeOf(AiGatewayGuardrailParameters{}),
-+		"output":           reflect.TypeOf(AiGatewayGuardrailParameters{}),
+-		"input":  reflect.TypeFor[AiGatewayGuardrailParameters](),
+-		"output": reflect.TypeFor[AiGatewayGuardrailParameters](),
++		"input_properties": reflect.TypeFor[AiGatewayGuardrailParameters](),
++		"output":           reflect.TypeFor[AiGatewayGuardrailParameters](),
  	}
  }
  

@@ -18,14 +18,18 @@ public final class GetPostgresCdfStatusesPlainArgs extends com.pulumi.resources.
     public static final GetPostgresCdfStatusesPlainArgs Empty = new GetPostgresCdfStatusesPlainArgs();
 
     /**
-     * Maximum number of CdfStatuses to return
+     * Maximum number of CdfStatuses to return. Defaults to 100 when unset or zero,
+     * and larger values are capped at the server&#39;s maximum page size. Negative
+     * values are rejected
      * 
      */
     @Import(name="pageSize")
     private @Nullable Integer pageSize;
 
     /**
-     * @return Maximum number of CdfStatuses to return
+     * @return Maximum number of CdfStatuses to return. Defaults to 100 when unset or zero,
+     * and larger values are capped at the server&#39;s maximum page size. Negative
+     * values are rejected
      * 
      */
     public Optional<Integer> pageSize() {
@@ -91,7 +95,9 @@ public final class GetPostgresCdfStatusesPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param pageSize Maximum number of CdfStatuses to return
+         * @param pageSize Maximum number of CdfStatuses to return. Defaults to 100 when unset or zero,
+         * and larger values are capped at the server&#39;s maximum page size. Negative
+         * values are rejected
          * 
          * @return builder
          * 

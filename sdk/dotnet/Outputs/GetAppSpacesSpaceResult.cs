@@ -20,7 +20,7 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string AssumeGroupId;
         /// <summary>
-        /// (string) - The creation time of the app space. Formatted timestamp in ISO 6801
+        /// (string) - The creation time of the app space. Formatted timestamp in ISO 8601
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
@@ -56,23 +56,28 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAppSpacesSpaceResourceResult> Resources;
         /// <summary>
-        /// (string) - The service principal client ID for the app space
+        /// (string) - OAuth client ID of the app space's service principal
         /// </summary>
         public readonly string ServicePrincipalClientId;
         /// <summary>
-        /// (integer) - The service principal ID for the app space
+        /// (integer) - Numeric ID of the app space's service principal
         /// </summary>
         public readonly int ServicePrincipalId;
         /// <summary>
-        /// (string) - The service principal name for the app space
+        /// (string) - Display name of the app space's service principal
         /// </summary>
         public readonly string ServicePrincipalName;
+        /// <summary>
+        /// (string) - The kind of app space. A default space is available to every workspace user and can't be
+        /// updated or deleted. Possible values are: `SPACE_TYPE_DEFAULT`, `SPACE_TYPE_STANDARD`
+        /// </summary>
+        public readonly string SpaceType;
         /// <summary>
         /// (SpaceStatus) - The status of the app space
         /// </summary>
         public readonly Outputs.GetAppSpacesSpaceStatusResult Status;
         /// <summary>
-        /// (string) - The update time of the app space. Formatted timestamp in ISO 6801
+        /// (string) - The update time of the app space. Formatted timestamp in ISO 8601
         /// </summary>
         public readonly string UpdateTime;
         /// <summary>
@@ -84,7 +89,8 @@ namespace Pulumi.Databricks.Outputs
         /// </summary>
         public readonly string UsagePolicyId;
         /// <summary>
-        /// (list of string) - OAuth scopes for apps in the space
+        /// (list of string) - API scopes that apps in the space can request for user authorization. See
+        /// https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
         /// </summary>
         public readonly ImmutableArray<string> UserApiScopes;
 
@@ -116,6 +122,8 @@ namespace Pulumi.Databricks.Outputs
 
             string servicePrincipalName,
 
+            string spaceType,
+
             Outputs.GetAppSpacesSpaceStatusResult status,
 
             string updateTime,
@@ -139,6 +147,7 @@ namespace Pulumi.Databricks.Outputs
             ServicePrincipalClientId = servicePrincipalClientId;
             ServicePrincipalId = servicePrincipalId;
             ServicePrincipalName = servicePrincipalName;
+            SpaceType = spaceType;
             Status = status;
             UpdateTime = updateTime;
             Updater = updater;

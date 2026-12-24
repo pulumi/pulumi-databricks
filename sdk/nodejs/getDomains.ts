@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+ * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
  *
  * [API Documentation](https://docs.databricks.com/api/workspace/domains)
  *
@@ -37,6 +37,10 @@ export function getDomains(args?: GetDomainsArgs, opts?: pulumi.InvokeOptions): 
  * A collection of arguments for invoking getDomains.
  */
 export interface GetDomainsArgs {
+    /**
+     * Maximum number of domains to return in a single page. Must be positive
+     * and at most 1000; defaults to 1000 when omitted
+     */
     pageSize?: number;
     /**
      * Filter by parent domain.
@@ -64,7 +68,7 @@ export interface GetDomainsResult {
     readonly providerConfig?: outputs.GetDomainsProviderConfig;
 }
 /**
- * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+ * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
  *
  * [API Documentation](https://docs.databricks.com/api/workspace/domains)
  *
@@ -94,6 +98,10 @@ export function getDomainsOutput(args?: GetDomainsOutputArgs, opts?: pulumi.Invo
  * A collection of arguments for invoking getDomains.
  */
 export interface GetDomainsOutputArgs {
+    /**
+     * Maximum number of domains to return in a single page. Must be positive
+     * and at most 1000; defaults to 1000 when omitted
+     */
     pageSize?: pulumi.Input<number | undefined>;
     /**
      * Filter by parent domain.

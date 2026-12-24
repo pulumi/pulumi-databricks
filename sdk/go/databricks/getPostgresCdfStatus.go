@@ -69,9 +69,11 @@ type GetPostgresCdfStatusArgs struct {
 type GetPostgresCdfStatusResult struct {
 	// (string) - The high-watermark Log Sequence Number (LSN) committed to Delta Lake
 	CommittedLsn string `pulumi:"committedLsn"`
-	// (string) - When replication for this table was first established
+	// (string) - When replication for this table was first established. Omitted when no
+	// Unity Catalog mapping is available to the caller
 	CreateTime string `pulumi:"createTime"`
-	// (string) - The last time changes for this table were written to Delta Lake
+	// (string) - The last time changes for this table were written to Delta Lake. Omitted
+	// until the table has a recorded write
 	LastSyncTime string `pulumi:"lastSyncTime"`
 	// (string) - Output only. The full resource name of the CdfStatus.
 	// Format: projects/{project}/branches/{branch}/databases/{database}/cdf-configs/{cdf_config}/cdf-statuses/{cdf_status}
@@ -85,7 +87,8 @@ type GetPostgresCdfStatusResult struct {
 	// (string) - Human-readable detail for the current state (e.g. the skip/error reason).
 	// Empty for healthy states
 	StatusDetail string `pulumi:"statusDetail"`
-	// (string) - The Unity Catalog table receiving replicated data
+	// (string) - The Unity Catalog table receiving replicated data. Omitted when no Unity
+	// Catalog mapping is available to the caller
 	UcTable string `pulumi:"ucTable"`
 }
 
@@ -128,12 +131,14 @@ func (o GetPostgresCdfStatusResultOutput) CommittedLsn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresCdfStatusResult) string { return v.CommittedLsn }).(pulumi.StringOutput)
 }
 
-// (string) - When replication for this table was first established
+// (string) - When replication for this table was first established. Omitted when no
+// Unity Catalog mapping is available to the caller
 func (o GetPostgresCdfStatusResultOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresCdfStatusResult) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// (string) - The last time changes for this table were written to Delta Lake
+// (string) - The last time changes for this table were written to Delta Lake. Omitted
+// until the table has a recorded write
 func (o GetPostgresCdfStatusResultOutput) LastSyncTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresCdfStatusResult) string { return v.LastSyncTime }).(pulumi.StringOutput)
 }
@@ -165,7 +170,8 @@ func (o GetPostgresCdfStatusResultOutput) StatusDetail() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresCdfStatusResult) string { return v.StatusDetail }).(pulumi.StringOutput)
 }
 
-// (string) - The Unity Catalog table receiving replicated data
+// (string) - The Unity Catalog table receiving replicated data. Omitted when no Unity
+// Catalog mapping is available to the caller
 func (o GetPostgresCdfStatusResultOutput) UcTable() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPostgresCdfStatusResult) string { return v.UcTable }).(pulumi.StringOutput)
 }

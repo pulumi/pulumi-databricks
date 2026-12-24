@@ -96,6 +96,61 @@ import (
 //
 // ```
 //
+// ### Per-trigger job parameters
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-databricks/sdk/go/databricks"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := databricks.NewJob(ctx, "this", &databricks.JobArgs{
+//				Name: pulumi.String("Regional ingestion"),
+//				Parameters: databricks.JobParameterArray{
+//					&databricks.JobParameterArgs{
+//						Name:    pulumi.String("region"),
+//						Default: pulumi.String("global"),
+//					},
+//				},
+//				Tasks: databricks.JobTaskArray{
+//					&databricks.JobTaskArgs{
+//						TaskKey:           pulumi.String("ingest"),
+//						ExistingClusterId: pulumi.String("1234-567890-abcd123"),
+//						NotebookTask: &databricks.JobTaskNotebookTaskArgs{
+//							NotebookPath: pulumi.String("/Shared/ingest"),
+//						},
+//					},
+//				},
+//				Triggers: databricks.JobTriggerArray{
+//					&databricks.JobTriggerArgs{
+//						PauseStatus: pulumi.String("UNPAUSED"),
+//						Periodic: &databricks.JobTriggerPeriodicArgs{
+//							Interval: pulumi.Int(1),
+//							Unit:     pulumi.String("DAYS"),
+//						},
+//						Overrides: &databricks.JobTriggerOverridesArgs{
+//							JobParameters: pulumi.StringMap{
+//								"region": pulumi.String("eu"),
+//							},
+//						},
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Access Control
 //
 // By default, all users can create and modify jobs unless an administrator [enables jobs access control](https://docs.databricks.com/administration-guide/access-control/jobs-acl.html). With jobs access control, individual permissions determine a user's abilities.
@@ -143,7 +198,7 @@ type Job struct {
 	MaxConcurrentRuns pulumi.IntPtrOutput `pulumi:"maxConcurrentRuns"`
 	// Deprecated: should be used inside a task block and not inside a job block
 	MaxRetries pulumi.IntPtrOutput `pulumi:"maxRetries"`
-	// (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+	// (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
 	//
 	// Deprecated: should be used inside a task block and not inside a job block
 	MinRetryIntervalMillis pulumi.IntPtrOutput `pulumi:"minRetryIntervalMillis"`
@@ -190,7 +245,8 @@ type Job struct {
 	// (Integer) An optional timeout applied to each run of this job. The default behavior is to have no timeout.
 	TimeoutSeconds pulumi.IntPtrOutput `pulumi:"timeoutSeconds"`
 	// The conditions that triggers the job to start. See trigger Configuration Block below.
-	Trigger  JobTriggerPtrOutput   `pulumi:"trigger"`
+	Trigger JobTriggerPtrOutput `pulumi:"trigger"`
+	// Set per-trigger job parameter overrides on a job that uses `task` blocks.
 	Triggers JobTriggerArrayOutput `pulumi:"triggers"`
 	// URL of the job on the given workspace
 	Url           pulumi.StringOutput    `pulumi:"url"`
@@ -267,7 +323,7 @@ type jobState struct {
 	MaxConcurrentRuns *int `pulumi:"maxConcurrentRuns"`
 	// Deprecated: should be used inside a task block and not inside a job block
 	MaxRetries *int `pulumi:"maxRetries"`
-	// (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+	// (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
 	//
 	// Deprecated: should be used inside a task block and not inside a job block
 	MinRetryIntervalMillis *int `pulumi:"minRetryIntervalMillis"`
@@ -314,7 +370,8 @@ type jobState struct {
 	// (Integer) An optional timeout applied to each run of this job. The default behavior is to have no timeout.
 	TimeoutSeconds *int `pulumi:"timeoutSeconds"`
 	// The conditions that triggers the job to start. See trigger Configuration Block below.
-	Trigger  *JobTrigger  `pulumi:"trigger"`
+	Trigger *JobTrigger `pulumi:"trigger"`
+	// Set per-trigger job parameter overrides on a job that uses `task` blocks.
 	Triggers []JobTrigger `pulumi:"triggers"`
 	// URL of the job on the given workspace
 	Url           *string `pulumi:"url"`
@@ -362,7 +419,7 @@ type JobState struct {
 	MaxConcurrentRuns pulumi.IntPtrInput
 	// Deprecated: should be used inside a task block and not inside a job block
 	MaxRetries pulumi.IntPtrInput
-	// (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+	// (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
 	//
 	// Deprecated: should be used inside a task block and not inside a job block
 	MinRetryIntervalMillis pulumi.IntPtrInput
@@ -409,7 +466,8 @@ type JobState struct {
 	// (Integer) An optional timeout applied to each run of this job. The default behavior is to have no timeout.
 	TimeoutSeconds pulumi.IntPtrInput
 	// The conditions that triggers the job to start. See trigger Configuration Block below.
-	Trigger  JobTriggerPtrInput
+	Trigger JobTriggerPtrInput
+	// Set per-trigger job parameter overrides on a job that uses `task` blocks.
 	Triggers JobTriggerArrayInput
 	// URL of the job on the given workspace
 	Url           pulumi.StringPtrInput
@@ -467,7 +525,7 @@ type jobArgs struct {
 	MaxConcurrentRuns *int `pulumi:"maxConcurrentRuns"`
 	// Deprecated: should be used inside a task block and not inside a job block
 	MaxRetries *int `pulumi:"maxRetries"`
-	// (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+	// (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
 	//
 	// Deprecated: should be used inside a task block and not inside a job block
 	MinRetryIntervalMillis *int `pulumi:"minRetryIntervalMillis"`
@@ -514,7 +572,8 @@ type jobArgs struct {
 	// (Integer) An optional timeout applied to each run of this job. The default behavior is to have no timeout.
 	TimeoutSeconds *int `pulumi:"timeoutSeconds"`
 	// The conditions that triggers the job to start. See trigger Configuration Block below.
-	Trigger       *JobTrigger  `pulumi:"trigger"`
+	Trigger *JobTrigger `pulumi:"trigger"`
+	// Set per-trigger job parameter overrides on a job that uses `task` blocks.
 	Triggers      []JobTrigger `pulumi:"triggers"`
 	UsagePolicyId *string      `pulumi:"usagePolicyId"`
 	// (List) An optional set of system destinations (for example, webhook destinations or Slack) to be notified when runs of this job begins, completes or fails. The default behavior is to not send any notifications. This field is a block and is documented below.
@@ -561,7 +620,7 @@ type JobArgs struct {
 	MaxConcurrentRuns pulumi.IntPtrInput
 	// Deprecated: should be used inside a task block and not inside a job block
 	MaxRetries pulumi.IntPtrInput
-	// (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+	// (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
 	//
 	// Deprecated: should be used inside a task block and not inside a job block
 	MinRetryIntervalMillis pulumi.IntPtrInput
@@ -608,7 +667,8 @@ type JobArgs struct {
 	// (Integer) An optional timeout applied to each run of this job. The default behavior is to have no timeout.
 	TimeoutSeconds pulumi.IntPtrInput
 	// The conditions that triggers the job to start. See trigger Configuration Block below.
-	Trigger       JobTriggerPtrInput
+	Trigger JobTriggerPtrInput
+	// Set per-trigger job parameter overrides on a job that uses `task` blocks.
 	Triggers      JobTriggerArrayInput
 	UsagePolicyId pulumi.StringPtrInput
 	// (List) An optional set of system destinations (for example, webhook destinations or Slack) to be notified when runs of this job begins, completes or fails. The default behavior is to not send any notifications. This field is a block and is documented below.
@@ -800,7 +860,7 @@ func (o JobOutput) MaxRetries() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Job) pulumi.IntPtrOutput { return v.MaxRetries }).(pulumi.IntPtrOutput)
 }
 
-// (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+// (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
 //
 // Deprecated: should be used inside a task block and not inside a job block
 func (o JobOutput) MinRetryIntervalMillis() pulumi.IntPtrOutput {
@@ -917,6 +977,7 @@ func (o JobOutput) Trigger() JobTriggerPtrOutput {
 	return o.ApplyT(func(v *Job) JobTriggerPtrOutput { return v.Trigger }).(JobTriggerPtrOutput)
 }
 
+// Set per-trigger job parameter overrides on a job that uses `task` blocks.
 func (o JobOutput) Triggers() JobTriggerArrayOutput {
 	return o.ApplyT(func(v *Job) JobTriggerArrayOutput { return v.Triggers }).(JobTriggerArrayOutput)
 }

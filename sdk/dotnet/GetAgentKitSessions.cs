@@ -40,7 +40,7 @@ namespace Pulumi.Databricks
     public sealed class GetAgentKitSessionsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Filter expression. Supported fields include `ActorId` and `Metadata`; for example,
+        /// Filter expression. The only supported expression is `ActorId` equality; for example,
         /// `ActorId = "support-customer-123"`
         /// </summary>
         [Input("filter")]
@@ -83,7 +83,7 @@ namespace Pulumi.Databricks
     public sealed class GetAgentKitSessionsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Filter expression. Supported fields include `ActorId` and `Metadata`; for example,
+        /// Filter expression. The only supported expression is `ActorId` equality; for example,
         /// `ActorId = "support-customer-123"`
         /// </summary>
         [Input("filter")]

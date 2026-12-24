@@ -18,9 +18,6 @@ namespace Pulumi.Databricks.Inputs
         [Input("allSourceWorkspaces")]
         public Input<bool>? AllSourceWorkspaces { get; set; }
 
-        /// <summary>
-        /// Specific source workspace IDs to match
-        /// </summary>
         [Input("selectedWorkspaces")]
         public Input<Inputs.AccountNetworkPolicyIngressCrossWorkspaceAccessAllowRuleOriginSelectedWorkspacesArgs>? SelectedWorkspaces { get; set; }
 

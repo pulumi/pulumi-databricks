@@ -39,6 +39,11 @@ namespace Pulumi.Databricks
 
     public sealed class GetKnowledgeAssistantKnowledgeSourcesArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The maximum number of knowledge sources to return.
+        /// If unspecified, at most 100 knowledge sources will be returned.
+        /// The maximum value is 100; values above 100 will be coerced to 100
+        /// </summary>
         [Input("pageSize")]
         public int? PageSize { get; set; }
 
@@ -63,6 +68,11 @@ namespace Pulumi.Databricks
 
     public sealed class GetKnowledgeAssistantKnowledgeSourcesInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The maximum number of knowledge sources to return.
+        /// If unspecified, at most 100 knowledge sources will be returned.
+        /// The maximum value is 100; values above 100 will be coerced to 100
+        /// </summary>
         [Input("pageSize")]
         public Input<int>? PageSize { get; set; }
 

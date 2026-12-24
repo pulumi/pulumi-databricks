@@ -19,7 +19,7 @@ namespace Pulumi.Databricks.Inputs
         public Input<string> AccessConnectorId { get; set; } = null!;
 
         /// <summary>
-        /// Unique ID of the credential.
+        /// The Databricks internal ID that represents this service account.
         /// </summary>
         [Input("credentialId")]
         public Input<string>? CredentialId { get; set; }

@@ -22,10 +22,12 @@ __all__ = ['MetastoreArgs', 'Metastore']
 class MetastoreArgs:
     def __init__(__self__, *,
                  api: pulumi.Input[Optional[_builtins.str]] = None,
+                 clean_room_secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
                  default_data_access_config_id: pulumi.Input[Optional[_builtins.str]] = None,
                  delta_sharing_organization_name: pulumi.Input[Optional[_builtins.str]] = None,
                  delta_sharing_recipient_token_lifetime_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  delta_sharing_scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 delta_sharing_secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
                  external_access_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  force_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -57,6 +59,8 @@ class MetastoreArgs:
         """
         if api is not None:
             pulumi.set(__self__, "api", api)
+        if clean_room_secure_connect_enablement is not None:
+            pulumi.set(__self__, "clean_room_secure_connect_enablement", clean_room_secure_connect_enablement)
         if default_data_access_config_id is not None:
             pulumi.set(__self__, "default_data_access_config_id", default_data_access_config_id)
         if delta_sharing_organization_name is not None:
@@ -65,6 +69,8 @@ class MetastoreArgs:
             pulumi.set(__self__, "delta_sharing_recipient_token_lifetime_in_seconds", delta_sharing_recipient_token_lifetime_in_seconds)
         if delta_sharing_scope is not None:
             pulumi.set(__self__, "delta_sharing_scope", delta_sharing_scope)
+        if delta_sharing_secure_connect_enablement is not None:
+            pulumi.set(__self__, "delta_sharing_secure_connect_enablement", delta_sharing_secure_connect_enablement)
         if external_access_enabled is not None:
             pulumi.set(__self__, "external_access_enabled", external_access_enabled)
         if force_destroy is not None:
@@ -97,6 +103,15 @@ class MetastoreArgs:
     @api.setter
     def api(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cleanRoomSecureConnectEnablement")
+    def clean_room_secure_connect_enablement(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "clean_room_secure_connect_enablement")
+
+    @clean_room_secure_connect_enablement.setter
+    def clean_room_secure_connect_enablement(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "clean_room_secure_connect_enablement", value)
 
     @_builtins.property
     @pulumi.getter(name="defaultDataAccessConfigId")
@@ -145,6 +160,15 @@ class MetastoreArgs:
     @delta_sharing_scope.setter
     def delta_sharing_scope(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "delta_sharing_scope", value)
+
+    @_builtins.property
+    @pulumi.getter(name="deltaSharingSecureConnectEnablement")
+    def delta_sharing_secure_connect_enablement(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "delta_sharing_secure_connect_enablement")
+
+    @delta_sharing_secure_connect_enablement.setter
+    def delta_sharing_secure_connect_enablement(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delta_sharing_secure_connect_enablement", value)
 
     @_builtins.property
     @pulumi.getter(name="externalAccessEnabled")
@@ -271,6 +295,7 @@ class MetastoreArgs:
 class _MetastoreState:
     def __init__(__self__, *,
                  api: pulumi.Input[Optional[_builtins.str]] = None,
+                 clean_room_secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
                  cloud: pulumi.Input[Optional[_builtins.str]] = None,
                  created_at: pulumi.Input[Optional[_builtins.int]] = None,
                  created_by: pulumi.Input[Optional[_builtins.str]] = None,
@@ -278,6 +303,7 @@ class _MetastoreState:
                  delta_sharing_organization_name: pulumi.Input[Optional[_builtins.str]] = None,
                  delta_sharing_recipient_token_lifetime_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  delta_sharing_scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 delta_sharing_secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
                  external_access_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  force_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
                  global_metastore_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -320,6 +346,8 @@ class _MetastoreState:
         """
         if api is not None:
             pulumi.set(__self__, "api", api)
+        if clean_room_secure_connect_enablement is not None:
+            pulumi.set(__self__, "clean_room_secure_connect_enablement", clean_room_secure_connect_enablement)
         if cloud is not None:
             pulumi.set(__self__, "cloud", cloud)
         if created_at is not None:
@@ -334,6 +362,8 @@ class _MetastoreState:
             pulumi.set(__self__, "delta_sharing_recipient_token_lifetime_in_seconds", delta_sharing_recipient_token_lifetime_in_seconds)
         if delta_sharing_scope is not None:
             pulumi.set(__self__, "delta_sharing_scope", delta_sharing_scope)
+        if delta_sharing_secure_connect_enablement is not None:
+            pulumi.set(__self__, "delta_sharing_secure_connect_enablement", delta_sharing_secure_connect_enablement)
         if external_access_enabled is not None:
             pulumi.set(__self__, "external_access_enabled", external_access_enabled)
         if force_destroy is not None:
@@ -374,6 +404,15 @@ class _MetastoreState:
     @api.setter
     def api(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cleanRoomSecureConnectEnablement")
+    def clean_room_secure_connect_enablement(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "clean_room_secure_connect_enablement")
+
+    @clean_room_secure_connect_enablement.setter
+    def clean_room_secure_connect_enablement(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "clean_room_secure_connect_enablement", value)
 
     @_builtins.property
     @pulumi.getter
@@ -458,6 +497,15 @@ class _MetastoreState:
     @delta_sharing_scope.setter
     def delta_sharing_scope(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "delta_sharing_scope", value)
+
+    @_builtins.property
+    @pulumi.getter(name="deltaSharingSecureConnectEnablement")
+    def delta_sharing_secure_connect_enablement(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "delta_sharing_secure_connect_enablement")
+
+    @delta_sharing_secure_connect_enablement.setter
+    def delta_sharing_secure_connect_enablement(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delta_sharing_secure_connect_enablement", value)
 
     @_builtins.property
     @pulumi.getter(name="externalAccessEnabled")
@@ -635,10 +683,12 @@ class Metastore(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  api: pulumi.Input[Optional[_builtins.str]] = None,
+                 clean_room_secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
                  default_data_access_config_id: pulumi.Input[Optional[_builtins.str]] = None,
                  delta_sharing_organization_name: pulumi.Input[Optional[_builtins.str]] = None,
                  delta_sharing_recipient_token_lifetime_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  delta_sharing_scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 delta_sharing_secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
                  external_access_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  force_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -712,7 +762,7 @@ class Metastore(pulumi.CustomResource):
             name="primary",
             storage_root=f"gs://{unity_metastore['name']}",
             owner="uc admins",
-            region=us_east1,
+            region="us-east1",
             force_destroy=True)
         this_metastore_assignment = databricks.MetastoreAssignment("this",
             metastore_id=this.id,
@@ -806,7 +856,7 @@ class Metastore(pulumi.CustomResource):
             name="primary",
             storage_root=f"gs://{unity_metastore['name']}",
             owner="uc admins",
-            region=us_east1,
+            region="us-east1",
             force_destroy=True)
         this_metastore_assignment = databricks.MetastoreAssignment("this",
             metastore_id=this.id,
@@ -830,10 +880,12 @@ class Metastore(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  api: pulumi.Input[Optional[_builtins.str]] = None,
+                 clean_room_secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
                  default_data_access_config_id: pulumi.Input[Optional[_builtins.str]] = None,
                  delta_sharing_organization_name: pulumi.Input[Optional[_builtins.str]] = None,
                  delta_sharing_recipient_token_lifetime_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  delta_sharing_scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 delta_sharing_secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
                  external_access_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  force_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -854,10 +906,12 @@ class Metastore(pulumi.CustomResource):
             __props__ = MetastoreArgs.__new__(MetastoreArgs)
 
             __props__.__dict__["api"] = api
+            __props__.__dict__["clean_room_secure_connect_enablement"] = clean_room_secure_connect_enablement
             __props__.__dict__["default_data_access_config_id"] = default_data_access_config_id
             __props__.__dict__["delta_sharing_organization_name"] = delta_sharing_organization_name
             __props__.__dict__["delta_sharing_recipient_token_lifetime_in_seconds"] = delta_sharing_recipient_token_lifetime_in_seconds
             __props__.__dict__["delta_sharing_scope"] = delta_sharing_scope
+            __props__.__dict__["delta_sharing_secure_connect_enablement"] = delta_sharing_secure_connect_enablement
             __props__.__dict__["external_access_enabled"] = external_access_enabled
             __props__.__dict__["force_destroy"] = force_destroy
             __props__.__dict__["name"] = name
@@ -886,6 +940,7 @@ class Metastore(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             api: pulumi.Input[Optional[_builtins.str]] = None,
+            clean_room_secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
             cloud: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.int]] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
@@ -893,6 +948,7 @@ class Metastore(pulumi.CustomResource):
             delta_sharing_organization_name: pulumi.Input[Optional[_builtins.str]] = None,
             delta_sharing_recipient_token_lifetime_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
             delta_sharing_scope: pulumi.Input[Optional[_builtins.str]] = None,
+            delta_sharing_secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
             external_access_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             force_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
             global_metastore_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -942,6 +998,7 @@ class Metastore(pulumi.CustomResource):
         __props__ = _MetastoreState.__new__(_MetastoreState)
 
         __props__.__dict__["api"] = api
+        __props__.__dict__["clean_room_secure_connect_enablement"] = clean_room_secure_connect_enablement
         __props__.__dict__["cloud"] = cloud
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["created_by"] = created_by
@@ -949,6 +1006,7 @@ class Metastore(pulumi.CustomResource):
         __props__.__dict__["delta_sharing_organization_name"] = delta_sharing_organization_name
         __props__.__dict__["delta_sharing_recipient_token_lifetime_in_seconds"] = delta_sharing_recipient_token_lifetime_in_seconds
         __props__.__dict__["delta_sharing_scope"] = delta_sharing_scope
+        __props__.__dict__["delta_sharing_secure_connect_enablement"] = delta_sharing_secure_connect_enablement
         __props__.__dict__["external_access_enabled"] = external_access_enabled
         __props__.__dict__["force_destroy"] = force_destroy
         __props__.__dict__["global_metastore_id"] = global_metastore_id
@@ -969,6 +1027,7 @@ class Metastore(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             api: pulumi.Input[Optional[_builtins.str]] = None,
+            clean_room_secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
             cloud: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.int]] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
@@ -976,6 +1035,7 @@ class Metastore(pulumi.CustomResource):
             delta_sharing_organization_name: pulumi.Input[Optional[_builtins.str]] = None,
             delta_sharing_recipient_token_lifetime_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
             delta_sharing_scope: pulumi.Input[Optional[_builtins.str]] = None,
+            delta_sharing_secure_connect_enablement: pulumi.Input[Optional[_builtins.str]] = None,
             external_access_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             force_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
             global_metastore_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -992,6 +1052,7 @@ class Metastore(pulumi.CustomResource):
             updated_by: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["api"] = api
+        __props__["cleanRoomSecureConnectEnablement"] = clean_room_secure_connect_enablement
         __props__["cloud"] = cloud
         __props__["createdAt"] = created_at
         __props__["createdBy"] = created_by
@@ -999,6 +1060,7 @@ class Metastore(pulumi.CustomResource):
         __props__["deltaSharingOrganizationName"] = delta_sharing_organization_name
         __props__["deltaSharingRecipientTokenLifetimeInSeconds"] = delta_sharing_recipient_token_lifetime_in_seconds
         __props__["deltaSharingScope"] = delta_sharing_scope
+        __props__["deltaSharingSecureConnectEnablement"] = delta_sharing_secure_connect_enablement
         __props__["externalAccessEnabled"] = external_access_enabled
         __props__["forceDestroy"] = force_destroy
         __props__["globalMetastoreId"] = global_metastore_id
@@ -1022,6 +1084,11 @@ class Metastore(pulumi.CustomResource):
         Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
         """
         return pulumi.get(self, "api")
+
+    @_builtins.property
+    @pulumi.getter(name="cleanRoomSecureConnectEnablement")
+    def clean_room_secure_connect_enablement(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "clean_room_secure_connect_enablement")
 
     @_builtins.property
     @pulumi.getter
@@ -1078,6 +1145,11 @@ class Metastore(pulumi.CustomResource):
         Required along with `delta_sharing_recipient_token_lifetime_in_seconds`. Used to enable delta sharing on the metastore. Valid values: `INTERNAL`, `INTERNAL_AND_EXTERNAL`.  `INTERNAL` only allows sharing within the same account, and `INTERNAL_AND_EXTERNAL` allows cross account sharing and token based sharing.
         """
         return pulumi.get(self, "delta_sharing_scope")
+
+    @_builtins.property
+    @pulumi.getter(name="deltaSharingSecureConnectEnablement")
+    def delta_sharing_secure_connect_enablement(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "delta_sharing_secure_connect_enablement")
 
     @_builtins.property
     @pulumi.getter(name="externalAccessEnabled")

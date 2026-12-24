@@ -1,5 +1,7 @@
 provider: databricks
 major-version: 1
+runner:
+  buildSdk: pulumi-ubuntu-8core
 esc:
   enabled: true
 env:

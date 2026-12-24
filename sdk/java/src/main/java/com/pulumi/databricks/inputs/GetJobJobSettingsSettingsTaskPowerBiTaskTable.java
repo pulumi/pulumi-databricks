@@ -21,6 +21,20 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTaskTable extends com.pul
         return Optional.ofNullable(this.catalog);
     }
 
+    @Import(name="detectDataChangesColumn")
+    private @Nullable String detectDataChangesColumn;
+
+    public Optional<String> detectDataChangesColumn() {
+        return Optional.ofNullable(this.detectDataChangesColumn);
+    }
+
+    @Import(name="incrementalRefreshDatetimeColumn")
+    private @Nullable String incrementalRefreshDatetimeColumn;
+
+    public Optional<String> incrementalRefreshDatetimeColumn() {
+        return Optional.ofNullable(this.incrementalRefreshDatetimeColumn);
+    }
+
     /**
      * the job name of databricks.Job if the resource was matched by id.
      * 
@@ -54,6 +68,8 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTaskTable extends com.pul
 
     private GetJobJobSettingsSettingsTaskPowerBiTaskTable(GetJobJobSettingsSettingsTaskPowerBiTaskTable $) {
         this.catalog = $.catalog;
+        this.detectDataChangesColumn = $.detectDataChangesColumn;
+        this.incrementalRefreshDatetimeColumn = $.incrementalRefreshDatetimeColumn;
         this.name = $.name;
         this.schema = $.schema;
         this.storageMode = $.storageMode;
@@ -79,6 +95,16 @@ public final class GetJobJobSettingsSettingsTaskPowerBiTaskTable extends com.pul
 
         public Builder catalog(@Nullable String catalog) {
             $.catalog = catalog;
+            return this;
+        }
+
+        public Builder detectDataChangesColumn(@Nullable String detectDataChangesColumn) {
+            $.detectDataChangesColumn = detectDataChangesColumn;
+            return this;
+        }
+
+        public Builder incrementalRefreshDatetimeColumn(@Nullable String incrementalRefreshDatetimeColumn) {
+            $.incrementalRefreshDatetimeColumn = incrementalRefreshDatetimeColumn;
             return this;
         }
 

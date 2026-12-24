@@ -15,9 +15,11 @@ namespace Pulumi.Databricks
     /// To work with external tables, Unity Catalog introduces two new objects to access and work with external cloud storage:
     /// 
     /// - `databricks.StorageCredential` represents authentication methods to access cloud storage (e.g. an IAM role for Amazon S3 or a service principal/managed identity for Azure Storage). Storage credentials are access-controlled to determine which users can use the credential.
-    /// - databricks.ExternalLocation are objects that combine a cloud storage path with a Storage Credential that can be used to access the location.
+    /// - databricks.ExternalLocation are objects that combine a cloud storage path with a storage credential that can be used to access the location.
     /// 
     /// &gt; This resource can be used with an account or workspace-level provider.
+    /// 
+    /// &gt; This resource manages only storage credentials. The databricks.Credential resource manages both storage credentials (`purpose = "STORAGE"`) and service credentials (`purpose = "SERVICE"`), which give access to external cloud services. Use `databricks.Credential` to manage service credentials.
     /// 
     /// On AWS, the IAM role for a storage credential requires a trust policy. See [documentation](https://docs.databricks.com/en/connect/unity-catalog/cloud-storage/storage-credentials.html#step-1-create-an-iam-role) for more details. The data source databricks.getAwsUnityCatalogAssumeRolePolicy can be used to create the necessary AWS Unity Catalog assume role policy.
     /// 
@@ -196,7 +198,7 @@ namespace Pulumi.Databricks
         public Output<string> MetastoreId { get; private set; } = null!;
 
         /// <summary>
-        /// Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+        /// Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -334,7 +336,7 @@ namespace Pulumi.Databricks
         public Input<string>? MetastoreId { get; set; }
 
         /// <summary>
-        /// Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+        /// Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -428,7 +430,7 @@ namespace Pulumi.Databricks
         public Input<string>? MetastoreId { get; set; }
 
         /// <summary>
-        /// Name of Storage Credentials, which must be unique within the databricks_metastore. Change forces creation of a new resource.
+        /// Name of the storage credential, which must be unique within the databricks_metastore. Change forces creation of a new resource.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

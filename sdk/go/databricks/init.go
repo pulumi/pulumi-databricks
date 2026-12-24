@@ -29,6 +29,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AccountIamDirectGroupMemberV2{}
 	case "databricks:index/accountIamGroupV2:AccountIamGroupV2":
 		r = &AccountIamGroupV2{}
+	case "databricks:index/accountIamIdentityVisibilityFilterV2:AccountIamIdentityVisibilityFilterV2":
+		r = &AccountIamIdentityVisibilityFilterV2{}
 	case "databricks:index/accountIamServicePrincipalV2:AccountIamServicePrincipalV2":
 		r = &AccountIamServicePrincipalV2{}
 	case "databricks:index/accountIamUserV2:AccountIamUserV2":
@@ -75,6 +77,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AppsSettingsCustomTemplate{}
 	case "databricks:index/artifactAllowlist:ArtifactAllowlist":
 		r = &ArtifactAllowlist{}
+	case "databricks:index/assumeGroupRestrictedSharingGroup:AssumeGroupRestrictedSharingGroup":
+		r = &AssumeGroupRestrictedSharingGroup{}
 	case "databricks:index/automaticClusterUpdateWorkspaceSetting:AutomaticClusterUpdateWorkspaceSetting":
 		r = &AutomaticClusterUpdateWorkspaceSetting{}
 	case "databricks:index/budget:Budget":
@@ -179,8 +183,26 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &KnowledgeAssistant{}
 	case "databricks:index/knowledgeAssistantKnowledgeSource:KnowledgeAssistantKnowledgeSource":
 		r = &KnowledgeAssistantKnowledgeSource{}
+	case "databricks:index/knowledgePage:KnowledgePage":
+		r = &KnowledgePage{}
 	case "databricks:index/lakehouseMonitor:LakehouseMonitor":
 		r = &LakehouseMonitor{}
+	case "databricks:index/lakewatchAlertConfig:LakewatchAlertConfig":
+		r = &LakewatchAlertConfig{}
+	case "databricks:index/lakewatchCommonConfig:LakewatchCommonConfig":
+		r = &LakewatchCommonConfig{}
+	case "databricks:index/lakewatchDatasource:LakewatchDatasource":
+		r = &LakewatchDatasource{}
+	case "databricks:index/lakewatchDatasourceConfig:LakewatchDatasourceConfig":
+		r = &LakewatchDatasourceConfig{}
+	case "databricks:index/lakewatchParser:LakewatchParser":
+		r = &LakewatchParser{}
+	case "databricks:index/lakewatchParserVersion:LakewatchParserVersion":
+		r = &LakewatchParserVersion{}
+	case "databricks:index/lakewatchRule:LakewatchRule":
+		r = &LakewatchRule{}
+	case "databricks:index/lakewatchRuleConfig:LakewatchRuleConfig":
+		r = &LakewatchRuleConfig{}
 	case "databricks:index/library:Library":
 		r = &Library{}
 	case "databricks:index/materializedFeaturesFeatureTag:MaterializedFeaturesFeatureTag":
@@ -377,6 +399,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &WorkspaceNetworkOption{}
 	case "databricks:index/workspaceSettingV2:WorkspaceSettingV2":
 		r = &WorkspaceSettingV2{}
+	case "databricks:index/zeroOpsAgent:ZeroOpsAgent":
+		r = &ZeroOpsAgent{}
+	case "databricks:index/zeroOpsAgentNotificationSubscription:ZeroOpsAgentNotificationSubscription":
+		r = &ZeroOpsAgentNotificationSubscription{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -426,6 +452,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"databricks",
 		"index/accountIamGroupV2",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"databricks",
+		"index/accountIamIdentityVisibilityFilterV2",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -541,6 +572,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"databricks",
 		"index/artifactAllowlist",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"databricks",
+		"index/assumeGroupRestrictedSharingGroup",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -805,7 +841,52 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"databricks",
+		"index/knowledgePage",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"databricks",
 		"index/lakehouseMonitor",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"databricks",
+		"index/lakewatchAlertConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"databricks",
+		"index/lakewatchCommonConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"databricks",
+		"index/lakewatchDatasource",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"databricks",
+		"index/lakewatchDatasourceConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"databricks",
+		"index/lakewatchParser",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"databricks",
+		"index/lakewatchParserVersion",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"databricks",
+		"index/lakewatchRule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"databricks",
+		"index/lakewatchRuleConfig",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -1296,6 +1377,16 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"databricks",
 		"index/workspaceSettingV2",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"databricks",
+		"index/zeroOpsAgent",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"databricks",
+		"index/zeroOpsAgentNotificationSubscription",
 		&module{version},
 	)
 	pulumi.RegisterResourcePackage(

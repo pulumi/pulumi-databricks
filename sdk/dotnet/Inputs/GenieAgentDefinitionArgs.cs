@@ -25,16 +25,16 @@ namespace Pulumi.Databricks.Inputs
         public Input<Inputs.GenieAgentDefinitionConfigArgs>? Config { get; set; }
 
         /// <summary>
-        /// The data the Genie Agent can access
-        /// </summary>
-        [Input("dataSources")]
-        public Input<Inputs.GenieAgentDefinitionDataSourcesArgs>? DataSources { get; set; }
-
-        /// <summary>
         /// Instructions and SQL that guide how the Genie Agent answers questions
         /// </summary>
         [Input("instructions")]
         public Input<Inputs.GenieAgentDefinitionInstructionsArgs>? Instructions { get; set; }
+
+        /// <summary>
+        /// The resources the Genie Agent can use: data, SQL functions, connections, and sub-agents
+        /// </summary>
+        [Input("resources")]
+        public Input<Inputs.GenieAgentDefinitionResourcesArgs>? Resources { get; set; }
 
         public GenieAgentDefinitionArgs()
         {

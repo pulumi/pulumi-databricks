@@ -16,14 +16,14 @@ public final class CredentialDatabricksGcpServiceAccountArgs extends com.pulumi.
     public static final CredentialDatabricksGcpServiceAccountArgs Empty = new CredentialDatabricksGcpServiceAccountArgs();
 
     /**
-     * Unique ID of the credential.
+     * The Databricks internal ID that represents this service account.
      * 
      */
     @Import(name="credentialId")
     private @Nullable Output<String> credentialId;
 
     /**
-     * @return Unique ID of the credential.
+     * @return The Databricks internal ID that represents this service account.
      * 
      */
     public Optional<Output<String>> credentialId() {
@@ -45,9 +45,17 @@ public final class CredentialDatabricksGcpServiceAccountArgs extends com.pulumi.
         return Optional.ofNullable(this.email);
     }
 
+    /**
+     * The ID that represents the private key for this service account.
+     * 
+     */
     @Import(name="privateKeyId")
     private @Nullable Output<String> privateKeyId;
 
+    /**
+     * @return The ID that represents the private key for this service account.
+     * 
+     */
     public Optional<Output<String>> privateKeyId() {
         return Optional.ofNullable(this.privateKeyId);
     }
@@ -79,7 +87,7 @@ public final class CredentialDatabricksGcpServiceAccountArgs extends com.pulumi.
         }
 
         /**
-         * @param credentialId Unique ID of the credential.
+         * @param credentialId The Databricks internal ID that represents this service account.
          * 
          * @return builder
          * 
@@ -90,7 +98,7 @@ public final class CredentialDatabricksGcpServiceAccountArgs extends com.pulumi.
         }
 
         /**
-         * @param credentialId Unique ID of the credential.
+         * @param credentialId The Databricks internal ID that represents this service account.
          * 
          * @return builder
          * 
@@ -120,11 +128,23 @@ public final class CredentialDatabricksGcpServiceAccountArgs extends com.pulumi.
             return email(Output.of(email));
         }
 
+        /**
+         * @param privateKeyId The ID that represents the private key for this service account.
+         * 
+         * @return builder
+         * 
+         */
         public Builder privateKeyId(@Nullable Output<String> privateKeyId) {
             $.privateKeyId = privateKeyId;
             return this;
         }
 
+        /**
+         * @param privateKeyId The ID that represents the private key for this service account.
+         * 
+         * @return builder
+         * 
+         */
         public Builder privateKeyId(String privateKeyId) {
             return privateKeyId(Output.of(privateKeyId));
         }

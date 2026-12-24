@@ -265,14 +265,14 @@ public final class ServicePrincipalState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * This is a field to allow the service principal to have access to a Databricks Workspace as consumer, with limited access to workspace UI.  Couldn&#39;t be used with `workspaceAccess` or `databricksSqlAccess`.
+     * This is a field to allow the service principal to have access to a Databricks Workspace as consumer, with limited access to workspace UI.  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
      * 
      */
     @Import(name="workspaceConsume")
     private @Nullable Output<Boolean> workspaceConsume;
 
     /**
-     * @return This is a field to allow the service principal to have access to a Databricks Workspace as consumer, with limited access to workspace UI.  Couldn&#39;t be used with `workspaceAccess` or `databricksSqlAccess`.
+     * @return This is a field to allow the service principal to have access to a Databricks Workspace as consumer, with limited access to workspace UI.  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
      * 
      */
     public Optional<Output<Boolean>> workspaceConsume() {
@@ -666,7 +666,7 @@ public final class ServicePrincipalState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param workspaceConsume This is a field to allow the service principal to have access to a Databricks Workspace as consumer, with limited access to workspace UI.  Couldn&#39;t be used with `workspaceAccess` or `databricksSqlAccess`.
+         * @param workspaceConsume This is a field to allow the service principal to have access to a Databricks Workspace as consumer, with limited access to workspace UI.  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
          * 
          * @return builder
          * 
@@ -677,7 +677,7 @@ public final class ServicePrincipalState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param workspaceConsume This is a field to allow the service principal to have access to a Databricks Workspace as consumer, with limited access to workspace UI.  Couldn&#39;t be used with `workspaceAccess` or `databricksSqlAccess`.
+         * @param workspaceConsume This is a field to allow the service principal to have access to a Databricks Workspace as consumer, with limited access to workspace UI.  It can be set together with `workspaceAccess` and `databricksSqlAccess`.
          * 
          * @return builder
          * 

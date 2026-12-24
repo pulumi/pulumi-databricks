@@ -64,6 +64,12 @@ namespace Pulumi.Databricks.Inputs
         public Input<int>? MaxProvisionedThroughput { get; set; }
 
         /// <summary>
+        /// The maximum number of replicas (GPU instances serving the model) that a custom model on GPU can scale up to. Running replicas can briefly exceed it during updates. Conflicts with `WorkloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+        /// </summary>
+        [Input("maxReplicas")]
+        public Input<int>? MaxReplicas { get; set; }
+
+        /// <summary>
         /// The minimum provisioned concurrency that the endpoint can scale down to. Conflicts with `WorkloadSize`.
         /// </summary>
         [Input("minProvisionedConcurrency")]
@@ -74,6 +80,12 @@ namespace Pulumi.Databricks.Inputs
         /// </summary>
         [Input("minProvisionedThroughput")]
         public Input<int>? MinProvisionedThroughput { get; set; }
+
+        /// <summary>
+        /// The minimum number of replicas (GPU instances serving the model) that a custom model on GPU can scale down to. Defaults to `0`, and must be `0` with scale-to-zero. Running replicas can briefly fall below it during startup and recovery. Conflicts with `WorkloadSize`. If provisioned concurrency is also set, it must match. This field is in Private Preview and may be rejected in workspaces where the feature is not enabled.
+        /// </summary>
+        [Input("minReplicas")]
+        public Input<int>? MinReplicas { get; set; }
 
         /// <summary>
         /// The name of a served entity. It must be unique across an endpoint. A served entity name can consist of alphanumeric characters, dashes, and underscores. If not specified for an external model, this field defaults to `external_model.name`, with '.' and ':' replaced with '-', and if not specified for other entities, it defaults to -.

@@ -30,14 +30,14 @@ public final class SupervisorAgentToolState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Description of what this tool does (user-facing)
+     * A description of what the tool does. It is shown to users of the Supervisor Agent
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return Description of what this tool does (user-facing)
+     * @return A description of what the tool does. It is shown to users of the Supervisor Agent
      * 
      */
     public Optional<Output<String>> description() {
@@ -59,16 +59,18 @@ public final class SupervisorAgentToolState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * (string) - Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * (string) - The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return (string) - Full resource name:
-     * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * @return (string) - The resource name of the Tool.
+     * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+     * The server builds the name from the parent agent and the tool ID
      * 
      */
     public Optional<Output<String>> name() {
@@ -108,14 +110,14 @@ public final class SupervisorAgentToolState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * User specified id of the Tool
+     * The ID of the tool. It is the last segment of `name`
      * 
      */
     @Import(name="toolId")
     private @Nullable Output<String> toolId;
 
     /**
-     * @return User specified id of the Tool
+     * @return The ID of the tool. It is the last segment of `name`
      * 
      */
     public Optional<Output<String>> toolId() {
@@ -123,14 +125,16 @@ public final class SupervisorAgentToolState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Tool type. Must be one of: &#34;genieSpace&#34;, &#34;knowledgeAssistant&#34;, &#34;ucFunction&#34;, &#34;ucConnection&#34;, &#34;ucMcp&#34;, &#34;app&#34;, &#34;volume&#34;, &#34;dashboard&#34;, &#34;servingEndpoint&#34;, &#34;table&#34;, &#34;vectorSearchIndex&#34;, &#34;catalog&#34;, &#34;schema&#34;, &#34;supervisorAgent&#34;, &#34;databricksWebSearch&#34;, &#34;skill&#34;. The legacy values &#34;lakeviewDashboard&#34;, &#34;ucTable&#34;, and &#34;webSearch&#34; are also accepted and remain equivalent to &#34;dashboard&#34;, &#34;table&#34;, and &#34;databricksWebSearch&#34; respectively. The &#34;databricksWebSearch&#34; toolType maps to the `webSearch` spec field
+     * The type of tool to attach. It must match the spec field that is set in the same request:
+     * &#34;genieSpace&#34;, &#34;knowledgeAssistant&#34;, &#34;ucFunction&#34;, &#34;ucConnection&#34;, &#34;app&#34;, or &#34;volume&#34;
      * 
      */
     @Import(name="toolType")
     private @Nullable Output<String> toolType;
 
     /**
-     * @return Tool type. Must be one of: &#34;genieSpace&#34;, &#34;knowledgeAssistant&#34;, &#34;ucFunction&#34;, &#34;ucConnection&#34;, &#34;ucMcp&#34;, &#34;app&#34;, &#34;volume&#34;, &#34;dashboard&#34;, &#34;servingEndpoint&#34;, &#34;table&#34;, &#34;vectorSearchIndex&#34;, &#34;catalog&#34;, &#34;schema&#34;, &#34;supervisorAgent&#34;, &#34;databricksWebSearch&#34;, &#34;skill&#34;. The legacy values &#34;lakeviewDashboard&#34;, &#34;ucTable&#34;, and &#34;webSearch&#34; are also accepted and remain equivalent to &#34;dashboard&#34;, &#34;table&#34;, and &#34;databricksWebSearch&#34; respectively. The &#34;databricksWebSearch&#34; toolType maps to the `webSearch` spec field
+     * @return The type of tool to attach. It must match the spec field that is set in the same request:
+     * &#34;genieSpace&#34;, &#34;knowledgeAssistant&#34;, &#34;ucFunction&#34;, &#34;ucConnection&#34;, &#34;app&#34;, or &#34;volume&#34;
      * 
      */
     public Optional<Output<String>> toolType() {
@@ -203,7 +207,7 @@ public final class SupervisorAgentToolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param description Description of what this tool does (user-facing)
+         * @param description A description of what the tool does. It is shown to users of the Supervisor Agent
          * 
          * @return builder
          * 
@@ -214,7 +218,7 @@ public final class SupervisorAgentToolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param description Description of what this tool does (user-facing)
+         * @param description A description of what the tool does. It is shown to users of the Supervisor Agent
          * 
          * @return builder
          * 
@@ -242,8 +246,9 @@ public final class SupervisorAgentToolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name (string) - Full resource name:
-         * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+         * @param name (string) - The resource name of the Tool.
+         * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+         * The server builds the name from the parent agent and the tool ID
          * 
          * @return builder
          * 
@@ -254,8 +259,9 @@ public final class SupervisorAgentToolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name (string) - Full resource name:
-         * supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+         * @param name (string) - The resource name of the Tool.
+         * Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+         * The server builds the name from the parent agent and the tool ID
          * 
          * @return builder
          * 
@@ -309,7 +315,7 @@ public final class SupervisorAgentToolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param toolId User specified id of the Tool
+         * @param toolId The ID of the tool. It is the last segment of `name`
          * 
          * @return builder
          * 
@@ -320,7 +326,7 @@ public final class SupervisorAgentToolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param toolId User specified id of the Tool
+         * @param toolId The ID of the tool. It is the last segment of `name`
          * 
          * @return builder
          * 
@@ -330,7 +336,8 @@ public final class SupervisorAgentToolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param toolType Tool type. Must be one of: &#34;genieSpace&#34;, &#34;knowledgeAssistant&#34;, &#34;ucFunction&#34;, &#34;ucConnection&#34;, &#34;ucMcp&#34;, &#34;app&#34;, &#34;volume&#34;, &#34;dashboard&#34;, &#34;servingEndpoint&#34;, &#34;table&#34;, &#34;vectorSearchIndex&#34;, &#34;catalog&#34;, &#34;schema&#34;, &#34;supervisorAgent&#34;, &#34;databricksWebSearch&#34;, &#34;skill&#34;. The legacy values &#34;lakeviewDashboard&#34;, &#34;ucTable&#34;, and &#34;webSearch&#34; are also accepted and remain equivalent to &#34;dashboard&#34;, &#34;table&#34;, and &#34;databricksWebSearch&#34; respectively. The &#34;databricksWebSearch&#34; toolType maps to the `webSearch` spec field
+         * @param toolType The type of tool to attach. It must match the spec field that is set in the same request:
+         * &#34;genieSpace&#34;, &#34;knowledgeAssistant&#34;, &#34;ucFunction&#34;, &#34;ucConnection&#34;, &#34;app&#34;, or &#34;volume&#34;
          * 
          * @return builder
          * 
@@ -341,7 +348,8 @@ public final class SupervisorAgentToolState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param toolType Tool type. Must be one of: &#34;genieSpace&#34;, &#34;knowledgeAssistant&#34;, &#34;ucFunction&#34;, &#34;ucConnection&#34;, &#34;ucMcp&#34;, &#34;app&#34;, &#34;volume&#34;, &#34;dashboard&#34;, &#34;servingEndpoint&#34;, &#34;table&#34;, &#34;vectorSearchIndex&#34;, &#34;catalog&#34;, &#34;schema&#34;, &#34;supervisorAgent&#34;, &#34;databricksWebSearch&#34;, &#34;skill&#34;. The legacy values &#34;lakeviewDashboard&#34;, &#34;ucTable&#34;, and &#34;webSearch&#34; are also accepted and remain equivalent to &#34;dashboard&#34;, &#34;table&#34;, and &#34;databricksWebSearch&#34; respectively. The &#34;databricksWebSearch&#34; toolType maps to the `webSearch` spec field
+         * @param toolType The type of tool to attach. It must match the spec field that is set in the same request:
+         * &#34;genieSpace&#34;, &#34;knowledgeAssistant&#34;, &#34;ucFunction&#34;, &#34;ucConnection&#34;, &#34;app&#34;, or &#34;volume&#34;
          * 
          * @return builder
          * 

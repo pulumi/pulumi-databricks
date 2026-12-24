@@ -13,15 +13,21 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NotificationDestinationConfigPagerduty {
     /**
-     * @return The PagerDuty integration key.
+     * @return The PagerDuty integration key. Exactly one of `integrationKey` or `integrationKeyWo` must be set.
      * 
      */
     private @Nullable String integrationKey;
     private @Nullable Boolean integrationKeySet;
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only PagerDuty integration key, not stored in the Pulumi state. Requires `configWoVersion`.
+     * 
+     */
+    private @Nullable String integrationKeyWo;
 
     private NotificationDestinationConfigPagerduty() {}
     /**
-     * @return The PagerDuty integration key.
+     * @return The PagerDuty integration key. Exactly one of `integrationKey` or `integrationKeyWo` must be set.
      * 
      */
     public Optional<String> integrationKey() {
@@ -29,6 +35,14 @@ public final class NotificationDestinationConfigPagerduty {
     }
     public Optional<Boolean> integrationKeySet() {
         return Optional.ofNullable(this.integrationKeySet);
+    }
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only PagerDuty integration key, not stored in the Pulumi state. Requires `configWoVersion`.
+     * 
+     */
+    public Optional<String> integrationKeyWo() {
+        return Optional.ofNullable(this.integrationKeyWo);
     }
 
     public static Builder builder() {
@@ -42,11 +56,13 @@ public final class NotificationDestinationConfigPagerduty {
     public static final class Builder {
         private @Nullable String integrationKey;
         private @Nullable Boolean integrationKeySet;
+        private @Nullable String integrationKeyWo;
         public Builder() {}
         public Builder(NotificationDestinationConfigPagerduty defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.integrationKey = defaults.integrationKey;
     	      this.integrationKeySet = defaults.integrationKeySet;
+    	      this.integrationKeyWo = defaults.integrationKeyWo;
         }
 
         @CustomType.Setter
@@ -61,10 +77,17 @@ public final class NotificationDestinationConfigPagerduty {
             this.integrationKeySet = integrationKeySet;
             return this;
         }
+        @CustomType.Setter
+        public Builder integrationKeyWo(@Nullable String integrationKeyWo) {
+
+            this.integrationKeyWo = integrationKeyWo;
+            return this;
+        }
         public NotificationDestinationConfigPagerduty build() {
             final var _resultValue = new NotificationDestinationConfigPagerduty();
             _resultValue.integrationKey = integrationKey;
             _resultValue.integrationKeySet = integrationKeySet;
+            _resultValue.integrationKeyWo = integrationKeyWo;
             return _resultValue;
         }
     }

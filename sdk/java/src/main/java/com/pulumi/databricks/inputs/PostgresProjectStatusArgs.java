@@ -66,6 +66,21 @@ public final class PostgresProjectStatusArgs extends com.pulumi.resources.Resour
     }
 
     /**
+     * (string) - The compute policy that is applied to the project
+     * 
+     */
+    @Import(name="computePolicyId")
+    private @Nullable Output<String> computePolicyId;
+
+    /**
+     * @return (string) - The compute policy that is applied to the project
+     * 
+     */
+    public Optional<Output<String>> computePolicyId() {
+        return Optional.ofNullable(this.computePolicyId);
+    }
+
+    /**
      * (list of ProjectCustomTag) - The effective custom tags associated with the project
      * 
      */
@@ -186,14 +201,14 @@ public final class PostgresProjectStatusArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * The part of the name, chosen by the user when the resource was created
+     * The project ID chosen when the project was created. It is the final segment of `name`
      * 
      */
     @Import(name="projectId")
     private @Nullable Output<String> projectId;
 
     /**
-     * @return The part of the name, chosen by the user when the resource was created
+     * @return The project ID chosen when the project was created. It is the final segment of `name`
      * 
      */
     public Optional<Output<String>> projectId() {
@@ -221,6 +236,7 @@ public final class PostgresProjectStatusArgs extends com.pulumi.resources.Resour
         this.branchLogicalSizeLimitBytes = $.branchLogicalSizeLimitBytes;
         this.budgetPolicyId = $.budgetPolicyId;
         this.computeLastActiveTime = $.computeLastActiveTime;
+        this.computePolicyId = $.computePolicyId;
         this.customTags = $.customTags;
         this.defaultBranch = $.defaultBranch;
         this.defaultEndpointSettings = $.defaultEndpointSettings;
@@ -312,6 +328,27 @@ public final class PostgresProjectStatusArgs extends com.pulumi.resources.Resour
          */
         public Builder computeLastActiveTime(String computeLastActiveTime) {
             return computeLastActiveTime(Output.of(computeLastActiveTime));
+        }
+
+        /**
+         * @param computePolicyId (string) - The compute policy that is applied to the project
+         * 
+         * @return builder
+         * 
+         */
+        public Builder computePolicyId(@Nullable Output<String> computePolicyId) {
+            $.computePolicyId = computePolicyId;
+            return this;
+        }
+
+        /**
+         * @param computePolicyId (string) - The compute policy that is applied to the project
+         * 
+         * @return builder
+         * 
+         */
+        public Builder computePolicyId(String computePolicyId) {
+            return computePolicyId(Output.of(computePolicyId));
         }
 
         /**
@@ -493,7 +530,7 @@ public final class PostgresProjectStatusArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param projectId The part of the name, chosen by the user when the resource was created
+         * @param projectId The project ID chosen when the project was created. It is the final segment of `name`
          * 
          * @return builder
          * 
@@ -504,7 +541,7 @@ public final class PostgresProjectStatusArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param projectId The part of the name, chosen by the user when the resource was created
+         * @param projectId The project ID chosen when the project was created. It is the final segment of `name`
          * 
          * @return builder
          * 

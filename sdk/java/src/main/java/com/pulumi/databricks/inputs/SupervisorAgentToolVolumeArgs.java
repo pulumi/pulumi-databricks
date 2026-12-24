@@ -15,14 +15,14 @@ public final class SupervisorAgentToolVolumeArgs extends com.pulumi.resources.Re
     public static final SupervisorAgentToolVolumeArgs Empty = new SupervisorAgentToolVolumeArgs();
 
     /**
-     * Full uc volume name
+     * The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Full uc volume name
+     * @return The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
      * 
      */
     public Output<String> name() {
@@ -54,7 +54,7 @@ public final class SupervisorAgentToolVolumeArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param name Full uc volume name
+         * @param name The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class SupervisorAgentToolVolumeArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param name Full uc volume name
+         * @param name The full name of the Unity Catalog volume, in the format catalog.schema.volume_name
          * 
          * @return builder
          * 

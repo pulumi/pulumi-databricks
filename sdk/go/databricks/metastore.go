@@ -126,7 +126,7 @@ import (
 //				Name:         pulumi.String("primary"),
 //				StorageRoot:  pulumi.Sprintf("gs://%v", unityMetastore.Name),
 //				Owner:        pulumi.String("uc admins"),
-//				Region:       pulumi.Any(us_east1),
+//				Region:       pulumi.String("us-east1"),
 //				ForceDestroy: pulumi.Bool(true),
 //			})
 //			if err != nil {
@@ -148,7 +148,8 @@ type Metastore struct {
 	pulumi.CustomResourceState
 
 	// Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
-	Api pulumi.StringPtrOutput `pulumi:"api"`
+	Api                              pulumi.StringPtrOutput `pulumi:"api"`
+	CleanRoomSecureConnectEnablement pulumi.StringPtrOutput `pulumi:"cleanRoomSecureConnectEnablement"`
 	// Cloud vendor of the metastore home shard (e.g., `aws`, `azure`, `gcp`).
 	Cloud pulumi.StringOutput `pulumi:"cloud"`
 	// Time at which the metastore was created, in epoch milliseconds.
@@ -162,7 +163,8 @@ type Metastore struct {
 	// Required along with `deltaSharingScope`. Used to set expiration duration in seconds on recipient data access tokens. Defaults to 31536000 (1 year).
 	DeltaSharingRecipientTokenLifetimeInSeconds pulumi.IntPtrOutput `pulumi:"deltaSharingRecipientTokenLifetimeInSeconds"`
 	// Required along with `deltaSharingRecipientTokenLifetimeInSeconds`. Used to enable delta sharing on the metastore. Valid values: `INTERNAL`, `INTERNAL_AND_EXTERNAL`.  `INTERNAL` only allows sharing within the same account, and `INTERNAL_AND_EXTERNAL` allows cross account sharing and token based sharing.
-	DeltaSharingScope pulumi.StringPtrOutput `pulumi:"deltaSharingScope"`
+	DeltaSharingScope                   pulumi.StringPtrOutput `pulumi:"deltaSharingScope"`
+	DeltaSharingSecureConnectEnablement pulumi.StringPtrOutput `pulumi:"deltaSharingSecureConnectEnablement"`
 	// Whether to allow non-DBR clients to directly access entities under the metastore.
 	ExternalAccessEnabled pulumi.BoolPtrOutput `pulumi:"externalAccessEnabled"`
 	// Destroy metastore regardless of its contents.
@@ -224,7 +226,8 @@ func GetMetastore(ctx *pulumi.Context,
 // Input properties used for looking up and filtering Metastore resources.
 type metastoreState struct {
 	// Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
-	Api *string `pulumi:"api"`
+	Api                              *string `pulumi:"api"`
+	CleanRoomSecureConnectEnablement *string `pulumi:"cleanRoomSecureConnectEnablement"`
 	// Cloud vendor of the metastore home shard (e.g., `aws`, `azure`, `gcp`).
 	Cloud *string `pulumi:"cloud"`
 	// Time at which the metastore was created, in epoch milliseconds.
@@ -238,7 +241,8 @@ type metastoreState struct {
 	// Required along with `deltaSharingScope`. Used to set expiration duration in seconds on recipient data access tokens. Defaults to 31536000 (1 year).
 	DeltaSharingRecipientTokenLifetimeInSeconds *int `pulumi:"deltaSharingRecipientTokenLifetimeInSeconds"`
 	// Required along with `deltaSharingRecipientTokenLifetimeInSeconds`. Used to enable delta sharing on the metastore. Valid values: `INTERNAL`, `INTERNAL_AND_EXTERNAL`.  `INTERNAL` only allows sharing within the same account, and `INTERNAL_AND_EXTERNAL` allows cross account sharing and token based sharing.
-	DeltaSharingScope *string `pulumi:"deltaSharingScope"`
+	DeltaSharingScope                   *string `pulumi:"deltaSharingScope"`
+	DeltaSharingSecureConnectEnablement *string `pulumi:"deltaSharingSecureConnectEnablement"`
 	// Whether to allow non-DBR clients to directly access entities under the metastore.
 	ExternalAccessEnabled *bool `pulumi:"externalAccessEnabled"`
 	// Destroy metastore regardless of its contents.
@@ -271,7 +275,8 @@ type metastoreState struct {
 
 type MetastoreState struct {
 	// Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
-	Api pulumi.StringPtrInput
+	Api                              pulumi.StringPtrInput
+	CleanRoomSecureConnectEnablement pulumi.StringPtrInput
 	// Cloud vendor of the metastore home shard (e.g., `aws`, `azure`, `gcp`).
 	Cloud pulumi.StringPtrInput
 	// Time at which the metastore was created, in epoch milliseconds.
@@ -285,7 +290,8 @@ type MetastoreState struct {
 	// Required along with `deltaSharingScope`. Used to set expiration duration in seconds on recipient data access tokens. Defaults to 31536000 (1 year).
 	DeltaSharingRecipientTokenLifetimeInSeconds pulumi.IntPtrInput
 	// Required along with `deltaSharingRecipientTokenLifetimeInSeconds`. Used to enable delta sharing on the metastore. Valid values: `INTERNAL`, `INTERNAL_AND_EXTERNAL`.  `INTERNAL` only allows sharing within the same account, and `INTERNAL_AND_EXTERNAL` allows cross account sharing and token based sharing.
-	DeltaSharingScope pulumi.StringPtrInput
+	DeltaSharingScope                   pulumi.StringPtrInput
+	DeltaSharingSecureConnectEnablement pulumi.StringPtrInput
 	// Whether to allow non-DBR clients to directly access entities under the metastore.
 	ExternalAccessEnabled pulumi.BoolPtrInput
 	// Destroy metastore regardless of its contents.
@@ -328,7 +334,8 @@ func MetastoreExists(ctx *pulumi.Context,
 
 type metastoreArgs struct {
 	// Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
-	Api *string `pulumi:"api"`
+	Api                              *string `pulumi:"api"`
+	CleanRoomSecureConnectEnablement *string `pulumi:"cleanRoomSecureConnectEnablement"`
 	// (Optional) Unique identifier of the metastore's default data access configuration.
 	DefaultDataAccessConfigId *string `pulumi:"defaultDataAccessConfigId"`
 	// The organization name of a Delta Sharing entity. This field is used for Databricks to Databricks sharing. Once this is set it cannot be removed and can only be modified to another valid value. To delete this value please taint and recreate the resource.
@@ -336,7 +343,8 @@ type metastoreArgs struct {
 	// Required along with `deltaSharingScope`. Used to set expiration duration in seconds on recipient data access tokens. Defaults to 31536000 (1 year).
 	DeltaSharingRecipientTokenLifetimeInSeconds *int `pulumi:"deltaSharingRecipientTokenLifetimeInSeconds"`
 	// Required along with `deltaSharingRecipientTokenLifetimeInSeconds`. Used to enable delta sharing on the metastore. Valid values: `INTERNAL`, `INTERNAL_AND_EXTERNAL`.  `INTERNAL` only allows sharing within the same account, and `INTERNAL_AND_EXTERNAL` allows cross account sharing and token based sharing.
-	DeltaSharingScope *string `pulumi:"deltaSharingScope"`
+	DeltaSharingScope                   *string `pulumi:"deltaSharingScope"`
+	DeltaSharingSecureConnectEnablement *string `pulumi:"deltaSharingSecureConnectEnablement"`
 	// Whether to allow non-DBR clients to directly access entities under the metastore.
 	ExternalAccessEnabled *bool `pulumi:"externalAccessEnabled"`
 	// Destroy metastore regardless of its contents.
@@ -362,7 +370,8 @@ type metastoreArgs struct {
 // The set of arguments for constructing a Metastore resource.
 type MetastoreArgs struct {
 	// Specifies whether to use account-level or workspace-level API. Valid values are `account` and `workspace`. When not set, the API level is inferred from the provider host.
-	Api pulumi.StringPtrInput
+	Api                              pulumi.StringPtrInput
+	CleanRoomSecureConnectEnablement pulumi.StringPtrInput
 	// (Optional) Unique identifier of the metastore's default data access configuration.
 	DefaultDataAccessConfigId pulumi.StringPtrInput
 	// The organization name of a Delta Sharing entity. This field is used for Databricks to Databricks sharing. Once this is set it cannot be removed and can only be modified to another valid value. To delete this value please taint and recreate the resource.
@@ -370,7 +379,8 @@ type MetastoreArgs struct {
 	// Required along with `deltaSharingScope`. Used to set expiration duration in seconds on recipient data access tokens. Defaults to 31536000 (1 year).
 	DeltaSharingRecipientTokenLifetimeInSeconds pulumi.IntPtrInput
 	// Required along with `deltaSharingRecipientTokenLifetimeInSeconds`. Used to enable delta sharing on the metastore. Valid values: `INTERNAL`, `INTERNAL_AND_EXTERNAL`.  `INTERNAL` only allows sharing within the same account, and `INTERNAL_AND_EXTERNAL` allows cross account sharing and token based sharing.
-	DeltaSharingScope pulumi.StringPtrInput
+	DeltaSharingScope                   pulumi.StringPtrInput
+	DeltaSharingSecureConnectEnablement pulumi.StringPtrInput
 	// Whether to allow non-DBR clients to directly access entities under the metastore.
 	ExternalAccessEnabled pulumi.BoolPtrInput
 	// Destroy metastore regardless of its contents.
@@ -485,6 +495,10 @@ func (o MetastoreOutput) Api() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Metastore) pulumi.StringPtrOutput { return v.Api }).(pulumi.StringPtrOutput)
 }
 
+func (o MetastoreOutput) CleanRoomSecureConnectEnablement() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Metastore) pulumi.StringPtrOutput { return v.CleanRoomSecureConnectEnablement }).(pulumi.StringPtrOutput)
+}
+
 // Cloud vendor of the metastore home shard (e.g., `aws`, `azure`, `gcp`).
 func (o MetastoreOutput) Cloud() pulumi.StringOutput {
 	return o.ApplyT(func(v *Metastore) pulumi.StringOutput { return v.Cloud }).(pulumi.StringOutput)
@@ -518,6 +532,10 @@ func (o MetastoreOutput) DeltaSharingRecipientTokenLifetimeInSeconds() pulumi.In
 // Required along with `deltaSharingRecipientTokenLifetimeInSeconds`. Used to enable delta sharing on the metastore. Valid values: `INTERNAL`, `INTERNAL_AND_EXTERNAL`.  `INTERNAL` only allows sharing within the same account, and `INTERNAL_AND_EXTERNAL` allows cross account sharing and token based sharing.
 func (o MetastoreOutput) DeltaSharingScope() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Metastore) pulumi.StringPtrOutput { return v.DeltaSharingScope }).(pulumi.StringPtrOutput)
+}
+
+func (o MetastoreOutput) DeltaSharingSecureConnectEnablement() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Metastore) pulumi.StringPtrOutput { return v.DeltaSharingSecureConnectEnablement }).(pulumi.StringPtrOutput)
 }
 
 // Whether to allow non-DBR clients to directly access entities under the metastore.

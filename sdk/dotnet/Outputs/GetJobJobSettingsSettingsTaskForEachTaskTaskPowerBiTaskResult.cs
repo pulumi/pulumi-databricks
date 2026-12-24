@@ -14,6 +14,7 @@ namespace Pulumi.Databricks.Outputs
     public sealed class GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskResult
     {
         public readonly string? ConnectionResourceName;
+        public readonly Outputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfigResult? IncrementalRefreshConfig;
         public readonly Outputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskPowerBiModelResult? PowerBiModel;
         public readonly bool? RefreshAfterUpdate;
         public readonly ImmutableArray<Outputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskTableResult> Tables;
@@ -22,6 +23,8 @@ namespace Pulumi.Databricks.Outputs
         [OutputConstructor]
         private GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskResult(
             string? connectionResourceName,
+
+            Outputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskIncrementalRefreshConfigResult? incrementalRefreshConfig,
 
             Outputs.GetJobJobSettingsSettingsTaskForEachTaskTaskPowerBiTaskPowerBiModelResult? powerBiModel,
 
@@ -32,6 +35,7 @@ namespace Pulumi.Databricks.Outputs
             string? warehouseId)
         {
             ConnectionResourceName = connectionResourceName;
+            IncrementalRefreshConfig = incrementalRefreshConfig;
             PowerBiModel = powerBiModel;
             RefreshAfterUpdate = refreshAfterUpdate;
             Tables = tables;

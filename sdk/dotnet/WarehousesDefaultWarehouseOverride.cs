@@ -70,7 +70,7 @@ namespace Pulumi.Databricks
     public partial class WarehousesDefaultWarehouseOverride : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID component of the resource name (user ID)
+        /// The numeric ID of the user that the override applies to. It is the last component of `Name`
         /// </summary>
         [Output("defaultWarehouseOverrideId")]
         public Output<string> DefaultWarehouseOverrideId { get; private set; } = null!;
@@ -78,6 +78,7 @@ namespace Pulumi.Databricks
         /// <summary>
         /// (string) - The resource name of the default warehouse override.
         /// Format: default-warehouse-overrides/{default_warehouse_override_id}
+        /// Responses always contain the numeric user ID, even when the request used `Me`
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -95,8 +96,8 @@ namespace Pulumi.Databricks
         public Output<string> Type { get; private set; } = null!;
 
         /// <summary>
-        /// The specific warehouse ID when type is CUSTOM.
-        /// Not set for LAST_SELECTED type
+        /// The ID of the SQL warehouse to preselect when `Type` is `CUSTOM`. It is required for `CUSTOM`
+        /// and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
         /// </summary>
         [Output("warehouseId")]
         public Output<string?> WarehouseId { get; private set; } = null!;
@@ -148,7 +149,7 @@ namespace Pulumi.Databricks
     public sealed class WarehousesDefaultWarehouseOverrideArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID component of the resource name (user ID)
+        /// The numeric ID of the user that the override applies to. It is the last component of `Name`
         /// </summary>
         [Input("defaultWarehouseOverrideId", required: true)]
         public Input<string> DefaultWarehouseOverrideId { get; set; } = null!;
@@ -166,8 +167,8 @@ namespace Pulumi.Databricks
         public Input<string> Type { get; set; } = null!;
 
         /// <summary>
-        /// The specific warehouse ID when type is CUSTOM.
-        /// Not set for LAST_SELECTED type
+        /// The ID of the SQL warehouse to preselect when `Type` is `CUSTOM`. It is required for `CUSTOM`
+        /// and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
         /// </summary>
         [Input("warehouseId")]
         public Input<string>? WarehouseId { get; set; }
@@ -181,7 +182,7 @@ namespace Pulumi.Databricks
     public sealed class WarehousesDefaultWarehouseOverrideState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID component of the resource name (user ID)
+        /// The numeric ID of the user that the override applies to. It is the last component of `Name`
         /// </summary>
         [Input("defaultWarehouseOverrideId")]
         public Input<string>? DefaultWarehouseOverrideId { get; set; }
@@ -189,6 +190,7 @@ namespace Pulumi.Databricks
         /// <summary>
         /// (string) - The resource name of the default warehouse override.
         /// Format: default-warehouse-overrides/{default_warehouse_override_id}
+        /// Responses always contain the numeric user ID, even when the request used `Me`
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -206,8 +208,8 @@ namespace Pulumi.Databricks
         public Input<string>? Type { get; set; }
 
         /// <summary>
-        /// The specific warehouse ID when type is CUSTOM.
-        /// Not set for LAST_SELECTED type
+        /// The ID of the SQL warehouse to preselect when `Type` is `CUSTOM`. It is required for `CUSTOM`
+        /// and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for that type
         /// </summary>
         [Input("warehouseId")]
         public Input<string>? WarehouseId { get; set; }

@@ -15,14 +15,16 @@ public final class GetAccountSettingUserPreferenceV2Args extends com.pulumi.reso
     public static final GetAccountSettingUserPreferenceV2Args Empty = new GetAccountSettingUserPreferenceV2Args();
 
     /**
-     * Name of the setting
+     * Identifies the user preference. The &#34;List user preferences and their metadata&#34; method returns
+     * the valid names
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Name of the setting
+     * @return Identifies the user preference. The &#34;List user preferences and their metadata&#34; method returns
+     * the valid names
      * 
      */
     public Output<String> name() {
@@ -30,14 +32,16 @@ public final class GetAccountSettingUserPreferenceV2Args extends com.pulumi.reso
     }
 
     /**
-     * User ID of the user
+     * Identifies the user that the preference belongs to. The value is the numeric account user ID
+     * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
      * 
      */
     @Import(name="userId", required=true)
     private Output<String> userId;
 
     /**
-     * @return User ID of the user
+     * @return Identifies the user that the preference belongs to. The value is the numeric account user ID
+     * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
      * 
      */
     public Output<String> userId() {
@@ -70,7 +74,8 @@ public final class GetAccountSettingUserPreferenceV2Args extends com.pulumi.reso
         }
 
         /**
-         * @param name Name of the setting
+         * @param name Identifies the user preference. The &#34;List user preferences and their metadata&#34; method returns
+         * the valid names
          * 
          * @return builder
          * 
@@ -81,7 +86,8 @@ public final class GetAccountSettingUserPreferenceV2Args extends com.pulumi.reso
         }
 
         /**
-         * @param name Name of the setting
+         * @param name Identifies the user preference. The &#34;List user preferences and their metadata&#34; method returns
+         * the valid names
          * 
          * @return builder
          * 
@@ -91,7 +97,8 @@ public final class GetAccountSettingUserPreferenceV2Args extends com.pulumi.reso
         }
 
         /**
-         * @param userId User ID of the user
+         * @param userId Identifies the user that the preference belongs to. The value is the numeric account user ID
+         * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
          * 
          * @return builder
          * 
@@ -102,7 +109,8 @@ public final class GetAccountSettingUserPreferenceV2Args extends com.pulumi.reso
         }
 
         /**
-         * @param userId User ID of the user
+         * @param userId Identifies the user that the preference belongs to. The value is the numeric account user ID
+         * that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
          * 
          * @return builder
          * 

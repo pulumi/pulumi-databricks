@@ -16,9 +16,19 @@ public final class GetDomainsPlainArgs extends com.pulumi.resources.InvokeArgs {
 
     public static final GetDomainsPlainArgs Empty = new GetDomainsPlainArgs();
 
+    /**
+     * Maximum number of domains to return in a single page. Must be positive
+     * and at most 1000; defaults to 1000 when omitted
+     * 
+     */
     @Import(name="pageSize")
     private @Nullable Integer pageSize;
 
+    /**
+     * @return Maximum number of domains to return in a single page. Must be positive
+     * and at most 1000; defaults to 1000 when omitted
+     * 
+     */
     public Optional<Integer> pageSize() {
         return Optional.ofNullable(this.pageSize);
     }
@@ -83,6 +93,13 @@ public final class GetDomainsPlainArgs extends com.pulumi.resources.InvokeArgs {
             $ = new GetDomainsPlainArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param pageSize Maximum number of domains to return in a single page. Must be positive
+         * and at most 1000; defaults to 1000 when omitted
+         * 
+         * @return builder
+         * 
+         */
         public Builder pageSize(@Nullable Integer pageSize) {
             $.pageSize = pageSize;
             return this;

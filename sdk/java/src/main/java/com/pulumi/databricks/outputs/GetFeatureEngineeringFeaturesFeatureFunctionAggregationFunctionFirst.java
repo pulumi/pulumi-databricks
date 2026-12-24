@@ -5,11 +5,19 @@ package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class GetFeatureEngineeringFeaturesFeatureFunctionAggregationFunctionFirst {
+    /**
+     * @return (boolean) - When true, rows whose input is NULL are skipped
+     * 
+     */
+    private @Nullable Boolean ignoreNulls;
     /**
      * @return (string) - The input column from which the sample variance is computed
      * 
@@ -17,6 +25,13 @@ public final class GetFeatureEngineeringFeaturesFeatureFunctionAggregationFuncti
     private String input;
 
     private GetFeatureEngineeringFeaturesFeatureFunctionAggregationFunctionFirst() {}
+    /**
+     * @return (boolean) - When true, rows whose input is NULL are skipped
+     * 
+     */
+    public Optional<Boolean> ignoreNulls() {
+        return Optional.ofNullable(this.ignoreNulls);
+    }
     /**
      * @return (string) - The input column from which the sample variance is computed
      * 
@@ -34,13 +49,21 @@ public final class GetFeatureEngineeringFeaturesFeatureFunctionAggregationFuncti
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean ignoreNulls;
         private String input;
         public Builder() {}
         public Builder(GetFeatureEngineeringFeaturesFeatureFunctionAggregationFunctionFirst defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.ignoreNulls = defaults.ignoreNulls;
     	      this.input = defaults.input;
         }
 
+        @CustomType.Setter
+        public Builder ignoreNulls(@Nullable Boolean ignoreNulls) {
+
+            this.ignoreNulls = ignoreNulls;
+            return this;
+        }
         @CustomType.Setter
         public Builder input(String input) {
             if (input == null) {
@@ -51,6 +74,7 @@ public final class GetFeatureEngineeringFeaturesFeatureFunctionAggregationFuncti
         }
         public GetFeatureEngineeringFeaturesFeatureFunctionAggregationFunctionFirst build() {
             final var _resultValue = new GetFeatureEngineeringFeaturesFeatureFunctionAggregationFunctionFirst();
+            _resultValue.ignoreNulls = ignoreNulls;
             _resultValue.input = input;
             return _resultValue;
         }

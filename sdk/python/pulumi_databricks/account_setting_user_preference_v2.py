@@ -28,8 +28,14 @@ class AccountSettingUserPreferenceV2Args:
         """
         The set of arguments for constructing a AccountSettingUserPreferenceV2 resource.
 
-        :param pulumi.Input[_builtins.str] name: Name of the setting
-        :param pulumi.Input[_builtins.str] user_id: User ID of the user
+        :param pulumi.Input['AccountSettingUserPreferenceV2BooleanValArgs'] boolean_val: Holds the value that the user set for a boolean preference. Each preference uses either
+               `boolean_val` or `string_val`, depending on its type. Responses omit the user-set value when
+               the user has not set one
+        :param pulumi.Input[_builtins.str] name: Identifies the user preference. The "List user preferences and their metadata" method returns
+               the valid names
+        :param pulumi.Input['AccountSettingUserPreferenceV2StringValArgs'] string_val: Holds the value that the user set for a string preference
+        :param pulumi.Input[_builtins.str] user_id: Identifies the user that the preference belongs to. The value is the numeric account user ID
+               that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
         """
         if boolean_val is not None:
             pulumi.set(__self__, "boolean_val", boolean_val)
@@ -43,6 +49,11 @@ class AccountSettingUserPreferenceV2Args:
     @_builtins.property
     @pulumi.getter(name="booleanVal")
     def boolean_val(self) -> pulumi.Input[Optional['AccountSettingUserPreferenceV2BooleanValArgs']]:
+        """
+        Holds the value that the user set for a boolean preference. Each preference uses either
+        `boolean_val` or `string_val`, depending on its type. Responses omit the user-set value when
+        the user has not set one
+        """
         return pulumi.get(self, "boolean_val")
 
     @boolean_val.setter
@@ -53,7 +64,8 @@ class AccountSettingUserPreferenceV2Args:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the setting
+        Identifies the user preference. The "List user preferences and their metadata" method returns
+        the valid names
         """
         return pulumi.get(self, "name")
 
@@ -64,6 +76,9 @@ class AccountSettingUserPreferenceV2Args:
     @_builtins.property
     @pulumi.getter(name="stringVal")
     def string_val(self) -> pulumi.Input[Optional['AccountSettingUserPreferenceV2StringValArgs']]:
+        """
+        Holds the value that the user set for a string preference
+        """
         return pulumi.get(self, "string_val")
 
     @string_val.setter
@@ -74,7 +89,8 @@ class AccountSettingUserPreferenceV2Args:
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        User ID of the user
+        Identifies the user that the preference belongs to. The value is the numeric account user ID
+        that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
         """
         return pulumi.get(self, "user_id")
 
@@ -95,10 +111,18 @@ class _AccountSettingUserPreferenceV2State:
         """
         Input properties used for looking up and filtering AccountSettingUserPreferenceV2 resources.
 
-        :param pulumi.Input['AccountSettingUserPreferenceV2EffectiveBooleanValArgs'] effective_boolean_val: (BooleanMessage)
-        :param pulumi.Input['AccountSettingUserPreferenceV2EffectiveStringValArgs'] effective_string_val: (StringMessage)
-        :param pulumi.Input[_builtins.str] name: Name of the setting
-        :param pulumi.Input[_builtins.str] user_id: User ID of the user
+        :param pulumi.Input['AccountSettingUserPreferenceV2BooleanValArgs'] boolean_val: Holds the value that the user set for a boolean preference. Each preference uses either
+               `boolean_val` or `string_val`, depending on its type. Responses omit the user-set value when
+               the user has not set one
+        :param pulumi.Input['AccountSettingUserPreferenceV2EffectiveBooleanValArgs'] effective_boolean_val: (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+               user-set value and the preference's policy, so it can differ from `boolean_val`. When the user
+               has not set a value, it reflects the preference's default
+        :param pulumi.Input['AccountSettingUserPreferenceV2EffectiveStringValArgs'] effective_string_val: (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
+        :param pulumi.Input[_builtins.str] name: Identifies the user preference. The "List user preferences and their metadata" method returns
+               the valid names
+        :param pulumi.Input['AccountSettingUserPreferenceV2StringValArgs'] string_val: Holds the value that the user set for a string preference
+        :param pulumi.Input[_builtins.str] user_id: Identifies the user that the preference belongs to. The value is the numeric account user ID
+               that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
         """
         if boolean_val is not None:
             pulumi.set(__self__, "boolean_val", boolean_val)
@@ -116,6 +140,11 @@ class _AccountSettingUserPreferenceV2State:
     @_builtins.property
     @pulumi.getter(name="booleanVal")
     def boolean_val(self) -> pulumi.Input[Optional['AccountSettingUserPreferenceV2BooleanValArgs']]:
+        """
+        Holds the value that the user set for a boolean preference. Each preference uses either
+        `boolean_val` or `string_val`, depending on its type. Responses omit the user-set value when
+        the user has not set one
+        """
         return pulumi.get(self, "boolean_val")
 
     @boolean_val.setter
@@ -126,7 +155,9 @@ class _AccountSettingUserPreferenceV2State:
     @pulumi.getter(name="effectiveBooleanVal")
     def effective_boolean_val(self) -> pulumi.Input[Optional['AccountSettingUserPreferenceV2EffectiveBooleanValArgs']]:
         """
-        (BooleanMessage)
+        (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+        user-set value and the preference's policy, so it can differ from `boolean_val`. When the user
+        has not set a value, it reflects the preference's default
         """
         return pulumi.get(self, "effective_boolean_val")
 
@@ -138,7 +169,7 @@ class _AccountSettingUserPreferenceV2State:
     @pulumi.getter(name="effectiveStringVal")
     def effective_string_val(self) -> pulumi.Input[Optional['AccountSettingUserPreferenceV2EffectiveStringValArgs']]:
         """
-        (StringMessage)
+        (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
         """
         return pulumi.get(self, "effective_string_val")
 
@@ -150,7 +181,8 @@ class _AccountSettingUserPreferenceV2State:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the setting
+        Identifies the user preference. The "List user preferences and their metadata" method returns
+        the valid names
         """
         return pulumi.get(self, "name")
 
@@ -161,6 +193,9 @@ class _AccountSettingUserPreferenceV2State:
     @_builtins.property
     @pulumi.getter(name="stringVal")
     def string_val(self) -> pulumi.Input[Optional['AccountSettingUserPreferenceV2StringValArgs']]:
+        """
+        Holds the value that the user set for a string preference
+        """
         return pulumi.get(self, "string_val")
 
     @string_val.setter
@@ -171,7 +206,8 @@ class _AccountSettingUserPreferenceV2State:
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        User ID of the user
+        Identifies the user that the preference belongs to. The value is the numeric account user ID
+        that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
         """
         return pulumi.get(self, "user_id")
 
@@ -233,8 +269,14 @@ class AccountSettingUserPreferenceV2(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] name: Name of the setting
-        :param pulumi.Input[_builtins.str] user_id: User ID of the user
+        :param pulumi.Input[Union['AccountSettingUserPreferenceV2BooleanValArgs', 'AccountSettingUserPreferenceV2BooleanValArgsDict', 'outputs.AccountSettingUserPreferenceV2BooleanVal']] boolean_val: Holds the value that the user set for a boolean preference. Each preference uses either
+               `boolean_val` or `string_val`, depending on its type. Responses omit the user-set value when
+               the user has not set one
+        :param pulumi.Input[_builtins.str] name: Identifies the user preference. The "List user preferences and their metadata" method returns
+               the valid names
+        :param pulumi.Input[Union['AccountSettingUserPreferenceV2StringValArgs', 'AccountSettingUserPreferenceV2StringValArgsDict', 'outputs.AccountSettingUserPreferenceV2StringVal']] string_val: Holds the value that the user set for a string preference
+        :param pulumi.Input[_builtins.str] user_id: Identifies the user that the preference belongs to. The value is the numeric account user ID
+               that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
         """
         ...
     @overload
@@ -339,10 +381,18 @@ class AccountSettingUserPreferenceV2(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['AccountSettingUserPreferenceV2EffectiveBooleanValArgs', 'AccountSettingUserPreferenceV2EffectiveBooleanValArgsDict', 'outputs.AccountSettingUserPreferenceV2EffectiveBooleanVal']] effective_boolean_val: (BooleanMessage)
-        :param pulumi.Input[Union['AccountSettingUserPreferenceV2EffectiveStringValArgs', 'AccountSettingUserPreferenceV2EffectiveStringValArgsDict', 'outputs.AccountSettingUserPreferenceV2EffectiveStringVal']] effective_string_val: (StringMessage)
-        :param pulumi.Input[_builtins.str] name: Name of the setting
-        :param pulumi.Input[_builtins.str] user_id: User ID of the user
+        :param pulumi.Input[Union['AccountSettingUserPreferenceV2BooleanValArgs', 'AccountSettingUserPreferenceV2BooleanValArgsDict', 'outputs.AccountSettingUserPreferenceV2BooleanVal']] boolean_val: Holds the value that the user set for a boolean preference. Each preference uses either
+               `boolean_val` or `string_val`, depending on its type. Responses omit the user-set value when
+               the user has not set one
+        :param pulumi.Input[Union['AccountSettingUserPreferenceV2EffectiveBooleanValArgs', 'AccountSettingUserPreferenceV2EffectiveBooleanValArgsDict', 'outputs.AccountSettingUserPreferenceV2EffectiveBooleanVal']] effective_boolean_val: (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+               user-set value and the preference's policy, so it can differ from `boolean_val`. When the user
+               has not set a value, it reflects the preference's default
+        :param pulumi.Input[Union['AccountSettingUserPreferenceV2EffectiveStringValArgs', 'AccountSettingUserPreferenceV2EffectiveStringValArgsDict', 'outputs.AccountSettingUserPreferenceV2EffectiveStringVal']] effective_string_val: (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
+        :param pulumi.Input[_builtins.str] name: Identifies the user preference. The "List user preferences and their metadata" method returns
+               the valid names
+        :param pulumi.Input[Union['AccountSettingUserPreferenceV2StringValArgs', 'AccountSettingUserPreferenceV2StringValArgsDict', 'outputs.AccountSettingUserPreferenceV2StringVal']] string_val: Holds the value that the user set for a string preference
+        :param pulumi.Input[_builtins.str] user_id: Identifies the user that the preference belongs to. The value is the numeric account user ID
+               that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -377,13 +427,20 @@ class AccountSettingUserPreferenceV2(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="booleanVal")
     def boolean_val(self) -> pulumi.Output[Optional['outputs.AccountSettingUserPreferenceV2BooleanVal']]:
+        """
+        Holds the value that the user set for a boolean preference. Each preference uses either
+        `boolean_val` or `string_val`, depending on its type. Responses omit the user-set value when
+        the user has not set one
+        """
         return pulumi.get(self, "boolean_val")
 
     @_builtins.property
     @pulumi.getter(name="effectiveBooleanVal")
     def effective_boolean_val(self) -> pulumi.Output['outputs.AccountSettingUserPreferenceV2EffectiveBooleanVal']:
         """
-        (BooleanMessage)
+        (BooleanMessage) - Holds the value that takes effect for a boolean preference. The server evaluates it from the
+        user-set value and the preference's policy, so it can differ from `boolean_val`. When the user
+        has not set a value, it reflects the preference's default
         """
         return pulumi.get(self, "effective_boolean_val")
 
@@ -391,7 +448,7 @@ class AccountSettingUserPreferenceV2(pulumi.CustomResource):
     @pulumi.getter(name="effectiveStringVal")
     def effective_string_val(self) -> pulumi.Output['outputs.AccountSettingUserPreferenceV2EffectiveStringVal']:
         """
-        (StringMessage)
+        (StringMessage) - Holds the value that takes effect for a string preference, as evaluated by the server
         """
         return pulumi.get(self, "effective_string_val")
 
@@ -399,20 +456,25 @@ class AccountSettingUserPreferenceV2(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of the setting
+        Identifies the user preference. The "List user preferences and their metadata" method returns
+        the valid names
         """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="stringVal")
     def string_val(self) -> pulumi.Output[Optional['outputs.AccountSettingUserPreferenceV2StringVal']]:
+        """
+        Holds the value that the user set for a string preference
+        """
         return pulumi.get(self, "string_val")
 
     @_builtins.property
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        User ID of the user
+        Identifies the user that the preference belongs to. The value is the numeric account user ID
+        that the Account Users API (https://docs.databricks.com/api/account/accountusersv2/list) returns
         """
         return pulumi.get(self, "user_id")
 

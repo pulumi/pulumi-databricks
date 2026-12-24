@@ -16,11 +16,11 @@ namespace Pulumi.Databricks
         /// 
         /// [API Documentation](https://docs.databricks.com/api/workspace/settingsv2)
         /// 
-        /// This data source can be used to get a single account setting.
+        /// This data source can be used to get a single workspace setting.
         /// 
         /// ## Example Usage
         /// 
-        /// Referring to a setting by id
+        /// Referring to a setting by name
         /// ```csharp
         /// using System.Collections.Generic;
         /// using System.Linq;
@@ -32,10 +32,6 @@ namespace Pulumi.Databricks
         ///     var @this = Databricks.GetWorkspaceSettingV2.Invoke(new()
         ///     {
         ///         Name = "llm_proxy_partner_powered",
-        ///         BooleanVal = 
-        ///         {
-        ///             { "value", false },
-        ///         },
         ///     });
         /// 
         /// });
@@ -49,11 +45,11 @@ namespace Pulumi.Databricks
         /// 
         /// [API Documentation](https://docs.databricks.com/api/workspace/settingsv2)
         /// 
-        /// This data source can be used to get a single account setting.
+        /// This data source can be used to get a single workspace setting.
         /// 
         /// ## Example Usage
         /// 
-        /// Referring to a setting by id
+        /// Referring to a setting by name
         /// ```csharp
         /// using System.Collections.Generic;
         /// using System.Linq;
@@ -65,10 +61,6 @@ namespace Pulumi.Databricks
         ///     var @this = Databricks.GetWorkspaceSettingV2.Invoke(new()
         ///     {
         ///         Name = "llm_proxy_partner_powered",
-        ///         BooleanVal = 
-        ///         {
-        ///             { "value", false },
-        ///         },
         ///     });
         /// 
         /// });
@@ -82,11 +74,11 @@ namespace Pulumi.Databricks
         /// 
         /// [API Documentation](https://docs.databricks.com/api/workspace/settingsv2)
         /// 
-        /// This data source can be used to get a single account setting.
+        /// This data source can be used to get a single workspace setting.
         /// 
         /// ## Example Usage
         /// 
-        /// Referring to a setting by id
+        /// Referring to a setting by name
         /// ```csharp
         /// using System.Collections.Generic;
         /// using System.Linq;
@@ -98,10 +90,6 @@ namespace Pulumi.Databricks
         ///     var @this = Databricks.GetWorkspaceSettingV2.Invoke(new()
         ///     {
         ///         Name = "llm_proxy_partner_powered",
-        ///         BooleanVal = 
-        ///         {
-        ///             { "value", false },
-        ///         },
         ///     });
         /// 
         /// });
@@ -115,7 +103,7 @@ namespace Pulumi.Databricks
     public sealed class GetWorkspaceSettingV2Args : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Name of the setting
+        /// Name of the setting. The settings metadata endpoint lists the names available at each scope
         /// </summary>
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
@@ -135,7 +123,7 @@ namespace Pulumi.Databricks
     public sealed class GetWorkspaceSettingV2InvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Name of the setting
+        /// Name of the setting. The settings metadata endpoint lists the names available at each scope
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -217,6 +205,10 @@ namespace Pulumi.Databricks
         /// </summary>
         public readonly Outputs.GetWorkspaceSettingV2EffectivePersonalComputeResult EffectivePersonalCompute;
         /// <summary>
+        /// (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+        /// </summary>
+        public readonly Outputs.GetWorkspaceSettingV2EffectiveRepoAllowlistPermissionResult EffectiveRepoAllowlistPermission;
+        /// <summary>
         /// (RestrictWorkspaceAdminsMessage) - Effective setting value for RestrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
         /// </summary>
         public readonly Outputs.GetWorkspaceSettingV2EffectiveRestrictWorkspaceAdminsResult EffectiveRestrictWorkspaceAdmins;
@@ -224,6 +216,10 @@ namespace Pulumi.Databricks
         /// (StringMessage) - Effective setting value for string type setting. This is the final effective value of setting. To set a value use string_val
         /// </summary>
         public readonly Outputs.GetWorkspaceSettingV2EffectiveStringValResult EffectiveStringVal;
+        /// <summary>
+        /// (DashboardTheme) - Effective setting value for the WorkspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+        /// </summary>
+        public readonly Outputs.GetWorkspaceSettingV2EffectiveWorkspaceDashboardThemeResult EffectiveWorkspaceDashboardTheme;
         /// <summary>
         /// (WorkspaceLabelMessage) - Effective setting value for WorkspaceLabel setting. This is the final effective value of setting. To set a value use workspace_label
         /// </summary>
@@ -233,7 +229,7 @@ namespace Pulumi.Databricks
         /// </summary>
         public readonly Outputs.GetWorkspaceSettingV2IntegerValResult IntegerVal;
         /// <summary>
-        /// (string) - Name of the setting
+        /// (string) - Name of the setting. The settings metadata endpoint lists the names available at each scope
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -246,6 +242,10 @@ namespace Pulumi.Databricks
         public readonly Outputs.GetWorkspaceSettingV2PersonalComputeResult PersonalCompute;
         public readonly Outputs.GetWorkspaceSettingV2ProviderConfigResult? ProviderConfig;
         /// <summary>
+        /// (ReposAllowListPermissionMessage) - Saved Git folder allowlist permission. Check EffectiveRepoAllowlistPermission for the evaluated value
+        /// </summary>
+        public readonly Outputs.GetWorkspaceSettingV2RepoAllowlistPermissionResult RepoAllowlistPermission;
+        /// <summary>
         /// (RestrictWorkspaceAdminsMessage) - Setting value for RestrictWorkspaceAdmins setting. This is the setting value set by consumers, check EffectiveRestrictWorkspaceAdmins for final setting value
         /// </summary>
         public readonly Outputs.GetWorkspaceSettingV2RestrictWorkspaceAdminsResult RestrictWorkspaceAdmins;
@@ -253,6 +253,10 @@ namespace Pulumi.Databricks
         /// (StringMessage) - Setting value for string type setting. This is the setting value set by consumers, check EffectiveStringVal for final setting value
         /// </summary>
         public readonly Outputs.GetWorkspaceSettingV2StringValResult StringVal;
+        /// <summary>
+        /// (DashboardTheme) - Setting value for the WorkspaceDashboardTheme setting. This is the setting value set by consumers. Check EffectiveWorkspaceDashboardTheme for the final setting value
+        /// </summary>
+        public readonly Outputs.GetWorkspaceSettingV2WorkspaceDashboardThemeResult WorkspaceDashboardTheme;
         /// <summary>
         /// (WorkspaceLabelMessage) - Setting value for WorkspaceLabel setting. This is the setting value set by consumers, check EffectiveWorkspaceLabel for final setting value
         /// </summary>
@@ -290,9 +294,13 @@ namespace Pulumi.Databricks
 
             Outputs.GetWorkspaceSettingV2EffectivePersonalComputeResult effectivePersonalCompute,
 
+            Outputs.GetWorkspaceSettingV2EffectiveRepoAllowlistPermissionResult effectiveRepoAllowlistPermission,
+
             Outputs.GetWorkspaceSettingV2EffectiveRestrictWorkspaceAdminsResult effectiveRestrictWorkspaceAdmins,
 
             Outputs.GetWorkspaceSettingV2EffectiveStringValResult effectiveStringVal,
+
+            Outputs.GetWorkspaceSettingV2EffectiveWorkspaceDashboardThemeResult effectiveWorkspaceDashboardTheme,
 
             Outputs.GetWorkspaceSettingV2EffectiveWorkspaceLabelResult effectiveWorkspaceLabel,
 
@@ -306,9 +314,13 @@ namespace Pulumi.Databricks
 
             Outputs.GetWorkspaceSettingV2ProviderConfigResult? providerConfig,
 
+            Outputs.GetWorkspaceSettingV2RepoAllowlistPermissionResult repoAllowlistPermission,
+
             Outputs.GetWorkspaceSettingV2RestrictWorkspaceAdminsResult restrictWorkspaceAdmins,
 
             Outputs.GetWorkspaceSettingV2StringValResult stringVal,
+
+            Outputs.GetWorkspaceSettingV2WorkspaceDashboardThemeResult workspaceDashboardTheme,
 
             Outputs.GetWorkspaceSettingV2WorkspaceLabelResult workspaceLabel)
         {
@@ -327,16 +339,20 @@ namespace Pulumi.Databricks
             EffectiveIntegerVal = effectiveIntegerVal;
             EffectiveOperationalEmailCustomRecipient = effectiveOperationalEmailCustomRecipient;
             EffectivePersonalCompute = effectivePersonalCompute;
+            EffectiveRepoAllowlistPermission = effectiveRepoAllowlistPermission;
             EffectiveRestrictWorkspaceAdmins = effectiveRestrictWorkspaceAdmins;
             EffectiveStringVal = effectiveStringVal;
+            EffectiveWorkspaceDashboardTheme = effectiveWorkspaceDashboardTheme;
             EffectiveWorkspaceLabel = effectiveWorkspaceLabel;
             IntegerVal = integerVal;
             Name = name;
             OperationalEmailCustomRecipient = operationalEmailCustomRecipient;
             PersonalCompute = personalCompute;
             ProviderConfig = providerConfig;
+            RepoAllowlistPermission = repoAllowlistPermission;
             RestrictWorkspaceAdmins = restrictWorkspaceAdmins;
             StringVal = stringVal;
+            WorkspaceDashboardTheme = workspaceDashboardTheme;
             WorkspaceLabel = workspaceLabel;
         }
     }

@@ -14,6 +14,7 @@ import com.pulumi.databricks.outputs.AppActiveDeployment;
 import com.pulumi.databricks.outputs.AppAppStatus;
 import com.pulumi.databricks.outputs.AppComputeStatus;
 import com.pulumi.databricks.outputs.AppDefaultGitSource;
+import com.pulumi.databricks.outputs.AppEffectiveResource;
 import com.pulumi.databricks.outputs.AppGitRepository;
 import com.pulumi.databricks.outputs.AppGitSource;
 import com.pulumi.databricks.outputs.AppPendingDeployment;
@@ -32,7 +33,7 @@ import javax.annotation.Nullable;
  * 
  * [Databricks Apps](https://docs.databricks.com/en/dev-tools/databricks-apps/index.html) run directly on a customer&#39;s Databricks instance, integrate with their data, use and extend Databricks services, and enable users to interact through single sign-on. This resource creates the application but does not handle app deployment, which should be handled separately as part of your CI/CD pipeline.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  * ## Example Usage
  * 
@@ -94,15 +95,6 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ## Related Resources
- * 
- * The following resources are used in the same context:
- * 
- * * databricks.SqlEndpoint to manage Databricks SQL [Endpoints](https://docs.databricks.com/sql/admin/sql-endpoints.html).
- * * databricks.ModelServing to serve this model on a Databricks serving endpoint.
- * * databricks.Secret to manage [secrets](https://docs.databricks.com/security/secrets/index.html#secrets-user-guide) in Databricks workspace.
- * * databricks.Job to manage [Databricks Jobs](https://docs.databricks.com/jobs.html) to run non-interactive code.
- * 
  */
 @ResourceType(type="databricks:index/app:App")
 public class App extends com.pulumi.resources.CustomResource {
@@ -148,27 +140,43 @@ public class App extends com.pulumi.resources.CustomResource {
     public Output<Optional<String>> budgetPolicyId() {
         return Codegen.optional(this.budgetPolicyId);
     }
+    /**
+     * Maximum number of app instances the app is configured to run. Must be set together with `computeMinInstances`. Omitting both disables horizontal scaling.
+     * 
+     */
     @Export(name="computeMaxInstances", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> computeMaxInstances;
 
+    /**
+     * @return Maximum number of app instances the app is configured to run. Must be set together with `computeMinInstances`. Omitting both disables horizontal scaling.
+     * 
+     */
     public Output<Optional<Integer>> computeMaxInstances() {
         return Codegen.optional(this.computeMaxInstances);
     }
+    /**
+     * Minimum number of app instances the app is configured to run. Must be set together with `computeMaxInstances`.
+     * 
+     */
     @Export(name="computeMinInstances", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> computeMinInstances;
 
+    /**
+     * @return Minimum number of app instances the app is configured to run. Must be set together with `computeMaxInstances`.
+     * 
+     */
     public Output<Optional<Integer>> computeMinInstances() {
         return Codegen.optional(this.computeMinInstances);
     }
     /**
-     * A string specifying compute size for the App. Possible values are `MEDIUM`, `LARGE`.
+     * A string specifying compute size for the App. Possible values are `MEDIUM`, `LARGE`. If omitted, the app uses `MEDIUM`.
      * 
      */
     @Export(name="computeSize", refs={String.class}, tree="[0]")
     private Output<String> computeSize;
 
     /**
-     * @return A string specifying compute size for the App. Possible values are `MEDIUM`, `LARGE`.
+     * @return A string specifying compute size for the App. Possible values are `MEDIUM`, `LARGE`. If omitted, the app uses `MEDIUM`.
      * 
      */
     public Output<String> computeSize() {
@@ -187,6 +195,12 @@ public class App extends com.pulumi.resources.CustomResource {
      */
     public Output<AppComputeStatus> computeStatus() {
         return this.computeStatus;
+    }
+    @Export(name="computeType", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> computeType;
+
+    public Output<Optional<String>> computeType() {
+        return Codegen.optional(this.computeType);
     }
     /**
      * The creation time of the deployment.
@@ -263,6 +277,18 @@ public class App extends com.pulumi.resources.CustomResource {
      */
     public Output<String> effectiveBudgetPolicyId() {
         return this.effectiveBudgetPolicyId;
+    }
+    @Export(name="effectiveComputeType", refs={String.class}, tree="[0]")
+    private Output<String> effectiveComputeType;
+
+    public Output<String> effectiveComputeType() {
+        return this.effectiveComputeType;
+    }
+    @Export(name="effectiveResources", refs={List.class,AppEffectiveResource.class}, tree="[0,1]")
+    private Output<List<AppEffectiveResource>> effectiveResources;
+
+    public Output<List<AppEffectiveResource>> effectiveResources() {
+        return this.effectiveResources;
     }
     /**
      * The effective usage policy ID.
@@ -388,9 +414,17 @@ public class App extends com.pulumi.resources.CustomResource {
     public Output<AppPendingDeployment> pendingDeployment() {
         return this.pendingDeployment;
     }
+    /**
+     * Configure the provider for management through account provider. It is an attribute, set as `providerConfig = { workspaceId = &#34;&lt;workspace-id&gt;&#34; }`, and consists of the following fields:
+     * 
+     */
     @Export(name="providerConfig", refs={AppProviderConfig.class}, tree="[0]")
     private Output<AppProviderConfig> providerConfig;
 
+    /**
+     * @return Configure the provider for management through account provider. It is an attribute, set as `providerConfig = { workspaceId = &#34;&lt;workspace-id&gt;&#34; }`, and consists of the following fields:
+     * 
+     */
     public Output<AppProviderConfig> providerConfig() {
         return this.providerConfig;
     }
@@ -483,6 +517,34 @@ public class App extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<List<AppTelemetryExportDestination>>> telemetryExportDestinations() {
         return Codegen.optional(this.telemetryExportDestinations);
+    }
+    /**
+     * The MD5 hash of the file in `thumbnailPath` that was last uploaded as the app&#39;s thumbnail.
+     * 
+     */
+    @Export(name="thumbnailMd5", refs={String.class}, tree="[0]")
+    private Output<String> thumbnailMd5;
+
+    /**
+     * @return The MD5 hash of the file in `thumbnailPath` that was last uploaded as the app&#39;s thumbnail.
+     * 
+     */
+    public Output<String> thumbnailMd5() {
+        return this.thumbnailMd5;
+    }
+    /**
+     * Path to a local PNG or JPEG file of at most 250 KB to show as the app&#39;s thumbnail in the Apps UI. The provider checks the file the way the Apps UI does and rejects other files at plan time, or at apply time if the file doesn&#39;t exist yet when Pulumi plans, for example because another resource writes it. The image can&#39;t be read back from the service, so the provider keeps the file&#39;s MD5 hash in `thumbnailMd5` and uploads the file again when its content changes; changes made to the thumbnail outside of Pulumi aren&#39;t detected. Removing the argument deletes the thumbnail.
+     * 
+     */
+    @Export(name="thumbnailPath", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> thumbnailPath;
+
+    /**
+     * @return Path to a local PNG or JPEG file of at most 250 KB to show as the app&#39;s thumbnail in the Apps UI. The provider checks the file the way the Apps UI does and rejects other files at plan time, or at apply time if the file doesn&#39;t exist yet when Pulumi plans, for example because another resource writes it. The image can&#39;t be read back from the service, so the provider keeps the file&#39;s MD5 hash in `thumbnailMd5` and uploads the file again when its content changes; changes made to the thumbnail outside of Pulumi aren&#39;t detected. Removing the argument deletes the thumbnail.
+     * 
+     */
+    public Output<Optional<String>> thumbnailPath() {
+        return Codegen.optional(this.thumbnailPath);
     }
     /**
      * The URL of the thumbnail image for the app.

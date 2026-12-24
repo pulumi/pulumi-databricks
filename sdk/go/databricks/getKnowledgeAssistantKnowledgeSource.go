@@ -45,25 +45,29 @@ type LookupKnowledgeAssistantKnowledgeSourceResult struct {
 	// Required when creating a Knowledge Source.
 	// When updating a Knowledge Source, optional unless included in update_mask
 	DisplayName string `pulumi:"displayName"`
-	// (FileTableSpec)
+	// (FileTableSpec) - Specification for a Unity Catalog table that contains file content
 	FileTable GetKnowledgeAssistantKnowledgeSourceFileTable `pulumi:"fileTable"`
-	// (FilesSpec)
+	// (FilesSpec) - Specification for a Unity Catalog volume path that contains files
 	Files GetKnowledgeAssistantKnowledgeSourceFiles `pulumi:"files"`
-	// (string)
+	// (string) - The ID of the knowledge source. It is the last segment of `name`
 	Id string `pulumi:"id"`
-	// (IndexSpec)
+	// (IndexSpec) - Specification for a Vector Search index source
 	Index GetKnowledgeAssistantKnowledgeSourceIndex `pulumi:"index"`
-	// (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+	// (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+	// been ingested. The server sets this field as ingestion progresses; it is not the time
+	// the source was created
 	KnowledgeCutoffTime string `pulumi:"knowledgeCutoffTime"`
 	// (string) - Full resource name:
 	// knowledge-assistants/{knowledge_assistant_id}/knowledge-sources/{knowledge_source_id}
 	Name           string                                              `pulumi:"name"`
 	ProviderConfig *GetKnowledgeAssistantKnowledgeSourceProviderConfig `pulumi:"providerConfig"`
 	// (string) - The type of the source: "index", "files", or "fileTable".
+	// It must match the spec field that is set in the same request.
 	// Required when creating a Knowledge Source.
 	// When updating a Knowledge Source, this field is ignored
 	SourceType string `pulumi:"sourceType"`
-	// (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+	// (string) - The ingestion state of the knowledge source.
+	// The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
 	State string `pulumi:"state"`
 }
 
@@ -119,33 +123,35 @@ func (o LookupKnowledgeAssistantKnowledgeSourceResultOutput) DisplayName() pulum
 	return o.ApplyT(func(v LookupKnowledgeAssistantKnowledgeSourceResult) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// (FileTableSpec)
+// (FileTableSpec) - Specification for a Unity Catalog table that contains file content
 func (o LookupKnowledgeAssistantKnowledgeSourceResultOutput) FileTable() GetKnowledgeAssistantKnowledgeSourceFileTableOutput {
 	return o.ApplyT(func(v LookupKnowledgeAssistantKnowledgeSourceResult) GetKnowledgeAssistantKnowledgeSourceFileTable {
 		return v.FileTable
 	}).(GetKnowledgeAssistantKnowledgeSourceFileTableOutput)
 }
 
-// (FilesSpec)
+// (FilesSpec) - Specification for a Unity Catalog volume path that contains files
 func (o LookupKnowledgeAssistantKnowledgeSourceResultOutput) Files() GetKnowledgeAssistantKnowledgeSourceFilesOutput {
 	return o.ApplyT(func(v LookupKnowledgeAssistantKnowledgeSourceResult) GetKnowledgeAssistantKnowledgeSourceFiles {
 		return v.Files
 	}).(GetKnowledgeAssistantKnowledgeSourceFilesOutput)
 }
 
-// (string)
+// (string) - The ID of the knowledge source. It is the last segment of `name`
 func (o LookupKnowledgeAssistantKnowledgeSourceResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKnowledgeAssistantKnowledgeSourceResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (IndexSpec)
+// (IndexSpec) - Specification for a Vector Search index source
 func (o LookupKnowledgeAssistantKnowledgeSourceResultOutput) Index() GetKnowledgeAssistantKnowledgeSourceIndexOutput {
 	return o.ApplyT(func(v LookupKnowledgeAssistantKnowledgeSourceResult) GetKnowledgeAssistantKnowledgeSourceIndex {
 		return v.Index
 	}).(GetKnowledgeAssistantKnowledgeSourceIndexOutput)
 }
 
-// (string) - Timestamp representing the cutoff before which content in this knowledge source is being ingested
+// (string) - The ingestion cutoff: the timestamp through which content in this knowledge source has
+// been ingested. The server sets this field as ingestion progresses; it is not the time
+// the source was created
 func (o LookupKnowledgeAssistantKnowledgeSourceResultOutput) KnowledgeCutoffTime() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKnowledgeAssistantKnowledgeSourceResult) string { return v.KnowledgeCutoffTime }).(pulumi.StringOutput)
 }
@@ -163,13 +169,15 @@ func (o LookupKnowledgeAssistantKnowledgeSourceResultOutput) ProviderConfig() Ge
 }
 
 // (string) - The type of the source: "index", "files", or "fileTable".
+// It must match the spec field that is set in the same request.
 // Required when creating a Knowledge Source.
 // When updating a Knowledge Source, this field is ignored
 func (o LookupKnowledgeAssistantKnowledgeSourceResultOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKnowledgeAssistantKnowledgeSourceResult) string { return v.SourceType }).(pulumi.StringOutput)
 }
 
-// (string) - Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
+// (string) - The ingestion state of the knowledge source.
+// The server sets this field as it ingests the source's content. Possible values are: `FAILED_UPDATE`, `UPDATED`, `UPDATING`
 func (o LookupKnowledgeAssistantKnowledgeSourceResultOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKnowledgeAssistantKnowledgeSourceResult) string { return v.State }).(pulumi.StringOutput)
 }

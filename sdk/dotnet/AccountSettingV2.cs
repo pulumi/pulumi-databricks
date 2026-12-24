@@ -137,6 +137,12 @@ namespace Pulumi.Databricks
         public Output<Outputs.AccountSettingV2EffectivePersonalCompute?> EffectivePersonalCompute { get; private set; } = null!;
 
         /// <summary>
+        /// (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+        /// </summary>
+        [Output("effectiveRepoAllowlistPermission")]
+        public Output<Outputs.AccountSettingV2EffectiveRepoAllowlistPermission> EffectiveRepoAllowlistPermission { get; private set; } = null!;
+
+        /// <summary>
         /// Effective setting value for RestrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
         /// </summary>
         [Output("effectiveRestrictWorkspaceAdmins")]
@@ -147,6 +153,12 @@ namespace Pulumi.Databricks
         /// </summary>
         [Output("effectiveStringVal")]
         public Output<Outputs.AccountSettingV2EffectiveStringVal> EffectiveStringVal { get; private set; } = null!;
+
+        /// <summary>
+        /// (DashboardTheme) - Effective setting value for the WorkspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+        /// </summary>
+        [Output("effectiveWorkspaceDashboardTheme")]
+        public Output<Outputs.AccountSettingV2EffectiveWorkspaceDashboardTheme> EffectiveWorkspaceDashboardTheme { get; private set; } = null!;
 
         /// <summary>
         /// Effective setting value for WorkspaceLabel setting. This is the final effective value of setting. To set a value use workspace_label
@@ -161,7 +173,7 @@ namespace Pulumi.Databricks
         public Output<Outputs.AccountSettingV2IntegerVal?> IntegerVal { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the setting
+        /// Name of the setting. The settings metadata endpoint lists the names available at each scope
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -179,6 +191,12 @@ namespace Pulumi.Databricks
         public Output<Outputs.AccountSettingV2PersonalCompute?> PersonalCompute { get; private set; } = null!;
 
         /// <summary>
+        /// Saved Git folder allowlist permission. Check EffectiveRepoAllowlistPermission for the evaluated value
+        /// </summary>
+        [Output("repoAllowlistPermission")]
+        public Output<Outputs.AccountSettingV2RepoAllowlistPermission?> RepoAllowlistPermission { get; private set; } = null!;
+
+        /// <summary>
         /// Setting value for RestrictWorkspaceAdmins setting. This is the setting value set by consumers, check EffectiveRestrictWorkspaceAdmins for final setting value
         /// </summary>
         [Output("restrictWorkspaceAdmins")]
@@ -189,6 +207,12 @@ namespace Pulumi.Databricks
         /// </summary>
         [Output("stringVal")]
         public Output<Outputs.AccountSettingV2StringVal?> StringVal { get; private set; } = null!;
+
+        /// <summary>
+        /// Setting value for the WorkspaceDashboardTheme setting. This is the setting value set by consumers. Check EffectiveWorkspaceDashboardTheme for the final setting value
+        /// </summary>
+        [Output("workspaceDashboardTheme")]
+        public Output<Outputs.AccountSettingV2WorkspaceDashboardTheme?> WorkspaceDashboardTheme { get; private set; } = null!;
 
         /// <summary>
         /// Setting value for WorkspaceLabel setting. This is the setting value set by consumers, check EffectiveWorkspaceLabel for final setting value
@@ -321,7 +345,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.AccountSettingV2IntegerValArgs>? IntegerVal { get; set; }
 
         /// <summary>
-        /// Name of the setting
+        /// Name of the setting. The settings metadata endpoint lists the names available at each scope
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -339,6 +363,12 @@ namespace Pulumi.Databricks
         public Input<Inputs.AccountSettingV2PersonalComputeArgs>? PersonalCompute { get; set; }
 
         /// <summary>
+        /// Saved Git folder allowlist permission. Check EffectiveRepoAllowlistPermission for the evaluated value
+        /// </summary>
+        [Input("repoAllowlistPermission")]
+        public Input<Inputs.AccountSettingV2RepoAllowlistPermissionArgs>? RepoAllowlistPermission { get; set; }
+
+        /// <summary>
         /// Setting value for RestrictWorkspaceAdmins setting. This is the setting value set by consumers, check EffectiveRestrictWorkspaceAdmins for final setting value
         /// </summary>
         [Input("restrictWorkspaceAdmins")]
@@ -349,6 +379,12 @@ namespace Pulumi.Databricks
         /// </summary>
         [Input("stringVal")]
         public Input<Inputs.AccountSettingV2StringValArgs>? StringVal { get; set; }
+
+        /// <summary>
+        /// Setting value for the WorkspaceDashboardTheme setting. This is the setting value set by consumers. Check EffectiveWorkspaceDashboardTheme for the final setting value
+        /// </summary>
+        [Input("workspaceDashboardTheme")]
+        public Input<Inputs.AccountSettingV2WorkspaceDashboardThemeArgs>? WorkspaceDashboardTheme { get; set; }
 
         /// <summary>
         /// Setting value for WorkspaceLabel setting. This is the setting value set by consumers, check EffectiveWorkspaceLabel for final setting value
@@ -455,6 +491,12 @@ namespace Pulumi.Databricks
         public Input<Inputs.AccountSettingV2EffectivePersonalComputeGetArgs>? EffectivePersonalCompute { get; set; }
 
         /// <summary>
+        /// (ReposAllowListPermissionMessage) - Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission
+        /// </summary>
+        [Input("effectiveRepoAllowlistPermission")]
+        public Input<Inputs.AccountSettingV2EffectiveRepoAllowlistPermissionGetArgs>? EffectiveRepoAllowlistPermission { get; set; }
+
+        /// <summary>
         /// Effective setting value for RestrictWorkspaceAdmins setting. This is the final effective value of setting. To set a value use restrict_workspace_admins
         /// </summary>
         [Input("effectiveRestrictWorkspaceAdmins")]
@@ -465,6 +507,12 @@ namespace Pulumi.Databricks
         /// </summary>
         [Input("effectiveStringVal")]
         public Input<Inputs.AccountSettingV2EffectiveStringValGetArgs>? EffectiveStringVal { get; set; }
+
+        /// <summary>
+        /// (DashboardTheme) - Effective setting value for the WorkspaceDashboardTheme setting. This is the final effective value of the setting. To set a value, use workspace_dashboard_theme
+        /// </summary>
+        [Input("effectiveWorkspaceDashboardTheme")]
+        public Input<Inputs.AccountSettingV2EffectiveWorkspaceDashboardThemeGetArgs>? EffectiveWorkspaceDashboardTheme { get; set; }
 
         /// <summary>
         /// Effective setting value for WorkspaceLabel setting. This is the final effective value of setting. To set a value use workspace_label
@@ -479,7 +527,7 @@ namespace Pulumi.Databricks
         public Input<Inputs.AccountSettingV2IntegerValGetArgs>? IntegerVal { get; set; }
 
         /// <summary>
-        /// Name of the setting
+        /// Name of the setting. The settings metadata endpoint lists the names available at each scope
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -497,6 +545,12 @@ namespace Pulumi.Databricks
         public Input<Inputs.AccountSettingV2PersonalComputeGetArgs>? PersonalCompute { get; set; }
 
         /// <summary>
+        /// Saved Git folder allowlist permission. Check EffectiveRepoAllowlistPermission for the evaluated value
+        /// </summary>
+        [Input("repoAllowlistPermission")]
+        public Input<Inputs.AccountSettingV2RepoAllowlistPermissionGetArgs>? RepoAllowlistPermission { get; set; }
+
+        /// <summary>
         /// Setting value for RestrictWorkspaceAdmins setting. This is the setting value set by consumers, check EffectiveRestrictWorkspaceAdmins for final setting value
         /// </summary>
         [Input("restrictWorkspaceAdmins")]
@@ -507,6 +561,12 @@ namespace Pulumi.Databricks
         /// </summary>
         [Input("stringVal")]
         public Input<Inputs.AccountSettingV2StringValGetArgs>? StringVal { get; set; }
+
+        /// <summary>
+        /// Setting value for the WorkspaceDashboardTheme setting. This is the setting value set by consumers. Check EffectiveWorkspaceDashboardTheme for the final setting value
+        /// </summary>
+        [Input("workspaceDashboardTheme")]
+        public Input<Inputs.AccountSettingV2WorkspaceDashboardThemeGetArgs>? WorkspaceDashboardTheme { get; set; }
 
         /// <summary>
         /// Setting value for WorkspaceLabel setting. This is the setting value set by consumers, check EffectiveWorkspaceLabel for final setting value

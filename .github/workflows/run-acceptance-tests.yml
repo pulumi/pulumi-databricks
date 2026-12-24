@@ -305,7 +305,7 @@ jobs:
     with:
       version: ${{ needs.prerequisites.outputs.version }}
       languages: '["nodejs","python","dotnet","go","java"]'
-      runs-on: ubuntu-latest
+      runs-on: pulumi-ubuntu-8core
       mise-version: 2026.10.21
       checkout-submodules: 'false'
 

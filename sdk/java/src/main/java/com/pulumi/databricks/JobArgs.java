@@ -313,7 +313,7 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+     * (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
      * 
      * @deprecated should be used inside a task block and not inside a job block
      * 
@@ -323,7 +323,7 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> minRetryIntervalMillis;
 
     /**
-     * @return (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+     * @return (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
      * 
      * @deprecated should be used inside a task block and not inside a job block
      * 
@@ -667,9 +667,17 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.trigger);
     }
 
+    /**
+     * Set per-trigger job parameter overrides on a job that uses `task` blocks.
+     * 
+     */
     @Import(name="triggers")
     private @Nullable Output<List<JobTriggerArgs>> triggers;
 
+    /**
+     * @return Set per-trigger job parameter overrides on a job that uses `task` blocks.
+     * 
+     */
     public Optional<Output<List<JobTriggerArgs>>> triggers() {
         return Optional.ofNullable(this.triggers);
     }
@@ -1156,7 +1164,7 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param minRetryIntervalMillis (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+         * @param minRetryIntervalMillis (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
          * 
          * @return builder
          * 
@@ -1170,7 +1178,7 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param minRetryIntervalMillis (Integer) An optional minimal interval in milliseconds between the start of the failed run and the subsequent retry run. The default behavior is that unsuccessful runs are immediately retried.
+         * @param minRetryIntervalMillis (Integer) Use `minRetryIntervalMillis` in the task Configuration Block instead. Retries are configured per task, and the job-level argument is applied only with the deprecated single-task syntax. A job defined with `task` blocks ignores it.
          * 
          * @return builder
          * 
@@ -1660,15 +1668,33 @@ public final class JobArgs extends com.pulumi.resources.ResourceArgs {
             return trigger(Output.of(trigger));
         }
 
+        /**
+         * @param triggers Set per-trigger job parameter overrides on a job that uses `task` blocks.
+         * 
+         * @return builder
+         * 
+         */
         public Builder triggers(@Nullable Output<List<JobTriggerArgs>> triggers) {
             $.triggers = triggers;
             return this;
         }
 
+        /**
+         * @param triggers Set per-trigger job parameter overrides on a job that uses `task` blocks.
+         * 
+         * @return builder
+         * 
+         */
         public Builder triggers(List<JobTriggerArgs> triggers) {
             return triggers(Output.of(triggers));
         }
 
+        /**
+         * @param triggers Set per-trigger job parameter overrides on a job that uses `task` blocks.
+         * 
+         * @return builder
+         * 
+         */
         public Builder triggers(JobTriggerArgs... triggers) {
             return triggers(List.of(triggers));
         }

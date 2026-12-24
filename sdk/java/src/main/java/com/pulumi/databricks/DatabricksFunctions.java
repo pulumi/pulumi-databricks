@@ -24,6 +24,10 @@ import com.pulumi.databricks.inputs.GetAccountIamGroupV2Args;
 import com.pulumi.databricks.inputs.GetAccountIamGroupV2PlainArgs;
 import com.pulumi.databricks.inputs.GetAccountIamGroupsV2Args;
 import com.pulumi.databricks.inputs.GetAccountIamGroupsV2PlainArgs;
+import com.pulumi.databricks.inputs.GetAccountIamIdentityVisibilityFilterV2Args;
+import com.pulumi.databricks.inputs.GetAccountIamIdentityVisibilityFilterV2PlainArgs;
+import com.pulumi.databricks.inputs.GetAccountIamIdentityVisibilityFiltersV2Args;
+import com.pulumi.databricks.inputs.GetAccountIamIdentityVisibilityFiltersV2PlainArgs;
 import com.pulumi.databricks.inputs.GetAccountIamServicePrincipalV2Args;
 import com.pulumi.databricks.inputs.GetAccountIamServicePrincipalV2PlainArgs;
 import com.pulumi.databricks.inputs.GetAccountIamServicePrincipalsV2Args;
@@ -94,6 +98,10 @@ import com.pulumi.databricks.inputs.GetAppsSettingsCustomTemplateArgs;
 import com.pulumi.databricks.inputs.GetAppsSettingsCustomTemplatePlainArgs;
 import com.pulumi.databricks.inputs.GetAppsSettingsCustomTemplatesArgs;
 import com.pulumi.databricks.inputs.GetAppsSettingsCustomTemplatesPlainArgs;
+import com.pulumi.databricks.inputs.GetAssumeGroupRestrictedSharingGroupArgs;
+import com.pulumi.databricks.inputs.GetAssumeGroupRestrictedSharingGroupPlainArgs;
+import com.pulumi.databricks.inputs.GetAssumeGroupRestrictedSharingGroupsArgs;
+import com.pulumi.databricks.inputs.GetAssumeGroupRestrictedSharingGroupsPlainArgs;
 import com.pulumi.databricks.inputs.GetAwsAssumeRolePolicyArgs;
 import com.pulumi.databricks.inputs.GetAwsAssumeRolePolicyPlainArgs;
 import com.pulumi.databricks.inputs.GetAwsBucketPolicyArgs;
@@ -216,6 +224,46 @@ import com.pulumi.databricks.inputs.GetKnowledgeAssistantKnowledgeSourcesPlainAr
 import com.pulumi.databricks.inputs.GetKnowledgeAssistantPlainArgs;
 import com.pulumi.databricks.inputs.GetKnowledgeAssistantsArgs;
 import com.pulumi.databricks.inputs.GetKnowledgeAssistantsPlainArgs;
+import com.pulumi.databricks.inputs.GetKnowledgePageArgs;
+import com.pulumi.databricks.inputs.GetKnowledgePagePlainArgs;
+import com.pulumi.databricks.inputs.GetKnowledgePagesArgs;
+import com.pulumi.databricks.inputs.GetKnowledgePagesPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchAlertConfigArgs;
+import com.pulumi.databricks.inputs.GetLakewatchAlertConfigPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserArgs;
+import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserVersionArgs;
+import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserVersionPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserVersionsArgs;
+import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserVersionsPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchBuiltinParsersArgs;
+import com.pulumi.databricks.inputs.GetLakewatchBuiltinParsersPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchCommonConfigArgs;
+import com.pulumi.databricks.inputs.GetLakewatchCommonConfigPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchContentLibraryRuleArgs;
+import com.pulumi.databricks.inputs.GetLakewatchContentLibraryRulePlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchContentLibraryRulesArgs;
+import com.pulumi.databricks.inputs.GetLakewatchContentLibraryRulesPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchDatasourceArgs;
+import com.pulumi.databricks.inputs.GetLakewatchDatasourceConfigArgs;
+import com.pulumi.databricks.inputs.GetLakewatchDatasourceConfigPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchDatasourcePlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchDatasourcesArgs;
+import com.pulumi.databricks.inputs.GetLakewatchDatasourcesPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchParserArgs;
+import com.pulumi.databricks.inputs.GetLakewatchParserPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchParserVersionArgs;
+import com.pulumi.databricks.inputs.GetLakewatchParserVersionPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchParserVersionsArgs;
+import com.pulumi.databricks.inputs.GetLakewatchParserVersionsPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchParsersArgs;
+import com.pulumi.databricks.inputs.GetLakewatchParsersPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchRuleArgs;
+import com.pulumi.databricks.inputs.GetLakewatchRuleConfigArgs;
+import com.pulumi.databricks.inputs.GetLakewatchRuleConfigPlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchRulePlainArgs;
+import com.pulumi.databricks.inputs.GetLakewatchRulesArgs;
+import com.pulumi.databricks.inputs.GetLakewatchRulesPlainArgs;
 import com.pulumi.databricks.inputs.GetMaterializedFeaturesFeatureTagArgs;
 import com.pulumi.databricks.inputs.GetMaterializedFeaturesFeatureTagPlainArgs;
 import com.pulumi.databricks.inputs.GetMaterializedFeaturesFeatureTagsArgs;
@@ -410,6 +458,12 @@ import com.pulumi.databricks.inputs.GetWorkspaceNetworkOptionArgs;
 import com.pulumi.databricks.inputs.GetWorkspaceNetworkOptionPlainArgs;
 import com.pulumi.databricks.inputs.GetWorkspaceSettingV2Args;
 import com.pulumi.databricks.inputs.GetWorkspaceSettingV2PlainArgs;
+import com.pulumi.databricks.inputs.GetZeroOpsAgentArgs;
+import com.pulumi.databricks.inputs.GetZeroOpsAgentNotificationSubscriptionArgs;
+import com.pulumi.databricks.inputs.GetZeroOpsAgentNotificationSubscriptionPlainArgs;
+import com.pulumi.databricks.inputs.GetZeroOpsAgentPlainArgs;
+import com.pulumi.databricks.inputs.GetZeroOpsAgentsArgs;
+import com.pulumi.databricks.inputs.GetZeroOpsAgentsPlainArgs;
 import com.pulumi.databricks.inputs.GetZonesArgs;
 import com.pulumi.databricks.inputs.GetZonesPlainArgs;
 import com.pulumi.databricks.outputs.GetAccountFederationPoliciesResult;
@@ -421,6 +475,8 @@ import com.pulumi.databricks.outputs.GetAccountIamExternalServicePrincipalV2Resu
 import com.pulumi.databricks.outputs.GetAccountIamExternalUserV2Result;
 import com.pulumi.databricks.outputs.GetAccountIamGroupV2Result;
 import com.pulumi.databricks.outputs.GetAccountIamGroupsV2Result;
+import com.pulumi.databricks.outputs.GetAccountIamIdentityVisibilityFilterV2Result;
+import com.pulumi.databricks.outputs.GetAccountIamIdentityVisibilityFiltersV2Result;
 import com.pulumi.databricks.outputs.GetAccountIamServicePrincipalV2Result;
 import com.pulumi.databricks.outputs.GetAccountIamServicePrincipalsV2Result;
 import com.pulumi.databricks.outputs.GetAccountIamUserV2Result;
@@ -457,6 +513,8 @@ import com.pulumi.databricks.outputs.GetAppSpacesResult;
 import com.pulumi.databricks.outputs.GetAppsResult;
 import com.pulumi.databricks.outputs.GetAppsSettingsCustomTemplateResult;
 import com.pulumi.databricks.outputs.GetAppsSettingsCustomTemplatesResult;
+import com.pulumi.databricks.outputs.GetAssumeGroupRestrictedSharingGroupResult;
+import com.pulumi.databricks.outputs.GetAssumeGroupRestrictedSharingGroupsResult;
 import com.pulumi.databricks.outputs.GetAwsAssumeRolePolicyResult;
 import com.pulumi.databricks.outputs.GetAwsBucketPolicyResult;
 import com.pulumi.databricks.outputs.GetAwsCrossAccountPolicyResult;
@@ -518,6 +576,26 @@ import com.pulumi.databricks.outputs.GetKnowledgeAssistantKnowledgeSourceResult;
 import com.pulumi.databricks.outputs.GetKnowledgeAssistantKnowledgeSourcesResult;
 import com.pulumi.databricks.outputs.GetKnowledgeAssistantResult;
 import com.pulumi.databricks.outputs.GetKnowledgeAssistantsResult;
+import com.pulumi.databricks.outputs.GetKnowledgePageResult;
+import com.pulumi.databricks.outputs.GetKnowledgePagesResult;
+import com.pulumi.databricks.outputs.GetLakewatchAlertConfigResult;
+import com.pulumi.databricks.outputs.GetLakewatchBuiltinParserResult;
+import com.pulumi.databricks.outputs.GetLakewatchBuiltinParserVersionResult;
+import com.pulumi.databricks.outputs.GetLakewatchBuiltinParserVersionsResult;
+import com.pulumi.databricks.outputs.GetLakewatchBuiltinParsersResult;
+import com.pulumi.databricks.outputs.GetLakewatchCommonConfigResult;
+import com.pulumi.databricks.outputs.GetLakewatchContentLibraryRuleResult;
+import com.pulumi.databricks.outputs.GetLakewatchContentLibraryRulesResult;
+import com.pulumi.databricks.outputs.GetLakewatchDatasourceConfigResult;
+import com.pulumi.databricks.outputs.GetLakewatchDatasourceResult;
+import com.pulumi.databricks.outputs.GetLakewatchDatasourcesResult;
+import com.pulumi.databricks.outputs.GetLakewatchParserResult;
+import com.pulumi.databricks.outputs.GetLakewatchParserVersionResult;
+import com.pulumi.databricks.outputs.GetLakewatchParserVersionsResult;
+import com.pulumi.databricks.outputs.GetLakewatchParsersResult;
+import com.pulumi.databricks.outputs.GetLakewatchRuleConfigResult;
+import com.pulumi.databricks.outputs.GetLakewatchRuleResult;
+import com.pulumi.databricks.outputs.GetLakewatchRulesResult;
 import com.pulumi.databricks.outputs.GetMaterializedFeaturesFeatureTagResult;
 import com.pulumi.databricks.outputs.GetMaterializedFeaturesFeatureTagsResult;
 import com.pulumi.databricks.outputs.GetMetastoreResult;
@@ -615,6 +693,9 @@ import com.pulumi.databricks.outputs.GetWorkspaceIamWorkspaceAssignmentsV2Result
 import com.pulumi.databricks.outputs.GetWorkspaceIamWorkspaceIdentityDetailV2Result;
 import com.pulumi.databricks.outputs.GetWorkspaceNetworkOptionResult;
 import com.pulumi.databricks.outputs.GetWorkspaceSettingV2Result;
+import com.pulumi.databricks.outputs.GetZeroOpsAgentNotificationSubscriptionResult;
+import com.pulumi.databricks.outputs.GetZeroOpsAgentResult;
+import com.pulumi.databricks.outputs.GetZeroOpsAgentsResult;
 import com.pulumi.databricks.outputs.GetZonesResult;
 import com.pulumi.deployment.Deployment;
 import com.pulumi.deployment.InvokeOptions;
@@ -1213,7 +1294,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAccountFederationPolicy:getAccountFederationPolicy", TypeShape.of(GetAccountFederationPolicyResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1261,7 +1342,7 @@ public final class DatabricksFunctions {
         return getAccountIamDirectGroupMemberV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1309,7 +1390,7 @@ public final class DatabricksFunctions {
         return getAccountIamDirectGroupMemberV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1357,7 +1438,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamDirectGroupMemberV2:getAccountIamDirectGroupMemberV2", TypeShape.of(GetAccountIamDirectGroupMemberV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1405,7 +1486,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamDirectGroupMemberV2:getAccountIamDirectGroupMemberV2", TypeShape.of(GetAccountIamDirectGroupMemberV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1453,7 +1534,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAccountIamDirectGroupMemberV2:getAccountIamDirectGroupMemberV2", TypeShape.of(GetAccountIamDirectGroupMemberV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1501,7 +1582,7 @@ public final class DatabricksFunctions {
         return getAccountIamDirectGroupMembersV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1549,7 +1630,7 @@ public final class DatabricksFunctions {
         return getAccountIamDirectGroupMembersV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1597,7 +1678,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamDirectGroupMembersV2:getAccountIamDirectGroupMembersV2", TypeShape.of(GetAccountIamDirectGroupMembersV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1645,7 +1726,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamDirectGroupMembersV2:getAccountIamDirectGroupMembersV2", TypeShape.of(GetAccountIamDirectGroupMembersV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1693,7 +1774,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAccountIamDirectGroupMembersV2:getAccountIamDirectGroupMembersV2", TypeShape.of(GetAccountIamDirectGroupMembersV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1745,7 +1826,7 @@ public final class DatabricksFunctions {
         return getAccountIamExternalGroupV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1797,7 +1878,7 @@ public final class DatabricksFunctions {
         return getAccountIamExternalGroupV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1849,7 +1930,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamExternalGroupV2:getAccountIamExternalGroupV2", TypeShape.of(GetAccountIamExternalGroupV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1901,7 +1982,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamExternalGroupV2:getAccountIamExternalGroupV2", TypeShape.of(GetAccountIamExternalGroupV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -1953,7 +2034,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAccountIamExternalGroupV2:getAccountIamExternalGroupV2", TypeShape.of(GetAccountIamExternalGroupV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2005,7 +2086,7 @@ public final class DatabricksFunctions {
         return getAccountIamExternalServicePrincipalV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2057,7 +2138,7 @@ public final class DatabricksFunctions {
         return getAccountIamExternalServicePrincipalV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2109,7 +2190,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamExternalServicePrincipalV2:getAccountIamExternalServicePrincipalV2", TypeShape.of(GetAccountIamExternalServicePrincipalV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2161,7 +2242,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamExternalServicePrincipalV2:getAccountIamExternalServicePrincipalV2", TypeShape.of(GetAccountIamExternalServicePrincipalV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2213,7 +2294,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAccountIamExternalServicePrincipalV2:getAccountIamExternalServicePrincipalV2", TypeShape.of(GetAccountIamExternalServicePrincipalV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2265,7 +2346,7 @@ public final class DatabricksFunctions {
         return getAccountIamExternalUserV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2317,7 +2398,7 @@ public final class DatabricksFunctions {
         return getAccountIamExternalUserV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2369,7 +2450,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamExternalUserV2:getAccountIamExternalUserV2", TypeShape.of(GetAccountIamExternalUserV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2421,7 +2502,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamExternalUserV2:getAccountIamExternalUserV2", TypeShape.of(GetAccountIamExternalUserV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2473,7 +2554,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAccountIamExternalUserV2:getAccountIamExternalUserV2", TypeShape.of(GetAccountIamExternalUserV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2521,7 +2602,7 @@ public final class DatabricksFunctions {
         return getAccountIamGroupV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2569,7 +2650,7 @@ public final class DatabricksFunctions {
         return getAccountIamGroupV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2617,7 +2698,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamGroupV2:getAccountIamGroupV2", TypeShape.of(GetAccountIamGroupV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2665,7 +2746,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamGroupV2:getAccountIamGroupV2", TypeShape.of(GetAccountIamGroupV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2713,7 +2794,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAccountIamGroupV2:getAccountIamGroupV2", TypeShape.of(GetAccountIamGroupV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2761,7 +2842,7 @@ public final class DatabricksFunctions {
         return getAccountIamGroupsV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2809,7 +2890,7 @@ public final class DatabricksFunctions {
         return getAccountIamGroupsV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2857,7 +2938,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamGroupsV2:getAccountIamGroupsV2", TypeShape.of(GetAccountIamGroupsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2905,7 +2986,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamGroupsV2:getAccountIamGroupsV2", TypeShape.of(GetAccountIamGroupsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -2953,7 +3034,507 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAccountIamGroupsV2:getAccountIamGroupsV2", TypeShape.of(GetAccountIamGroupsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/account/iamv2)
+     * 
+     * Reads a single identity-visibility filter by its resource name, `accounts/{account_id}/identity-visibility-filters/{identity_visibility_filter_id}`. The data source returns the filter&#39;s rule, not the groups it matches.
+     * 
+     * &gt; **Note** This data source can only be used with an account-level provider, and requires account admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * Example usage:
+     * 
+     * Look up a single identity-visibility filter by its resource name.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAccountIamIdentityVisibilityFilterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var this = DatabricksFunctions.getAccountIamIdentityVisibilityFilterV2(GetAccountIamIdentityVisibilityFilterV2Args.builder()
+     *             .name("accounts/00000000-0000-0000-0000-000000000000/identity-visibility-filters/finance-groups")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAccountIamIdentityVisibilityFilterV2Result> getAccountIamIdentityVisibilityFilterV2(GetAccountIamIdentityVisibilityFilterV2Args args) {
+        return getAccountIamIdentityVisibilityFilterV2(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/account/iamv2)
+     * 
+     * Reads a single identity-visibility filter by its resource name, `accounts/{account_id}/identity-visibility-filters/{identity_visibility_filter_id}`. The data source returns the filter&#39;s rule, not the groups it matches.
+     * 
+     * &gt; **Note** This data source can only be used with an account-level provider, and requires account admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * Example usage:
+     * 
+     * Look up a single identity-visibility filter by its resource name.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAccountIamIdentityVisibilityFilterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var this = DatabricksFunctions.getAccountIamIdentityVisibilityFilterV2(GetAccountIamIdentityVisibilityFilterV2Args.builder()
+     *             .name("accounts/00000000-0000-0000-0000-000000000000/identity-visibility-filters/finance-groups")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAccountIamIdentityVisibilityFilterV2Result> getAccountIamIdentityVisibilityFilterV2Plain(GetAccountIamIdentityVisibilityFilterV2PlainArgs args) {
+        return getAccountIamIdentityVisibilityFilterV2Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/account/iamv2)
+     * 
+     * Reads a single identity-visibility filter by its resource name, `accounts/{account_id}/identity-visibility-filters/{identity_visibility_filter_id}`. The data source returns the filter&#39;s rule, not the groups it matches.
+     * 
+     * &gt; **Note** This data source can only be used with an account-level provider, and requires account admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * Example usage:
+     * 
+     * Look up a single identity-visibility filter by its resource name.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAccountIamIdentityVisibilityFilterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var this = DatabricksFunctions.getAccountIamIdentityVisibilityFilterV2(GetAccountIamIdentityVisibilityFilterV2Args.builder()
+     *             .name("accounts/00000000-0000-0000-0000-000000000000/identity-visibility-filters/finance-groups")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAccountIamIdentityVisibilityFilterV2Result> getAccountIamIdentityVisibilityFilterV2(GetAccountIamIdentityVisibilityFilterV2Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getAccountIamIdentityVisibilityFilterV2:getAccountIamIdentityVisibilityFilterV2", TypeShape.of(GetAccountIamIdentityVisibilityFilterV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/account/iamv2)
+     * 
+     * Reads a single identity-visibility filter by its resource name, `accounts/{account_id}/identity-visibility-filters/{identity_visibility_filter_id}`. The data source returns the filter&#39;s rule, not the groups it matches.
+     * 
+     * &gt; **Note** This data source can only be used with an account-level provider, and requires account admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * Example usage:
+     * 
+     * Look up a single identity-visibility filter by its resource name.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAccountIamIdentityVisibilityFilterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var this = DatabricksFunctions.getAccountIamIdentityVisibilityFilterV2(GetAccountIamIdentityVisibilityFilterV2Args.builder()
+     *             .name("accounts/00000000-0000-0000-0000-000000000000/identity-visibility-filters/finance-groups")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAccountIamIdentityVisibilityFilterV2Result> getAccountIamIdentityVisibilityFilterV2(GetAccountIamIdentityVisibilityFilterV2Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getAccountIamIdentityVisibilityFilterV2:getAccountIamIdentityVisibilityFilterV2", TypeShape.of(GetAccountIamIdentityVisibilityFilterV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/account/iamv2)
+     * 
+     * Reads a single identity-visibility filter by its resource name, `accounts/{account_id}/identity-visibility-filters/{identity_visibility_filter_id}`. The data source returns the filter&#39;s rule, not the groups it matches.
+     * 
+     * &gt; **Note** This data source can only be used with an account-level provider, and requires account admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * Example usage:
+     * 
+     * Look up a single identity-visibility filter by its resource name.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAccountIamIdentityVisibilityFilterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var this = DatabricksFunctions.getAccountIamIdentityVisibilityFilterV2(GetAccountIamIdentityVisibilityFilterV2Args.builder()
+     *             .name("accounts/00000000-0000-0000-0000-000000000000/identity-visibility-filters/finance-groups")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAccountIamIdentityVisibilityFilterV2Result> getAccountIamIdentityVisibilityFilterV2Plain(GetAccountIamIdentityVisibilityFilterV2PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getAccountIamIdentityVisibilityFilterV2:getAccountIamIdentityVisibilityFilterV2", TypeShape.of(GetAccountIamIdentityVisibilityFilterV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/account/iamv2)
+     * 
+     * Lists the identity-visibility filters in an account. The data source returns the rules, not the groups they match.
+     * 
+     * &gt; **Note** This data source can only be used with an account-level provider, and requires account admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * Example usage:
+     * 
+     * List all identity-visibility filters in an account.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAccountIamIdentityVisibilityFiltersV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DatabricksFunctions.getAccountIamIdentityVisibilityFiltersV2(GetAccountIamIdentityVisibilityFiltersV2Args.builder()
+     *             .parent("accounts/00000000-0000-0000-0000-000000000000")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAccountIamIdentityVisibilityFiltersV2Result> getAccountIamIdentityVisibilityFiltersV2(GetAccountIamIdentityVisibilityFiltersV2Args args) {
+        return getAccountIamIdentityVisibilityFiltersV2(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/account/iamv2)
+     * 
+     * Lists the identity-visibility filters in an account. The data source returns the rules, not the groups they match.
+     * 
+     * &gt; **Note** This data source can only be used with an account-level provider, and requires account admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * Example usage:
+     * 
+     * List all identity-visibility filters in an account.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAccountIamIdentityVisibilityFiltersV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DatabricksFunctions.getAccountIamIdentityVisibilityFiltersV2(GetAccountIamIdentityVisibilityFiltersV2Args.builder()
+     *             .parent("accounts/00000000-0000-0000-0000-000000000000")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAccountIamIdentityVisibilityFiltersV2Result> getAccountIamIdentityVisibilityFiltersV2Plain(GetAccountIamIdentityVisibilityFiltersV2PlainArgs args) {
+        return getAccountIamIdentityVisibilityFiltersV2Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/account/iamv2)
+     * 
+     * Lists the identity-visibility filters in an account. The data source returns the rules, not the groups they match.
+     * 
+     * &gt; **Note** This data source can only be used with an account-level provider, and requires account admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * Example usage:
+     * 
+     * List all identity-visibility filters in an account.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAccountIamIdentityVisibilityFiltersV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DatabricksFunctions.getAccountIamIdentityVisibilityFiltersV2(GetAccountIamIdentityVisibilityFiltersV2Args.builder()
+     *             .parent("accounts/00000000-0000-0000-0000-000000000000")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAccountIamIdentityVisibilityFiltersV2Result> getAccountIamIdentityVisibilityFiltersV2(GetAccountIamIdentityVisibilityFiltersV2Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getAccountIamIdentityVisibilityFiltersV2:getAccountIamIdentityVisibilityFiltersV2", TypeShape.of(GetAccountIamIdentityVisibilityFiltersV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/account/iamv2)
+     * 
+     * Lists the identity-visibility filters in an account. The data source returns the rules, not the groups they match.
+     * 
+     * &gt; **Note** This data source can only be used with an account-level provider, and requires account admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * Example usage:
+     * 
+     * List all identity-visibility filters in an account.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAccountIamIdentityVisibilityFiltersV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DatabricksFunctions.getAccountIamIdentityVisibilityFiltersV2(GetAccountIamIdentityVisibilityFiltersV2Args.builder()
+     *             .parent("accounts/00000000-0000-0000-0000-000000000000")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAccountIamIdentityVisibilityFiltersV2Result> getAccountIamIdentityVisibilityFiltersV2(GetAccountIamIdentityVisibilityFiltersV2Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getAccountIamIdentityVisibilityFiltersV2:getAccountIamIdentityVisibilityFiltersV2", TypeShape.of(GetAccountIamIdentityVisibilityFiltersV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/account/iamv2)
+     * 
+     * Lists the identity-visibility filters in an account. The data source returns the rules, not the groups they match.
+     * 
+     * &gt; **Note** This data source can only be used with an account-level provider, and requires account admin privileges.
+     * 
+     * ## Example Usage
+     * 
+     * Example usage:
+     * 
+     * List all identity-visibility filters in an account.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAccountIamIdentityVisibilityFiltersV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DatabricksFunctions.getAccountIamIdentityVisibilityFiltersV2(GetAccountIamIdentityVisibilityFiltersV2Args.builder()
+     *             .parent("accounts/00000000-0000-0000-0000-000000000000")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAccountIamIdentityVisibilityFiltersV2Result> getAccountIamIdentityVisibilityFiltersV2Plain(GetAccountIamIdentityVisibilityFiltersV2PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getAccountIamIdentityVisibilityFiltersV2:getAccountIamIdentityVisibilityFiltersV2", TypeShape.of(GetAccountIamIdentityVisibilityFiltersV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3001,7 +3582,7 @@ public final class DatabricksFunctions {
         return getAccountIamServicePrincipalV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3049,7 +3630,7 @@ public final class DatabricksFunctions {
         return getAccountIamServicePrincipalV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3097,7 +3678,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamServicePrincipalV2:getAccountIamServicePrincipalV2", TypeShape.of(GetAccountIamServicePrincipalV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3145,7 +3726,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamServicePrincipalV2:getAccountIamServicePrincipalV2", TypeShape.of(GetAccountIamServicePrincipalV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3193,7 +3774,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAccountIamServicePrincipalV2:getAccountIamServicePrincipalV2", TypeShape.of(GetAccountIamServicePrincipalV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3241,7 +3822,7 @@ public final class DatabricksFunctions {
         return getAccountIamServicePrincipalsV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3289,7 +3870,7 @@ public final class DatabricksFunctions {
         return getAccountIamServicePrincipalsV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3337,7 +3918,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamServicePrincipalsV2:getAccountIamServicePrincipalsV2", TypeShape.of(GetAccountIamServicePrincipalsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3385,7 +3966,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamServicePrincipalsV2:getAccountIamServicePrincipalsV2", TypeShape.of(GetAccountIamServicePrincipalsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3433,7 +4014,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAccountIamServicePrincipalsV2:getAccountIamServicePrincipalsV2", TypeShape.of(GetAccountIamServicePrincipalsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3481,7 +4062,7 @@ public final class DatabricksFunctions {
         return getAccountIamUserV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3529,7 +4110,7 @@ public final class DatabricksFunctions {
         return getAccountIamUserV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3577,7 +4158,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamUserV2:getAccountIamUserV2", TypeShape.of(GetAccountIamUserV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3625,7 +4206,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamUserV2:getAccountIamUserV2", TypeShape.of(GetAccountIamUserV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3673,7 +4254,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAccountIamUserV2:getAccountIamUserV2", TypeShape.of(GetAccountIamUserV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3721,7 +4302,7 @@ public final class DatabricksFunctions {
         return getAccountIamUsersV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3769,7 +4350,7 @@ public final class DatabricksFunctions {
         return getAccountIamUsersV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3817,7 +4398,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamUsersV2:getAccountIamUsersV2", TypeShape.of(GetAccountIamUsersV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3865,7 +4446,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamUsersV2:getAccountIamUsersV2", TypeShape.of(GetAccountIamUsersV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3913,7 +4494,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAccountIamUsersV2:getAccountIamUsersV2", TypeShape.of(GetAccountIamUsersV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -3961,7 +4542,7 @@ public final class DatabricksFunctions {
         return getAccountIamWorkspaceAssignmentV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -4009,7 +4590,7 @@ public final class DatabricksFunctions {
         return getAccountIamWorkspaceAssignmentV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -4057,7 +4638,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamWorkspaceAssignmentV2:getAccountIamWorkspaceAssignmentV2", TypeShape.of(GetAccountIamWorkspaceAssignmentV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -4105,7 +4686,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamWorkspaceAssignmentV2:getAccountIamWorkspaceAssignmentV2", TypeShape.of(GetAccountIamWorkspaceAssignmentV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -4153,7 +4734,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAccountIamWorkspaceAssignmentV2:getAccountIamWorkspaceAssignmentV2", TypeShape.of(GetAccountIamWorkspaceAssignmentV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -4164,7 +4745,7 @@ public final class DatabricksFunctions {
         return getAccountIamWorkspaceAssignmentsV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -4175,7 +4756,7 @@ public final class DatabricksFunctions {
         return getAccountIamWorkspaceAssignmentsV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -4186,7 +4767,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamWorkspaceAssignmentsV2:getAccountIamWorkspaceAssignmentsV2", TypeShape.of(GetAccountIamWorkspaceAssignmentsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -4197,7 +4778,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAccountIamWorkspaceAssignmentsV2:getAccountIamWorkspaceAssignmentsV2", TypeShape.of(GetAccountIamWorkspaceAssignmentsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/account/iamv2)
      * 
@@ -7141,7 +7722,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAiGatewayModelServices:getAiGatewayModelServices", TypeShape.of(GetAiGatewayModelServicesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7187,7 +7768,7 @@ public final class DatabricksFunctions {
         return getAiSearchEndpoint(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7233,7 +7814,7 @@ public final class DatabricksFunctions {
         return getAiSearchEndpointPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7279,7 +7860,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAiSearchEndpoint:getAiSearchEndpoint", TypeShape.of(GetAiSearchEndpointResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7325,7 +7906,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAiSearchEndpoint:getAiSearchEndpoint", TypeShape.of(GetAiSearchEndpointResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7371,7 +7952,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAiSearchEndpoint:getAiSearchEndpoint", TypeShape.of(GetAiSearchEndpointResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7416,7 +7997,7 @@ public final class DatabricksFunctions {
         return getAiSearchEndpoints(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7461,7 +8042,7 @@ public final class DatabricksFunctions {
         return getAiSearchEndpointsPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7506,7 +8087,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAiSearchEndpoints:getAiSearchEndpoints", TypeShape.of(GetAiSearchEndpointsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7551,7 +8132,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAiSearchEndpoints:getAiSearchEndpoints", TypeShape.of(GetAiSearchEndpointsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7596,7 +8177,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAiSearchEndpoints:getAiSearchEndpoints", TypeShape.of(GetAiSearchEndpointsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7643,7 +8224,7 @@ public final class DatabricksFunctions {
         return getAiSearchIndex(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7690,7 +8271,7 @@ public final class DatabricksFunctions {
         return getAiSearchIndexPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7737,7 +8318,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAiSearchIndex:getAiSearchIndex", TypeShape.of(GetAiSearchIndexResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7784,7 +8365,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAiSearchIndex:getAiSearchIndex", TypeShape.of(GetAiSearchIndexResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7831,7 +8412,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getAiSearchIndex:getAiSearchIndex", TypeShape.of(GetAiSearchIndexResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7877,7 +8458,7 @@ public final class DatabricksFunctions {
         return getAiSearchIndexes(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7923,7 +8504,7 @@ public final class DatabricksFunctions {
         return getAiSearchIndexesPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -7969,7 +8550,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAiSearchIndexes:getAiSearchIndexes", TypeShape.of(GetAiSearchIndexesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -8015,7 +8596,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getAiSearchIndexes:getAiSearchIndexes", TypeShape.of(GetAiSearchIndexesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/aisearch)
      * 
@@ -8950,7 +9531,7 @@ public final class DatabricksFunctions {
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/apps)
      * 
-     * This data source can be used to get a single app space.
+     * This data source can be used to get a single app space. Use the name `default-app-space` to read the workspace&#39;s built-in default app space.
      * 
      * ## Example Usage
      * 
@@ -8996,7 +9577,7 @@ public final class DatabricksFunctions {
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/apps)
      * 
-     * This data source can be used to get a single app space.
+     * This data source can be used to get a single app space. Use the name `default-app-space` to read the workspace&#39;s built-in default app space.
      * 
      * ## Example Usage
      * 
@@ -9042,7 +9623,7 @@ public final class DatabricksFunctions {
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/apps)
      * 
-     * This data source can be used to get a single app space.
+     * This data source can be used to get a single app space. Use the name `default-app-space` to read the workspace&#39;s built-in default app space.
      * 
      * ## Example Usage
      * 
@@ -9088,7 +9669,7 @@ public final class DatabricksFunctions {
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/apps)
      * 
-     * This data source can be used to get a single app space.
+     * This data source can be used to get a single app space. Use the name `default-app-space` to read the workspace&#39;s built-in default app space.
      * 
      * ## Example Usage
      * 
@@ -9134,7 +9715,7 @@ public final class DatabricksFunctions {
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/apps)
      * 
-     * This data source can be used to get a single app space.
+     * This data source can be used to get a single app space. Use the name `default-app-space` to read the workspace&#39;s built-in default app space.
      * 
      * ## Example Usage
      * 
@@ -10409,6 +10990,413 @@ public final class DatabricksFunctions {
      */
     public static CompletableFuture<GetAppsSettingsCustomTemplatesResult> getAppsSettingsCustomTemplatesPlain(GetAppsSettingsCustomTemplatesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("databricks:index/getAppsSettingsCustomTemplates:getAppsSettingsCustomTemplates", TypeShape.of(GetAppsSettingsCustomTemplatesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/assumegroup)
+     * 
+     * This data source can be used to get a single restricted sharing group by its resource name. It fails if the group isn&#39;t restricted in the workspace or no longer belongs to the caller&#39;s account.
+     * 
+     * The following resources are often used in the same context:
+     * 
+     * * databricks.AssumeGroupRestrictedSharingGroup to restrict sharing for a group.
+     * 
+     * &gt; **Note** This data source can only be used with a workspace-level provider, and the caller must be a workspace admin.
+     * 
+     * ## Example Usage
+     * 
+     * Referring to a restricted sharing group by its resource name:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAssumeGroupRestrictedSharingGroupArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var contractors = DatabricksFunctions.getAssumeGroupRestrictedSharingGroup(GetAssumeGroupRestrictedSharingGroupArgs.builder()
+     *             .name("restricted-sharing-groups/123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAssumeGroupRestrictedSharingGroupResult> getAssumeGroupRestrictedSharingGroup(GetAssumeGroupRestrictedSharingGroupArgs args) {
+        return getAssumeGroupRestrictedSharingGroup(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/assumegroup)
+     * 
+     * This data source can be used to get a single restricted sharing group by its resource name. It fails if the group isn&#39;t restricted in the workspace or no longer belongs to the caller&#39;s account.
+     * 
+     * The following resources are often used in the same context:
+     * 
+     * * databricks.AssumeGroupRestrictedSharingGroup to restrict sharing for a group.
+     * 
+     * &gt; **Note** This data source can only be used with a workspace-level provider, and the caller must be a workspace admin.
+     * 
+     * ## Example Usage
+     * 
+     * Referring to a restricted sharing group by its resource name:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAssumeGroupRestrictedSharingGroupArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var contractors = DatabricksFunctions.getAssumeGroupRestrictedSharingGroup(GetAssumeGroupRestrictedSharingGroupArgs.builder()
+     *             .name("restricted-sharing-groups/123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAssumeGroupRestrictedSharingGroupResult> getAssumeGroupRestrictedSharingGroupPlain(GetAssumeGroupRestrictedSharingGroupPlainArgs args) {
+        return getAssumeGroupRestrictedSharingGroupPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/assumegroup)
+     * 
+     * This data source can be used to get a single restricted sharing group by its resource name. It fails if the group isn&#39;t restricted in the workspace or no longer belongs to the caller&#39;s account.
+     * 
+     * The following resources are often used in the same context:
+     * 
+     * * databricks.AssumeGroupRestrictedSharingGroup to restrict sharing for a group.
+     * 
+     * &gt; **Note** This data source can only be used with a workspace-level provider, and the caller must be a workspace admin.
+     * 
+     * ## Example Usage
+     * 
+     * Referring to a restricted sharing group by its resource name:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAssumeGroupRestrictedSharingGroupArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var contractors = DatabricksFunctions.getAssumeGroupRestrictedSharingGroup(GetAssumeGroupRestrictedSharingGroupArgs.builder()
+     *             .name("restricted-sharing-groups/123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAssumeGroupRestrictedSharingGroupResult> getAssumeGroupRestrictedSharingGroup(GetAssumeGroupRestrictedSharingGroupArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getAssumeGroupRestrictedSharingGroup:getAssumeGroupRestrictedSharingGroup", TypeShape.of(GetAssumeGroupRestrictedSharingGroupResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/assumegroup)
+     * 
+     * This data source can be used to get a single restricted sharing group by its resource name. It fails if the group isn&#39;t restricted in the workspace or no longer belongs to the caller&#39;s account.
+     * 
+     * The following resources are often used in the same context:
+     * 
+     * * databricks.AssumeGroupRestrictedSharingGroup to restrict sharing for a group.
+     * 
+     * &gt; **Note** This data source can only be used with a workspace-level provider, and the caller must be a workspace admin.
+     * 
+     * ## Example Usage
+     * 
+     * Referring to a restricted sharing group by its resource name:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAssumeGroupRestrictedSharingGroupArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var contractors = DatabricksFunctions.getAssumeGroupRestrictedSharingGroup(GetAssumeGroupRestrictedSharingGroupArgs.builder()
+     *             .name("restricted-sharing-groups/123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAssumeGroupRestrictedSharingGroupResult> getAssumeGroupRestrictedSharingGroup(GetAssumeGroupRestrictedSharingGroupArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getAssumeGroupRestrictedSharingGroup:getAssumeGroupRestrictedSharingGroup", TypeShape.of(GetAssumeGroupRestrictedSharingGroupResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/assumegroup)
+     * 
+     * This data source can be used to get a single restricted sharing group by its resource name. It fails if the group isn&#39;t restricted in the workspace or no longer belongs to the caller&#39;s account.
+     * 
+     * The following resources are often used in the same context:
+     * 
+     * * databricks.AssumeGroupRestrictedSharingGroup to restrict sharing for a group.
+     * 
+     * &gt; **Note** This data source can only be used with a workspace-level provider, and the caller must be a workspace admin.
+     * 
+     * ## Example Usage
+     * 
+     * Referring to a restricted sharing group by its resource name:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetAssumeGroupRestrictedSharingGroupArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var contractors = DatabricksFunctions.getAssumeGroupRestrictedSharingGroup(GetAssumeGroupRestrictedSharingGroupArgs.builder()
+     *             .name("restricted-sharing-groups/123")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAssumeGroupRestrictedSharingGroupResult> getAssumeGroupRestrictedSharingGroupPlain(GetAssumeGroupRestrictedSharingGroupPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getAssumeGroupRestrictedSharingGroup:getAssumeGroupRestrictedSharingGroup", TypeShape.of(GetAssumeGroupRestrictedSharingGroupResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/assumegroup)
+     * 
+     * This data source can be used to list all restricted sharing groups in the workspace. Only groups that still belong to the caller&#39;s account are returned.
+     * 
+     * The following resources are often used in the same context:
+     * 
+     * * databricks.AssumeGroupRestrictedSharingGroup to restrict sharing for a group.
+     * 
+     * &gt; **Note** This data source can only be used with a workspace-level provider, and the caller must be a workspace admin.
+     * 
+     * ## Example Usage
+     * 
+     * Listing the display names of all restricted sharing groups:
+     * 
+     */
+    public static Output<GetAssumeGroupRestrictedSharingGroupsResult> getAssumeGroupRestrictedSharingGroups() {
+        return getAssumeGroupRestrictedSharingGroups(GetAssumeGroupRestrictedSharingGroupsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/assumegroup)
+     * 
+     * This data source can be used to list all restricted sharing groups in the workspace. Only groups that still belong to the caller&#39;s account are returned.
+     * 
+     * The following resources are often used in the same context:
+     * 
+     * * databricks.AssumeGroupRestrictedSharingGroup to restrict sharing for a group.
+     * 
+     * &gt; **Note** This data source can only be used with a workspace-level provider, and the caller must be a workspace admin.
+     * 
+     * ## Example Usage
+     * 
+     * Listing the display names of all restricted sharing groups:
+     * 
+     */
+    public static CompletableFuture<GetAssumeGroupRestrictedSharingGroupsResult> getAssumeGroupRestrictedSharingGroupsPlain() {
+        return getAssumeGroupRestrictedSharingGroupsPlain(GetAssumeGroupRestrictedSharingGroupsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/assumegroup)
+     * 
+     * This data source can be used to list all restricted sharing groups in the workspace. Only groups that still belong to the caller&#39;s account are returned.
+     * 
+     * The following resources are often used in the same context:
+     * 
+     * * databricks.AssumeGroupRestrictedSharingGroup to restrict sharing for a group.
+     * 
+     * &gt; **Note** This data source can only be used with a workspace-level provider, and the caller must be a workspace admin.
+     * 
+     * ## Example Usage
+     * 
+     * Listing the display names of all restricted sharing groups:
+     * 
+     */
+    public static Output<GetAssumeGroupRestrictedSharingGroupsResult> getAssumeGroupRestrictedSharingGroups(GetAssumeGroupRestrictedSharingGroupsArgs args) {
+        return getAssumeGroupRestrictedSharingGroups(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/assumegroup)
+     * 
+     * This data source can be used to list all restricted sharing groups in the workspace. Only groups that still belong to the caller&#39;s account are returned.
+     * 
+     * The following resources are often used in the same context:
+     * 
+     * * databricks.AssumeGroupRestrictedSharingGroup to restrict sharing for a group.
+     * 
+     * &gt; **Note** This data source can only be used with a workspace-level provider, and the caller must be a workspace admin.
+     * 
+     * ## Example Usage
+     * 
+     * Listing the display names of all restricted sharing groups:
+     * 
+     */
+    public static CompletableFuture<GetAssumeGroupRestrictedSharingGroupsResult> getAssumeGroupRestrictedSharingGroupsPlain(GetAssumeGroupRestrictedSharingGroupsPlainArgs args) {
+        return getAssumeGroupRestrictedSharingGroupsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/assumegroup)
+     * 
+     * This data source can be used to list all restricted sharing groups in the workspace. Only groups that still belong to the caller&#39;s account are returned.
+     * 
+     * The following resources are often used in the same context:
+     * 
+     * * databricks.AssumeGroupRestrictedSharingGroup to restrict sharing for a group.
+     * 
+     * &gt; **Note** This data source can only be used with a workspace-level provider, and the caller must be a workspace admin.
+     * 
+     * ## Example Usage
+     * 
+     * Listing the display names of all restricted sharing groups:
+     * 
+     */
+    public static Output<GetAssumeGroupRestrictedSharingGroupsResult> getAssumeGroupRestrictedSharingGroups(GetAssumeGroupRestrictedSharingGroupsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getAssumeGroupRestrictedSharingGroups:getAssumeGroupRestrictedSharingGroups", TypeShape.of(GetAssumeGroupRestrictedSharingGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/assumegroup)
+     * 
+     * This data source can be used to list all restricted sharing groups in the workspace. Only groups that still belong to the caller&#39;s account are returned.
+     * 
+     * The following resources are often used in the same context:
+     * 
+     * * databricks.AssumeGroupRestrictedSharingGroup to restrict sharing for a group.
+     * 
+     * &gt; **Note** This data source can only be used with a workspace-level provider, and the caller must be a workspace admin.
+     * 
+     * ## Example Usage
+     * 
+     * Listing the display names of all restricted sharing groups:
+     * 
+     */
+    public static Output<GetAssumeGroupRestrictedSharingGroupsResult> getAssumeGroupRestrictedSharingGroups(GetAssumeGroupRestrictedSharingGroupsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getAssumeGroupRestrictedSharingGroups:getAssumeGroupRestrictedSharingGroups", TypeShape.of(GetAssumeGroupRestrictedSharingGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/assumegroup)
+     * 
+     * This data source can be used to list all restricted sharing groups in the workspace. Only groups that still belong to the caller&#39;s account are returned.
+     * 
+     * The following resources are often used in the same context:
+     * 
+     * * databricks.AssumeGroupRestrictedSharingGroup to restrict sharing for a group.
+     * 
+     * &gt; **Note** This data source can only be used with a workspace-level provider, and the caller must be a workspace admin.
+     * 
+     * ## Example Usage
+     * 
+     * Listing the display names of all restricted sharing groups:
+     * 
+     */
+    public static CompletableFuture<GetAssumeGroupRestrictedSharingGroupsResult> getAssumeGroupRestrictedSharingGroupsPlain(GetAssumeGroupRestrictedSharingGroupsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getAssumeGroupRestrictedSharingGroups:getAssumeGroupRestrictedSharingGroups", TypeShape.of(GetAssumeGroupRestrictedSharingGroupsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source constructs necessary AWS STS assume role policy for you.
@@ -16030,9 +17018,10 @@ public final class DatabricksFunctions {
      *         final var all = DatabricksFunctions.getDashboards(GetDashboardsArgs.builder()
      *             .build());
      * 
-     *         for (var range : KeyedValue.of(all.dashboards().stream().map(element -> element.dashboardId()).collect(toList()))) {
+     *         for (var range : KeyedValue.of(com.pulumi.std.StdFunctions(com.pulumi.std.inputs.TosetArgs.builder()
+     *             .input(all.dashboards().stream().map(element -> element.dashboardId()).collect(toList()))
+     *             .build()).result())) {
      *             new Permissions("dashboardsPermissions-" + range.key(), PermissionsArgs.builder()
-     *                 .depends(Arrays.asList(all))
      *                 .dashboardId(range.value())
      *                 .accessControls(PermissionsAccessControlArgs.builder()
      *                     .groupName("Example Group")
@@ -16086,9 +17075,10 @@ public final class DatabricksFunctions {
      *         final var all = DatabricksFunctions.getDashboards(GetDashboardsArgs.builder()
      *             .build());
      * 
-     *         for (var range : KeyedValue.of(all.dashboards().stream().map(element -> element.dashboardId()).collect(toList()))) {
+     *         for (var range : KeyedValue.of(com.pulumi.std.StdFunctions(com.pulumi.std.inputs.TosetArgs.builder()
+     *             .input(all.dashboards().stream().map(element -> element.dashboardId()).collect(toList()))
+     *             .build()).result())) {
      *             new Permissions("dashboardsPermissions-" + range.key(), PermissionsArgs.builder()
-     *                 .depends(Arrays.asList(all))
      *                 .dashboardId(range.value())
      *                 .accessControls(PermissionsAccessControlArgs.builder()
      *                     .groupName("Example Group")
@@ -16142,9 +17132,10 @@ public final class DatabricksFunctions {
      *         final var all = DatabricksFunctions.getDashboards(GetDashboardsArgs.builder()
      *             .build());
      * 
-     *         for (var range : KeyedValue.of(all.dashboards().stream().map(element -> element.dashboardId()).collect(toList()))) {
+     *         for (var range : KeyedValue.of(com.pulumi.std.StdFunctions(com.pulumi.std.inputs.TosetArgs.builder()
+     *             .input(all.dashboards().stream().map(element -> element.dashboardId()).collect(toList()))
+     *             .build()).result())) {
      *             new Permissions("dashboardsPermissions-" + range.key(), PermissionsArgs.builder()
-     *                 .depends(Arrays.asList(all))
      *                 .dashboardId(range.value())
      *                 .accessControls(PermissionsAccessControlArgs.builder()
      *                     .groupName("Example Group")
@@ -16198,9 +17189,10 @@ public final class DatabricksFunctions {
      *         final var all = DatabricksFunctions.getDashboards(GetDashboardsArgs.builder()
      *             .build());
      * 
-     *         for (var range : KeyedValue.of(all.dashboards().stream().map(element -> element.dashboardId()).collect(toList()))) {
+     *         for (var range : KeyedValue.of(com.pulumi.std.StdFunctions(com.pulumi.std.inputs.TosetArgs.builder()
+     *             .input(all.dashboards().stream().map(element -> element.dashboardId()).collect(toList()))
+     *             .build()).result())) {
      *             new Permissions("dashboardsPermissions-" + range.key(), PermissionsArgs.builder()
-     *                 .depends(Arrays.asList(all))
      *                 .dashboardId(range.value())
      *                 .accessControls(PermissionsAccessControlArgs.builder()
      *                     .groupName("Example Group")
@@ -16254,9 +17246,10 @@ public final class DatabricksFunctions {
      *         final var all = DatabricksFunctions.getDashboards(GetDashboardsArgs.builder()
      *             .build());
      * 
-     *         for (var range : KeyedValue.of(all.dashboards().stream().map(element -> element.dashboardId()).collect(toList()))) {
+     *         for (var range : KeyedValue.of(com.pulumi.std.StdFunctions(com.pulumi.std.inputs.TosetArgs.builder()
+     *             .input(all.dashboards().stream().map(element -> element.dashboardId()).collect(toList()))
+     *             .build()).result())) {
      *             new Permissions("dashboardsPermissions-" + range.key(), PermissionsArgs.builder()
-     *                 .depends(Arrays.asList(all))
      *                 .dashboardId(range.value())
      *                 .accessControls(PermissionsAccessControlArgs.builder()
      *                     .groupName("Example Group")
@@ -16310,9 +17303,10 @@ public final class DatabricksFunctions {
      *         final var all = DatabricksFunctions.getDashboards(GetDashboardsArgs.builder()
      *             .build());
      * 
-     *         for (var range : KeyedValue.of(all.dashboards().stream().map(element -> element.dashboardId()).collect(toList()))) {
+     *         for (var range : KeyedValue.of(com.pulumi.std.StdFunctions(com.pulumi.std.inputs.TosetArgs.builder()
+     *             .input(all.dashboards().stream().map(element -> element.dashboardId()).collect(toList()))
+     *             .build()).result())) {
      *             new Permissions("dashboardsPermissions-" + range.key(), PermissionsArgs.builder()
-     *                 .depends(Arrays.asList(all))
      *                 .dashboardId(range.value())
      *                 .accessControls(PermissionsAccessControlArgs.builder()
      *                     .groupName("Example Group")
@@ -16366,9 +17360,10 @@ public final class DatabricksFunctions {
      *         final var all = DatabricksFunctions.getDashboards(GetDashboardsArgs.builder()
      *             .build());
      * 
-     *         for (var range : KeyedValue.of(all.dashboards().stream().map(element -> element.dashboardId()).collect(toList()))) {
+     *         for (var range : KeyedValue.of(com.pulumi.std.StdFunctions(com.pulumi.std.inputs.TosetArgs.builder()
+     *             .input(all.dashboards().stream().map(element -> element.dashboardId()).collect(toList()))
+     *             .build()).result())) {
      *             new Permissions("dashboardsPermissions-" + range.key(), PermissionsArgs.builder()
-     *                 .depends(Arrays.asList(all))
      *                 .dashboardId(range.value())
      *                 .accessControls(PermissionsAccessControlArgs.builder()
      *                     .groupName("Example Group")
@@ -20835,7 +21830,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getDisasterRecoveryStableUrls:getDisasterRecoveryStableUrls", TypeShape.of(GetDisasterRecoveryStableUrlsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/domains)
      * 
@@ -20879,7 +21874,7 @@ public final class DatabricksFunctions {
         return getDomain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/domains)
      * 
@@ -20923,7 +21918,7 @@ public final class DatabricksFunctions {
         return getDomainPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/domains)
      * 
@@ -20967,7 +21962,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getDomain:getDomain", TypeShape.of(GetDomainResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/domains)
      * 
@@ -21011,7 +22006,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getDomain:getDomain", TypeShape.of(GetDomainResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/domains)
      * 
@@ -21055,7 +22050,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getDomain:getDomain", TypeShape.of(GetDomainResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/domains)
      * 
@@ -21068,7 +22063,7 @@ public final class DatabricksFunctions {
         return getDomains(GetDomainsArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/domains)
      * 
@@ -21081,7 +22076,7 @@ public final class DatabricksFunctions {
         return getDomainsPlain(GetDomainsPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/domains)
      * 
@@ -21094,7 +22089,7 @@ public final class DatabricksFunctions {
         return getDomains(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/domains)
      * 
@@ -21107,7 +22102,7 @@ public final class DatabricksFunctions {
         return getDomainsPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/domains)
      * 
@@ -21120,7 +22115,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getDomains:getDomains", TypeShape.of(GetDomainsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/domains)
      * 
@@ -21133,7 +22128,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getDomains:getDomains", TypeShape.of(GetDomainsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Public Preview](https://img.shields.io/badge/Release_Stage-Public_Preview-yellowgreen)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/domains)
      * 
@@ -24837,7 +25832,9 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getFunctions:getFunctions", TypeShape.of(GetFunctionsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
      * 
      * Retrieves a single Genie Agent by its resource name. Use this data source to reference an existing Genie Agent — for example, to read its configuration or wire its identifier into other resources — without managing its lifecycle.
      * 
@@ -24868,7 +25865,7 @@ public final class DatabricksFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var this = DatabricksFunctions.getGenieAgent(GetGenieAgentArgs.builder()
-     *             .name("agents/1234567890abcdef")
+     *             .name("agents/01f0a1b2c3d4e5f60718293a4b5c6d7e")
      *             .build());
      * 
      *     }
@@ -24881,7 +25878,9 @@ public final class DatabricksFunctions {
         return getGenieAgent(args, InvokeOptions.Empty);
     }
     /**
-     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
      * 
      * Retrieves a single Genie Agent by its resource name. Use this data source to reference an existing Genie Agent — for example, to read its configuration or wire its identifier into other resources — without managing its lifecycle.
      * 
@@ -24912,7 +25911,7 @@ public final class DatabricksFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var this = DatabricksFunctions.getGenieAgent(GetGenieAgentArgs.builder()
-     *             .name("agents/1234567890abcdef")
+     *             .name("agents/01f0a1b2c3d4e5f60718293a4b5c6d7e")
      *             .build());
      * 
      *     }
@@ -24925,7 +25924,9 @@ public final class DatabricksFunctions {
         return getGenieAgentPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
      * 
      * Retrieves a single Genie Agent by its resource name. Use this data source to reference an existing Genie Agent — for example, to read its configuration or wire its identifier into other resources — without managing its lifecycle.
      * 
@@ -24956,7 +25957,7 @@ public final class DatabricksFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var this = DatabricksFunctions.getGenieAgent(GetGenieAgentArgs.builder()
-     *             .name("agents/1234567890abcdef")
+     *             .name("agents/01f0a1b2c3d4e5f60718293a4b5c6d7e")
      *             .build());
      * 
      *     }
@@ -24969,7 +25970,9 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getGenieAgent:getGenieAgent", TypeShape.of(GetGenieAgentResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
      * 
      * Retrieves a single Genie Agent by its resource name. Use this data source to reference an existing Genie Agent — for example, to read its configuration or wire its identifier into other resources — without managing its lifecycle.
      * 
@@ -25000,7 +26003,7 @@ public final class DatabricksFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var this = DatabricksFunctions.getGenieAgent(GetGenieAgentArgs.builder()
-     *             .name("agents/1234567890abcdef")
+     *             .name("agents/01f0a1b2c3d4e5f60718293a4b5c6d7e")
      *             .build());
      * 
      *     }
@@ -25013,7 +26016,9 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getGenieAgent:getGenieAgent", TypeShape.of(GetGenieAgentResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
      * 
      * Retrieves a single Genie Agent by its resource name. Use this data source to reference an existing Genie Agent — for example, to read its configuration or wire its identifier into other resources — without managing its lifecycle.
      * 
@@ -25044,7 +26049,7 @@ public final class DatabricksFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var this = DatabricksFunctions.getGenieAgent(GetGenieAgentArgs.builder()
-     *             .name("agents/1234567890abcdef")
+     *             .name("agents/01f0a1b2c3d4e5f60718293a4b5c6d7e")
      *             .build());
      * 
      *     }
@@ -25057,9 +26062,11 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getGenieAgent:getGenieAgent", TypeShape.of(GetGenieAgentResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
-     * Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection.
+     * [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
+     * 
+     * Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection. Genie Agents created from an integration (for example, from a dashboard) are not listed.
      * 
      * ## Example Usage
      * 
@@ -25100,9 +26107,11 @@ public final class DatabricksFunctions {
         return getGenieAgents(GetGenieAgentsArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
-     * Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection.
+     * [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
+     * 
+     * Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection. Genie Agents created from an integration (for example, from a dashboard) are not listed.
      * 
      * ## Example Usage
      * 
@@ -25143,9 +26152,11 @@ public final class DatabricksFunctions {
         return getGenieAgentsPlain(GetGenieAgentsPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
-     * Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection.
+     * [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
+     * 
+     * Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection. Genie Agents created from an integration (for example, from a dashboard) are not listed.
      * 
      * ## Example Usage
      * 
@@ -25186,9 +26197,11 @@ public final class DatabricksFunctions {
         return getGenieAgents(args, InvokeOptions.Empty);
     }
     /**
-     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
-     * Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection.
+     * [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
+     * 
+     * Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection. Genie Agents created from an integration (for example, from a dashboard) are not listed.
      * 
      * ## Example Usage
      * 
@@ -25229,9 +26242,11 @@ public final class DatabricksFunctions {
         return getGenieAgentsPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
-     * Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection.
+     * [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
+     * 
+     * Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection. Genie Agents created from an integration (for example, from a dashboard) are not listed.
      * 
      * ## Example Usage
      * 
@@ -25272,9 +26287,11 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getGenieAgents:getGenieAgents", TypeShape.of(GetGenieAgentsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
-     * Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection.
+     * [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
+     * 
+     * Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection. Genie Agents created from an integration (for example, from a dashboard) are not listed.
      * 
      * ## Example Usage
      * 
@@ -25315,9 +26332,11 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getGenieAgents:getGenieAgents", TypeShape.of(GetGenieAgentsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
-     * Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection.
+     * [API Documentation](https://docs.databricks.com/api/workspace/genieagents)
+     * 
+     * Lists the Genie Agents in the workspace. Use this data source to enumerate existing Genie Agents — for example, to discover their resource names or drive other resources from the collection. Genie Agents created from an integration (for example, from a dashboard) are not listed.
      * 
      * ## Example Usage
      * 
@@ -27936,6 +28955,2229 @@ public final class DatabricksFunctions {
      */
     public static CompletableFuture<GetKnowledgeAssistantsResult> getKnowledgeAssistantsPlain(GetKnowledgeAssistantsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("databricks:index/getKnowledgeAssistants:getKnowledgeAssistants", TypeShape.of(GetKnowledgeAssistantsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/knowledge)
+     * 
+     * Retrieves a single knowledge page by its resource name (`pages/{page_id}`), including its body, synonyms, state, and owner.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetKnowledgePageArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var revenue = DatabricksFunctions.getKnowledgePage(GetKnowledgePageArgs.builder()
+     *             .name("pages/00000000-0000-0000-0000-000000000000")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKnowledgePageResult> getKnowledgePage(GetKnowledgePageArgs args) {
+        return getKnowledgePage(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/knowledge)
+     * 
+     * Retrieves a single knowledge page by its resource name (`pages/{page_id}`), including its body, synonyms, state, and owner.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetKnowledgePageArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var revenue = DatabricksFunctions.getKnowledgePage(GetKnowledgePageArgs.builder()
+     *             .name("pages/00000000-0000-0000-0000-000000000000")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKnowledgePageResult> getKnowledgePagePlain(GetKnowledgePagePlainArgs args) {
+        return getKnowledgePagePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/knowledge)
+     * 
+     * Retrieves a single knowledge page by its resource name (`pages/{page_id}`), including its body, synonyms, state, and owner.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetKnowledgePageArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var revenue = DatabricksFunctions.getKnowledgePage(GetKnowledgePageArgs.builder()
+     *             .name("pages/00000000-0000-0000-0000-000000000000")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKnowledgePageResult> getKnowledgePage(GetKnowledgePageArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getKnowledgePage:getKnowledgePage", TypeShape.of(GetKnowledgePageResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/knowledge)
+     * 
+     * Retrieves a single knowledge page by its resource name (`pages/{page_id}`), including its body, synonyms, state, and owner.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetKnowledgePageArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var revenue = DatabricksFunctions.getKnowledgePage(GetKnowledgePageArgs.builder()
+     *             .name("pages/00000000-0000-0000-0000-000000000000")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetKnowledgePageResult> getKnowledgePage(GetKnowledgePageArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getKnowledgePage:getKnowledgePage", TypeShape.of(GetKnowledgePageResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/knowledge)
+     * 
+     * Retrieves a single knowledge page by its resource name (`pages/{page_id}`), including its body, synonyms, state, and owner.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetKnowledgePageArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var revenue = DatabricksFunctions.getKnowledgePage(GetKnowledgePageArgs.builder()
+     *             .name("pages/00000000-0000-0000-0000-000000000000")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKnowledgePageResult> getKnowledgePagePlain(GetKnowledgePagePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getKnowledgePage:getKnowledgePage", TypeShape.of(GetKnowledgePageResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/knowledge)
+     * 
+     * Lists the knowledge pages visible to the caller, optionally filtered by state and by domain. A domain filter includes its subdomains. Each item has values only for `name`, `displayName`, `domain`, `state`, and `updateTime`. Use `databricks.KnowledgePage` to read the full page. With a `domain` filter, the caller must administer that domain. Without one, the caller needs account-wide Manage Discover or Account Admin permission.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetKnowledgePagesResult> getKnowledgePages() {
+        return getKnowledgePages(GetKnowledgePagesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/knowledge)
+     * 
+     * Lists the knowledge pages visible to the caller, optionally filtered by state and by domain. A domain filter includes its subdomains. Each item has values only for `name`, `displayName`, `domain`, `state`, and `updateTime`. Use `databricks.KnowledgePage` to read the full page. With a `domain` filter, the caller must administer that domain. Without one, the caller needs account-wide Manage Discover or Account Admin permission.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetKnowledgePagesResult> getKnowledgePagesPlain() {
+        return getKnowledgePagesPlain(GetKnowledgePagesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/knowledge)
+     * 
+     * Lists the knowledge pages visible to the caller, optionally filtered by state and by domain. A domain filter includes its subdomains. Each item has values only for `name`, `displayName`, `domain`, `state`, and `updateTime`. Use `databricks.KnowledgePage` to read the full page. With a `domain` filter, the caller must administer that domain. Without one, the caller needs account-wide Manage Discover or Account Admin permission.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetKnowledgePagesResult> getKnowledgePages(GetKnowledgePagesArgs args) {
+        return getKnowledgePages(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/knowledge)
+     * 
+     * Lists the knowledge pages visible to the caller, optionally filtered by state and by domain. A domain filter includes its subdomains. Each item has values only for `name`, `displayName`, `domain`, `state`, and `updateTime`. Use `databricks.KnowledgePage` to read the full page. With a `domain` filter, the caller must administer that domain. Without one, the caller needs account-wide Manage Discover or Account Admin permission.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetKnowledgePagesResult> getKnowledgePagesPlain(GetKnowledgePagesPlainArgs args) {
+        return getKnowledgePagesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/knowledge)
+     * 
+     * Lists the knowledge pages visible to the caller, optionally filtered by state and by domain. A domain filter includes its subdomains. Each item has values only for `name`, `displayName`, `domain`, `state`, and `updateTime`. Use `databricks.KnowledgePage` to read the full page. With a `domain` filter, the caller must administer that domain. Without one, the caller needs account-wide Manage Discover or Account Admin permission.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetKnowledgePagesResult> getKnowledgePages(GetKnowledgePagesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getKnowledgePages:getKnowledgePages", TypeShape.of(GetKnowledgePagesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/knowledge)
+     * 
+     * Lists the knowledge pages visible to the caller, optionally filtered by state and by domain. A domain filter includes its subdomains. Each item has values only for `name`, `displayName`, `domain`, `state`, and `updateTime`. Use `databricks.KnowledgePage` to read the full page. With a `domain` filter, the caller must administer that domain. Without one, the caller needs account-wide Manage Discover or Account Admin permission.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetKnowledgePagesResult> getKnowledgePages(GetKnowledgePagesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getKnowledgePages:getKnowledgePages", TypeShape.of(GetKnowledgePagesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/knowledge)
+     * 
+     * Lists the knowledge pages visible to the caller, optionally filtered by state and by domain. A domain filter includes its subdomains. Each item has values only for `name`, `displayName`, `domain`, `state`, and `updateTime`. Use `databricks.KnowledgePage` to read the full page. With a `domain` filter, the caller must administer that domain. Without one, the caller needs account-wide Manage Discover or Account Admin permission.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetKnowledgePagesResult> getKnowledgePagesPlain(GetKnowledgePagesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getKnowledgePages:getKnowledgePages", TypeShape.of(GetKnowledgePagesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchAlertConfigResult> getLakewatchAlertConfig(GetLakewatchAlertConfigArgs args) {
+        return getLakewatchAlertConfig(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchAlertConfigResult> getLakewatchAlertConfigPlain(GetLakewatchAlertConfigPlainArgs args) {
+        return getLakewatchAlertConfigPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchAlertConfigResult> getLakewatchAlertConfig(GetLakewatchAlertConfigArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchAlertConfig:getLakewatchAlertConfig", TypeShape.of(GetLakewatchAlertConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchAlertConfigResult> getLakewatchAlertConfig(GetLakewatchAlertConfigArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchAlertConfig:getLakewatchAlertConfig", TypeShape.of(GetLakewatchAlertConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchAlertConfigResult> getLakewatchAlertConfigPlain(GetLakewatchAlertConfigPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchAlertConfig:getLakewatchAlertConfig", TypeShape.of(GetLakewatchAlertConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads the identity and latest-version pointer of a built-in Lakewatch parser published by Databricks. Use `databricks.getLakewatchBuiltinParserVersion` to retrieve a version&#39;s YAML spec. Built-in parsers cannot be modified or deleted.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example name with one returned by `databricks.getLakewatchBuiltinParsers`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchBuiltinParser(GetLakewatchBuiltinParserArgs.builder()
+     *             .name("builtin-parsers/22222222-2222-4222-8222-222222222222")
+     *             .build());
+     * 
+     *         ctx.export("parserDisplayName", logs.parserName());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLakewatchBuiltinParserResult> getLakewatchBuiltinParser(GetLakewatchBuiltinParserArgs args) {
+        return getLakewatchBuiltinParser(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads the identity and latest-version pointer of a built-in Lakewatch parser published by Databricks. Use `databricks.getLakewatchBuiltinParserVersion` to retrieve a version&#39;s YAML spec. Built-in parsers cannot be modified or deleted.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example name with one returned by `databricks.getLakewatchBuiltinParsers`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchBuiltinParser(GetLakewatchBuiltinParserArgs.builder()
+     *             .name("builtin-parsers/22222222-2222-4222-8222-222222222222")
+     *             .build());
+     * 
+     *         ctx.export("parserDisplayName", logs.parserName());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLakewatchBuiltinParserResult> getLakewatchBuiltinParserPlain(GetLakewatchBuiltinParserPlainArgs args) {
+        return getLakewatchBuiltinParserPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads the identity and latest-version pointer of a built-in Lakewatch parser published by Databricks. Use `databricks.getLakewatchBuiltinParserVersion` to retrieve a version&#39;s YAML spec. Built-in parsers cannot be modified or deleted.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example name with one returned by `databricks.getLakewatchBuiltinParsers`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchBuiltinParser(GetLakewatchBuiltinParserArgs.builder()
+     *             .name("builtin-parsers/22222222-2222-4222-8222-222222222222")
+     *             .build());
+     * 
+     *         ctx.export("parserDisplayName", logs.parserName());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLakewatchBuiltinParserResult> getLakewatchBuiltinParser(GetLakewatchBuiltinParserArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchBuiltinParser:getLakewatchBuiltinParser", TypeShape.of(GetLakewatchBuiltinParserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads the identity and latest-version pointer of a built-in Lakewatch parser published by Databricks. Use `databricks.getLakewatchBuiltinParserVersion` to retrieve a version&#39;s YAML spec. Built-in parsers cannot be modified or deleted.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example name with one returned by `databricks.getLakewatchBuiltinParsers`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchBuiltinParser(GetLakewatchBuiltinParserArgs.builder()
+     *             .name("builtin-parsers/22222222-2222-4222-8222-222222222222")
+     *             .build());
+     * 
+     *         ctx.export("parserDisplayName", logs.parserName());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLakewatchBuiltinParserResult> getLakewatchBuiltinParser(GetLakewatchBuiltinParserArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchBuiltinParser:getLakewatchBuiltinParser", TypeShape.of(GetLakewatchBuiltinParserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads the identity and latest-version pointer of a built-in Lakewatch parser published by Databricks. Use `databricks.getLakewatchBuiltinParserVersion` to retrieve a version&#39;s YAML spec. Built-in parsers cannot be modified or deleted.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example name with one returned by `databricks.getLakewatchBuiltinParsers`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchBuiltinParser(GetLakewatchBuiltinParserArgs.builder()
+     *             .name("builtin-parsers/22222222-2222-4222-8222-222222222222")
+     *             .build());
+     * 
+     *         ctx.export("parserDisplayName", logs.parserName());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLakewatchBuiltinParserResult> getLakewatchBuiltinParserPlain(GetLakewatchBuiltinParserPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchBuiltinParser:getLakewatchBuiltinParser", TypeShape.of(GetLakewatchBuiltinParserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a built-in Lakewatch parser version, including its YAML spec. Use a numbered canonical name to select a fixed version. Built-in versions are read-only. To customize a built-in version, use its spec as the starting point for a custom parser.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example name with a version returned by `databricks.getLakewatchBuiltinParserVersions`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchBuiltinParserVersion(GetLakewatchBuiltinParserVersionArgs.builder()
+     *             .name("builtin-parsers/22222222-2222-4222-8222-222222222222/versions/1")
+     *             .build());
+     * 
+     *         ctx.export("builtinParserSpec", logs.spec());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLakewatchBuiltinParserVersionResult> getLakewatchBuiltinParserVersion(GetLakewatchBuiltinParserVersionArgs args) {
+        return getLakewatchBuiltinParserVersion(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a built-in Lakewatch parser version, including its YAML spec. Use a numbered canonical name to select a fixed version. Built-in versions are read-only. To customize a built-in version, use its spec as the starting point for a custom parser.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example name with a version returned by `databricks.getLakewatchBuiltinParserVersions`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchBuiltinParserVersion(GetLakewatchBuiltinParserVersionArgs.builder()
+     *             .name("builtin-parsers/22222222-2222-4222-8222-222222222222/versions/1")
+     *             .build());
+     * 
+     *         ctx.export("builtinParserSpec", logs.spec());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLakewatchBuiltinParserVersionResult> getLakewatchBuiltinParserVersionPlain(GetLakewatchBuiltinParserVersionPlainArgs args) {
+        return getLakewatchBuiltinParserVersionPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a built-in Lakewatch parser version, including its YAML spec. Use a numbered canonical name to select a fixed version. Built-in versions are read-only. To customize a built-in version, use its spec as the starting point for a custom parser.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example name with a version returned by `databricks.getLakewatchBuiltinParserVersions`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchBuiltinParserVersion(GetLakewatchBuiltinParserVersionArgs.builder()
+     *             .name("builtin-parsers/22222222-2222-4222-8222-222222222222/versions/1")
+     *             .build());
+     * 
+     *         ctx.export("builtinParserSpec", logs.spec());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLakewatchBuiltinParserVersionResult> getLakewatchBuiltinParserVersion(GetLakewatchBuiltinParserVersionArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchBuiltinParserVersion:getLakewatchBuiltinParserVersion", TypeShape.of(GetLakewatchBuiltinParserVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a built-in Lakewatch parser version, including its YAML spec. Use a numbered canonical name to select a fixed version. Built-in versions are read-only. To customize a built-in version, use its spec as the starting point for a custom parser.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example name with a version returned by `databricks.getLakewatchBuiltinParserVersions`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchBuiltinParserVersion(GetLakewatchBuiltinParserVersionArgs.builder()
+     *             .name("builtin-parsers/22222222-2222-4222-8222-222222222222/versions/1")
+     *             .build());
+     * 
+     *         ctx.export("builtinParserSpec", logs.spec());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLakewatchBuiltinParserVersionResult> getLakewatchBuiltinParserVersion(GetLakewatchBuiltinParserVersionArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchBuiltinParserVersion:getLakewatchBuiltinParserVersion", TypeShape.of(GetLakewatchBuiltinParserVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a built-in Lakewatch parser version, including its YAML spec. Use a numbered canonical name to select a fixed version. Built-in versions are read-only. To customize a built-in version, use its spec as the starting point for a custom parser.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example name with a version returned by `databricks.getLakewatchBuiltinParserVersions`:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchBuiltinParserVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchBuiltinParserVersion(GetLakewatchBuiltinParserVersionArgs.builder()
+     *             .name("builtin-parsers/22222222-2222-4222-8222-222222222222/versions/1")
+     *             .build());
+     * 
+     *         ctx.export("builtinParserSpec", logs.spec());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLakewatchBuiltinParserVersionResult> getLakewatchBuiltinParserVersionPlain(GetLakewatchBuiltinParserVersionPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchBuiltinParserVersion:getLakewatchBuiltinParserVersion", TypeShape.of(GetLakewatchBuiltinParserVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists published versions of a built-in Lakewatch parser, oldest first. Results contain version metadata without specs. Use `databricks.getLakewatchBuiltinParserVersion` to read one version&#39;s content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example parent with a name returned by `databricks.getLakewatchBuiltinParsers`:
+     * 
+     */
+    public static Output<GetLakewatchBuiltinParserVersionsResult> getLakewatchBuiltinParserVersions(GetLakewatchBuiltinParserVersionsArgs args) {
+        return getLakewatchBuiltinParserVersions(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists published versions of a built-in Lakewatch parser, oldest first. Results contain version metadata without specs. Use `databricks.getLakewatchBuiltinParserVersion` to read one version&#39;s content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example parent with a name returned by `databricks.getLakewatchBuiltinParsers`:
+     * 
+     */
+    public static CompletableFuture<GetLakewatchBuiltinParserVersionsResult> getLakewatchBuiltinParserVersionsPlain(GetLakewatchBuiltinParserVersionsPlainArgs args) {
+        return getLakewatchBuiltinParserVersionsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists published versions of a built-in Lakewatch parser, oldest first. Results contain version metadata without specs. Use `databricks.getLakewatchBuiltinParserVersion` to read one version&#39;s content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example parent with a name returned by `databricks.getLakewatchBuiltinParsers`:
+     * 
+     */
+    public static Output<GetLakewatchBuiltinParserVersionsResult> getLakewatchBuiltinParserVersions(GetLakewatchBuiltinParserVersionsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchBuiltinParserVersions:getLakewatchBuiltinParserVersions", TypeShape.of(GetLakewatchBuiltinParserVersionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists published versions of a built-in Lakewatch parser, oldest first. Results contain version metadata without specs. Use `databricks.getLakewatchBuiltinParserVersion` to read one version&#39;s content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example parent with a name returned by `databricks.getLakewatchBuiltinParsers`:
+     * 
+     */
+    public static Output<GetLakewatchBuiltinParserVersionsResult> getLakewatchBuiltinParserVersions(GetLakewatchBuiltinParserVersionsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchBuiltinParserVersions:getLakewatchBuiltinParserVersions", TypeShape.of(GetLakewatchBuiltinParserVersionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists published versions of a built-in Lakewatch parser, oldest first. Results contain version metadata without specs. Use `databricks.getLakewatchBuiltinParserVersion` to read one version&#39;s content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Replace the example parent with a name returned by `databricks.getLakewatchBuiltinParsers`:
+     * 
+     */
+    public static CompletableFuture<GetLakewatchBuiltinParserVersionsResult> getLakewatchBuiltinParserVersionsPlain(GetLakewatchBuiltinParserVersionsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchBuiltinParserVersions:getLakewatchBuiltinParserVersions", TypeShape.of(GetLakewatchBuiltinParserVersionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the built-in Lakewatch parsers published by Databricks. Results contain parser metadata without specs. Use a singular built-in parser-version data source to retrieve content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List available built-in parsers:
+     * 
+     */
+    public static Output<GetLakewatchBuiltinParsersResult> getLakewatchBuiltinParsers() {
+        return getLakewatchBuiltinParsers(GetLakewatchBuiltinParsersArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the built-in Lakewatch parsers published by Databricks. Results contain parser metadata without specs. Use a singular built-in parser-version data source to retrieve content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List available built-in parsers:
+     * 
+     */
+    public static CompletableFuture<GetLakewatchBuiltinParsersResult> getLakewatchBuiltinParsersPlain() {
+        return getLakewatchBuiltinParsersPlain(GetLakewatchBuiltinParsersPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the built-in Lakewatch parsers published by Databricks. Results contain parser metadata without specs. Use a singular built-in parser-version data source to retrieve content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List available built-in parsers:
+     * 
+     */
+    public static Output<GetLakewatchBuiltinParsersResult> getLakewatchBuiltinParsers(GetLakewatchBuiltinParsersArgs args) {
+        return getLakewatchBuiltinParsers(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the built-in Lakewatch parsers published by Databricks. Results contain parser metadata without specs. Use a singular built-in parser-version data source to retrieve content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List available built-in parsers:
+     * 
+     */
+    public static CompletableFuture<GetLakewatchBuiltinParsersResult> getLakewatchBuiltinParsersPlain(GetLakewatchBuiltinParsersPlainArgs args) {
+        return getLakewatchBuiltinParsersPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the built-in Lakewatch parsers published by Databricks. Results contain parser metadata without specs. Use a singular built-in parser-version data source to retrieve content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List available built-in parsers:
+     * 
+     */
+    public static Output<GetLakewatchBuiltinParsersResult> getLakewatchBuiltinParsers(GetLakewatchBuiltinParsersArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchBuiltinParsers:getLakewatchBuiltinParsers", TypeShape.of(GetLakewatchBuiltinParsersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the built-in Lakewatch parsers published by Databricks. Results contain parser metadata without specs. Use a singular built-in parser-version data source to retrieve content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List available built-in parsers:
+     * 
+     */
+    public static Output<GetLakewatchBuiltinParsersResult> getLakewatchBuiltinParsers(GetLakewatchBuiltinParsersArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchBuiltinParsers:getLakewatchBuiltinParsers", TypeShape.of(GetLakewatchBuiltinParsersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the built-in Lakewatch parsers published by Databricks. Results contain parser metadata without specs. Use a singular built-in parser-version data source to retrieve content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List available built-in parsers:
+     * 
+     */
+    public static CompletableFuture<GetLakewatchBuiltinParsersResult> getLakewatchBuiltinParsersPlain(GetLakewatchBuiltinParsersPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchBuiltinParsers:getLakewatchBuiltinParsers", TypeShape.of(GetLakewatchBuiltinParsersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchCommonConfigResult> getLakewatchCommonConfig(GetLakewatchCommonConfigArgs args) {
+        return getLakewatchCommonConfig(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchCommonConfigResult> getLakewatchCommonConfigPlain(GetLakewatchCommonConfigPlainArgs args) {
+        return getLakewatchCommonConfigPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchCommonConfigResult> getLakewatchCommonConfig(GetLakewatchCommonConfigArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchCommonConfig:getLakewatchCommonConfig", TypeShape.of(GetLakewatchCommonConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchCommonConfigResult> getLakewatchCommonConfig(GetLakewatchCommonConfigArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchCommonConfig:getLakewatchCommonConfig", TypeShape.of(GetLakewatchCommonConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchCommonConfigResult> getLakewatchCommonConfigPlain(GetLakewatchCommonConfigPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchCommonConfig:getLakewatchCommonConfig", TypeShape.of(GetLakewatchCommonConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads one detection rule template from the Lakewatch Content Library, with its `template`: the settings that an install sends to create a detection rule. Databricks publishes Content Library rules. They cannot be modified or deleted.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     */
+    public static Output<GetLakewatchContentLibraryRuleResult> getLakewatchContentLibraryRule(GetLakewatchContentLibraryRuleArgs args) {
+        return getLakewatchContentLibraryRule(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads one detection rule template from the Lakewatch Content Library, with its `template`: the settings that an install sends to create a detection rule. Databricks publishes Content Library rules. They cannot be modified or deleted.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     */
+    public static CompletableFuture<GetLakewatchContentLibraryRuleResult> getLakewatchContentLibraryRulePlain(GetLakewatchContentLibraryRulePlainArgs args) {
+        return getLakewatchContentLibraryRulePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads one detection rule template from the Lakewatch Content Library, with its `template`: the settings that an install sends to create a detection rule. Databricks publishes Content Library rules. They cannot be modified or deleted.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     */
+    public static Output<GetLakewatchContentLibraryRuleResult> getLakewatchContentLibraryRule(GetLakewatchContentLibraryRuleArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchContentLibraryRule:getLakewatchContentLibraryRule", TypeShape.of(GetLakewatchContentLibraryRuleResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads one detection rule template from the Lakewatch Content Library, with its `template`: the settings that an install sends to create a detection rule. Databricks publishes Content Library rules. They cannot be modified or deleted.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     */
+    public static Output<GetLakewatchContentLibraryRuleResult> getLakewatchContentLibraryRule(GetLakewatchContentLibraryRuleArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchContentLibraryRule:getLakewatchContentLibraryRule", TypeShape.of(GetLakewatchContentLibraryRuleResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads one detection rule template from the Lakewatch Content Library, with its `template`: the settings that an install sends to create a detection rule. Databricks publishes Content Library rules. They cannot be modified or deleted.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     */
+    public static CompletableFuture<GetLakewatchContentLibraryRuleResult> getLakewatchContentLibraryRulePlain(GetLakewatchContentLibraryRulePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchContentLibraryRule:getLakewatchContentLibraryRule", TypeShape.of(GetLakewatchContentLibraryRuleResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the detection rule templates that Databricks publishes in the Lakewatch Content Library. Results contain rule metadata without `template`. Use the `databricks.getLakewatchContentLibraryRule` data source to retrieve the template of one rule.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List the rules in the Content Library:
+     * 
+     * Filter the list by its fields, such as `severity`, `ruleType`, `parserIds`, `mitreTactics` and `mitreTechniqueIds`. The list does not include `template`, so it has no description or SQL. Read those for one rule with `databricks.getLakewatchContentLibraryRule`.
+     * 
+     */
+    public static Output<GetLakewatchContentLibraryRulesResult> getLakewatchContentLibraryRules() {
+        return getLakewatchContentLibraryRules(GetLakewatchContentLibraryRulesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the detection rule templates that Databricks publishes in the Lakewatch Content Library. Results contain rule metadata without `template`. Use the `databricks.getLakewatchContentLibraryRule` data source to retrieve the template of one rule.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List the rules in the Content Library:
+     * 
+     * Filter the list by its fields, such as `severity`, `ruleType`, `parserIds`, `mitreTactics` and `mitreTechniqueIds`. The list does not include `template`, so it has no description or SQL. Read those for one rule with `databricks.getLakewatchContentLibraryRule`.
+     * 
+     */
+    public static CompletableFuture<GetLakewatchContentLibraryRulesResult> getLakewatchContentLibraryRulesPlain() {
+        return getLakewatchContentLibraryRulesPlain(GetLakewatchContentLibraryRulesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the detection rule templates that Databricks publishes in the Lakewatch Content Library. Results contain rule metadata without `template`. Use the `databricks.getLakewatchContentLibraryRule` data source to retrieve the template of one rule.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List the rules in the Content Library:
+     * 
+     * Filter the list by its fields, such as `severity`, `ruleType`, `parserIds`, `mitreTactics` and `mitreTechniqueIds`. The list does not include `template`, so it has no description or SQL. Read those for one rule with `databricks.getLakewatchContentLibraryRule`.
+     * 
+     */
+    public static Output<GetLakewatchContentLibraryRulesResult> getLakewatchContentLibraryRules(GetLakewatchContentLibraryRulesArgs args) {
+        return getLakewatchContentLibraryRules(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the detection rule templates that Databricks publishes in the Lakewatch Content Library. Results contain rule metadata without `template`. Use the `databricks.getLakewatchContentLibraryRule` data source to retrieve the template of one rule.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List the rules in the Content Library:
+     * 
+     * Filter the list by its fields, such as `severity`, `ruleType`, `parserIds`, `mitreTactics` and `mitreTechniqueIds`. The list does not include `template`, so it has no description or SQL. Read those for one rule with `databricks.getLakewatchContentLibraryRule`.
+     * 
+     */
+    public static CompletableFuture<GetLakewatchContentLibraryRulesResult> getLakewatchContentLibraryRulesPlain(GetLakewatchContentLibraryRulesPlainArgs args) {
+        return getLakewatchContentLibraryRulesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the detection rule templates that Databricks publishes in the Lakewatch Content Library. Results contain rule metadata without `template`. Use the `databricks.getLakewatchContentLibraryRule` data source to retrieve the template of one rule.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List the rules in the Content Library:
+     * 
+     * Filter the list by its fields, such as `severity`, `ruleType`, `parserIds`, `mitreTactics` and `mitreTechniqueIds`. The list does not include `template`, so it has no description or SQL. Read those for one rule with `databricks.getLakewatchContentLibraryRule`.
+     * 
+     */
+    public static Output<GetLakewatchContentLibraryRulesResult> getLakewatchContentLibraryRules(GetLakewatchContentLibraryRulesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchContentLibraryRules:getLakewatchContentLibraryRules", TypeShape.of(GetLakewatchContentLibraryRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the detection rule templates that Databricks publishes in the Lakewatch Content Library. Results contain rule metadata without `template`. Use the `databricks.getLakewatchContentLibraryRule` data source to retrieve the template of one rule.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List the rules in the Content Library:
+     * 
+     * Filter the list by its fields, such as `severity`, `ruleType`, `parserIds`, `mitreTactics` and `mitreTechniqueIds`. The list does not include `template`, so it has no description or SQL. Read those for one rule with `databricks.getLakewatchContentLibraryRule`.
+     * 
+     */
+    public static Output<GetLakewatchContentLibraryRulesResult> getLakewatchContentLibraryRules(GetLakewatchContentLibraryRulesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchContentLibraryRules:getLakewatchContentLibraryRules", TypeShape.of(GetLakewatchContentLibraryRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the detection rule templates that Databricks publishes in the Lakewatch Content Library. Results contain rule metadata without `template`. Use the `databricks.getLakewatchContentLibraryRule` data source to retrieve the template of one rule.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List the rules in the Content Library:
+     * 
+     * Filter the list by its fields, such as `severity`, `ruleType`, `parserIds`, `mitreTactics` and `mitreTechniqueIds`. The list does not include `template`, so it has no description or SQL. Read those for one rule with `databricks.getLakewatchContentLibraryRule`.
+     * 
+     */
+    public static CompletableFuture<GetLakewatchContentLibraryRulesResult> getLakewatchContentLibraryRulesPlain(GetLakewatchContentLibraryRulesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchContentLibraryRules:getLakewatchContentLibraryRules", TypeShape.of(GetLakewatchContentLibraryRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchDatasourceResult> getLakewatchDatasource(GetLakewatchDatasourceArgs args) {
+        return getLakewatchDatasource(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchDatasourceResult> getLakewatchDatasourcePlain(GetLakewatchDatasourcePlainArgs args) {
+        return getLakewatchDatasourcePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchDatasourceResult> getLakewatchDatasource(GetLakewatchDatasourceArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchDatasource:getLakewatchDatasource", TypeShape.of(GetLakewatchDatasourceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchDatasourceResult> getLakewatchDatasource(GetLakewatchDatasourceArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchDatasource:getLakewatchDatasource", TypeShape.of(GetLakewatchDatasourceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchDatasourceResult> getLakewatchDatasourcePlain(GetLakewatchDatasourcePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchDatasource:getLakewatchDatasource", TypeShape.of(GetLakewatchDatasourceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchDatasourceConfigResult> getLakewatchDatasourceConfig(GetLakewatchDatasourceConfigArgs args) {
+        return getLakewatchDatasourceConfig(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchDatasourceConfigResult> getLakewatchDatasourceConfigPlain(GetLakewatchDatasourceConfigPlainArgs args) {
+        return getLakewatchDatasourceConfigPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchDatasourceConfigResult> getLakewatchDatasourceConfig(GetLakewatchDatasourceConfigArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchDatasourceConfig:getLakewatchDatasourceConfig", TypeShape.of(GetLakewatchDatasourceConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchDatasourceConfigResult> getLakewatchDatasourceConfig(GetLakewatchDatasourceConfigArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchDatasourceConfig:getLakewatchDatasourceConfig", TypeShape.of(GetLakewatchDatasourceConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchDatasourceConfigResult> getLakewatchDatasourceConfigPlain(GetLakewatchDatasourceConfigPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchDatasourceConfig:getLakewatchDatasourceConfig", TypeShape.of(GetLakewatchDatasourceConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchDatasourcesResult> getLakewatchDatasources(GetLakewatchDatasourcesArgs args) {
+        return getLakewatchDatasources(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchDatasourcesResult> getLakewatchDatasourcesPlain(GetLakewatchDatasourcesPlainArgs args) {
+        return getLakewatchDatasourcesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchDatasourcesResult> getLakewatchDatasources(GetLakewatchDatasourcesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchDatasources:getLakewatchDatasources", TypeShape.of(GetLakewatchDatasourcesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchDatasourcesResult> getLakewatchDatasources(GetLakewatchDatasourcesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchDatasources:getLakewatchDatasources", TypeShape.of(GetLakewatchDatasourcesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchDatasourcesResult> getLakewatchDatasourcesPlain(GetLakewatchDatasourcesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchDatasources:getLakewatchDatasources", TypeShape.of(GetLakewatchDatasourcesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a custom Lakewatch parser&#39;s identity and latest-version pointer. It does not return the initial spec or description. Read a specific version with the `databricks.LakewatchParserVersion` data source to retrieve its content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Look up a parser by its canonical name:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchParserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchParser(GetLakewatchParserArgs.builder()
+     *             .name("parsers/11111111-1111-4111-8111-111111111111")
+     *             .build());
+     * 
+     *         ctx.export("parserId", logs.parserId());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLakewatchParserResult> getLakewatchParser(GetLakewatchParserArgs args) {
+        return getLakewatchParser(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a custom Lakewatch parser&#39;s identity and latest-version pointer. It does not return the initial spec or description. Read a specific version with the `databricks.LakewatchParserVersion` data source to retrieve its content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Look up a parser by its canonical name:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchParserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchParser(GetLakewatchParserArgs.builder()
+     *             .name("parsers/11111111-1111-4111-8111-111111111111")
+     *             .build());
+     * 
+     *         ctx.export("parserId", logs.parserId());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLakewatchParserResult> getLakewatchParserPlain(GetLakewatchParserPlainArgs args) {
+        return getLakewatchParserPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a custom Lakewatch parser&#39;s identity and latest-version pointer. It does not return the initial spec or description. Read a specific version with the `databricks.LakewatchParserVersion` data source to retrieve its content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Look up a parser by its canonical name:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchParserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchParser(GetLakewatchParserArgs.builder()
+     *             .name("parsers/11111111-1111-4111-8111-111111111111")
+     *             .build());
+     * 
+     *         ctx.export("parserId", logs.parserId());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLakewatchParserResult> getLakewatchParser(GetLakewatchParserArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchParser:getLakewatchParser", TypeShape.of(GetLakewatchParserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a custom Lakewatch parser&#39;s identity and latest-version pointer. It does not return the initial spec or description. Read a specific version with the `databricks.LakewatchParserVersion` data source to retrieve its content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Look up a parser by its canonical name:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchParserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchParser(GetLakewatchParserArgs.builder()
+     *             .name("parsers/11111111-1111-4111-8111-111111111111")
+     *             .build());
+     * 
+     *         ctx.export("parserId", logs.parserId());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLakewatchParserResult> getLakewatchParser(GetLakewatchParserArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchParser:getLakewatchParser", TypeShape.of(GetLakewatchParserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a custom Lakewatch parser&#39;s identity and latest-version pointer. It does not return the initial spec or description. Read a specific version with the `databricks.LakewatchParserVersion` data source to retrieve its content.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Look up a parser by its canonical name:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchParserArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchParser(GetLakewatchParserArgs.builder()
+     *             .name("parsers/11111111-1111-4111-8111-111111111111")
+     *             .build());
+     * 
+     *         ctx.export("parserId", logs.parserId());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLakewatchParserResult> getLakewatchParserPlain(GetLakewatchParserPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchParser:getLakewatchParser", TypeShape.of(GetLakewatchParserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a custom Lakewatch parser version, including its YAML spec and description. Use a numbered canonical name to select a fixed version. The `latest` alias selects the highest version that still exists and returns an error if the parser is empty.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Read a fixed version:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchParserVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchParserVersion(GetLakewatchParserVersionArgs.builder()
+     *             .name("parsers/11111111-1111-4111-8111-111111111111/versions/2")
+     *             .build());
+     * 
+     *         ctx.export("parserSpec", logs.spec());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLakewatchParserVersionResult> getLakewatchParserVersion(GetLakewatchParserVersionArgs args) {
+        return getLakewatchParserVersion(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a custom Lakewatch parser version, including its YAML spec and description. Use a numbered canonical name to select a fixed version. The `latest` alias selects the highest version that still exists and returns an error if the parser is empty.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Read a fixed version:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchParserVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchParserVersion(GetLakewatchParserVersionArgs.builder()
+     *             .name("parsers/11111111-1111-4111-8111-111111111111/versions/2")
+     *             .build());
+     * 
+     *         ctx.export("parserSpec", logs.spec());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLakewatchParserVersionResult> getLakewatchParserVersionPlain(GetLakewatchParserVersionPlainArgs args) {
+        return getLakewatchParserVersionPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a custom Lakewatch parser version, including its YAML spec and description. Use a numbered canonical name to select a fixed version. The `latest` alias selects the highest version that still exists and returns an error if the parser is empty.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Read a fixed version:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchParserVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchParserVersion(GetLakewatchParserVersionArgs.builder()
+     *             .name("parsers/11111111-1111-4111-8111-111111111111/versions/2")
+     *             .build());
+     * 
+     *         ctx.export("parserSpec", logs.spec());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLakewatchParserVersionResult> getLakewatchParserVersion(GetLakewatchParserVersionArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchParserVersion:getLakewatchParserVersion", TypeShape.of(GetLakewatchParserVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a custom Lakewatch parser version, including its YAML spec and description. Use a numbered canonical name to select a fixed version. The `latest` alias selects the highest version that still exists and returns an error if the parser is empty.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Read a fixed version:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchParserVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchParserVersion(GetLakewatchParserVersionArgs.builder()
+     *             .name("parsers/11111111-1111-4111-8111-111111111111/versions/2")
+     *             .build());
+     * 
+     *         ctx.export("parserSpec", logs.spec());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLakewatchParserVersionResult> getLakewatchParserVersion(GetLakewatchParserVersionArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchParserVersion:getLakewatchParserVersion", TypeShape.of(GetLakewatchParserVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Reads a custom Lakewatch parser version, including its YAML spec and description. Use a numbered canonical name to select a fixed version. The `latest` alias selects the highest version that still exists and returns an error if the parser is empty.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * Read a fixed version:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetLakewatchParserVersionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var logs = DatabricksFunctions.getLakewatchParserVersion(GetLakewatchParserVersionArgs.builder()
+     *             .name("parsers/11111111-1111-4111-8111-111111111111/versions/2")
+     *             .build());
+     * 
+     *         ctx.export("parserSpec", logs.spec());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLakewatchParserVersionResult> getLakewatchParserVersionPlain(GetLakewatchParserVersionPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchParserVersion:getLakewatchParserVersion", TypeShape.of(GetLakewatchParserVersionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the remaining versions of a custom Lakewatch parser, oldest first. Results contain version metadata without specs. Use `databricks.LakewatchParserVersion` to retrieve one version&#39;s content. Deleted versions are absent, so version numbers can have gaps.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List the versions of an existing parser:
+     * 
+     */
+    public static Output<GetLakewatchParserVersionsResult> getLakewatchParserVersions(GetLakewatchParserVersionsArgs args) {
+        return getLakewatchParserVersions(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the remaining versions of a custom Lakewatch parser, oldest first. Results contain version metadata without specs. Use `databricks.LakewatchParserVersion` to retrieve one version&#39;s content. Deleted versions are absent, so version numbers can have gaps.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List the versions of an existing parser:
+     * 
+     */
+    public static CompletableFuture<GetLakewatchParserVersionsResult> getLakewatchParserVersionsPlain(GetLakewatchParserVersionsPlainArgs args) {
+        return getLakewatchParserVersionsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the remaining versions of a custom Lakewatch parser, oldest first. Results contain version metadata without specs. Use `databricks.LakewatchParserVersion` to retrieve one version&#39;s content. Deleted versions are absent, so version numbers can have gaps.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List the versions of an existing parser:
+     * 
+     */
+    public static Output<GetLakewatchParserVersionsResult> getLakewatchParserVersions(GetLakewatchParserVersionsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchParserVersions:getLakewatchParserVersions", TypeShape.of(GetLakewatchParserVersionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the remaining versions of a custom Lakewatch parser, oldest first. Results contain version metadata without specs. Use `databricks.LakewatchParserVersion` to retrieve one version&#39;s content. Deleted versions are absent, so version numbers can have gaps.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List the versions of an existing parser:
+     * 
+     */
+    public static Output<GetLakewatchParserVersionsResult> getLakewatchParserVersions(GetLakewatchParserVersionsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchParserVersions:getLakewatchParserVersions", TypeShape.of(GetLakewatchParserVersionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists the remaining versions of a custom Lakewatch parser, oldest first. Results contain version metadata without specs. Use `databricks.LakewatchParserVersion` to retrieve one version&#39;s content. Deleted versions are absent, so version numbers can have gaps.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List the versions of an existing parser:
+     * 
+     */
+    public static CompletableFuture<GetLakewatchParserVersionsResult> getLakewatchParserVersionsPlain(GetLakewatchParserVersionsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchParserVersions:getLakewatchParserVersions", TypeShape.of(GetLakewatchParserVersionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists custom Lakewatch parsers in one Unity Catalog catalog. Use `schemaName` to narrow the results to one schema. The results contain parser metadata; use a singular parser-version data source to read a spec.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List parsers in an existing catalog and schema:
+     * 
+     */
+    public static Output<GetLakewatchParsersResult> getLakewatchParsers(GetLakewatchParsersArgs args) {
+        return getLakewatchParsers(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists custom Lakewatch parsers in one Unity Catalog catalog. Use `schemaName` to narrow the results to one schema. The results contain parser metadata; use a singular parser-version data source to read a spec.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List parsers in an existing catalog and schema:
+     * 
+     */
+    public static CompletableFuture<GetLakewatchParsersResult> getLakewatchParsersPlain(GetLakewatchParsersPlainArgs args) {
+        return getLakewatchParsersPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists custom Lakewatch parsers in one Unity Catalog catalog. Use `schemaName` to narrow the results to one schema. The results contain parser metadata; use a singular parser-version data source to read a spec.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List parsers in an existing catalog and schema:
+     * 
+     */
+    public static Output<GetLakewatchParsersResult> getLakewatchParsers(GetLakewatchParsersArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchParsers:getLakewatchParsers", TypeShape.of(GetLakewatchParsersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists custom Lakewatch parsers in one Unity Catalog catalog. Use `schemaName` to narrow the results to one schema. The results contain parser metadata; use a singular parser-version data source to read a spec.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List parsers in an existing catalog and schema:
+     * 
+     */
+    public static Output<GetLakewatchParsersResult> getLakewatchParsers(GetLakewatchParsersArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchParsers:getLakewatchParsers", TypeShape.of(GetLakewatchParsersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     * Lists custom Lakewatch parsers in one Unity Catalog catalog. Use `schemaName` to narrow the results to one schema. The results contain parser metadata; use a singular parser-version data source to read a spec.
+     * 
+     * This data source can only be used with a workspace-level provider.
+     * 
+     * ## Example Usage
+     * 
+     * List parsers in an existing catalog and schema:
+     * 
+     */
+    public static CompletableFuture<GetLakewatchParsersResult> getLakewatchParsersPlain(GetLakewatchParsersPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchParsers:getLakewatchParsers", TypeShape.of(GetLakewatchParsersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchRuleResult> getLakewatchRule(GetLakewatchRuleArgs args) {
+        return getLakewatchRule(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchRuleResult> getLakewatchRulePlain(GetLakewatchRulePlainArgs args) {
+        return getLakewatchRulePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchRuleResult> getLakewatchRule(GetLakewatchRuleArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchRule:getLakewatchRule", TypeShape.of(GetLakewatchRuleResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchRuleResult> getLakewatchRule(GetLakewatchRuleArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchRule:getLakewatchRule", TypeShape.of(GetLakewatchRuleResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchRuleResult> getLakewatchRulePlain(GetLakewatchRulePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchRule:getLakewatchRule", TypeShape.of(GetLakewatchRuleResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchRuleConfigResult> getLakewatchRuleConfig(GetLakewatchRuleConfigArgs args) {
+        return getLakewatchRuleConfig(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchRuleConfigResult> getLakewatchRuleConfigPlain(GetLakewatchRuleConfigPlainArgs args) {
+        return getLakewatchRuleConfigPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchRuleConfigResult> getLakewatchRuleConfig(GetLakewatchRuleConfigArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchRuleConfig:getLakewatchRuleConfig", TypeShape.of(GetLakewatchRuleConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchRuleConfigResult> getLakewatchRuleConfig(GetLakewatchRuleConfigArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchRuleConfig:getLakewatchRuleConfig", TypeShape.of(GetLakewatchRuleConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchRuleConfigResult> getLakewatchRuleConfigPlain(GetLakewatchRuleConfigPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchRuleConfig:getLakewatchRuleConfig", TypeShape.of(GetLakewatchRuleConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchRulesResult> getLakewatchRules(GetLakewatchRulesArgs args) {
+        return getLakewatchRules(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchRulesResult> getLakewatchRulesPlain(GetLakewatchRulesPlainArgs args) {
+        return getLakewatchRulesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchRulesResult> getLakewatchRules(GetLakewatchRulesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchRules:getLakewatchRules", TypeShape.of(GetLakewatchRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static Output<GetLakewatchRulesResult> getLakewatchRules(GetLakewatchRulesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getLakewatchRules:getLakewatchRules", TypeShape.of(GetLakewatchRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+     * 
+     */
+    public static CompletableFuture<GetLakewatchRulesResult> getLakewatchRulesPlain(GetLakewatchRulesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getLakewatchRules:getLakewatchRules", TypeShape.of(GetLakewatchRulesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
@@ -34262,7 +37504,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getPolicyInfos:getPolicyInfos", TypeShape.of(GetPolicyInfosResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -34309,7 +37551,7 @@ public final class DatabricksFunctions {
         return getPostgresBranch(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -34356,7 +37598,7 @@ public final class DatabricksFunctions {
         return getPostgresBranchPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -34403,7 +37645,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresBranch:getPostgresBranch", TypeShape.of(GetPostgresBranchResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -34450,7 +37692,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresBranch:getPostgresBranch", TypeShape.of(GetPostgresBranchResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -34497,7 +37739,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getPostgresBranch:getPostgresBranch", TypeShape.of(GetPostgresBranchResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -34512,7 +37754,7 @@ public final class DatabricksFunctions {
         return getPostgresBranches(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -34527,7 +37769,7 @@ public final class DatabricksFunctions {
         return getPostgresBranchesPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -34542,7 +37784,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresBranches:getPostgresBranches", TypeShape.of(GetPostgresBranchesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -34557,7 +37799,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresBranches:getPostgresBranches", TypeShape.of(GetPostgresBranchesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -34572,7 +37814,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getPostgresBranches:getPostgresBranches", TypeShape.of(GetPostgresBranchesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -34619,7 +37861,7 @@ public final class DatabricksFunctions {
         return getPostgresCatalog(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -34666,7 +37908,7 @@ public final class DatabricksFunctions {
         return getPostgresCatalogPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -34713,7 +37955,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresCatalog:getPostgresCatalog", TypeShape.of(GetPostgresCatalogResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -34760,7 +38002,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresCatalog:getPostgresCatalog", TypeShape.of(GetPostgresCatalogResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35427,7 +38669,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getPostgresCdfStatuses:getPostgresCdfStatuses", TypeShape.of(GetPostgresCdfStatusesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35475,7 +38717,7 @@ public final class DatabricksFunctions {
         return getPostgresDataApi(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35523,7 +38765,7 @@ public final class DatabricksFunctions {
         return getPostgresDataApiPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35571,7 +38813,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresDataApi:getPostgresDataApi", TypeShape.of(GetPostgresDataApiResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35619,7 +38861,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresDataApi:getPostgresDataApi", TypeShape.of(GetPostgresDataApiResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![Private Preview](https://img.shields.io/badge/Release_Stage-Private_Preview-blueviolet)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35667,7 +38909,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getPostgresDataApi:getPostgresDataApi", TypeShape.of(GetPostgresDataApiResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35715,7 +38957,7 @@ public final class DatabricksFunctions {
         return getPostgresDatabase(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35763,7 +39005,7 @@ public final class DatabricksFunctions {
         return getPostgresDatabasePlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35811,7 +39053,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresDatabase:getPostgresDatabase", TypeShape.of(GetPostgresDatabaseResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35859,7 +39101,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresDatabase:getPostgresDatabase", TypeShape.of(GetPostgresDatabaseResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35907,7 +39149,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getPostgresDatabase:getPostgresDatabase", TypeShape.of(GetPostgresDatabaseResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35922,7 +39164,7 @@ public final class DatabricksFunctions {
         return getPostgresDatabases(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35937,7 +39179,7 @@ public final class DatabricksFunctions {
         return getPostgresDatabasesPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35952,7 +39194,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresDatabases:getPostgresDatabases", TypeShape.of(GetPostgresDatabasesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35967,7 +39209,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresDatabases:getPostgresDatabases", TypeShape.of(GetPostgresDatabasesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -35982,7 +39224,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getPostgresDatabases:getPostgresDatabases", TypeShape.of(GetPostgresDatabasesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36029,7 +39271,7 @@ public final class DatabricksFunctions {
         return getPostgresEndpoint(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36076,7 +39318,7 @@ public final class DatabricksFunctions {
         return getPostgresEndpointPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36123,7 +39365,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresEndpoint:getPostgresEndpoint", TypeShape.of(GetPostgresEndpointResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36170,7 +39412,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresEndpoint:getPostgresEndpoint", TypeShape.of(GetPostgresEndpointResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36217,7 +39459,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getPostgresEndpoint:getPostgresEndpoint", TypeShape.of(GetPostgresEndpointResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36232,7 +39474,7 @@ public final class DatabricksFunctions {
         return getPostgresEndpoints(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36247,7 +39489,7 @@ public final class DatabricksFunctions {
         return getPostgresEndpointsPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36262,7 +39504,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresEndpoints:getPostgresEndpoints", TypeShape.of(GetPostgresEndpointsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36277,7 +39519,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresEndpoints:getPostgresEndpoints", TypeShape.of(GetPostgresEndpointsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36292,7 +39534,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getPostgresEndpoints:getPostgresEndpoints", TypeShape.of(GetPostgresEndpointsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36341,7 +39583,7 @@ public final class DatabricksFunctions {
         return getPostgresProject(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36390,7 +39632,7 @@ public final class DatabricksFunctions {
         return getPostgresProjectPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36439,7 +39681,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresProject:getPostgresProject", TypeShape.of(GetPostgresProjectResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36488,7 +39730,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresProject:getPostgresProject", TypeShape.of(GetPostgresProjectResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36537,7 +39779,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getPostgresProject:getPostgresProject", TypeShape.of(GetPostgresProjectResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36552,7 +39794,7 @@ public final class DatabricksFunctions {
         return getPostgresProjects(GetPostgresProjectsArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36567,7 +39809,7 @@ public final class DatabricksFunctions {
         return getPostgresProjectsPlain(GetPostgresProjectsPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36582,7 +39824,7 @@ public final class DatabricksFunctions {
         return getPostgresProjects(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36597,7 +39839,7 @@ public final class DatabricksFunctions {
         return getPostgresProjectsPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36612,7 +39854,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresProjects:getPostgresProjects", TypeShape.of(GetPostgresProjectsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36627,7 +39869,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresProjects:getPostgresProjects", TypeShape.of(GetPostgresProjectsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36642,7 +39884,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getPostgresProjects:getPostgresProjects", TypeShape.of(GetPostgresProjectsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36691,7 +39933,7 @@ public final class DatabricksFunctions {
         return getPostgresRole(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36740,7 +39982,7 @@ public final class DatabricksFunctions {
         return getPostgresRolePlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36789,7 +40031,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresRole:getPostgresRole", TypeShape.of(GetPostgresRoleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36838,7 +40080,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresRole:getPostgresRole", TypeShape.of(GetPostgresRoleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36887,7 +40129,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getPostgresRole:getPostgresRole", TypeShape.of(GetPostgresRoleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36902,7 +40144,7 @@ public final class DatabricksFunctions {
         return getPostgresRoles(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36917,7 +40159,7 @@ public final class DatabricksFunctions {
         return getPostgresRolesPlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36932,7 +40174,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresRoles:getPostgresRoles", TypeShape.of(GetPostgresRolesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36947,7 +40189,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresRoles:getPostgresRoles", TypeShape.of(GetPostgresRolesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -36962,7 +40204,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getPostgresRoles:getPostgresRoles", TypeShape.of(GetPostgresRolesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -37009,7 +40251,7 @@ public final class DatabricksFunctions {
         return getPostgresSnapshotSchedule(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -37056,7 +40298,7 @@ public final class DatabricksFunctions {
         return getPostgresSnapshotSchedulePlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -37103,7 +40345,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresSnapshotSchedule:getPostgresSnapshotSchedule", TypeShape.of(GetPostgresSnapshotScheduleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -37150,7 +40392,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresSnapshotSchedule:getPostgresSnapshotSchedule", TypeShape.of(GetPostgresSnapshotScheduleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -37197,7 +40439,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getPostgresSnapshotSchedule:getPostgresSnapshotSchedule", TypeShape.of(GetPostgresSnapshotScheduleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -37244,7 +40486,7 @@ public final class DatabricksFunctions {
         return getPostgresSyncedTable(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -37291,7 +40533,7 @@ public final class DatabricksFunctions {
         return getPostgresSyncedTablePlain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -37338,7 +40580,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresSyncedTable:getPostgresSyncedTable", TypeShape.of(GetPostgresSyncedTableResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -37385,7 +40627,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getPostgresSyncedTable:getPostgresSyncedTable", TypeShape.of(GetPostgresSyncedTableResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/postgres)
      * 
@@ -50209,7 +53451,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceEntityTagAssignments:getWorkspaceEntityTagAssignments", TypeShape.of(GetWorkspaceEntityTagAssignmentsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50258,7 +53500,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamDirectGroupMemberV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50307,7 +53549,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamDirectGroupMemberV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50356,7 +53598,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamDirectGroupMemberV2:getWorkspaceIamDirectGroupMemberV2", TypeShape.of(GetWorkspaceIamDirectGroupMemberV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50405,7 +53647,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamDirectGroupMemberV2:getWorkspaceIamDirectGroupMemberV2", TypeShape.of(GetWorkspaceIamDirectGroupMemberV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50454,7 +53696,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceIamDirectGroupMemberV2:getWorkspaceIamDirectGroupMemberV2", TypeShape.of(GetWorkspaceIamDirectGroupMemberV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50502,7 +53744,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamDirectGroupMembersV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50550,7 +53792,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamDirectGroupMembersV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50598,7 +53840,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamDirectGroupMembersV2:getWorkspaceIamDirectGroupMembersV2", TypeShape.of(GetWorkspaceIamDirectGroupMembersV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50646,7 +53888,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamDirectGroupMembersV2:getWorkspaceIamDirectGroupMembersV2", TypeShape.of(GetWorkspaceIamDirectGroupMembersV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50694,7 +53936,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceIamDirectGroupMembersV2:getWorkspaceIamDirectGroupMembersV2", TypeShape.of(GetWorkspaceIamDirectGroupMembersV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50750,7 +53992,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamExternalGroupV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50806,7 +54048,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamExternalGroupV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50862,7 +54104,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamExternalGroupV2:getWorkspaceIamExternalGroupV2", TypeShape.of(GetWorkspaceIamExternalGroupV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50918,7 +54160,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamExternalGroupV2:getWorkspaceIamExternalGroupV2", TypeShape.of(GetWorkspaceIamExternalGroupV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -50974,7 +54216,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceIamExternalGroupV2:getWorkspaceIamExternalGroupV2", TypeShape.of(GetWorkspaceIamExternalGroupV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51030,7 +54272,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamExternalServicePrincipalV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51086,7 +54328,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamExternalServicePrincipalV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51142,7 +54384,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamExternalServicePrincipalV2:getWorkspaceIamExternalServicePrincipalV2", TypeShape.of(GetWorkspaceIamExternalServicePrincipalV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51198,7 +54440,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamExternalServicePrincipalV2:getWorkspaceIamExternalServicePrincipalV2", TypeShape.of(GetWorkspaceIamExternalServicePrincipalV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51254,7 +54496,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceIamExternalServicePrincipalV2:getWorkspaceIamExternalServicePrincipalV2", TypeShape.of(GetWorkspaceIamExternalServicePrincipalV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51310,7 +54552,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamExternalUserV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51366,7 +54608,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamExternalUserV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51422,7 +54664,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamExternalUserV2:getWorkspaceIamExternalUserV2", TypeShape.of(GetWorkspaceIamExternalUserV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51478,7 +54720,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamExternalUserV2:getWorkspaceIamExternalUserV2", TypeShape.of(GetWorkspaceIamExternalUserV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51534,7 +54776,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceIamExternalUserV2:getWorkspaceIamExternalUserV2", TypeShape.of(GetWorkspaceIamExternalUserV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51582,7 +54824,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamGroupV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51630,7 +54872,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamGroupV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51678,7 +54920,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamGroupV2:getWorkspaceIamGroupV2", TypeShape.of(GetWorkspaceIamGroupV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51726,7 +54968,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamGroupV2:getWorkspaceIamGroupV2", TypeShape.of(GetWorkspaceIamGroupV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51774,7 +55016,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceIamGroupV2:getWorkspaceIamGroupV2", TypeShape.of(GetWorkspaceIamGroupV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51821,7 +55063,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamGroupsV2(GetWorkspaceIamGroupsV2Args.Empty, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51868,7 +55110,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamGroupsV2Plain(GetWorkspaceIamGroupsV2PlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51915,7 +55157,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamGroupsV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -51962,7 +55204,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamGroupsV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52009,7 +55251,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamGroupsV2:getWorkspaceIamGroupsV2", TypeShape.of(GetWorkspaceIamGroupsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52056,7 +55298,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamGroupsV2:getWorkspaceIamGroupsV2", TypeShape.of(GetWorkspaceIamGroupsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52103,7 +55345,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceIamGroupsV2:getWorkspaceIamGroupsV2", TypeShape.of(GetWorkspaceIamGroupsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52151,7 +55393,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamServicePrincipalV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52199,7 +55441,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamServicePrincipalV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52247,7 +55489,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamServicePrincipalV2:getWorkspaceIamServicePrincipalV2", TypeShape.of(GetWorkspaceIamServicePrincipalV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52295,7 +55537,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamServicePrincipalV2:getWorkspaceIamServicePrincipalV2", TypeShape.of(GetWorkspaceIamServicePrincipalV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52343,7 +55585,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceIamServicePrincipalV2:getWorkspaceIamServicePrincipalV2", TypeShape.of(GetWorkspaceIamServicePrincipalV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52390,7 +55632,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamServicePrincipalsV2(GetWorkspaceIamServicePrincipalsV2Args.Empty, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52437,7 +55679,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamServicePrincipalsV2Plain(GetWorkspaceIamServicePrincipalsV2PlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52484,7 +55726,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamServicePrincipalsV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52531,7 +55773,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamServicePrincipalsV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52578,7 +55820,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamServicePrincipalsV2:getWorkspaceIamServicePrincipalsV2", TypeShape.of(GetWorkspaceIamServicePrincipalsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52625,7 +55867,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamServicePrincipalsV2:getWorkspaceIamServicePrincipalsV2", TypeShape.of(GetWorkspaceIamServicePrincipalsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52672,7 +55914,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceIamServicePrincipalsV2:getWorkspaceIamServicePrincipalsV2", TypeShape.of(GetWorkspaceIamServicePrincipalsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52720,7 +55962,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamUserV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52768,7 +56010,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamUserV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52816,7 +56058,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamUserV2:getWorkspaceIamUserV2", TypeShape.of(GetWorkspaceIamUserV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52864,7 +56106,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamUserV2:getWorkspaceIamUserV2", TypeShape.of(GetWorkspaceIamUserV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52912,7 +56154,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceIamUserV2:getWorkspaceIamUserV2", TypeShape.of(GetWorkspaceIamUserV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -52959,7 +56201,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamUsersV2(GetWorkspaceIamUsersV2Args.Empty, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53006,7 +56248,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamUsersV2Plain(GetWorkspaceIamUsersV2PlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53053,7 +56295,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamUsersV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53100,7 +56342,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamUsersV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53147,7 +56389,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamUsersV2:getWorkspaceIamUsersV2", TypeShape.of(GetWorkspaceIamUsersV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53194,7 +56436,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamUsersV2:getWorkspaceIamUsersV2", TypeShape.of(GetWorkspaceIamUsersV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53241,7 +56483,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceIamUsersV2:getWorkspaceIamUsersV2", TypeShape.of(GetWorkspaceIamUsersV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53290,7 +56532,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamWorkspaceAssignmentV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53339,7 +56581,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamWorkspaceAssignmentV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53388,7 +56630,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamWorkspaceAssignmentV2:getWorkspaceIamWorkspaceAssignmentV2", TypeShape.of(GetWorkspaceIamWorkspaceAssignmentV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53437,7 +56679,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamWorkspaceAssignmentV2:getWorkspaceIamWorkspaceAssignmentV2", TypeShape.of(GetWorkspaceIamWorkspaceAssignmentV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53486,7 +56728,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceIamWorkspaceAssignmentV2:getWorkspaceIamWorkspaceAssignmentV2", TypeShape.of(GetWorkspaceIamWorkspaceAssignmentV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53497,7 +56739,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamWorkspaceAssignmentsV2(GetWorkspaceIamWorkspaceAssignmentsV2Args.Empty, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53508,7 +56750,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamWorkspaceAssignmentsV2Plain(GetWorkspaceIamWorkspaceAssignmentsV2PlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53519,7 +56761,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamWorkspaceAssignmentsV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53530,7 +56772,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamWorkspaceAssignmentsV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53541,7 +56783,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamWorkspaceAssignmentsV2:getWorkspaceIamWorkspaceAssignmentsV2", TypeShape.of(GetWorkspaceIamWorkspaceAssignmentsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53552,7 +56794,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamWorkspaceAssignmentsV2:getWorkspaceIamWorkspaceAssignmentsV2", TypeShape.of(GetWorkspaceIamWorkspaceAssignmentsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53563,7 +56805,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceIamWorkspaceAssignmentsV2:getWorkspaceIamWorkspaceAssignmentsV2", TypeShape.of(GetWorkspaceIamWorkspaceAssignmentsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53609,7 +56851,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamWorkspaceIdentityDetailV2(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53655,7 +56897,7 @@ public final class DatabricksFunctions {
         return getWorkspaceIamWorkspaceIdentityDetailV2Plain(args, InvokeOptions.Empty);
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53701,7 +56943,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamWorkspaceIdentityDetailV2:getWorkspaceIamWorkspaceIdentityDetailV2", TypeShape.of(GetWorkspaceIamWorkspaceIdentityDetailV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -53747,7 +56989,7 @@ public final class DatabricksFunctions {
         return Deployment.getInstance().invoke("databricks:index/getWorkspaceIamWorkspaceIdentityDetailV2:getWorkspaceIamWorkspaceIdentityDetailV2", TypeShape.of(GetWorkspaceIamWorkspaceIdentityDetailV2Result.class), args, Utilities.withVersion(options));
     }
     /**
-     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/iamv2)
      * 
@@ -54037,11 +57279,11 @@ public final class DatabricksFunctions {
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/settingsv2)
      * 
-     * This data source can be used to get a single account setting.
+     * This data source can be used to get a single workspace setting.
      * 
      * ## Example Usage
      * 
-     * Referring to a setting by id
+     * Referring to a setting by name
      * <pre>
      * {@code
      * package generated_program;
@@ -54066,7 +57308,6 @@ public final class DatabricksFunctions {
      *     public static void stack(Context ctx) {
      *         final var this = DatabricksFunctions.getWorkspaceSettingV2(GetWorkspaceSettingV2Args.builder()
      *             .name("llm_proxy_partner_powered")
-     *             .booleanVal(Map.of("value", false))
      *             .build());
      * 
      *     }
@@ -54083,11 +57324,11 @@ public final class DatabricksFunctions {
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/settingsv2)
      * 
-     * This data source can be used to get a single account setting.
+     * This data source can be used to get a single workspace setting.
      * 
      * ## Example Usage
      * 
-     * Referring to a setting by id
+     * Referring to a setting by name
      * <pre>
      * {@code
      * package generated_program;
@@ -54112,7 +57353,6 @@ public final class DatabricksFunctions {
      *     public static void stack(Context ctx) {
      *         final var this = DatabricksFunctions.getWorkspaceSettingV2(GetWorkspaceSettingV2Args.builder()
      *             .name("llm_proxy_partner_powered")
-     *             .booleanVal(Map.of("value", false))
      *             .build());
      * 
      *     }
@@ -54129,11 +57369,11 @@ public final class DatabricksFunctions {
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/settingsv2)
      * 
-     * This data source can be used to get a single account setting.
+     * This data source can be used to get a single workspace setting.
      * 
      * ## Example Usage
      * 
-     * Referring to a setting by id
+     * Referring to a setting by name
      * <pre>
      * {@code
      * package generated_program;
@@ -54158,7 +57398,6 @@ public final class DatabricksFunctions {
      *     public static void stack(Context ctx) {
      *         final var this = DatabricksFunctions.getWorkspaceSettingV2(GetWorkspaceSettingV2Args.builder()
      *             .name("llm_proxy_partner_powered")
-     *             .booleanVal(Map.of("value", false))
      *             .build());
      * 
      *     }
@@ -54175,11 +57414,11 @@ public final class DatabricksFunctions {
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/settingsv2)
      * 
-     * This data source can be used to get a single account setting.
+     * This data source can be used to get a single workspace setting.
      * 
      * ## Example Usage
      * 
-     * Referring to a setting by id
+     * Referring to a setting by name
      * <pre>
      * {@code
      * package generated_program;
@@ -54204,7 +57443,6 @@ public final class DatabricksFunctions {
      *     public static void stack(Context ctx) {
      *         final var this = DatabricksFunctions.getWorkspaceSettingV2(GetWorkspaceSettingV2Args.builder()
      *             .name("llm_proxy_partner_powered")
-     *             .booleanVal(Map.of("value", false))
      *             .build());
      * 
      *     }
@@ -54221,11 +57459,11 @@ public final class DatabricksFunctions {
      * 
      * [API Documentation](https://docs.databricks.com/api/workspace/settingsv2)
      * 
-     * This data source can be used to get a single account setting.
+     * This data source can be used to get a single workspace setting.
      * 
      * ## Example Usage
      * 
-     * Referring to a setting by id
+     * Referring to a setting by name
      * <pre>
      * {@code
      * package generated_program;
@@ -54250,7 +57488,6 @@ public final class DatabricksFunctions {
      *     public static void stack(Context ctx) {
      *         final var this = DatabricksFunctions.getWorkspaceSettingV2(GetWorkspaceSettingV2Args.builder()
      *             .name("llm_proxy_partner_powered")
-     *             .booleanVal(Map.of("value", false))
      *             .build());
      * 
      *     }
@@ -54261,6 +57498,601 @@ public final class DatabricksFunctions {
      */
     public static CompletableFuture<GetWorkspaceSettingV2Result> getWorkspaceSettingV2Plain(GetWorkspaceSettingV2PlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("databricks:index/getWorkspaceSettingV2:getWorkspaceSettingV2", TypeShape.of(GetWorkspaceSettingV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     * Reads the configuration of a Genie ZeroOps Agent by its resource name.
+     * The caller must have the `CAN_VIEW` permission level or higher on the agent.
+     * 
+     * ## Example Usage
+     * 
+     * Read an existing agent:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetZeroOpsAgentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DatabricksFunctions.getZeroOpsAgent(GetZeroOpsAgentArgs.builder()
+     *             .name("agents/11111111-1111-4111-8111-111111111111")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetZeroOpsAgentResult> getZeroOpsAgent(GetZeroOpsAgentArgs args) {
+        return getZeroOpsAgent(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     * Reads the configuration of a Genie ZeroOps Agent by its resource name.
+     * The caller must have the `CAN_VIEW` permission level or higher on the agent.
+     * 
+     * ## Example Usage
+     * 
+     * Read an existing agent:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetZeroOpsAgentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DatabricksFunctions.getZeroOpsAgent(GetZeroOpsAgentArgs.builder()
+     *             .name("agents/11111111-1111-4111-8111-111111111111")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetZeroOpsAgentResult> getZeroOpsAgentPlain(GetZeroOpsAgentPlainArgs args) {
+        return getZeroOpsAgentPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     * Reads the configuration of a Genie ZeroOps Agent by its resource name.
+     * The caller must have the `CAN_VIEW` permission level or higher on the agent.
+     * 
+     * ## Example Usage
+     * 
+     * Read an existing agent:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetZeroOpsAgentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DatabricksFunctions.getZeroOpsAgent(GetZeroOpsAgentArgs.builder()
+     *             .name("agents/11111111-1111-4111-8111-111111111111")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetZeroOpsAgentResult> getZeroOpsAgent(GetZeroOpsAgentArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getZeroOpsAgent:getZeroOpsAgent", TypeShape.of(GetZeroOpsAgentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     * Reads the configuration of a Genie ZeroOps Agent by its resource name.
+     * The caller must have the `CAN_VIEW` permission level or higher on the agent.
+     * 
+     * ## Example Usage
+     * 
+     * Read an existing agent:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetZeroOpsAgentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DatabricksFunctions.getZeroOpsAgent(GetZeroOpsAgentArgs.builder()
+     *             .name("agents/11111111-1111-4111-8111-111111111111")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetZeroOpsAgentResult> getZeroOpsAgent(GetZeroOpsAgentArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getZeroOpsAgent:getZeroOpsAgent", TypeShape.of(GetZeroOpsAgentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     * Reads the configuration of a Genie ZeroOps Agent by its resource name.
+     * The caller must have the `CAN_VIEW` permission level or higher on the agent.
+     * 
+     * ## Example Usage
+     * 
+     * Read an existing agent:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetZeroOpsAgentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DatabricksFunctions.getZeroOpsAgent(GetZeroOpsAgentArgs.builder()
+     *             .name("agents/11111111-1111-4111-8111-111111111111")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetZeroOpsAgentResult> getZeroOpsAgentPlain(GetZeroOpsAgentPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getZeroOpsAgent:getZeroOpsAgent", TypeShape.of(GetZeroOpsAgentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     */
+    public static Output<GetZeroOpsAgentNotificationSubscriptionResult> getZeroOpsAgentNotificationSubscription(GetZeroOpsAgentNotificationSubscriptionArgs args) {
+        return getZeroOpsAgentNotificationSubscription(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     */
+    public static CompletableFuture<GetZeroOpsAgentNotificationSubscriptionResult> getZeroOpsAgentNotificationSubscriptionPlain(GetZeroOpsAgentNotificationSubscriptionPlainArgs args) {
+        return getZeroOpsAgentNotificationSubscriptionPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     */
+    public static Output<GetZeroOpsAgentNotificationSubscriptionResult> getZeroOpsAgentNotificationSubscription(GetZeroOpsAgentNotificationSubscriptionArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getZeroOpsAgentNotificationSubscription:getZeroOpsAgentNotificationSubscription", TypeShape.of(GetZeroOpsAgentNotificationSubscriptionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     */
+    public static Output<GetZeroOpsAgentNotificationSubscriptionResult> getZeroOpsAgentNotificationSubscription(GetZeroOpsAgentNotificationSubscriptionArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getZeroOpsAgentNotificationSubscription:getZeroOpsAgentNotificationSubscription", TypeShape.of(GetZeroOpsAgentNotificationSubscriptionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     */
+    public static CompletableFuture<GetZeroOpsAgentNotificationSubscriptionResult> getZeroOpsAgentNotificationSubscriptionPlain(GetZeroOpsAgentNotificationSubscriptionPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getZeroOpsAgentNotificationSubscription:getZeroOpsAgentNotificationSubscription", TypeShape.of(GetZeroOpsAgentNotificationSubscriptionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     * Lists the Genie ZeroOps Agents you can view in the workspace.
+     * 
+     * ## Example Usage
+     * 
+     * Read the agents visible to the caller:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetZeroOpsAgentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DatabricksFunctions.getZeroOpsAgents(GetZeroOpsAgentsArgs.builder()
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetZeroOpsAgentsResult> getZeroOpsAgents() {
+        return getZeroOpsAgents(GetZeroOpsAgentsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     * Lists the Genie ZeroOps Agents you can view in the workspace.
+     * 
+     * ## Example Usage
+     * 
+     * Read the agents visible to the caller:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetZeroOpsAgentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DatabricksFunctions.getZeroOpsAgents(GetZeroOpsAgentsArgs.builder()
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetZeroOpsAgentsResult> getZeroOpsAgentsPlain() {
+        return getZeroOpsAgentsPlain(GetZeroOpsAgentsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     * Lists the Genie ZeroOps Agents you can view in the workspace.
+     * 
+     * ## Example Usage
+     * 
+     * Read the agents visible to the caller:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetZeroOpsAgentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DatabricksFunctions.getZeroOpsAgents(GetZeroOpsAgentsArgs.builder()
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetZeroOpsAgentsResult> getZeroOpsAgents(GetZeroOpsAgentsArgs args) {
+        return getZeroOpsAgents(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     * Lists the Genie ZeroOps Agents you can view in the workspace.
+     * 
+     * ## Example Usage
+     * 
+     * Read the agents visible to the caller:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetZeroOpsAgentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DatabricksFunctions.getZeroOpsAgents(GetZeroOpsAgentsArgs.builder()
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetZeroOpsAgentsResult> getZeroOpsAgentsPlain(GetZeroOpsAgentsPlainArgs args) {
+        return getZeroOpsAgentsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     * Lists the Genie ZeroOps Agents you can view in the workspace.
+     * 
+     * ## Example Usage
+     * 
+     * Read the agents visible to the caller:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetZeroOpsAgentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DatabricksFunctions.getZeroOpsAgents(GetZeroOpsAgentsArgs.builder()
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetZeroOpsAgentsResult> getZeroOpsAgents(GetZeroOpsAgentsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getZeroOpsAgents:getZeroOpsAgents", TypeShape.of(GetZeroOpsAgentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     * Lists the Genie ZeroOps Agents you can view in the workspace.
+     * 
+     * ## Example Usage
+     * 
+     * Read the agents visible to the caller:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetZeroOpsAgentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DatabricksFunctions.getZeroOpsAgents(GetZeroOpsAgentsArgs.builder()
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetZeroOpsAgentsResult> getZeroOpsAgents(GetZeroOpsAgentsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("databricks:index/getZeroOpsAgents:getZeroOpsAgents", TypeShape.of(GetZeroOpsAgentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+     * 
+     * [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+     * 
+     * Lists the Genie ZeroOps Agents you can view in the workspace.
+     * 
+     * ## Example Usage
+     * 
+     * Read the agents visible to the caller:
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.databricks.DatabricksFunctions;
+     * import com.pulumi.databricks.inputs.GetZeroOpsAgentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DatabricksFunctions.getZeroOpsAgents(GetZeroOpsAgentsArgs.builder()
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetZeroOpsAgentsResult> getZeroOpsAgentsPlain(GetZeroOpsAgentsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("databricks:index/getZeroOpsAgents:getZeroOpsAgents", TypeShape.of(GetZeroOpsAgentsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source allows you to fetch all available AWS availability zones on your workspace on AWS.

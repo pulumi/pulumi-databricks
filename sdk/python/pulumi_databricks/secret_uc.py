@@ -34,17 +34,16 @@ class SecretUcArgs:
 
         :param pulumi.Input[_builtins.str] catalog_name: The name of the catalog where the schema and the secret reside
         :param pulumi.Input[_builtins.str] schema_name: The name of the schema where the secret resides
-        :param pulumi.Input[_builtins.str] value: The secret value to store. This field is input-only and is not returned in responses — use
-               the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-               secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-               passwords, tokens, keys, and other sensitive credential data
+        :param pulumi.Input[_builtins.str] value: The secret value to store, such as a password, token, or key. It is never returned in
+               responses. To read it, call GetSecret with **include_value** set to true and use the
+               **effective_value** field. The maximum size is 60 KiB before encryption
         :param pulumi.Input[_builtins.str] comment: User-provided free-form text description of the secret
         :param pulumi.Input[_builtins.str] expire_time: User-provided expiration time of the secret. This field indicates when the secret should no
                longer be used and may be displayed as a warning in the UI. It is purely informational and
                does not trigger any automatic actions or affect the secret's lifecycle
         :param pulumi.Input[_builtins.str] name: The name of the secret, relative to its parent schema
-        :param pulumi.Input[_builtins.str] owner: The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-               transfer ownership of the secret to another principal
+        :param pulumi.Input[_builtins.str] owner: The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+               principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
         :param pulumi.Input['SecretUcProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
         """
         pulumi.set(__self__, "catalog_name", catalog_name)
@@ -89,10 +88,9 @@ class SecretUcArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[_builtins.str]:
         """
-        The secret value to store. This field is input-only and is not returned in responses — use
-        the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-        secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-        passwords, tokens, keys, and other sensitive credential data
+        The secret value to store, such as a password, token, or key. It is never returned in
+        responses. To read it, call GetSecret with **include_value** set to true and use the
+        **effective_value** field. The maximum size is 60 KiB before encryption
         """
         return pulumi.get(self, "value")
 
@@ -142,8 +140,8 @@ class SecretUcArgs:
     @pulumi.getter
     def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-        transfer ownership of the secret to another principal
+        The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+        principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
         """
         return pulumi.get(self, "owner")
 
@@ -200,16 +198,15 @@ class _SecretUcState:
         :param pulumi.Input[_builtins.str] full_name: (string) - The three-level (fully qualified) name of the secret, in the form of **catalog_name.schema_name.secret_name**
         :param pulumi.Input[_builtins.str] metastore_id: (string) - Unique identifier of the metastore hosting the secret
         :param pulumi.Input[_builtins.str] name: The name of the secret, relative to its parent schema
-        :param pulumi.Input[_builtins.str] owner: The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-               transfer ownership of the secret to another principal
+        :param pulumi.Input[_builtins.str] owner: The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+               principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
         :param pulumi.Input['SecretUcProviderConfigArgs'] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[_builtins.str] schema_name: The name of the schema where the secret resides
         :param pulumi.Input[_builtins.str] update_time: (string) - The time at which this secret was last updated
         :param pulumi.Input[_builtins.str] updated_by: (string) - The principal that last updated the secret
-        :param pulumi.Input[_builtins.str] value: The secret value to store. This field is input-only and is not returned in responses — use
-               the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-               secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-               passwords, tokens, keys, and other sensitive credential data
+        :param pulumi.Input[_builtins.str] value: The secret value to store, such as a password, token, or key. It is never returned in
+               responses. To read it, call GetSecret with **include_value** set to true and use the
+               **effective_value** field. The maximum size is 60 KiB before encryption
         """
         if catalog_name is not None:
             pulumi.set(__self__, "catalog_name", catalog_name)
@@ -372,8 +369,8 @@ class _SecretUcState:
     @pulumi.getter
     def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-        transfer ownership of the secret to another principal
+        The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+        principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
         """
         return pulumi.get(self, "owner")
 
@@ -433,10 +430,9 @@ class _SecretUcState:
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The secret value to store. This field is input-only and is not returned in responses — use
-        the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-        secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-        passwords, tokens, keys, and other sensitive credential data
+        The secret value to store, such as a password, token, or key. It is never returned in
+        responses. To read it, call GetSecret with **include_value** set to true and use the
+        **effective_value** field. The maximum size is 60 KiB before encryption
         """
         return pulumi.get(self, "value")
 
@@ -481,11 +477,9 @@ class SecretUc(pulumi.CustomResource):
         example = databricks.SecretUc("example",
             catalog_name="my_catalog",
             schema_name="my_schema",
-            secret=[{
-                "name": "my_secret",
-                "value": "secret_value",
-                "comment": "My secret for external service authentication",
-            }])
+            name="my_secret",
+            value="secret_value",
+            comment="My secret for external service authentication")
         ```
 
 
@@ -497,14 +491,13 @@ class SecretUc(pulumi.CustomResource):
                longer be used and may be displayed as a warning in the UI. It is purely informational and
                does not trigger any automatic actions or affect the secret's lifecycle
         :param pulumi.Input[_builtins.str] name: The name of the secret, relative to its parent schema
-        :param pulumi.Input[_builtins.str] owner: The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-               transfer ownership of the secret to another principal
+        :param pulumi.Input[_builtins.str] owner: The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+               principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
         :param pulumi.Input[Union['SecretUcProviderConfigArgs', 'SecretUcProviderConfigArgsDict', 'outputs.SecretUcProviderConfig']] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[_builtins.str] schema_name: The name of the schema where the secret resides
-        :param pulumi.Input[_builtins.str] value: The secret value to store. This field is input-only and is not returned in responses — use
-               the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-               secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-               passwords, tokens, keys, and other sensitive credential data
+        :param pulumi.Input[_builtins.str] value: The secret value to store, such as a password, token, or key. It is never returned in
+               responses. To read it, call GetSecret with **include_value** set to true and use the
+               **effective_value** field. The maximum size is 60 KiB before encryption
         """
         ...
     @overload
@@ -533,11 +526,9 @@ class SecretUc(pulumi.CustomResource):
         example = databricks.SecretUc("example",
             catalog_name="my_catalog",
             schema_name="my_schema",
-            secret=[{
-                "name": "my_secret",
-                "value": "secret_value",
-                "comment": "My secret for external service authentication",
-            }])
+            name="my_secret",
+            value="secret_value",
+            comment="My secret for external service authentication")
         ```
 
 
@@ -644,16 +635,15 @@ class SecretUc(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] full_name: (string) - The three-level (fully qualified) name of the secret, in the form of **catalog_name.schema_name.secret_name**
         :param pulumi.Input[_builtins.str] metastore_id: (string) - Unique identifier of the metastore hosting the secret
         :param pulumi.Input[_builtins.str] name: The name of the secret, relative to its parent schema
-        :param pulumi.Input[_builtins.str] owner: The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-               transfer ownership of the secret to another principal
+        :param pulumi.Input[_builtins.str] owner: The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+               principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
         :param pulumi.Input[Union['SecretUcProviderConfigArgs', 'SecretUcProviderConfigArgsDict', 'outputs.SecretUcProviderConfig']] provider_config: Configure the provider for management through account provider.
         :param pulumi.Input[_builtins.str] schema_name: The name of the schema where the secret resides
         :param pulumi.Input[_builtins.str] update_time: (string) - The time at which this secret was last updated
         :param pulumi.Input[_builtins.str] updated_by: (string) - The principal that last updated the secret
-        :param pulumi.Input[_builtins.str] value: The secret value to store. This field is input-only and is not returned in responses — use
-               the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-               secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-               passwords, tokens, keys, and other sensitive credential data
+        :param pulumi.Input[_builtins.str] value: The secret value to store, such as a password, token, or key. It is never returned in
+               responses. To read it, call GetSecret with **include_value** set to true and use the
+               **effective_value** field. The maximum size is 60 KiB before encryption
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -803,8 +793,8 @@ class SecretUc(pulumi.CustomResource):
     @pulumi.getter
     def owner(self) -> pulumi.Output[_builtins.str]:
         """
-        The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-        transfer ownership of the secret to another principal
+        The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+        principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
         """
         return pulumi.get(self, "owner")
 
@@ -844,10 +834,9 @@ class SecretUc(pulumi.CustomResource):
     @pulumi.getter
     def value(self) -> pulumi.Output[_builtins.str]:
         """
-        The secret value to store. This field is input-only and is not returned in responses — use
-        the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-        secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-        passwords, tokens, keys, and other sensitive credential data
+        The secret value to store, such as a password, token, or key. It is never returned in
+        responses. To read it, call GetSecret with **include_value** set to true and use the
+        **effective_value** field. The maximum size is 60 KiB before encryption
         """
         return pulumi.get(self, "value")
 

@@ -26,7 +26,7 @@ func GetAgentKitSessions(ctx *pulumi.Context, args *GetAgentKitSessionsArgs, opt
 
 // A collection of arguments for invoking getAgentKitSessions.
 type GetAgentKitSessionsArgs struct {
-	// Filter expression. Supported fields include `actorId` and `metadata`; for example,
+	// Filter expression. The only supported expression is `actorId` equality; for example,
 	// `actorId = "support-customer-123"`
 	Filter *string `pulumi:"filter"`
 	// Sort order. Defaults to `lastActivityTime desc`. Page-token continuation is exactly-once when
@@ -60,7 +60,7 @@ func GetAgentKitSessionsOutput(ctx *pulumi.Context, args GetAgentKitSessionsOutp
 
 // A collection of arguments for invoking getAgentKitSessions.
 type GetAgentKitSessionsOutputArgs struct {
-	// Filter expression. Supported fields include `actorId` and `metadata`; for example,
+	// Filter expression. The only supported expression is `actorId` equality; for example,
 	// `actorId = "support-customer-123"`
 	Filter pulumi.StringPtrInput `pulumi:"filter"`
 	// Sort order. Defaults to `lastActivityTime desc`. Page-token continuation is exactly-once when

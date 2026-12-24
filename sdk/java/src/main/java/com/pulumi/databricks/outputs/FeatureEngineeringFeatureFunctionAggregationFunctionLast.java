@@ -5,14 +5,21 @@ package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class FeatureEngineeringFeatureFunctionAggregationFunctionLast {
+    private @Nullable Boolean ignoreNulls;
     private String input;
 
     private FeatureEngineeringFeatureFunctionAggregationFunctionLast() {}
+    public Optional<Boolean> ignoreNulls() {
+        return Optional.ofNullable(this.ignoreNulls);
+    }
     public String input() {
         return this.input;
     }
@@ -26,13 +33,21 @@ public final class FeatureEngineeringFeatureFunctionAggregationFunctionLast {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean ignoreNulls;
         private String input;
         public Builder() {}
         public Builder(FeatureEngineeringFeatureFunctionAggregationFunctionLast defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.ignoreNulls = defaults.ignoreNulls;
     	      this.input = defaults.input;
         }
 
+        @CustomType.Setter
+        public Builder ignoreNulls(@Nullable Boolean ignoreNulls) {
+
+            this.ignoreNulls = ignoreNulls;
+            return this;
+        }
         @CustomType.Setter
         public Builder input(String input) {
             if (input == null) {
@@ -43,6 +58,7 @@ public final class FeatureEngineeringFeatureFunctionAggregationFunctionLast {
         }
         public FeatureEngineeringFeatureFunctionAggregationFunctionLast build() {
             final var _resultValue = new FeatureEngineeringFeatureFunctionAggregationFunctionLast();
+            _resultValue.ignoreNulls = ignoreNulls;
             _resultValue.input = input;
             return _resultValue;
         }

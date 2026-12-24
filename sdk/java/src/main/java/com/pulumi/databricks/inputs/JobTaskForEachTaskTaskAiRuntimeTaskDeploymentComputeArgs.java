@@ -24,6 +24,13 @@ public final class JobTaskForEachTaskTaskAiRuntimeTaskDeploymentComputeArgs exte
         return this.acceleratorCount;
     }
 
+    @Import(name="acceleratorPoolId")
+    private @Nullable Output<String> acceleratorPoolId;
+
+    public Optional<Output<String>> acceleratorPoolId() {
+        return Optional.ofNullable(this.acceleratorPoolId);
+    }
+
     @Import(name="acceleratorType", required=true)
     private Output<String> acceleratorType;
 
@@ -42,6 +49,7 @@ public final class JobTaskForEachTaskTaskAiRuntimeTaskDeploymentComputeArgs exte
 
     private JobTaskForEachTaskTaskAiRuntimeTaskDeploymentComputeArgs(JobTaskForEachTaskTaskAiRuntimeTaskDeploymentComputeArgs $) {
         this.acceleratorCount = $.acceleratorCount;
+        this.acceleratorPoolId = $.acceleratorPoolId;
         this.acceleratorType = $.acceleratorType;
         this.provisionedCapacityId = $.provisionedCapacityId;
     }
@@ -71,6 +79,15 @@ public final class JobTaskForEachTaskTaskAiRuntimeTaskDeploymentComputeArgs exte
 
         public Builder acceleratorCount(Integer acceleratorCount) {
             return acceleratorCount(Output.of(acceleratorCount));
+        }
+
+        public Builder acceleratorPoolId(@Nullable Output<String> acceleratorPoolId) {
+            $.acceleratorPoolId = acceleratorPoolId;
+            return this;
+        }
+
+        public Builder acceleratorPoolId(String acceleratorPoolId) {
+            return acceleratorPoolId(Output.of(acceleratorPoolId));
         }
 
         public Builder acceleratorType(Output<String> acceleratorType) {

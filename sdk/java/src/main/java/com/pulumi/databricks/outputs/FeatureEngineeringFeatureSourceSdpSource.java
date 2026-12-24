@@ -4,6 +4,7 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.databricks.outputs.FeatureEngineeringFeatureSourceSdpSourceDatePartition;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -13,12 +14,13 @@ import javax.annotation.Nullable;
 @CustomType
 public final class FeatureEngineeringFeatureSourceSdpSource {
     private @Nullable String dataframeSchema;
+    private @Nullable FeatureEngineeringFeatureSourceSdpSourceDatePartition datePartition;
     private @Nullable String filterCondition;
     /**
      * @return The full three-part names of the tables the pipeline reads from. Required to materialize this
      * feature with a TableTrigger, which starts a run when these tables update. Each table must exist
      * when the feature is created. Feature Store doesn&#39;t confirm that the pipeline reads from these
-     * tables. At most 100 tables
+     * tables. At most 25 tables
      * 
      */
     private @Nullable List<String> inputTables;
@@ -49,6 +51,9 @@ public final class FeatureEngineeringFeatureSourceSdpSource {
     public Optional<String> dataframeSchema() {
         return Optional.ofNullable(this.dataframeSchema);
     }
+    public Optional<FeatureEngineeringFeatureSourceSdpSourceDatePartition> datePartition() {
+        return Optional.ofNullable(this.datePartition);
+    }
     public Optional<String> filterCondition() {
         return Optional.ofNullable(this.filterCondition);
     }
@@ -56,7 +61,7 @@ public final class FeatureEngineeringFeatureSourceSdpSource {
      * @return The full three-part names of the tables the pipeline reads from. Required to materialize this
      * feature with a TableTrigger, which starts a run when these tables update. Each table must exist
      * when the feature is created. Feature Store doesn&#39;t confirm that the pipeline reads from these
-     * tables. At most 100 tables
+     * tables. At most 25 tables
      * 
      */
     public List<String> inputTables() {
@@ -103,6 +108,7 @@ public final class FeatureEngineeringFeatureSourceSdpSource {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String dataframeSchema;
+        private @Nullable FeatureEngineeringFeatureSourceSdpSourceDatePartition datePartition;
         private @Nullable String filterCondition;
         private @Nullable List<String> inputTables;
         private @Nullable String outputTable;
@@ -113,6 +119,7 @@ public final class FeatureEngineeringFeatureSourceSdpSource {
         public Builder(FeatureEngineeringFeatureSourceSdpSource defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.dataframeSchema = defaults.dataframeSchema;
+    	      this.datePartition = defaults.datePartition;
     	      this.filterCondition = defaults.filterCondition;
     	      this.inputTables = defaults.inputTables;
     	      this.outputTable = defaults.outputTable;
@@ -125,6 +132,12 @@ public final class FeatureEngineeringFeatureSourceSdpSource {
         public Builder dataframeSchema(@Nullable String dataframeSchema) {
 
             this.dataframeSchema = dataframeSchema;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder datePartition(@Nullable FeatureEngineeringFeatureSourceSdpSourceDatePartition datePartition) {
+
+            this.datePartition = datePartition;
             return this;
         }
         @CustomType.Setter
@@ -169,6 +182,7 @@ public final class FeatureEngineeringFeatureSourceSdpSource {
         public FeatureEngineeringFeatureSourceSdpSource build() {
             final var _resultValue = new FeatureEngineeringFeatureSourceSdpSource();
             _resultValue.dataframeSchema = dataframeSchema;
+            _resultValue.datePartition = datePartition;
             _resultValue.filterCondition = filterCondition;
             _resultValue.inputTables = inputTables;
             _resultValue.outputTable = outputTable;

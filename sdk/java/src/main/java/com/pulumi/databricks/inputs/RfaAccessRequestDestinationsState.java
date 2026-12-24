@@ -9,6 +9,7 @@ import com.pulumi.databricks.inputs.RfaAccessRequestDestinationsDestinationArgs;
 import com.pulumi.databricks.inputs.RfaAccessRequestDestinationsDestinationSourceSecurableArgs;
 import com.pulumi.databricks.inputs.RfaAccessRequestDestinationsProviderConfigArgs;
 import com.pulumi.databricks.inputs.RfaAccessRequestDestinationsSecurableArgs;
+import com.pulumi.databricks.inputs.RfaAccessRequestDestinationsUrlConfigurationArgs;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
@@ -71,14 +72,14 @@ public final class RfaAccessRequestDestinationsState extends com.pulumi.resource
     }
 
     /**
-     * (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+     * (string) - The full name of the securable, repeated from **securable**
      * 
      */
     @Import(name="fullName")
     private @Nullable Output<String> fullName;
 
     /**
-     * @return (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+     * @return (string) - The full name of the securable, repeated from **securable**
      * 
      */
     public Optional<Output<String>> fullName() {
@@ -116,18 +117,49 @@ public final class RfaAccessRequestDestinationsState extends com.pulumi.resource
     }
 
     /**
-     * (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+     * (string) - The type of the securable, repeated from **securable** as a plain string
      * 
      */
     @Import(name="securableType")
     private @Nullable Output<String> securableType;
 
     /**
-     * @return (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+     * @return (string) - The type of the securable, repeated from **securable** as a plain string
      * 
      */
     public Optional<Output<String>> securableType() {
         return Optional.ofNullable(this.securableType);
+    }
+
+    /**
+     * The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+     * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+     * default owner email destination, and they take precedence over metastore destinations.
+     * 
+     * A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+     * Saving a **dynamic_url** while they are on requires a metastore admin.
+     * 
+     * Setting this field removes the metastore destinations in this workspace. The first save also removes the
+     * metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+     * 
+     */
+    @Import(name="urlConfiguration")
+    private @Nullable Output<RfaAccessRequestDestinationsUrlConfigurationArgs> urlConfiguration;
+
+    /**
+     * @return The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+     * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+     * default owner email destination, and they take precedence over metastore destinations.
+     * 
+     * A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+     * Saving a **dynamic_url** while they are on requires a metastore admin.
+     * 
+     * Setting this field removes the metastore destinations in this workspace. The first save also removes the
+     * metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+     * 
+     */
+    public Optional<Output<RfaAccessRequestDestinationsUrlConfigurationArgs>> urlConfiguration() {
+        return Optional.ofNullable(this.urlConfiguration);
     }
 
     private RfaAccessRequestDestinationsState() {}
@@ -140,6 +172,7 @@ public final class RfaAccessRequestDestinationsState extends com.pulumi.resource
         this.providerConfig = $.providerConfig;
         this.securable = $.securable;
         this.securableType = $.securableType;
+        this.urlConfiguration = $.urlConfiguration;
     }
 
     public static Builder builder() {
@@ -238,7 +271,7 @@ public final class RfaAccessRequestDestinationsState extends com.pulumi.resource
         }
 
         /**
-         * @param fullName (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+         * @param fullName (string) - The full name of the securable, repeated from **securable**
          * 
          * @return builder
          * 
@@ -249,7 +282,7 @@ public final class RfaAccessRequestDestinationsState extends com.pulumi.resource
         }
 
         /**
-         * @param fullName (string) - The full name of the securable. Redundant with the name in the securable object, but necessary for Pulumi integration
+         * @param fullName (string) - The full name of the securable, repeated from **securable**
          * 
          * @return builder
          * 
@@ -301,7 +334,7 @@ public final class RfaAccessRequestDestinationsState extends com.pulumi.resource
         }
 
         /**
-         * @param securableType (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+         * @param securableType (string) - The type of the securable, repeated from **securable** as a plain string
          * 
          * @return builder
          * 
@@ -312,13 +345,50 @@ public final class RfaAccessRequestDestinationsState extends com.pulumi.resource
         }
 
         /**
-         * @param securableType (string) - The type of the securable. Redundant with the type in the securable object, but necessary for Pulumi integration
+         * @param securableType (string) - The type of the securable, repeated from **securable** as a plain string
          * 
          * @return builder
          * 
          */
         public Builder securableType(String securableType) {
             return securableType(Output.of(securableType));
+        }
+
+        /**
+         * @param urlConfiguration The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+         * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+         * default owner email destination, and they take precedence over metastore destinations.
+         * 
+         * A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+         * Saving a **dynamic_url** while they are on requires a metastore admin.
+         * 
+         * Setting this field removes the metastore destinations in this workspace. The first save also removes the
+         * metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlConfiguration(@Nullable Output<RfaAccessRequestDestinationsUrlConfigurationArgs> urlConfiguration) {
+            $.urlConfiguration = urlConfiguration;
+            return this;
+        }
+
+        /**
+         * @param urlConfiguration The access request URLs shared by every workspace in the metastore. Only set when the securable is a metastore.
+         * These URLs are used when neither the requested securable nor its parents have an explicit destination or a
+         * default owner email destination, and they take precedence over metastore destinations.
+         * 
+         * A **dynamic_url** and default owner email destinations cannot both be on: saving one turns the other off.
+         * Saving a **dynamic_url** while they are on requires a metastore admin.
+         * 
+         * Setting this field removes the metastore destinations in this workspace. The first save also removes the
+         * metastore URL destinations of other workspaces. Once set, the configuration can be cleared but not removed
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlConfiguration(RfaAccessRequestDestinationsUrlConfigurationArgs urlConfiguration) {
+            return urlConfiguration(Output.of(urlConfiguration));
         }
 
         public RfaAccessRequestDestinationsState build() {

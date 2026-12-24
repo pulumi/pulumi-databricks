@@ -21,7 +21,7 @@ import javax.annotation.Nullable;
  * 
  * Manages workspace configuration for expert usage. Currently, more than one instance of resource can exist in Pulumi state, though there&#39;s no deterministic behavior, when they manage the same property. We strongly recommend to use a single `databricks.WorkspaceConf` per workspace.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  * &gt; This resource has an evolving API, which may change in future versions of the provider.
  * 

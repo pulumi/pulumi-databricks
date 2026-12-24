@@ -92,7 +92,9 @@ export class DisasterRecoveryStableUrl extends pulumi.CustomResource {
     declare public readonly initialWorkspaceId: pulumi.Output<string>;
     /**
      * (string) - Fully qualified resource name.
-     * Format: accounts/{account_id}/stable-urls/{stable_url_id}
+     * Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+     * The server builds the name from `stableUrlId` on create and ignores any
+     * value set in the create request
      */
     declare public /*out*/ readonly name: pulumi.Output<string>;
     /**
@@ -193,7 +195,9 @@ export interface DisasterRecoveryStableUrlState {
     initialWorkspaceId?: pulumi.Input<string | undefined>;
     /**
      * (string) - Fully qualified resource name.
-     * Format: accounts/{account_id}/stable-urls/{stable_url_id}
+     * Format: accounts/{account_id}/stable-urls/{stable_url_id}.
+     * The server builds the name from `stableUrlId` on create and ignores any
+     * value set in the create request
      */
     name?: pulumi.Input<string | undefined>;
     /**

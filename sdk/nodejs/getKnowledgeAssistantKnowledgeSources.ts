@@ -24,6 +24,11 @@ export function getKnowledgeAssistantKnowledgeSources(args: GetKnowledgeAssistan
  * A collection of arguments for invoking getKnowledgeAssistantKnowledgeSources.
  */
 export interface GetKnowledgeAssistantKnowledgeSourcesArgs {
+    /**
+     * The maximum number of knowledge sources to return.
+     * If unspecified, at most 100 knowledge sources will be returned.
+     * The maximum value is 100; values above 100 will be coerced to 100
+     */
     pageSize?: number;
     /**
      * Parent resource to list from.
@@ -63,6 +68,11 @@ export function getKnowledgeAssistantKnowledgeSourcesOutput(args: GetKnowledgeAs
  * A collection of arguments for invoking getKnowledgeAssistantKnowledgeSources.
  */
 export interface GetKnowledgeAssistantKnowledgeSourcesOutputArgs {
+    /**
+     * The maximum number of knowledge sources to return.
+     * If unspecified, at most 100 knowledge sources will be returned.
+     * The maximum value is 100; values above 100 will be coerced to 100
+     */
     pageSize?: pulumi.Input<number | undefined>;
     /**
      * Parent resource to list from.

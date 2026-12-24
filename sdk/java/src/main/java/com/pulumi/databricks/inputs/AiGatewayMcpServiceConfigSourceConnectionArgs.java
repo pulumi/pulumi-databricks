@@ -41,8 +41,9 @@ public final class AiGatewayMcpServiceConfigSourceConnectionArgs extends com.pul
      * (string) - Resource name of the MCP service.
      * Format: `mcp-services/{catalog}.{schema}.{mcp_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `mcpServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `mcpServiceId`; it is required and immutable on Update,
+     * Get, and Delete
      * 
      */
     @Import(name="name", required=true)
@@ -52,8 +53,9 @@ public final class AiGatewayMcpServiceConfigSourceConnectionArgs extends com.pul
      * @return (string) - Resource name of the MCP service.
      * Format: `mcp-services/{catalog}.{schema}.{mcp_service}`.
      * Each `{...}` component is capped at 255 characters individually.
-     * Server-derived on Create from `parent` +
-     * `mcpServiceId`; required and immutable on Update/Get/Delete
+     * The server derives the name on Create from
+     * `parent` and `mcpServiceId`; it is required and immutable on Update,
+     * Get, and Delete
      * 
      */
     public Output<String> name() {
@@ -61,20 +63,22 @@ public final class AiGatewayMcpServiceConfigSourceConnectionArgs extends com.pul
     }
 
     /**
-     * (object) - Options needed to build the U2M authorize request, returned as a flat map. When set, it
-     * includes: `authorizationEndpoint` (OAuth authorize URL), `tokenEndpoint` (token-exchange
-     * URL), `oauthScope` (space-separated scopes to request), `clientId` (OAuth client id), and
-     * `oauthProvider` (the OAuth provider)
+     * (object) - Read-only, non-secret connection options returned as a flat map. May include
+     * `authorizationEndpoint` (OAuth authorize URL), `tokenEndpoint` (token-exchange
+     * URL), `oauthScope` (space-separated scopes), `clientId` (OAuth client ID), and
+     * `oauthProvider` (the OAuth provider) for the U2M authorize request.
+     * Enterprise-managed authorization (EMA) also uses these keys:
      * 
      */
     @Import(name="options")
     private @Nullable Output<Map<String,String>> options;
 
     /**
-     * @return (object) - Options needed to build the U2M authorize request, returned as a flat map. When set, it
-     * includes: `authorizationEndpoint` (OAuth authorize URL), `tokenEndpoint` (token-exchange
-     * URL), `oauthScope` (space-separated scopes to request), `clientId` (OAuth client id), and
-     * `oauthProvider` (the OAuth provider)
+     * @return (object) - Read-only, non-secret connection options returned as a flat map. May include
+     * `authorizationEndpoint` (OAuth authorize URL), `tokenEndpoint` (token-exchange
+     * URL), `oauthScope` (space-separated scopes), `clientId` (OAuth client ID), and
+     * `oauthProvider` (the OAuth provider) for the U2M authorize request.
+     * Enterprise-managed authorization (EMA) also uses these keys:
      * 
      */
     public Optional<Output<Map<String,String>>> options() {
@@ -136,8 +140,9 @@ public final class AiGatewayMcpServiceConfigSourceConnectionArgs extends com.pul
          * @param name (string) - Resource name of the MCP service.
          * Format: `mcp-services/{catalog}.{schema}.{mcp_service}`.
          * Each `{...}` component is capped at 255 characters individually.
-         * Server-derived on Create from `parent` +
-         * `mcpServiceId`; required and immutable on Update/Get/Delete
+         * The server derives the name on Create from
+         * `parent` and `mcpServiceId`; it is required and immutable on Update,
+         * Get, and Delete
          * 
          * @return builder
          * 
@@ -151,8 +156,9 @@ public final class AiGatewayMcpServiceConfigSourceConnectionArgs extends com.pul
          * @param name (string) - Resource name of the MCP service.
          * Format: `mcp-services/{catalog}.{schema}.{mcp_service}`.
          * Each `{...}` component is capped at 255 characters individually.
-         * Server-derived on Create from `parent` +
-         * `mcpServiceId`; required and immutable on Update/Get/Delete
+         * The server derives the name on Create from
+         * `parent` and `mcpServiceId`; it is required and immutable on Update,
+         * Get, and Delete
          * 
          * @return builder
          * 
@@ -162,10 +168,11 @@ public final class AiGatewayMcpServiceConfigSourceConnectionArgs extends com.pul
         }
 
         /**
-         * @param options (object) - Options needed to build the U2M authorize request, returned as a flat map. When set, it
-         * includes: `authorizationEndpoint` (OAuth authorize URL), `tokenEndpoint` (token-exchange
-         * URL), `oauthScope` (space-separated scopes to request), `clientId` (OAuth client id), and
-         * `oauthProvider` (the OAuth provider)
+         * @param options (object) - Read-only, non-secret connection options returned as a flat map. May include
+         * `authorizationEndpoint` (OAuth authorize URL), `tokenEndpoint` (token-exchange
+         * URL), `oauthScope` (space-separated scopes), `clientId` (OAuth client ID), and
+         * `oauthProvider` (the OAuth provider) for the U2M authorize request.
+         * Enterprise-managed authorization (EMA) also uses these keys:
          * 
          * @return builder
          * 
@@ -176,10 +183,11 @@ public final class AiGatewayMcpServiceConfigSourceConnectionArgs extends com.pul
         }
 
         /**
-         * @param options (object) - Options needed to build the U2M authorize request, returned as a flat map. When set, it
-         * includes: `authorizationEndpoint` (OAuth authorize URL), `tokenEndpoint` (token-exchange
-         * URL), `oauthScope` (space-separated scopes to request), `clientId` (OAuth client id), and
-         * `oauthProvider` (the OAuth provider)
+         * @param options (object) - Read-only, non-secret connection options returned as a flat map. May include
+         * `authorizationEndpoint` (OAuth authorize URL), `tokenEndpoint` (token-exchange
+         * URL), `oauthScope` (space-separated scopes), `clientId` (OAuth client ID), and
+         * `oauthProvider` (the OAuth provider) for the U2M authorize request.
+         * Enterprise-managed authorization (EMA) also uses these keys:
          * 
          * @return builder
          * 

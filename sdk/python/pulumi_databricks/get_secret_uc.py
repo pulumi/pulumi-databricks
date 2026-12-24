@@ -166,8 +166,8 @@ class GetSecretUcResult:
     @pulumi.getter
     def owner(self) -> _builtins.str:
         """
-        (string) - The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-        transfer ownership of the secret to another principal
+        (string) - The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+        principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
         """
         return pulumi.get(self, "owner")
 
@@ -204,10 +204,9 @@ class GetSecretUcResult:
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        (string) - The secret value to store. This field is input-only and is not returned in responses — use
-        the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-        secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-        passwords, tokens, keys, and other sensitive credential data
+        (string) - The secret value to store, such as a password, token, or key. It is never returned in
+        responses. To read it, call GetSecret with **include_value** set to true and use the
+        **effective_value** field. The maximum size is 60 KiB before encryption
         """
         return pulumi.get(self, "value")
 

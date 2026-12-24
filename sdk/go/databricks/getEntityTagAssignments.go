@@ -87,7 +87,9 @@ func GetEntityTagAssignments(ctx *pulumi.Context, args *GetEntityTagAssignmentsA
 type GetEntityTagAssignmentsArgs struct {
 	// The fully qualified name of the entity to which the tag is assigned
 	EntityName string `pulumi:"entityName"`
-	// The type of the entity to which the tag is assigned
+	// The type of the entity to which the tag is assigned. Canonical values are
+	// plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+	// "volumes", "model-versions", "model-services", "mcp-services"
 	EntityType string `pulumi:"entityType"`
 	// Optional. Maximum number of tag assignments to return in a single page
 	MaxResults *int `pulumi:"maxResults"`
@@ -99,7 +101,9 @@ type GetEntityTagAssignmentsArgs struct {
 type GetEntityTagAssignmentsResult struct {
 	// (string) - The fully qualified name of the entity to which the tag is assigned
 	EntityName string `pulumi:"entityName"`
-	// (string) - The type of the entity to which the tag is assigned
+	// (string) - The type of the entity to which the tag is assigned. Canonical values are
+	// plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+	// "volumes", "model-versions", "model-services", "mcp-services"
 	EntityType     string                                 `pulumi:"entityType"`
 	MaxResults     *int                                   `pulumi:"maxResults"`
 	ProviderConfig *GetEntityTagAssignmentsProviderConfig `pulumi:"providerConfig"`
@@ -115,7 +119,9 @@ func GetEntityTagAssignmentsOutput(ctx *pulumi.Context, args GetEntityTagAssignm
 type GetEntityTagAssignmentsOutputArgs struct {
 	// The fully qualified name of the entity to which the tag is assigned
 	EntityName pulumi.StringInput `pulumi:"entityName"`
-	// The type of the entity to which the tag is assigned
+	// The type of the entity to which the tag is assigned. Canonical values are
+	// plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+	// "volumes", "model-versions", "model-services", "mcp-services"
 	EntityType pulumi.StringInput `pulumi:"entityType"`
 	// Optional. Maximum number of tag assignments to return in a single page
 	MaxResults pulumi.IntPtrInput `pulumi:"maxResults"`
@@ -147,7 +153,9 @@ func (o GetEntityTagAssignmentsResultOutput) EntityName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEntityTagAssignmentsResult) string { return v.EntityName }).(pulumi.StringOutput)
 }
 
-// (string) - The type of the entity to which the tag is assigned
+// (string) - The type of the entity to which the tag is assigned. Canonical values are
+// plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+// "volumes", "model-versions", "model-services", "mcp-services"
 func (o GetEntityTagAssignmentsResultOutput) EntityType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEntityTagAssignmentsResult) string { return v.EntityType }).(pulumi.StringOutput)
 }

@@ -17,6 +17,8 @@ import (
 //
 // Optionally, each Metastore can have a default StorageCredential defined as `MetastoreDataAccess`. This will be used by Unity Catalog to access data in the root storage location if defined.
 //
+// > A default data access configuration (`isDefault = true`) is the metastore's root credential, and Databricks refuses to delete it unless the delete is forced. Set `forceDestroy = true` when you create it if you plan to destroy it with Pulumi. The resource can't be updated in place, so changing `forceDestroy` on an existing resource replaces it, and the delete in that replacement still uses the old value and fails.
+//
 // ## Example Usage
 //
 // # For AWS
@@ -122,9 +124,10 @@ type MetastoreDataAccess struct {
 	CloudflareApiToken          MetastoreDataAccessCloudflareApiTokenPtrOutput       `pulumi:"cloudflareApiToken"`
 	Comment                     pulumi.StringPtrOutput                               `pulumi:"comment"`
 	DatabricksGcpServiceAccount MetastoreDataAccessDatabricksGcpServiceAccountOutput `pulumi:"databricksGcpServiceAccount"`
-	ForceDestroy                pulumi.BoolPtrOutput                                 `pulumi:"forceDestroy"`
-	ForceUpdate                 pulumi.BoolPtrOutput                                 `pulumi:"forceUpdate"`
-	GcpServiceAccountKey        MetastoreDataAccessGcpServiceAccountKeyPtrOutput     `pulumi:"gcpServiceAccountKey"`
+	// Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`isDefault = true`). Change forces creation of a new resource.
+	ForceDestroy         pulumi.BoolPtrOutput                             `pulumi:"forceDestroy"`
+	ForceUpdate          pulumi.BoolPtrOutput                             `pulumi:"forceUpdate"`
+	GcpServiceAccountKey MetastoreDataAccessGcpServiceAccountKeyPtrOutput `pulumi:"gcpServiceAccountKey"`
 	// whether to set this credential as the default for the metastore. In practice, this should always be true.
 	IsDefault     pulumi.BoolPtrOutput `pulumi:"isDefault"`
 	IsolationMode pulumi.StringOutput  `pulumi:"isolationMode"`
@@ -175,9 +178,10 @@ type metastoreDataAccessState struct {
 	CloudflareApiToken          *MetastoreDataAccessCloudflareApiToken          `pulumi:"cloudflareApiToken"`
 	Comment                     *string                                         `pulumi:"comment"`
 	DatabricksGcpServiceAccount *MetastoreDataAccessDatabricksGcpServiceAccount `pulumi:"databricksGcpServiceAccount"`
-	ForceDestroy                *bool                                           `pulumi:"forceDestroy"`
-	ForceUpdate                 *bool                                           `pulumi:"forceUpdate"`
-	GcpServiceAccountKey        *MetastoreDataAccessGcpServiceAccountKey        `pulumi:"gcpServiceAccountKey"`
+	// Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`isDefault = true`). Change forces creation of a new resource.
+	ForceDestroy         *bool                                    `pulumi:"forceDestroy"`
+	ForceUpdate          *bool                                    `pulumi:"forceUpdate"`
+	GcpServiceAccountKey *MetastoreDataAccessGcpServiceAccountKey `pulumi:"gcpServiceAccountKey"`
 	// whether to set this credential as the default for the metastore. In practice, this should always be true.
 	IsDefault     *bool   `pulumi:"isDefault"`
 	IsolationMode *string `pulumi:"isolationMode"`
@@ -199,9 +203,10 @@ type MetastoreDataAccessState struct {
 	CloudflareApiToken          MetastoreDataAccessCloudflareApiTokenPtrInput
 	Comment                     pulumi.StringPtrInput
 	DatabricksGcpServiceAccount MetastoreDataAccessDatabricksGcpServiceAccountPtrInput
-	ForceDestroy                pulumi.BoolPtrInput
-	ForceUpdate                 pulumi.BoolPtrInput
-	GcpServiceAccountKey        MetastoreDataAccessGcpServiceAccountKeyPtrInput
+	// Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`isDefault = true`). Change forces creation of a new resource.
+	ForceDestroy         pulumi.BoolPtrInput
+	ForceUpdate          pulumi.BoolPtrInput
+	GcpServiceAccountKey MetastoreDataAccessGcpServiceAccountKeyPtrInput
 	// whether to set this credential as the default for the metastore. In practice, this should always be true.
 	IsDefault     pulumi.BoolPtrInput
 	IsolationMode pulumi.StringPtrInput
@@ -233,9 +238,10 @@ type metastoreDataAccessArgs struct {
 	CloudflareApiToken          *MetastoreDataAccessCloudflareApiToken          `pulumi:"cloudflareApiToken"`
 	Comment                     *string                                         `pulumi:"comment"`
 	DatabricksGcpServiceAccount *MetastoreDataAccessDatabricksGcpServiceAccount `pulumi:"databricksGcpServiceAccount"`
-	ForceDestroy                *bool                                           `pulumi:"forceDestroy"`
-	ForceUpdate                 *bool                                           `pulumi:"forceUpdate"`
-	GcpServiceAccountKey        *MetastoreDataAccessGcpServiceAccountKey        `pulumi:"gcpServiceAccountKey"`
+	// Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`isDefault = true`). Change forces creation of a new resource.
+	ForceDestroy         *bool                                    `pulumi:"forceDestroy"`
+	ForceUpdate          *bool                                    `pulumi:"forceUpdate"`
+	GcpServiceAccountKey *MetastoreDataAccessGcpServiceAccountKey `pulumi:"gcpServiceAccountKey"`
 	// whether to set this credential as the default for the metastore. In practice, this should always be true.
 	IsDefault     *bool   `pulumi:"isDefault"`
 	IsolationMode *string `pulumi:"isolationMode"`
@@ -258,9 +264,10 @@ type MetastoreDataAccessArgs struct {
 	CloudflareApiToken          MetastoreDataAccessCloudflareApiTokenPtrInput
 	Comment                     pulumi.StringPtrInput
 	DatabricksGcpServiceAccount MetastoreDataAccessDatabricksGcpServiceAccountPtrInput
-	ForceDestroy                pulumi.BoolPtrInput
-	ForceUpdate                 pulumi.BoolPtrInput
-	GcpServiceAccountKey        MetastoreDataAccessGcpServiceAccountKeyPtrInput
+	// Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`isDefault = true`). Change forces creation of a new resource.
+	ForceDestroy         pulumi.BoolPtrInput
+	ForceUpdate          pulumi.BoolPtrInput
+	GcpServiceAccountKey MetastoreDataAccessGcpServiceAccountKeyPtrInput
 	// whether to set this credential as the default for the metastore. In practice, this should always be true.
 	IsDefault     pulumi.BoolPtrInput
 	IsolationMode pulumi.StringPtrInput
@@ -397,6 +404,7 @@ func (o MetastoreDataAccessOutput) DatabricksGcpServiceAccount() MetastoreDataAc
 	}).(MetastoreDataAccessDatabricksGcpServiceAccountOutput)
 }
 
+// Delete the data access configuration regardless of its dependencies. Required to destroy a default data access configuration (`isDefault = true`). Change forces creation of a new resource.
 func (o MetastoreDataAccessOutput) ForceDestroy() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *MetastoreDataAccess) pulumi.BoolPtrOutput { return v.ForceDestroy }).(pulumi.BoolPtrOutput)
 }

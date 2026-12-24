@@ -35,7 +35,7 @@ class RepoArgs:
 
         :param pulumi.Input[_builtins.str] url: The URL of the Git Repository to clone from. If the value changes, Git folder is re-created.
         :param pulumi.Input[_builtins.str] branch: name of the branch for initial checkout. If not specified, the default branch of the repository will be used.  Conflicts with `tag`.  If `branch` is removed, and `tag` isn't specified, then the repository will stay at the previously checked out state.
-        :param pulumi.Input[_builtins.str] commit_hash: Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+        :param pulumi.Input[_builtins.str] commit_hash: Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
         :param pulumi.Input[_builtins.int] git_credential_id: The ID of the Git credential (`GitCredential`) to use for authentication with the Git provider remote.
         :param pulumi.Input[_builtins.str] git_provider: case insensitive name of the Git provider.  Following values are supported right now (could be a subject for a change, consult [Repos API documentation](https://docs.databricks.com/dev-tools/api/latest/repos.html)): `gitHub`, `gitHubEnterprise`, `bitbucketCloud`, `bitbucketServer`, `azureDevOpsServices`, `gitLab`, `gitLabEnterpriseEdition`, `awsCodeCommit`.
         :param pulumi.Input[_builtins.str] path: path to put the checked out Git folder. If not specified, , then the Git folder will be created in the default location.  If the value changes, Git folder is re-created.
@@ -87,7 +87,7 @@ class RepoArgs:
     @pulumi.getter(name="commitHash")
     def commit_hash(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+        Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
         """
         return pulumi.get(self, "commit_hash")
 
@@ -179,7 +179,7 @@ class _RepoState:
         Input properties used for looking up and filtering Repo resources.
 
         :param pulumi.Input[_builtins.str] branch: name of the branch for initial checkout. If not specified, the default branch of the repository will be used.  Conflicts with `tag`.  If `branch` is removed, and `tag` isn't specified, then the repository will stay at the previously checked out state.
-        :param pulumi.Input[_builtins.str] commit_hash: Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+        :param pulumi.Input[_builtins.str] commit_hash: Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
         :param pulumi.Input[_builtins.int] git_credential_id: The ID of the Git credential (`GitCredential`) to use for authentication with the Git provider remote.
         :param pulumi.Input[_builtins.str] git_provider: case insensitive name of the Git provider.  Following values are supported right now (could be a subject for a change, consult [Repos API documentation](https://docs.databricks.com/dev-tools/api/latest/repos.html)): `gitHub`, `gitHubEnterprise`, `bitbucketCloud`, `bitbucketServer`, `azureDevOpsServices`, `gitLab`, `gitLabEnterpriseEdition`, `awsCodeCommit`.
         :param pulumi.Input[_builtins.str] path: path to put the checked out Git folder. If not specified, , then the Git folder will be created in the default location.  If the value changes, Git folder is re-created.
@@ -224,7 +224,7 @@ class _RepoState:
     @pulumi.getter(name="commitHash")
     def commit_hash(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+        Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
         """
         return pulumi.get(self, "commit_hash")
 
@@ -344,7 +344,7 @@ class Repo(pulumi.CustomResource):
 
         This resource allows you to manage [Databricks Git folders](https://docs.databricks.com/en/repos/index.html) (formerly known as Databricks Repos).
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         > To create a Git folder from a private repository you need to configure Git token as described in the [documentation](https://docs.databricks.com/en/repos/index.html#configure-your-git-integration-with-databricks).  To set this token you can use GitCredential resource.
 
@@ -380,7 +380,7 @@ class Repo(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] branch: name of the branch for initial checkout. If not specified, the default branch of the repository will be used.  Conflicts with `tag`.  If `branch` is removed, and `tag` isn't specified, then the repository will stay at the previously checked out state.
-        :param pulumi.Input[_builtins.str] commit_hash: Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+        :param pulumi.Input[_builtins.str] commit_hash: Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
         :param pulumi.Input[_builtins.int] git_credential_id: The ID of the Git credential (`GitCredential`) to use for authentication with the Git provider remote.
         :param pulumi.Input[_builtins.str] git_provider: case insensitive name of the Git provider.  Following values are supported right now (could be a subject for a change, consult [Repos API documentation](https://docs.databricks.com/dev-tools/api/latest/repos.html)): `gitHub`, `gitHubEnterprise`, `bitbucketCloud`, `bitbucketServer`, `azureDevOpsServices`, `gitLab`, `gitLabEnterpriseEdition`, `awsCodeCommit`.
         :param pulumi.Input[_builtins.str] path: path to put the checked out Git folder. If not specified, , then the Git folder will be created in the default location.  If the value changes, Git folder is re-created.
@@ -398,7 +398,7 @@ class Repo(pulumi.CustomResource):
 
         This resource allows you to manage [Databricks Git folders](https://docs.databricks.com/en/repos/index.html) (formerly known as Databricks Repos).
 
-        > This resource can only be used with a workspace-level provider!
+        > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspace_id` set.
 
         > To create a Git folder from a private repository you need to configure Git token as described in the [documentation](https://docs.databricks.com/en/repos/index.html#configure-your-git-integration-with-databricks).  To set this token you can use GitCredential resource.
 
@@ -504,7 +504,7 @@ class Repo(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] branch: name of the branch for initial checkout. If not specified, the default branch of the repository will be used.  Conflicts with `tag`.  If `branch` is removed, and `tag` isn't specified, then the repository will stay at the previously checked out state.
-        :param pulumi.Input[_builtins.str] commit_hash: Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+        :param pulumi.Input[_builtins.str] commit_hash: Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
         :param pulumi.Input[_builtins.int] git_credential_id: The ID of the Git credential (`GitCredential`) to use for authentication with the Git provider remote.
         :param pulumi.Input[_builtins.str] git_provider: case insensitive name of the Git provider.  Following values are supported right now (could be a subject for a change, consult [Repos API documentation](https://docs.databricks.com/dev-tools/api/latest/repos.html)): `gitHub`, `gitHubEnterprise`, `bitbucketCloud`, `bitbucketServer`, `azureDevOpsServices`, `gitLab`, `gitLabEnterpriseEdition`, `awsCodeCommit`.
         :param pulumi.Input[_builtins.str] path: path to put the checked out Git folder. If not specified, , then the Git folder will be created in the default location.  If the value changes, Git folder is re-created.
@@ -566,7 +566,7 @@ class Repo(pulumi.CustomResource):
     @pulumi.getter(name="commitHash")
     def commit_hash(self) -> pulumi.Output[_builtins.str]:
         """
-        Hash of the HEAD commit at time of the last executed operation. It won't change if you manually perform pull operation via UI or API
+        Hash of the HEAD commit of the Git folder. The provider reads it from the API on every refresh, so a pull or checkout done outside Pulumi, for example in the UI or with the API, changes it. Leave it unset in the configuration: the provider never sends it to the API, so setting it doesn't check out that commit. If it is set and differs from the refreshed value, Pulumi plans an update, which checks out the configured `branch` or `tag` again rather than that commit.
         """
         return pulumi.get(self, "commit_hash")
 

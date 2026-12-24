@@ -26,8 +26,9 @@ func LookupSupervisorAgent(ctx *pulumi.Context, args *LookupSupervisorAgentArgs,
 
 // A collection of arguments for invoking getSupervisorAgent.
 type LookupSupervisorAgentArgs struct {
-	// The resource name of the SupervisorAgent.
+	// The resource name of the Supervisor Agent.
 	// Format: supervisor-agents/{supervisor_agent_id}
+	// The server assigns the name when the agent is created
 	Name string `pulumi:"name"`
 	// Configure the provider for management through account provider.
 	ProviderConfig *GetSupervisorAgentProviderConfig `pulumi:"providerConfig"`
@@ -35,27 +36,31 @@ type LookupSupervisorAgentArgs struct {
 
 // A collection of values returned by getSupervisorAgent.
 type LookupSupervisorAgentResult struct {
-	// (string) - Creation timestamp
+	// (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
 	CreateTime string `pulumi:"createTime"`
-	// (string) - The creator of the Supervisor Agent
+	// (string) - The email address of the user who created the Supervisor Agent
 	Creator string `pulumi:"creator"`
-	// (string) - Description of what this agent can do (user-facing)
+	// (string) - A summary of what the agent does. It is shown to users of the agent
 	Description string `pulumi:"description"`
-	// (string) - The display name of the Supervisor Agent, unique at workspace level
+	// (string) - The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+	// Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
 	DisplayName string `pulumi:"displayName"`
-	// (string) - The name of the supervisor agent's serving endpoint
+	// (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+	// chat with the agent
 	EndpointName string `pulumi:"endpointName"`
-	// (string) - The MLflow experiment ID
+	// (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
 	ExperimentId string `pulumi:"experimentId"`
-	// (string, deprecated) - Deprecated: Use supervisorAgentId instead
+	// (string, deprecated) - Deprecated: Use supervisorAgentId instead. This field is no longer populated
 	Id string `pulumi:"id"`
-	// (string) - Optional natural-language instructions for the supervisor agent
+	// (string) - Natural-language guidelines for how the supervisor should respond and how it should delegate
+	// requests to its tools and subagents
 	Instructions string `pulumi:"instructions"`
-	// (string) - The resource name of the SupervisorAgent.
+	// (string) - The resource name of the Supervisor Agent.
 	// Format: supervisor-agents/{supervisor_agent_id}
+	// The server assigns the name when the agent is created
 	Name           string                            `pulumi:"name"`
 	ProviderConfig *GetSupervisorAgentProviderConfig `pulumi:"providerConfig"`
-	// (string) - The universally unique identifier (UUID) of the Supervisor Agent
+	// (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
 	SupervisorAgentId string `pulumi:"supervisorAgentId"`
 }
 
@@ -66,8 +71,9 @@ func LookupSupervisorAgentOutput(ctx *pulumi.Context, args LookupSupervisorAgent
 
 // A collection of arguments for invoking getSupervisorAgent.
 type LookupSupervisorAgentOutputArgs struct {
-	// The resource name of the SupervisorAgent.
+	// The resource name of the Supervisor Agent.
 	// Format: supervisor-agents/{supervisor_agent_id}
+	// The server assigns the name when the agent is created
 	Name pulumi.StringInput `pulumi:"name"`
 	// Configure the provider for management through account provider.
 	ProviderConfig GetSupervisorAgentProviderConfigPtrInput `pulumi:"providerConfig"`
@@ -92,48 +98,52 @@ func (o LookupSupervisorAgentResultOutput) ToLookupSupervisorAgentResultOutputWi
 	return o
 }
 
-// (string) - Creation timestamp
+// (string) - The time at which the Supervisor Agent was created, as an RFC 3339 timestamp
 func (o LookupSupervisorAgentResultOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentResult) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// (string) - The creator of the Supervisor Agent
+// (string) - The email address of the user who created the Supervisor Agent
 func (o LookupSupervisorAgentResultOutput) Creator() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentResult) string { return v.Creator }).(pulumi.StringOutput)
 }
 
-// (string) - Description of what this agent can do (user-facing)
+// (string) - A summary of what the agent does. It is shown to users of the agent
 func (o LookupSupervisorAgentResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentResult) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// (string) - The display name of the Supervisor Agent, unique at workspace level
+// (string) - The display name of the Supervisor Agent. It must be unique among the agents in the workspace.
+// Creating an agent with a display name that is already in use fails with ALREADY_EXISTS
 func (o LookupSupervisorAgentResultOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentResult) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// (string) - The name of the supervisor agent's serving endpoint
+// (string) - The name of the Model Serving endpoint that serves the Supervisor Agent. Query this endpoint to
+// chat with the agent
 func (o LookupSupervisorAgentResultOutput) EndpointName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentResult) string { return v.EndpointName }).(pulumi.StringOutput)
 }
 
-// (string) - The MLflow experiment ID
+// (string) - The ID of the MLflow experiment that is created together with the Supervisor Agent
 func (o LookupSupervisorAgentResultOutput) ExperimentId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentResult) string { return v.ExperimentId }).(pulumi.StringOutput)
 }
 
-// (string, deprecated) - Deprecated: Use supervisorAgentId instead
+// (string, deprecated) - Deprecated: Use supervisorAgentId instead. This field is no longer populated
 func (o LookupSupervisorAgentResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (string) - Optional natural-language instructions for the supervisor agent
+// (string) - Natural-language guidelines for how the supervisor should respond and how it should delegate
+// requests to its tools and subagents
 func (o LookupSupervisorAgentResultOutput) Instructions() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentResult) string { return v.Instructions }).(pulumi.StringOutput)
 }
 
-// (string) - The resource name of the SupervisorAgent.
+// (string) - The resource name of the Supervisor Agent.
 // Format: supervisor-agents/{supervisor_agent_id}
+// The server assigns the name when the agent is created
 func (o LookupSupervisorAgentResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentResult) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -142,7 +152,7 @@ func (o LookupSupervisorAgentResultOutput) ProviderConfig() GetSupervisorAgentPr
 	return o.ApplyT(func(v LookupSupervisorAgentResult) *GetSupervisorAgentProviderConfig { return v.ProviderConfig }).(GetSupervisorAgentProviderConfigPtrOutput)
 }
 
-// (string) - The universally unique identifier (UUID) of the Supervisor Agent
+// (string) - The universally unique identifier (UUID) of the Supervisor Agent. It is the last segment of `name`
 func (o LookupSupervisorAgentResultOutput) SupervisorAgentId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSupervisorAgentResult) string { return v.SupervisorAgentId }).(pulumi.StringOutput)
 }

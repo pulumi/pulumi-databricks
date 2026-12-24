@@ -14,22 +14,46 @@ namespace Pulumi.Databricks.Outputs
     public sealed class SandboxSpec
     {
         /// <summary>
-        /// Compute configuration (size, inactivity timeout) requested for the sandbox
+        /// Compute settings requested for the sandbox, such as the inactivity timeout
         /// </summary>
         public readonly Outputs.SandboxSpecCompute? Compute;
         /// <summary>
-        /// The execution environment to use for the sandbox
+        /// Software environment for the sandbox, such as the container image it runs
         /// </summary>
         public readonly Outputs.SandboxSpecEnvironment? Environment;
+        /// <summary>
+        /// The sandbox's Databricks credentials. Omit this field to give the sandbox a workspace access
+        /// token with your permissions. List `ApiScopes` to limit that token to specific APIs. Set it
+        /// with no `ApiScopes` for a sandbox with no Databricks credentials.
+        /// This setting is fixed when the sandbox is created
+        /// </summary>
+        public readonly Outputs.SandboxSpecIdentity? Identity;
+        /// <summary>
+        /// Network configuration requested for the sandbox
+        /// </summary>
+        public readonly Outputs.SandboxSpecNetwork? Network;
+        /// <summary>
+        /// Persistence configuration requested for the sandbox at creation time
+        /// </summary>
+        public readonly Outputs.SandboxSpecStorage? Storage;
 
         [OutputConstructor]
         private SandboxSpec(
             Outputs.SandboxSpecCompute? compute,
 
-            Outputs.SandboxSpecEnvironment? environment)
+            Outputs.SandboxSpecEnvironment? environment,
+
+            Outputs.SandboxSpecIdentity? identity,
+
+            Outputs.SandboxSpecNetwork? network,
+
+            Outputs.SandboxSpecStorage? storage)
         {
             Compute = compute;
             Environment = environment;
+            Identity = identity;
+            Network = network;
+            Storage = storage;
         }
     }
 }

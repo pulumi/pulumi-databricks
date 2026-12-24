@@ -97,7 +97,9 @@ export class EntityTagAssignment extends pulumi.CustomResource {
      */
     declare public readonly entityName: pulumi.Output<string>;
     /**
-     * The type of the entity to which the tag is assigned
+     * The type of the entity to which the tag is assigned. Canonical values are
+     * plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+     * "volumes", "model-versions", "model-services", "mcp-services"
      */
     declare public readonly entityType: pulumi.Output<string>;
     /**
@@ -180,7 +182,9 @@ export interface EntityTagAssignmentState {
      */
     entityName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the entity to which the tag is assigned
+     * The type of the entity to which the tag is assigned. Canonical values are
+     * plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+     * "volumes", "model-versions", "model-services", "mcp-services"
      */
     entityType?: pulumi.Input<string | undefined>;
     /**
@@ -218,7 +222,9 @@ export interface EntityTagAssignmentArgs {
      */
     entityName: pulumi.Input<string>;
     /**
-     * The type of the entity to which the tag is assigned
+     * The type of the entity to which the tag is assigned. Canonical values are
+     * plural, kebab-case strings, e.g. "catalogs", "schemas", "tables",
+     * "volumes", "model-versions", "model-services", "mcp-services"
      */
     entityType: pulumi.Input<string>;
     /**

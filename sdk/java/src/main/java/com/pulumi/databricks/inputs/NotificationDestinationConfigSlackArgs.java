@@ -61,14 +61,31 @@ public final class NotificationDestinationConfigSlackArgs extends com.pulumi.res
     }
 
     /**
-     * The Slack webhook URL.
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only OAuth token for Slack authentication, not stored in the Pulumi state. Conflicts with `oauthToken`. Requires `configWoVersion`.
+     * 
+     */
+    @Import(name="oauthTokenWo")
+    private @Nullable Output<String> oauthTokenWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only OAuth token for Slack authentication, not stored in the Pulumi state. Conflicts with `oauthToken`. Requires `configWoVersion`.
+     * 
+     */
+    public Optional<Output<String>> oauthTokenWo() {
+        return Optional.ofNullable(this.oauthTokenWo);
+    }
+
+    /**
+     * The Slack webhook URL. Exactly one of `url` or `urlWo` must be set.
      * 
      */
     @Import(name="url")
     private @Nullable Output<String> url;
 
     /**
-     * @return The Slack webhook URL.
+     * @return The Slack webhook URL. Exactly one of `url` or `urlWo` must be set.
      * 
      */
     public Optional<Output<String>> url() {
@@ -82,6 +99,23 @@ public final class NotificationDestinationConfigSlackArgs extends com.pulumi.res
         return Optional.ofNullable(this.urlSet);
     }
 
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Slack webhook URL, not stored in the Pulumi state. Requires `configWoVersion`.
+     * 
+     */
+    @Import(name="urlWo")
+    private @Nullable Output<String> urlWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only Slack webhook URL, not stored in the Pulumi state. Requires `configWoVersion`.
+     * 
+     */
+    public Optional<Output<String>> urlWo() {
+        return Optional.ofNullable(this.urlWo);
+    }
+
     private NotificationDestinationConfigSlackArgs() {}
 
     private NotificationDestinationConfigSlackArgs(NotificationDestinationConfigSlackArgs $) {
@@ -89,8 +123,10 @@ public final class NotificationDestinationConfigSlackArgs extends com.pulumi.res
         this.channelIdSet = $.channelIdSet;
         this.oauthToken = $.oauthToken;
         this.oauthTokenSet = $.oauthTokenSet;
+        this.oauthTokenWo = $.oauthTokenWo;
         this.url = $.url;
         this.urlSet = $.urlSet;
+        this.urlWo = $.urlWo;
     }
 
     public static Builder builder() {
@@ -172,7 +208,30 @@ public final class NotificationDestinationConfigSlackArgs extends com.pulumi.res
         }
 
         /**
-         * @param url The Slack webhook URL.
+         * @param oauthTokenWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only OAuth token for Slack authentication, not stored in the Pulumi state. Conflicts with `oauthToken`. Requires `configWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthTokenWo(@Nullable Output<String> oauthTokenWo) {
+            $.oauthTokenWo = oauthTokenWo;
+            return this;
+        }
+
+        /**
+         * @param oauthTokenWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only OAuth token for Slack authentication, not stored in the Pulumi state. Conflicts with `oauthToken`. Requires `configWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthTokenWo(String oauthTokenWo) {
+            return oauthTokenWo(Output.of(oauthTokenWo));
+        }
+
+        /**
+         * @param url The Slack webhook URL. Exactly one of `url` or `urlWo` must be set.
          * 
          * @return builder
          * 
@@ -183,7 +242,7 @@ public final class NotificationDestinationConfigSlackArgs extends com.pulumi.res
         }
 
         /**
-         * @param url The Slack webhook URL.
+         * @param url The Slack webhook URL. Exactly one of `url` or `urlWo` must be set.
          * 
          * @return builder
          * 
@@ -199,6 +258,29 @@ public final class NotificationDestinationConfigSlackArgs extends com.pulumi.res
 
         public Builder urlSet(Boolean urlSet) {
             return urlSet(Output.of(urlSet));
+        }
+
+        /**
+         * @param urlWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only Slack webhook URL, not stored in the Pulumi state. Requires `configWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlWo(@Nullable Output<String> urlWo) {
+            $.urlWo = urlWo;
+            return this;
+        }
+
+        /**
+         * @param urlWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * Write-only Slack webhook URL, not stored in the Pulumi state. Requires `configWoVersion`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlWo(String urlWo) {
+            return urlWo(Output.of(urlWo));
         }
 
         public NotificationDestinationConfigSlackArgs build() {

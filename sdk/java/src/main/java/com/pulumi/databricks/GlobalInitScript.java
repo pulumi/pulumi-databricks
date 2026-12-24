@@ -22,7 +22,7 @@ import javax.annotation.Nullable;
  * 
  * This resource allows you to manage [global init scripts](https://docs.databricks.com/clusters/init-scripts.html#global-init-scripts), which are run on all databricks.Cluster and databricks_job.
  * 
- * &gt; This resource can only be used with a workspace-level provider!
+ * &gt; This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider&#39;s `workspaceId` set.
  * 
  */
 @ResourceType(type="databricks:index/globalInitScript:GlobalInitScript")

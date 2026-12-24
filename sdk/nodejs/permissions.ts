@@ -11,7 +11,7 @@ import * as utilities from "./utilities";
  *
  * This resource allows you to generically manage [access control](https://docs.databricks.com/security/access-control/index.html) in Databricks workspaces. It ensures that only _admins_, _authenticated principal_ and those declared within `accessControl` blocks would have specified access. It is not possible to remove management rights from _admins_ group.
  *
- * > This resource can only be used with a workspace-level provider!
+ * > This resource needs a workspace-level provider, or an account-level provider with `provider_config.workspace_id` or the provider's `workspaceId` set.
  *
  * > This resource is _authoritative_ for permissions on objects. Configuring this resource for an object will **OVERWRITE** any existing permissions of the same type unless imported, and changes made outside of Pulumi will be reset.
  *
@@ -932,6 +932,60 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * ## Serverless compute usage
+ *
+ * [Serverless compute](https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute) access controls decide who can run serverless workloads. Serverless computes and compute policies have two possible permissions: `CAN_USE` and `CAN_MANAGE`.
+ *
+ * Every workspace has a Default Interactive Compute, for notebooks and Databricks Connect, and a Default Automated Compute, for jobs and pipelines. Interactive computes use the `serverless-compute` permissions object. Automated computes are managed as compute policies and use the `compute-policy` permissions object. Use `defaultServerlessCompute` and `defaultComputePolicy` to manage the two defaults by type, so that the same configuration works in every workspace without looking up their IDs:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as databricks from "@pulumi/databricks";
+ *
+ * const ds = new databricks.Group("ds", {displayName: "Data Science"});
+ * // Only Data Science can run serverless notebooks.
+ * const serverlessInteractive = new databricks.Permissions("serverless_interactive", {
+ *     defaultServerlessCompute: "INTERACTIVE",
+ *     accessControls: [{
+ *         groupName: ds.displayName,
+ *         permissionLevel: "CAN_USE",
+ *     }],
+ * });
+ * // Every workspace user can run serverless jobs and pipelines.
+ * const serverlessAutomated = new databricks.Permissions("serverless_automated", {
+ *     defaultComputePolicy: "AUTOMATED",
+ *     accessControls: [{
+ *         groupName: "users",
+ *         permissionLevel: "CAN_USE",
+ *     }],
+ * });
+ * ```
+ *
+ * Use `computePolicyId` to manage a custom automated compute by its ID, or `serverlessComputeId` to manage an interactive compute by its ID:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as databricks from "@pulumi/databricks";
+ *
+ * const teamCompute = new databricks.Permissions("team_compute", {
+ *     computePolicyId: "00000000-0000-0000-0000-000000000000",
+ *     accessControls: [{
+ *         groupName: ds.displayName,
+ *         permissionLevel: "CAN_USE",
+ *     }],
+ * });
+ * ```
+ *
+ * > By default, the `users` group has `CAN_USE` on both default computes. This resource replaces the whole access control list, so leave out `users` to restrict access, or include it to keep serverless open to everyone. Workspace admins always keep `CAN_MANAGE`.
+ *
+ * > Destroying a `databricks.Permissions` resource for serverless compute leaves only workspace admins and the applying user with access, so other users can no longer run serverless workloads on that compute. To return a default compute to all-users access, apply `groupName = "users"` with `CAN_USE` before removing the resource.
+ *
+ * > Manage each compute with only one `databricks.Permissions` resource. A compute's `serverless-compute` and `compute-policy` permissions are the same access control list, so two resources for the same compute overwrite each other on every apply. For example, don't set `serverlessComputeId` in one resource and `computePolicyId` with the same ID in another, or manage the Default Automated Compute with both `defaultComputePolicy` and its ID.
+ *
+ * `defaultServerlessCompute` and `defaultComputePolicy` find the default computes through the serverless compute and compute policy list APIs. These APIs are in Private Preview and only work in workspaces enrolled in the serverless compute preview, so the lookups fail in other workspaces, while `serverlessComputeId` and `computePolicyId` still work. The lists also only return computes the caller can use or manage, so a lookup can fail for a user who has no access to the default compute.
+ *
+ * You don't need to import a default compute's permissions before managing them, because applying the resource replaces the existing access control list. If you do import, configure the resource with `serverlessComputeId` or `computePolicyId` and import `/serverless-compute/<id>` or `/compute-policy/<id>`. Importing into a resource configured with `defaultServerlessCompute` or `defaultComputePolicy` makes Pulumi replace the resource on the next apply, which briefly removes access for everyone except admins.
+ *
  * ## Instance Profiles
  *
  * Instance Profiles are not managed by General Permissions API and therefore databricks.GroupInstanceProfile and databricks.UserInstanceProfile should be used to allow usage of specific AWS EC2 IAM roles to users or groups.
@@ -1001,9 +1055,12 @@ export class Permissions extends pulumi.CustomResource {
     declare public readonly authorization: pulumi.Output<string | undefined>;
     declare public readonly clusterId: pulumi.Output<string | undefined>;
     declare public readonly clusterPolicyId: pulumi.Output<string | undefined>;
+    declare public readonly computePolicyId: pulumi.Output<string | undefined>;
     declare public readonly dashboardId: pulumi.Output<string | undefined>;
     declare public readonly databaseInstanceName: pulumi.Output<string | undefined>;
     declare public readonly databaseProjectName: pulumi.Output<string | undefined>;
+    declare public readonly defaultComputePolicy: pulumi.Output<string | undefined>;
+    declare public readonly defaultServerlessCompute: pulumi.Output<string | undefined>;
     declare public readonly directoryId: pulumi.Output<string | undefined>;
     declare public readonly directoryPath: pulumi.Output<string | undefined>;
     declare public readonly experimentId: pulumi.Output<string | undefined>;
@@ -1021,6 +1078,7 @@ export class Permissions extends pulumi.CustomResource {
     declare public readonly registeredModelId: pulumi.Output<string | undefined>;
     declare public readonly repoId: pulumi.Output<string | undefined>;
     declare public readonly repoPath: pulumi.Output<string | undefined>;
+    declare public readonly serverlessComputeId: pulumi.Output<string | undefined>;
     declare public readonly servingEndpointId: pulumi.Output<string | undefined>;
     declare public readonly sqlAlertId: pulumi.Output<string | undefined>;
     declare public readonly sqlDashboardId: pulumi.Output<string | undefined>;
@@ -1050,9 +1108,12 @@ export class Permissions extends pulumi.CustomResource {
             resourceInputs["authorization"] = state?.authorization;
             resourceInputs["clusterId"] = state?.clusterId;
             resourceInputs["clusterPolicyId"] = state?.clusterPolicyId;
+            resourceInputs["computePolicyId"] = state?.computePolicyId;
             resourceInputs["dashboardId"] = state?.dashboardId;
             resourceInputs["databaseInstanceName"] = state?.databaseInstanceName;
             resourceInputs["databaseProjectName"] = state?.databaseProjectName;
+            resourceInputs["defaultComputePolicy"] = state?.defaultComputePolicy;
+            resourceInputs["defaultServerlessCompute"] = state?.defaultServerlessCompute;
             resourceInputs["directoryId"] = state?.directoryId;
             resourceInputs["directoryPath"] = state?.directoryPath;
             resourceInputs["experimentId"] = state?.experimentId;
@@ -1067,6 +1128,7 @@ export class Permissions extends pulumi.CustomResource {
             resourceInputs["registeredModelId"] = state?.registeredModelId;
             resourceInputs["repoId"] = state?.repoId;
             resourceInputs["repoPath"] = state?.repoPath;
+            resourceInputs["serverlessComputeId"] = state?.serverlessComputeId;
             resourceInputs["servingEndpointId"] = state?.servingEndpointId;
             resourceInputs["sqlAlertId"] = state?.sqlAlertId;
             resourceInputs["sqlDashboardId"] = state?.sqlDashboardId;
@@ -1087,9 +1149,12 @@ export class Permissions extends pulumi.CustomResource {
             resourceInputs["authorization"] = args?.authorization;
             resourceInputs["clusterId"] = args?.clusterId;
             resourceInputs["clusterPolicyId"] = args?.clusterPolicyId;
+            resourceInputs["computePolicyId"] = args?.computePolicyId;
             resourceInputs["dashboardId"] = args?.dashboardId;
             resourceInputs["databaseInstanceName"] = args?.databaseInstanceName;
             resourceInputs["databaseProjectName"] = args?.databaseProjectName;
+            resourceInputs["defaultComputePolicy"] = args?.defaultComputePolicy;
+            resourceInputs["defaultServerlessCompute"] = args?.defaultServerlessCompute;
             resourceInputs["directoryId"] = args?.directoryId;
             resourceInputs["directoryPath"] = args?.directoryPath;
             resourceInputs["experimentId"] = args?.experimentId;
@@ -1104,6 +1169,7 @@ export class Permissions extends pulumi.CustomResource {
             resourceInputs["registeredModelId"] = args?.registeredModelId;
             resourceInputs["repoId"] = args?.repoId;
             resourceInputs["repoPath"] = args?.repoPath;
+            resourceInputs["serverlessComputeId"] = args?.serverlessComputeId;
             resourceInputs["servingEndpointId"] = args?.servingEndpointId;
             resourceInputs["sqlAlertId"] = args?.sqlAlertId;
             resourceInputs["sqlDashboardId"] = args?.sqlDashboardId;
@@ -1129,9 +1195,12 @@ export interface PermissionsState {
     authorization?: pulumi.Input<string | undefined>;
     clusterId?: pulumi.Input<string | undefined>;
     clusterPolicyId?: pulumi.Input<string | undefined>;
+    computePolicyId?: pulumi.Input<string | undefined>;
     dashboardId?: pulumi.Input<string | undefined>;
     databaseInstanceName?: pulumi.Input<string | undefined>;
     databaseProjectName?: pulumi.Input<string | undefined>;
+    defaultComputePolicy?: pulumi.Input<string | undefined>;
+    defaultServerlessCompute?: pulumi.Input<string | undefined>;
     directoryId?: pulumi.Input<string | undefined>;
     directoryPath?: pulumi.Input<string | undefined>;
     experimentId?: pulumi.Input<string | undefined>;
@@ -1149,6 +1218,7 @@ export interface PermissionsState {
     registeredModelId?: pulumi.Input<string | undefined>;
     repoId?: pulumi.Input<string | undefined>;
     repoPath?: pulumi.Input<string | undefined>;
+    serverlessComputeId?: pulumi.Input<string | undefined>;
     servingEndpointId?: pulumi.Input<string | undefined>;
     sqlAlertId?: pulumi.Input<string | undefined>;
     sqlDashboardId?: pulumi.Input<string | undefined>;
@@ -1170,9 +1240,12 @@ export interface PermissionsArgs {
     authorization?: pulumi.Input<string | undefined>;
     clusterId?: pulumi.Input<string | undefined>;
     clusterPolicyId?: pulumi.Input<string | undefined>;
+    computePolicyId?: pulumi.Input<string | undefined>;
     dashboardId?: pulumi.Input<string | undefined>;
     databaseInstanceName?: pulumi.Input<string | undefined>;
     databaseProjectName?: pulumi.Input<string | undefined>;
+    defaultComputePolicy?: pulumi.Input<string | undefined>;
+    defaultServerlessCompute?: pulumi.Input<string | undefined>;
     directoryId?: pulumi.Input<string | undefined>;
     directoryPath?: pulumi.Input<string | undefined>;
     experimentId?: pulumi.Input<string | undefined>;
@@ -1190,6 +1263,7 @@ export interface PermissionsArgs {
     registeredModelId?: pulumi.Input<string | undefined>;
     repoId?: pulumi.Input<string | undefined>;
     repoPath?: pulumi.Input<string | undefined>;
+    serverlessComputeId?: pulumi.Input<string | undefined>;
     servingEndpointId?: pulumi.Input<string | undefined>;
     sqlAlertId?: pulumi.Input<string | undefined>;
     sqlDashboardId?: pulumi.Input<string | undefined>;

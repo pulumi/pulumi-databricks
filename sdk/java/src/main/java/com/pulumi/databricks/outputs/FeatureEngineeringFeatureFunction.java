@@ -8,6 +8,8 @@ import com.pulumi.databricks.outputs.FeatureEngineeringFeatureFunctionAggregatio
 import com.pulumi.databricks.outputs.FeatureEngineeringFeatureFunctionColumnSelection;
 import com.pulumi.databricks.outputs.FeatureEngineeringFeatureFunctionCustomUdf;
 import com.pulumi.databricks.outputs.FeatureEngineeringFeatureFunctionExtraParameter;
+import com.pulumi.databricks.outputs.FeatureEngineeringFeatureFunctionLookup;
+import com.pulumi.databricks.outputs.FeatureEngineeringFeatureFunctionSecondaryKeys;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -37,6 +39,16 @@ public final class FeatureEngineeringFeatureFunction {
      * 
      */
     private @Nullable String functionType;
+    /**
+     * @return Looks up an upstream Feature using entity values from other Features or the request
+     * 
+     */
+    private @Nullable FeatureEngineeringFeatureFunctionLookup lookup;
+    /**
+     * @return Selects the secondary key values an upstream Feature has stored for the request&#39;s entity
+     * 
+     */
+    private @Nullable FeatureEngineeringFeatureFunctionSecondaryKeys secondaryKeys;
 
     private FeatureEngineeringFeatureFunction() {}
     /**
@@ -70,6 +82,20 @@ public final class FeatureEngineeringFeatureFunction {
     public Optional<String> functionType() {
         return Optional.ofNullable(this.functionType);
     }
+    /**
+     * @return Looks up an upstream Feature using entity values from other Features or the request
+     * 
+     */
+    public Optional<FeatureEngineeringFeatureFunctionLookup> lookup() {
+        return Optional.ofNullable(this.lookup);
+    }
+    /**
+     * @return Selects the secondary key values an upstream Feature has stored for the request&#39;s entity
+     * 
+     */
+    public Optional<FeatureEngineeringFeatureFunctionSecondaryKeys> secondaryKeys() {
+        return Optional.ofNullable(this.secondaryKeys);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -85,6 +111,8 @@ public final class FeatureEngineeringFeatureFunction {
         private @Nullable FeatureEngineeringFeatureFunctionCustomUdf customUdf;
         private @Nullable List<FeatureEngineeringFeatureFunctionExtraParameter> extraParameters;
         private @Nullable String functionType;
+        private @Nullable FeatureEngineeringFeatureFunctionLookup lookup;
+        private @Nullable FeatureEngineeringFeatureFunctionSecondaryKeys secondaryKeys;
         public Builder() {}
         public Builder(FeatureEngineeringFeatureFunction defaults) {
     	      Objects.requireNonNull(defaults);
@@ -93,6 +121,8 @@ public final class FeatureEngineeringFeatureFunction {
     	      this.customUdf = defaults.customUdf;
     	      this.extraParameters = defaults.extraParameters;
     	      this.functionType = defaults.functionType;
+    	      this.lookup = defaults.lookup;
+    	      this.secondaryKeys = defaults.secondaryKeys;
         }
 
         @CustomType.Setter
@@ -128,6 +158,18 @@ public final class FeatureEngineeringFeatureFunction {
             this.functionType = functionType;
             return this;
         }
+        @CustomType.Setter
+        public Builder lookup(@Nullable FeatureEngineeringFeatureFunctionLookup lookup) {
+
+            this.lookup = lookup;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder secondaryKeys(@Nullable FeatureEngineeringFeatureFunctionSecondaryKeys secondaryKeys) {
+
+            this.secondaryKeys = secondaryKeys;
+            return this;
+        }
         public FeatureEngineeringFeatureFunction build() {
             final var _resultValue = new FeatureEngineeringFeatureFunction();
             _resultValue.aggregationFunction = aggregationFunction;
@@ -135,6 +177,8 @@ public final class FeatureEngineeringFeatureFunction {
             _resultValue.customUdf = customUdf;
             _resultValue.extraParameters = extraParameters;
             _resultValue.functionType = functionType;
+            _resultValue.lookup = lookup;
+            _resultValue.secondaryKeys = secondaryKeys;
             return _resultValue;
         }
     }

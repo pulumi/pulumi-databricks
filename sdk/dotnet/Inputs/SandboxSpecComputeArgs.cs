@@ -13,10 +13,26 @@ namespace Pulumi.Databricks.Inputs
     public sealed class SandboxSpecComputeArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Idle duration after which the sandbox is automatically terminated
+        /// Number of vCPUs, set at creation. See
+        /// [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+        /// </summary>
+        [Input("cpu")]
+        public Input<double>? Cpu { get; set; }
+
+        /// <summary>
+        /// Idle time after which the sandbox is automatically stopped. Unset or 0 disables inactivity
+        /// auto-stop. Otherwise the minimum is 30s; shorter and negative values are rejected. Can be
+        /// changed on an existing sandbox with UpdateSandbox
         /// </summary>
         [Input("inactivityTimeout")]
         public Input<string>? InactivityTimeout { get; set; }
+
+        /// <summary>
+        /// Memory in MiB, set at creation. See
+        /// [compute sizes](https://docs.databricks.com/en/compute/serverless/sandbox#compute-size)
+        /// </summary>
+        [Input("memoryMib")]
+        public Input<int>? MemoryMib { get; set; }
 
         public SandboxSpecComputeArgs()
         {

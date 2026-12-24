@@ -27,11 +27,9 @@ import * as utilities from "./utilities";
  * const example = new databricks.SecretUc("example", {
  *     catalogName: "my_catalog",
  *     schemaName: "my_schema",
- *     secret: [{
- *         name: "my_secret",
- *         value: "secret_value",
- *         comment: "My secret for external service authentication",
- *     }],
+ *     name: "my_secret",
+ *     value: "secret_value",
+ *     comment: "My secret for external service authentication",
  * });
  * ```
  */
@@ -119,8 +117,8 @@ export class SecretUc extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-     * transfer ownership of the secret to another principal
+     * The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+     * principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
      */
     declare public readonly owner: pulumi.Output<string>;
     /**
@@ -140,10 +138,9 @@ export class SecretUc extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly updatedBy: pulumi.Output<string>;
     /**
-     * The secret value to store. This field is input-only and is not returned in responses — use
-     * the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-     * secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-     * passwords, tokens, keys, and other sensitive credential data
+     * The secret value to store, such as a password, token, or key. It is never returned in
+     * responses. To read it, call GetSecret with **include_value** set to true and use the
+     * **effective_value** field. The maximum size is 60 KiB before encryption
      */
     declare public readonly value: pulumi.Output<string>;
 
@@ -260,8 +257,8 @@ export interface SecretUcState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-     * transfer ownership of the secret to another principal
+     * The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+     * principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
      */
     owner?: pulumi.Input<string | undefined>;
     /**
@@ -281,10 +278,9 @@ export interface SecretUcState {
      */
     updatedBy?: pulumi.Input<string | undefined>;
     /**
-     * The secret value to store. This field is input-only and is not returned in responses — use
-     * the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-     * secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-     * passwords, tokens, keys, and other sensitive credential data
+     * The secret value to store, such as a password, token, or key. It is never returned in
+     * responses. To read it, call GetSecret with **include_value** set to true and use the
+     * **effective_value** field. The maximum size is 60 KiB before encryption
      */
     value?: pulumi.Input<string | undefined>;
 }
@@ -312,8 +308,8 @@ export interface SecretUcArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The owner of the secret. Defaults to the creating principal on creation. Can be updated to
-     * transfer ownership of the secret to another principal
+     * The owner of the secret. It cannot be set when creating a secret and defaults to the creating
+     * principal. Set it in UpdateSecret to transfer ownership of the secret to another principal
      */
     owner?: pulumi.Input<string | undefined>;
     /**
@@ -325,10 +321,9 @@ export interface SecretUcArgs {
      */
     schemaName: pulumi.Input<string>;
     /**
-     * The secret value to store. This field is input-only and is not returned in responses — use
-     * the **effective_value** field (via GetSecret with **include_value** set to true) to read the
-     * secret value. The maximum size is 60 KiB (pre-encryption). Accepted content includes
-     * passwords, tokens, keys, and other sensitive credential data
+     * The secret value to store, such as a password, token, or key. It is never returned in
+     * responses. To read it, call GetSecret with **include_value** set to true and use the
+     * **effective_value** field. The maximum size is 60 KiB before encryption
      */
     value: pulumi.Input<string>;
 }

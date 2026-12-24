@@ -6,6 +6,7 @@ package com.pulumi.databricks.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.databricks.outputs.AccountNetworkPolicyIngressPublicAccessDenyRuleOriginExcludedIpRanges;
 import com.pulumi.databricks.outputs.AccountNetworkPolicyIngressPublicAccessDenyRuleOriginIncludedIpRanges;
+import com.pulumi.databricks.outputs.AccountNetworkPolicyIngressPublicAccessDenyRuleOriginManagedClientApplication;
 import java.lang.Boolean;
 import java.util.Objects;
 import java.util.Optional;
@@ -28,6 +29,15 @@ public final class AccountNetworkPolicyIngressPublicAccessDenyRuleOrigin {
      * 
      */
     private @Nullable AccountNetworkPolicyIngressPublicAccessDenyRuleOriginIncludedIpRanges includedIpRanges;
+    /**
+     * @return A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+     * OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+     * and are supported in workspace-attached policies only. IP-based partners are matched by
+     * their published ranges and are supported in both workspace-attached policies and the
+     * account-policy. Supported in allow rules only
+     * 
+     */
+    private @Nullable AccountNetworkPolicyIngressPublicAccessDenyRuleOriginManagedClientApplication managedClientApplication;
 
     private AccountNetworkPolicyIngressPublicAccessDenyRuleOrigin() {}
     /**
@@ -51,6 +61,17 @@ public final class AccountNetworkPolicyIngressPublicAccessDenyRuleOrigin {
     public Optional<AccountNetworkPolicyIngressPublicAccessDenyRuleOriginIncludedIpRanges> includedIpRanges() {
         return Optional.ofNullable(this.includedIpRanges);
     }
+    /**
+     * @return A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name.
+     * OAuth-based partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application
+     * and are supported in workspace-attached policies only. IP-based partners are matched by
+     * their published ranges and are supported in both workspace-attached policies and the
+     * account-policy. Supported in allow rules only
+     * 
+     */
+    public Optional<AccountNetworkPolicyIngressPublicAccessDenyRuleOriginManagedClientApplication> managedClientApplication() {
+        return Optional.ofNullable(this.managedClientApplication);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -64,12 +85,14 @@ public final class AccountNetworkPolicyIngressPublicAccessDenyRuleOrigin {
         private @Nullable Boolean allIpRanges;
         private @Nullable AccountNetworkPolicyIngressPublicAccessDenyRuleOriginExcludedIpRanges excludedIpRanges;
         private @Nullable AccountNetworkPolicyIngressPublicAccessDenyRuleOriginIncludedIpRanges includedIpRanges;
+        private @Nullable AccountNetworkPolicyIngressPublicAccessDenyRuleOriginManagedClientApplication managedClientApplication;
         public Builder() {}
         public Builder(AccountNetworkPolicyIngressPublicAccessDenyRuleOrigin defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.allIpRanges = defaults.allIpRanges;
     	      this.excludedIpRanges = defaults.excludedIpRanges;
     	      this.includedIpRanges = defaults.includedIpRanges;
+    	      this.managedClientApplication = defaults.managedClientApplication;
         }
 
         @CustomType.Setter
@@ -90,11 +113,18 @@ public final class AccountNetworkPolicyIngressPublicAccessDenyRuleOrigin {
             this.includedIpRanges = includedIpRanges;
             return this;
         }
+        @CustomType.Setter
+        public Builder managedClientApplication(@Nullable AccountNetworkPolicyIngressPublicAccessDenyRuleOriginManagedClientApplication managedClientApplication) {
+
+            this.managedClientApplication = managedClientApplication;
+            return this;
+        }
         public AccountNetworkPolicyIngressPublicAccessDenyRuleOrigin build() {
             final var _resultValue = new AccountNetworkPolicyIngressPublicAccessDenyRuleOrigin();
             _resultValue.allIpRanges = allIpRanges;
             _resultValue.excludedIpRanges = excludedIpRanges;
             _resultValue.includedIpRanges = includedIpRanges;
+            _resultValue.managedClientApplication = managedClientApplication;
             return _resultValue;
         }
     }

@@ -10,6 +10,8 @@ import com.pulumi.databricks.inputs.AppPendingDeploymentEnvVarArgs;
 import com.pulumi.databricks.inputs.AppPendingDeploymentGitSourceArgs;
 import com.pulumi.databricks.inputs.AppPendingDeploymentHealthCheckArgs;
 import com.pulumi.databricks.inputs.AppPendingDeploymentStatusArgs;
+import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -132,6 +134,48 @@ public final class AppPendingDeploymentArgs extends com.pulumi.resources.Resourc
         return Optional.ofNullable(this.mode);
     }
 
+    @Import(name="scanIntegrityProtected")
+    private @Nullable Output<Boolean> scanIntegrityProtected;
+
+    public Optional<Output<Boolean>> scanIntegrityProtected() {
+        return Optional.ofNullable(this.scanIntegrityProtected);
+    }
+
+    @Import(name="scanOmittedCountIsLowerBound")
+    private @Nullable Output<Boolean> scanOmittedCountIsLowerBound;
+
+    public Optional<Output<Boolean>> scanOmittedCountIsLowerBound() {
+        return Optional.ofNullable(this.scanOmittedCountIsLowerBound);
+    }
+
+    @Import(name="scanOmittedFindingsCount")
+    private @Nullable Output<Integer> scanOmittedFindingsCount;
+
+    public Optional<Output<Integer>> scanOmittedFindingsCount() {
+        return Optional.ofNullable(this.scanOmittedFindingsCount);
+    }
+
+    @Import(name="scanStatus")
+    private @Nullable Output<String> scanStatus;
+
+    public Optional<Output<String>> scanStatus() {
+        return Optional.ofNullable(this.scanStatus);
+    }
+
+    @Import(name="scanSuppressedFindingsCount")
+    private @Nullable Output<Integer> scanSuppressedFindingsCount;
+
+    public Optional<Output<Integer>> scanSuppressedFindingsCount() {
+        return Optional.ofNullable(this.scanSuppressedFindingsCount);
+    }
+
+    @Import(name="scanVulnerabilityDbUpdateTime")
+    private @Nullable Output<String> scanVulnerabilityDbUpdateTime;
+
+    public Optional<Output<String>> scanVulnerabilityDbUpdateTime() {
+        return Optional.ofNullable(this.scanVulnerabilityDbUpdateTime);
+    }
+
     /**
      * Workspace filesystem path of the source code to deploy from, as an alternative to Git-based deployment (`gitRepository`/`gitSource`). This value is not returned by the service; the workspace path of the last active deployment is exported as `defaultSourceCodePath`.
      * 
@@ -189,6 +233,12 @@ public final class AppPendingDeploymentArgs extends com.pulumi.resources.Resourc
         this.gitSource = $.gitSource;
         this.healthCheck = $.healthCheck;
         this.mode = $.mode;
+        this.scanIntegrityProtected = $.scanIntegrityProtected;
+        this.scanOmittedCountIsLowerBound = $.scanOmittedCountIsLowerBound;
+        this.scanOmittedFindingsCount = $.scanOmittedFindingsCount;
+        this.scanStatus = $.scanStatus;
+        this.scanSuppressedFindingsCount = $.scanSuppressedFindingsCount;
+        this.scanVulnerabilityDbUpdateTime = $.scanVulnerabilityDbUpdateTime;
         this.sourceCodePath = $.sourceCodePath;
         this.status = $.status;
         this.updateTime = $.updateTime;
@@ -371,6 +421,60 @@ public final class AppPendingDeploymentArgs extends com.pulumi.resources.Resourc
          */
         public Builder mode(String mode) {
             return mode(Output.of(mode));
+        }
+
+        public Builder scanIntegrityProtected(@Nullable Output<Boolean> scanIntegrityProtected) {
+            $.scanIntegrityProtected = scanIntegrityProtected;
+            return this;
+        }
+
+        public Builder scanIntegrityProtected(Boolean scanIntegrityProtected) {
+            return scanIntegrityProtected(Output.of(scanIntegrityProtected));
+        }
+
+        public Builder scanOmittedCountIsLowerBound(@Nullable Output<Boolean> scanOmittedCountIsLowerBound) {
+            $.scanOmittedCountIsLowerBound = scanOmittedCountIsLowerBound;
+            return this;
+        }
+
+        public Builder scanOmittedCountIsLowerBound(Boolean scanOmittedCountIsLowerBound) {
+            return scanOmittedCountIsLowerBound(Output.of(scanOmittedCountIsLowerBound));
+        }
+
+        public Builder scanOmittedFindingsCount(@Nullable Output<Integer> scanOmittedFindingsCount) {
+            $.scanOmittedFindingsCount = scanOmittedFindingsCount;
+            return this;
+        }
+
+        public Builder scanOmittedFindingsCount(Integer scanOmittedFindingsCount) {
+            return scanOmittedFindingsCount(Output.of(scanOmittedFindingsCount));
+        }
+
+        public Builder scanStatus(@Nullable Output<String> scanStatus) {
+            $.scanStatus = scanStatus;
+            return this;
+        }
+
+        public Builder scanStatus(String scanStatus) {
+            return scanStatus(Output.of(scanStatus));
+        }
+
+        public Builder scanSuppressedFindingsCount(@Nullable Output<Integer> scanSuppressedFindingsCount) {
+            $.scanSuppressedFindingsCount = scanSuppressedFindingsCount;
+            return this;
+        }
+
+        public Builder scanSuppressedFindingsCount(Integer scanSuppressedFindingsCount) {
+            return scanSuppressedFindingsCount(Output.of(scanSuppressedFindingsCount));
+        }
+
+        public Builder scanVulnerabilityDbUpdateTime(@Nullable Output<String> scanVulnerabilityDbUpdateTime) {
+            $.scanVulnerabilityDbUpdateTime = scanVulnerabilityDbUpdateTime;
+            return this;
+        }
+
+        public Builder scanVulnerabilityDbUpdateTime(String scanVulnerabilityDbUpdateTime) {
+            return scanVulnerabilityDbUpdateTime(Output.of(scanVulnerabilityDbUpdateTime));
         }
 
         /**

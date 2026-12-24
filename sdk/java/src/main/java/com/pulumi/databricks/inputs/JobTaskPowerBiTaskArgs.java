@@ -5,6 +5,7 @@ package com.pulumi.databricks.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.databricks.inputs.JobTaskPowerBiTaskIncrementalRefreshConfigArgs;
 import com.pulumi.databricks.inputs.JobTaskPowerBiTaskPowerBiModelArgs;
 import com.pulumi.databricks.inputs.JobTaskPowerBiTaskTableArgs;
 import java.lang.Boolean;
@@ -32,6 +33,13 @@ public final class JobTaskPowerBiTaskArgs extends com.pulumi.resources.ResourceA
      */
     public Optional<Output<String>> connectionResourceName() {
         return Optional.ofNullable(this.connectionResourceName);
+    }
+
+    @Import(name="incrementalRefreshConfig")
+    private @Nullable Output<JobTaskPowerBiTaskIncrementalRefreshConfigArgs> incrementalRefreshConfig;
+
+    public Optional<Output<JobTaskPowerBiTaskIncrementalRefreshConfigArgs>> incrementalRefreshConfig() {
+        return Optional.ofNullable(this.incrementalRefreshConfig);
     }
 
     /**
@@ -98,6 +106,7 @@ public final class JobTaskPowerBiTaskArgs extends com.pulumi.resources.ResourceA
 
     private JobTaskPowerBiTaskArgs(JobTaskPowerBiTaskArgs $) {
         this.connectionResourceName = $.connectionResourceName;
+        this.incrementalRefreshConfig = $.incrementalRefreshConfig;
         this.powerBiModel = $.powerBiModel;
         this.refreshAfterUpdate = $.refreshAfterUpdate;
         this.tables = $.tables;
@@ -141,6 +150,15 @@ public final class JobTaskPowerBiTaskArgs extends com.pulumi.resources.ResourceA
          */
         public Builder connectionResourceName(String connectionResourceName) {
             return connectionResourceName(Output.of(connectionResourceName));
+        }
+
+        public Builder incrementalRefreshConfig(@Nullable Output<JobTaskPowerBiTaskIncrementalRefreshConfigArgs> incrementalRefreshConfig) {
+            $.incrementalRefreshConfig = incrementalRefreshConfig;
+            return this;
+        }
+
+        public Builder incrementalRefreshConfig(JobTaskPowerBiTaskIncrementalRefreshConfigArgs incrementalRefreshConfig) {
+            return incrementalRefreshConfig(Output.of(incrementalRefreshConfig));
         }
 
         /**

@@ -4,6 +4,7 @@
 package com.pulumi.databricks.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.databricks.outputs.JobScheduleSqlConditionFile;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
@@ -12,13 +13,25 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class JobScheduleSqlCondition {
-    private String sqlQueryId;
+    /**
+     * @return block consisting of single string fields:
+     * 
+     */
+    private @Nullable JobScheduleSqlConditionFile file;
+    private @Nullable String sqlQueryId;
     private @Nullable String triggerMode;
     private String warehouseId;
 
     private JobScheduleSqlCondition() {}
-    public String sqlQueryId() {
-        return this.sqlQueryId;
+    /**
+     * @return block consisting of single string fields:
+     * 
+     */
+    public Optional<JobScheduleSqlConditionFile> file() {
+        return Optional.ofNullable(this.file);
+    }
+    public Optional<String> sqlQueryId() {
+        return Optional.ofNullable(this.sqlQueryId);
     }
     public Optional<String> triggerMode() {
         return Optional.ofNullable(this.triggerMode);
@@ -36,22 +49,28 @@ public final class JobScheduleSqlCondition {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String sqlQueryId;
+        private @Nullable JobScheduleSqlConditionFile file;
+        private @Nullable String sqlQueryId;
         private @Nullable String triggerMode;
         private String warehouseId;
         public Builder() {}
         public Builder(JobScheduleSqlCondition defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.file = defaults.file;
     	      this.sqlQueryId = defaults.sqlQueryId;
     	      this.triggerMode = defaults.triggerMode;
     	      this.warehouseId = defaults.warehouseId;
         }
 
         @CustomType.Setter
-        public Builder sqlQueryId(String sqlQueryId) {
-            if (sqlQueryId == null) {
-              throw new MissingRequiredPropertyException("JobScheduleSqlCondition", "sqlQueryId");
-            }
+        public Builder file(@Nullable JobScheduleSqlConditionFile file) {
+
+            this.file = file;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder sqlQueryId(@Nullable String sqlQueryId) {
+
             this.sqlQueryId = sqlQueryId;
             return this;
         }
@@ -71,6 +90,7 @@ public final class JobScheduleSqlCondition {
         }
         public JobScheduleSqlCondition build() {
             final var _resultValue = new JobScheduleSqlCondition();
+            _resultValue.file = file;
             _resultValue.sqlQueryId = sqlQueryId;
             _resultValue.triggerMode = triggerMode;
             _resultValue.warehouseId = warehouseId;

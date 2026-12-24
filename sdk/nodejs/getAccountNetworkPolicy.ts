@@ -54,6 +54,10 @@ export interface GetAccountNetworkPolicyResult {
      */
     readonly accountId: string;
     /**
+     * (CrossWorkspacePolicy) - Access between workspaces, controlled independently from internet access
+     */
+    readonly crossWorkspacePolicy: outputs.GetAccountNetworkPolicyCrossWorkspacePolicy;
+    /**
      * (NetworkPolicyEgress) - The network policies applying for egress traffic
      */
     readonly egress: outputs.GetAccountNetworkPolicyEgress;

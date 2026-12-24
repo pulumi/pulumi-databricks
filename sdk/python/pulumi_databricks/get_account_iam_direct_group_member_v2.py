@@ -56,7 +56,7 @@ class GetAccountIamDirectGroupMemberV2Result:
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        (string) - Display name of the principal
+        (string) - The member's display name
         """
         return pulumi.get(self, "display_name")
 
@@ -64,7 +64,7 @@ class GetAccountIamDirectGroupMemberV2Result:
     @pulumi.getter(name="externalId")
     def external_id(self) -> _builtins.str:
         """
-        (string) - The external ID of the principal in the customer's IdP
+        (string) - The ID of the member in your identity provider (IdP)
         """
         return pulumi.get(self, "external_id")
 
@@ -72,7 +72,7 @@ class GetAccountIamDirectGroupMemberV2Result:
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.int:
         """
-        (integer) - The internal ID of the group this member belongs to
+        (integer) - The Databricks ID of the group
         """
         return pulumi.get(self, "group_id")
 
@@ -80,7 +80,8 @@ class GetAccountIamDirectGroupMemberV2Result:
     @pulumi.getter(name="membershipSource")
     def membership_source(self) -> _builtins.str:
         """
-        (string) - The source of group membership (internal or from identity provider). Possible values are: `IDENTITY_PROVIDER`, `INTERNAL`
+        (string) - Where the membership comes from: added in Databricks (in the UI, through the API, or through
+        SCIM provisioning), or synced from your IdP by automatic identity management. Possible values are: `IDENTITY_PROVIDER`, `INTERNAL`
         """
         return pulumi.get(self, "membership_source")
 
@@ -88,9 +89,9 @@ class GetAccountIamDirectGroupMemberV2Result:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        (string) - The resource name of the group membership. The format depends on the API that returned it:
-        - Account-scoped: accounts/{account_id}/groups/{group_id}/direct-members/{principal_id}
-        - Workspace-scoped: groups/{group_id}/direct-members/{principal_id}
+        (string) - The resource name of the membership, in one of these formats:
+        - Account APIs: `accounts/{account_id}/groups/{group_id}/direct-members/{principal_id}`
+        - Workspace APIs: `groups/{group_id}/direct-members/{principal_id}`
         """
         return pulumi.get(self, "name")
 
@@ -98,10 +99,9 @@ class GetAccountIamDirectGroupMemberV2Result:
     @pulumi.getter
     def parent(self) -> _builtins.str:
         """
-        (string) - The resource name of the group that contains the membership. The format depends on the API
-        that returned it:
-        - Account-scoped: accounts/{account_id}/groups/{group_id}
-        - Workspace-scoped: groups/{group_id}
+        (string) - The resource name of the group, in one of these formats:
+        - Account APIs: `accounts/{account_id}/groups/{group_id}`
+        - Workspace APIs: `groups/{group_id}`
         """
         return pulumi.get(self, "parent")
 
@@ -109,7 +109,7 @@ class GetAccountIamDirectGroupMemberV2Result:
     @pulumi.getter(name="principalId")
     def principal_id(self) -> _builtins.str:
         """
-        (integer) - Internal ID of the principal in Databricks
+        (integer) - The Databricks ID of the member
         """
         return pulumi.get(self, "principal_id")
 
@@ -117,7 +117,7 @@ class GetAccountIamDirectGroupMemberV2Result:
     @pulumi.getter(name="principalType")
     def principal_type(self) -> _builtins.str:
         """
-        (string) - The type of the principal (user/service principal/group). Possible values are: `GROUP`, `SERVICE_PRINCIPAL`, `USER`
+        (string) - Whether the member is a user, service principal, or group. Possible values are: `GROUP`, `SERVICE_PRINCIPAL`, `USER`
         """
         return pulumi.get(self, "principal_type")
 
@@ -141,7 +141,7 @@ class AwaitableGetAccountIamDirectGroupMemberV2Result(GetAccountIamDirectGroupMe
 def get_account_iam_direct_group_member_v2(name: Optional[_builtins.str] = None,
                                            opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAccountIamDirectGroupMemberV2Result:
     """
-    [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+    [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
 
     [API Documentation](https://docs.databricks.com/api/account/iamv2)
 
@@ -161,9 +161,9 @@ def get_account_iam_direct_group_member_v2(name: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str name: The resource name of the group membership. The format depends on the API that returned it:
-           - Account-scoped: accounts/{account_id}/groups/{group_id}/direct-members/{principal_id}
-           - Workspace-scoped: groups/{group_id}/direct-members/{principal_id}
+    :param _builtins.str name: The resource name of the membership, in one of these formats:
+           - Account APIs: `accounts/{account_id}/groups/{group_id}/direct-members/{principal_id}`
+           - Workspace APIs: `groups/{group_id}/direct-members/{principal_id}`
     """
     __args__ = dict()
     __args__['name'] = name
@@ -182,7 +182,7 @@ def get_account_iam_direct_group_member_v2(name: Optional[_builtins.str] = None,
 def get_account_iam_direct_group_member_v2_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountIamDirectGroupMemberV2Result]:
     """
-    [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
+    [![GA](https://img.shields.io/badge/Release_Stage-GA-green)](https://docs.databricks.com/aws/en/release-notes/release-types)
 
     [API Documentation](https://docs.databricks.com/api/account/iamv2)
 
@@ -202,9 +202,9 @@ def get_account_iam_direct_group_member_v2_output(name: pulumi.Input[Optional[_b
     ```
 
 
-    :param _builtins.str name: The resource name of the group membership. The format depends on the API that returned it:
-           - Account-scoped: accounts/{account_id}/groups/{group_id}/direct-members/{principal_id}
-           - Workspace-scoped: groups/{group_id}/direct-members/{principal_id}
+    :param _builtins.str name: The resource name of the membership, in one of these formats:
+           - Account APIs: `accounts/{account_id}/groups/{group_id}/direct-members/{principal_id}`
+           - Workspace APIs: `groups/{group_id}/direct-members/{principal_id}`
     """
     __args__ = dict()
     __args__['name'] = name

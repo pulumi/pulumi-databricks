@@ -33,6 +33,14 @@ namespace Pulumi.Databricks.Outputs
         /// (string, deprecated) - Possible values are: `APPROX_COUNT_DISTINCT`, `APPROX_PERCENTILE`, `AVG`, `COUNT`, `FIRST`, `FUNCTION_TYPE_UNSPECIFIED`, `LAST`, `MAX`, `MIN`, `STDDEV_POP`, `STDDEV_SAMP`, `SUM`, `VAR_POP`, `VAR_SAMP`
         /// </summary>
         public readonly string? FunctionType;
+        /// <summary>
+        /// (Lookup) - Looks up an upstream Feature using entity values from other Features or the request
+        /// </summary>
+        public readonly Outputs.GetFeatureEngineeringFeatureFunctionLookupResult? Lookup;
+        /// <summary>
+        /// (SecondaryKeys) - Selects the secondary key values an upstream Feature has stored for the request's entity
+        /// </summary>
+        public readonly Outputs.GetFeatureEngineeringFeatureFunctionSecondaryKeysResult? SecondaryKeys;
 
         [OutputConstructor]
         private GetFeatureEngineeringFeatureFunctionResult(
@@ -44,13 +52,19 @@ namespace Pulumi.Databricks.Outputs
 
             ImmutableArray<Outputs.GetFeatureEngineeringFeatureFunctionExtraParameterResult> extraParameters,
 
-            string? functionType)
+            string? functionType,
+
+            Outputs.GetFeatureEngineeringFeatureFunctionLookupResult? lookup,
+
+            Outputs.GetFeatureEngineeringFeatureFunctionSecondaryKeysResult? secondaryKeys)
         {
             AggregationFunction = aggregationFunction;
             ColumnSelection = columnSelection;
             CustomUdf = customUdf;
             ExtraParameters = extraParameters;
             FunctionType = functionType;
+            Lookup = lookup;
+            SecondaryKeys = secondaryKeys;
         }
     }
 }

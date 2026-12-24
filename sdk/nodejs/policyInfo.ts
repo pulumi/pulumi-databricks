@@ -172,13 +172,18 @@ export class PolicyInfo extends pulumi.CustomResource {
      */
     declare public readonly onSecurableFullname: pulumi.Output<string | undefined>;
     /**
-     * Type of the securable on which the policy is defined.
-     * Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-     * Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+     * Type of the securable on which the policy is defined. Supported types depend on
+     * `policyType`:
+     * - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+     * - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+     *   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+     * - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+     *   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+     *   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
      */
     declare public readonly onSecurableType: pulumi.Output<string | undefined>;
     /**
-     * Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+     * Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
      */
     declare public readonly policyType: pulumi.Output<string>;
     /**
@@ -191,6 +196,12 @@ export class PolicyInfo extends pulumi.CustomResource {
      * the new options will replace the existing options as a whole
      */
     declare public readonly rowFilter: pulumi.Output<outputs.PolicyInfoRowFilter | undefined>;
+    /**
+     * Options for service policies. Valid only if `policyType` is `POLICY_TYPE_SERVICE`.
+     * Required on create and optional on update. When specified on update,
+     * the new options will replace the existing options as a whole
+     */
+    declare public readonly service: pulumi.Output<outputs.PolicyInfoService | undefined>;
     /**
      * List of user or group names that the policy applies to.
      * Required on create and optional on update
@@ -238,6 +249,7 @@ export class PolicyInfo extends pulumi.CustomResource {
             resourceInputs["policyType"] = state?.policyType;
             resourceInputs["providerConfig"] = state?.providerConfig;
             resourceInputs["rowFilter"] = state?.rowFilter;
+            resourceInputs["service"] = state?.service;
             resourceInputs["toPrincipals"] = state?.toPrincipals;
             resourceInputs["updatedAt"] = state?.updatedAt;
             resourceInputs["updatedBy"] = state?.updatedBy;
@@ -266,6 +278,7 @@ export class PolicyInfo extends pulumi.CustomResource {
             resourceInputs["policyType"] = args?.policyType;
             resourceInputs["providerConfig"] = args?.providerConfig;
             resourceInputs["rowFilter"] = args?.rowFilter;
+            resourceInputs["service"] = args?.service;
             resourceInputs["toPrincipals"] = args?.toPrincipals;
             resourceInputs["whenCondition"] = args?.whenCondition;
             resourceInputs["createdAt"] = undefined /*out*/;
@@ -343,13 +356,18 @@ export interface PolicyInfoState {
      */
     onSecurableFullname?: pulumi.Input<string | undefined>;
     /**
-     * Type of the securable on which the policy is defined.
-     * Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-     * Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+     * Type of the securable on which the policy is defined. Supported types depend on
+     * `policyType`:
+     * - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+     * - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+     *   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+     * - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+     *   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+     *   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
      */
     onSecurableType?: pulumi.Input<string | undefined>;
     /**
-     * Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+     * Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
      */
     policyType?: pulumi.Input<string | undefined>;
     /**
@@ -362,6 +380,12 @@ export interface PolicyInfoState {
      * the new options will replace the existing options as a whole
      */
     rowFilter?: pulumi.Input<inputs.PolicyInfoRowFilter | undefined>;
+    /**
+     * Options for service policies. Valid only if `policyType` is `POLICY_TYPE_SERVICE`.
+     * Required on create and optional on update. When specified on update,
+     * the new options will replace the existing options as a whole
+     */
+    service?: pulumi.Input<inputs.PolicyInfoService | undefined>;
     /**
      * List of user or group names that the policy applies to.
      * Required on create and optional on update
@@ -433,13 +457,18 @@ export interface PolicyInfoArgs {
      */
     onSecurableFullname?: pulumi.Input<string | undefined>;
     /**
-     * Type of the securable on which the policy is defined.
-     * Only `CATALOG`, `SCHEMA` and `TABLE` are supported at this moment.
-     * Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
+     * Type of the securable on which the policy is defined. Supported types depend on
+     * `policyType`:
+     * - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`.
+     * - Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`,
+     *   `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`.
+     * - Service policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`,
+     *   `MODEL_PROVIDER_SERVICE` and `MCP_SERVICE`.
+     *   Required on create. Possible values are: `AGENT_SERVICE`, `CATALOG`, `CLEAN_ROOM`, `CONNECTION`, `CREDENTIAL`, `EXTERNAL_LOCATION`, `EXTERNAL_METADATA`, `FEATURE`, `FUNCTION`, `MCP_SERVICE`, `METASTORE`, `MODEL`, `MODEL_PROVIDER_SERVICE`, `MODEL_SERVICE`, `PIPELINE`, `PROVIDER`, `RECIPIENT`, `SCHEMA`, `SHARE`, `SKILL`, `STAGING_TABLE`, `STORAGE_CREDENTIAL`, `TABLE`, `VOLUME`
      */
     onSecurableType?: pulumi.Input<string | undefined>;
     /**
-     * Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`
+     * Type of the policy. Required on create. Possible values are: `POLICY_TYPE_COLUMN_MASK`, `POLICY_TYPE_DENY`, `POLICY_TYPE_GRANT`, `POLICY_TYPE_ROW_FILTER`, `POLICY_TYPE_SERVICE`
      */
     policyType: pulumi.Input<string>;
     /**
@@ -452,6 +481,12 @@ export interface PolicyInfoArgs {
      * the new options will replace the existing options as a whole
      */
     rowFilter?: pulumi.Input<inputs.PolicyInfoRowFilter | undefined>;
+    /**
+     * Options for service policies. Valid only if `policyType` is `POLICY_TYPE_SERVICE`.
+     * Required on create and optional on update. When specified on update,
+     * the new options will replace the existing options as a whole
+     */
+    service?: pulumi.Input<inputs.PolicyInfoService | undefined>;
     /**
      * List of user or group names that the policy applies to.
      * Required on create and optional on update

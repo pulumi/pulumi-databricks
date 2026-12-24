@@ -13,8 +13,9 @@ namespace Pulumi.Databricks.Inputs
     public sealed class SupervisorAgentToolUcFunctionGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (string) - Full resource name:
-        /// supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+        /// (string) - The resource name of the Tool.
+        /// Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+        /// The server builds the name from the parent agent and the tool ID
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
