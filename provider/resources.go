@@ -436,7 +436,7 @@ func Provider() tfbridge.ProviderInfo {
 
 	// This is another instance of pulumi/pulumi-terraform-bridge#2803 where
 	// generated nested field metadata lands on .Fields instead of .Elem.Fields.
-	// The "ids" traversal creates these paths for nested principal_id fields.
+	// The ID traversals create these paths for nested principal_id and workspace_id fields.
 	for key, fields := range map[string][]string{
 		"databricks_account_network_policy": {"ingress", "ingress_dry_run", "cross_workspace_policy"},
 		"databricks_lakewatch_alert_config": {"system_alert_export_config", "security_alert_export_config"},
