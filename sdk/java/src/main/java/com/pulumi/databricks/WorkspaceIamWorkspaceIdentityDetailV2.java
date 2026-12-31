@@ -69,6 +69,10 @@ import javax.annotation.Nullable;
  * terraform import databricks_workspace_iam_workspace_identity_detail_v2.this principals/&lt;principal_id&gt;/workspace-identity-detail
  * ```
  * 
+ * ## Destroy
+ * 
+ * Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
+ * 
  */
 @ResourceType(type="databricks:index/workspaceIamWorkspaceIdentityDetailV2:WorkspaceIamWorkspaceIdentityDetailV2")
 public class WorkspaceIamWorkspaceIdentityDetailV2 extends com.pulumi.resources.CustomResource {

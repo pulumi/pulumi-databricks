@@ -319,6 +319,10 @@ class RfaAccessRequestDestinations(pulumi.CustomResource):
             are_any_destinations_hidden=False)
         ```
 
+        ## Destroy
+
+        Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -385,6 +389,10 @@ class RfaAccessRequestDestinations(pulumi.CustomResource):
             },
             are_any_destinations_hidden=False)
         ```
+
+        ## Destroy
+
+        Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
 
 
         :param str resource_name: The name of the resource.

@@ -39,6 +39,13 @@ public final class PermissionsState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.appName);
     }
 
+    @Import(name="appSpaceId")
+    private @Nullable Output<String> appSpaceId;
+
+    public Optional<Output<String>> appSpaceId() {
+        return Optional.ofNullable(this.appSpaceId);
+    }
+
     @Import(name="authorization")
     private @Nullable Output<String> authorization;
 
@@ -278,12 +285,20 @@ public final class PermissionsState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.workspaceFilePath);
     }
 
+    @Import(name="zeroOpsAgentId")
+    private @Nullable Output<String> zeroOpsAgentId;
+
+    public Optional<Output<String>> zeroOpsAgentId() {
+        return Optional.ofNullable(this.zeroOpsAgentId);
+    }
+
     private PermissionsState() {}
 
     private PermissionsState(PermissionsState $) {
         this.accessControls = $.accessControls;
         this.alertV2Id = $.alertV2Id;
         this.appName = $.appName;
+        this.appSpaceId = $.appSpaceId;
         this.authorization = $.authorization;
         this.clusterId = $.clusterId;
         this.clusterPolicyId = $.clusterPolicyId;
@@ -317,6 +332,7 @@ public final class PermissionsState extends com.pulumi.resources.ResourceArgs {
         this.vectorSearchEndpointId = $.vectorSearchEndpointId;
         this.workspaceFileId = $.workspaceFileId;
         this.workspaceFilePath = $.workspaceFilePath;
+        this.zeroOpsAgentId = $.zeroOpsAgentId;
     }
 
     public static Builder builder() {
@@ -366,6 +382,15 @@ public final class PermissionsState extends com.pulumi.resources.ResourceArgs {
 
         public Builder appName(String appName) {
             return appName(Output.of(appName));
+        }
+
+        public Builder appSpaceId(@Nullable Output<String> appSpaceId) {
+            $.appSpaceId = appSpaceId;
+            return this;
+        }
+
+        public Builder appSpaceId(String appSpaceId) {
+            return appSpaceId(Output.of(appSpaceId));
         }
 
         public Builder authorization(@Nullable Output<String> authorization) {
@@ -675,6 +700,15 @@ public final class PermissionsState extends com.pulumi.resources.ResourceArgs {
 
         public Builder workspaceFilePath(String workspaceFilePath) {
             return workspaceFilePath(Output.of(workspaceFilePath));
+        }
+
+        public Builder zeroOpsAgentId(@Nullable Output<String> zeroOpsAgentId) {
+            $.zeroOpsAgentId = zeroOpsAgentId;
+            return this;
+        }
+
+        public Builder zeroOpsAgentId(String zeroOpsAgentId) {
+            return zeroOpsAgentId(Output.of(zeroOpsAgentId));
         }
 
         public PermissionsState build() {

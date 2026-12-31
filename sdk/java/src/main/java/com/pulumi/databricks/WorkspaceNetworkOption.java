@@ -65,6 +65,10 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ## Destroy
+ * 
+ * Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
+ * 
  */
 @ResourceType(type="databricks:index/workspaceNetworkOption:WorkspaceNetworkOption")
 public class WorkspaceNetworkOption extends com.pulumi.resources.CustomResource {

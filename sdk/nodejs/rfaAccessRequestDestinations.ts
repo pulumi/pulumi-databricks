@@ -51,6 +51,10 @@ import * as utilities from "./utilities";
  *     areAnyDestinationsHidden: false,
  * });
  * ```
+ *
+ * ## Destroy
+ *
+ * Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
  */
 export class RfaAccessRequestDestinations extends pulumi.CustomResource {
     /**

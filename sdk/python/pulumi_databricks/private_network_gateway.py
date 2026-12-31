@@ -37,8 +37,13 @@ class PrivateNetworkGatewayArgs:
         :param pulumi.Input[_builtins.str] traffic_mode: The traffic routed through this gateway. Possible values are: `ALL_TRAFFIC`, `SPECIFIC_DESTINATIONS`
         :param pulumi.Input['PrivateNetworkGatewayAwsCloudConnectionArgs'] aws_cloud_connection: The AWS connection used by the gateway
         :param pulumi.Input['PrivateNetworkGatewayAzureCloudConnectionArgs'] azure_cloud_connection: The Azure connection used by the gateway
-        :param pulumi.Input[_builtins.int] bandwidth_tier_gigabits_per_second: The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-               Required when creating an Azure gateway
+        :param pulumi.Input[_builtins.int] bandwidth_tier_gigabits_per_second: Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+               Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+               plus any additional tiers above 100 enabled for the account (multiples of 10,
+               up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+               selection, and must be one of the tiers enabled for it; an AWS gateway without a
+               tier runs at the 30 Gbps default. To update the tier, include this field in the
+               update mask. Clearing it with the mask restores the 30 Gbps default
         :param pulumi.Input[Sequence[pulumi.Input['PrivateNetworkGatewayDestinationArgs']]] destinations: The destinations routed through this gateway
         :param pulumi.Input[Sequence[pulumi.Input['PrivateNetworkGatewayPrivateDnsResolverArgs']]] private_dns_resolvers: The DNS resolvers used for private name resolution
         """
@@ -120,8 +125,13 @@ class PrivateNetworkGatewayArgs:
     @pulumi.getter(name="bandwidthTierGigabitsPerSecond")
     def bandwidth_tier_gigabits_per_second(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-        Required when creating an Azure gateway
+        Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+        Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+        plus any additional tiers above 100 enabled for the account (multiples of 10,
+        up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+        selection, and must be one of the tiers enabled for it; an AWS gateway without a
+        tier runs at the 30 Gbps default. To update the tier, include this field in the
+        update mask. Clearing it with the mask restores the 30 Gbps default
         """
         return pulumi.get(self, "bandwidth_tier_gigabits_per_second")
 
@@ -175,8 +185,13 @@ class _PrivateNetworkGatewayState:
 
         :param pulumi.Input['PrivateNetworkGatewayAwsCloudConnectionArgs'] aws_cloud_connection: The AWS connection used by the gateway
         :param pulumi.Input['PrivateNetworkGatewayAzureCloudConnectionArgs'] azure_cloud_connection: The Azure connection used by the gateway
-        :param pulumi.Input[_builtins.int] bandwidth_tier_gigabits_per_second: The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-               Required when creating an Azure gateway
+        :param pulumi.Input[_builtins.int] bandwidth_tier_gigabits_per_second: Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+               Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+               plus any additional tiers above 100 enabled for the account (multiples of 10,
+               up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+               selection, and must be one of the tiers enabled for it; an AWS gateway without a
+               tier runs at the 30 Gbps default. To update the tier, include this field in the
+               update mask. Clearing it with the mask restores the 30 Gbps default
         :param pulumi.Input[_builtins.str] create_time: (string) - The time when the gateway was created
         :param pulumi.Input[Sequence[pulumi.Input['PrivateNetworkGatewayDestinationArgs']]] destinations: The destinations routed through this gateway
         :param pulumi.Input[_builtins.str] display_name: The human-readable name of the gateway
@@ -244,8 +259,13 @@ class _PrivateNetworkGatewayState:
     @pulumi.getter(name="bandwidthTierGigabitsPerSecond")
     def bandwidth_tier_gigabits_per_second(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-        Required when creating an Azure gateway
+        Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+        Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+        plus any additional tiers above 100 enabled for the account (multiples of 10,
+        up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+        selection, and must be one of the tiers enabled for it; an AWS gateway without a
+        tier runs at the 30 Gbps default. To update the tier, include this field in the
+        update mask. Clearing it with the mask restores the 30 Gbps default
         """
         return pulumi.get(self, "bandwidth_tier_gigabits_per_second")
 
@@ -447,8 +467,13 @@ class PrivateNetworkGateway(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['PrivateNetworkGatewayAwsCloudConnectionArgs', 'PrivateNetworkGatewayAwsCloudConnectionArgsDict', 'outputs.PrivateNetworkGatewayAwsCloudConnection']] aws_cloud_connection: The AWS connection used by the gateway
         :param pulumi.Input[Union['PrivateNetworkGatewayAzureCloudConnectionArgs', 'PrivateNetworkGatewayAzureCloudConnectionArgsDict', 'outputs.PrivateNetworkGatewayAzureCloudConnection']] azure_cloud_connection: The Azure connection used by the gateway
-        :param pulumi.Input[_builtins.int] bandwidth_tier_gigabits_per_second: The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-               Required when creating an Azure gateway
+        :param pulumi.Input[_builtins.int] bandwidth_tier_gigabits_per_second: Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+               Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+               plus any additional tiers above 100 enabled for the account (multiples of 10,
+               up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+               selection, and must be one of the tiers enabled for it; an AWS gateway without a
+               tier runs at the 30 Gbps default. To update the tier, include this field in the
+               update mask. Clearing it with the mask restores the 30 Gbps default
         :param pulumi.Input[Sequence[pulumi.Input[Union['PrivateNetworkGatewayDestinationArgs', 'PrivateNetworkGatewayDestinationArgsDict', 'outputs.PrivateNetworkGatewayDestination']]]] destinations: The destinations routed through this gateway
         :param pulumi.Input[_builtins.str] display_name: The human-readable name of the gateway
         :param pulumi.Input[_builtins.str] parent: The network connectivity configuration that will contain the gateway
@@ -597,8 +622,13 @@ class PrivateNetworkGateway(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['PrivateNetworkGatewayAwsCloudConnectionArgs', 'PrivateNetworkGatewayAwsCloudConnectionArgsDict', 'outputs.PrivateNetworkGatewayAwsCloudConnection']] aws_cloud_connection: The AWS connection used by the gateway
         :param pulumi.Input[Union['PrivateNetworkGatewayAzureCloudConnectionArgs', 'PrivateNetworkGatewayAzureCloudConnectionArgsDict', 'outputs.PrivateNetworkGatewayAzureCloudConnection']] azure_cloud_connection: The Azure connection used by the gateway
-        :param pulumi.Input[_builtins.int] bandwidth_tier_gigabits_per_second: The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-               Required when creating an Azure gateway
+        :param pulumi.Input[_builtins.int] bandwidth_tier_gigabits_per_second: Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+               Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+               plus any additional tiers above 100 enabled for the account (multiples of 10,
+               up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+               selection, and must be one of the tiers enabled for it; an AWS gateway without a
+               tier runs at the 30 Gbps default. To update the tier, include this field in the
+               update mask. Clearing it with the mask restores the 30 Gbps default
         :param pulumi.Input[_builtins.str] create_time: (string) - The time when the gateway was created
         :param pulumi.Input[Sequence[pulumi.Input[Union['PrivateNetworkGatewayDestinationArgs', 'PrivateNetworkGatewayDestinationArgsDict', 'outputs.PrivateNetworkGatewayDestination']]]] destinations: The destinations routed through this gateway
         :param pulumi.Input[_builtins.str] display_name: The human-readable name of the gateway
@@ -682,8 +712,13 @@ class PrivateNetworkGateway(pulumi.CustomResource):
     @pulumi.getter(name="bandwidthTierGigabitsPerSecond")
     def bandwidth_tier_gigabits_per_second(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-        Required when creating an Azure gateway
+        Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+        Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+        plus any additional tiers above 100 enabled for the account (multiples of 10,
+        up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+        selection, and must be one of the tiers enabled for it; an AWS gateway without a
+        tier runs at the 30 Gbps default. To update the tier, include this field in the
+        update mask. Clearing it with the mask restores the 30 Gbps default
         """
         return pulumi.get(self, "bandwidth_tier_gigabits_per_second")
 

@@ -407,6 +407,10 @@ class LakewatchAlertConfig(pulumi.CustomResource):
 
         [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
 
+        ## Destroy
+
+        Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -437,6 +441,10 @@ class LakewatchAlertConfig(pulumi.CustomResource):
         [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
 
         [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
+
+        ## Destroy
+
+        Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
 
 
         :param str resource_name: The name of the resource.

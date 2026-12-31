@@ -266,6 +266,10 @@ class AccountSettingUserPreferenceV2(pulumi.CustomResource):
             })
         ```
 
+        ## Destroy
+
+        Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -322,6 +326,10 @@ class AccountSettingUserPreferenceV2(pulumi.CustomResource):
                 value: True,
             })
         ```
+
+        ## Destroy
+
+        Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
 
 
         :param str resource_name: The name of the resource.

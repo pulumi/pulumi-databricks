@@ -1604,6 +1604,64 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ## App Spaces usage
+ * 
+ * App spaces have three possible permissions: `CAN_READ`, `CAN_CREATE_APP` and `CAN_MANAGE`. `CAN_READ` lets a principal see the space, `CAN_CREATE_APP` lets it create apps in the space, and `CAN_MANAGE` lets it manage the space and grant permissions on it. The `admins` group inherits `CAN_MANAGE` on every app space and can&#39;t be configured here. The Permissions API identifies an app space by its `id`, not its name:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.databricks.AppSpace;
+ * import com.pulumi.databricks.AppSpaceArgs;
+ * import com.pulumi.databricks.Group;
+ * import com.pulumi.databricks.GroupArgs;
+ * import com.pulumi.databricks.Permissions;
+ * import com.pulumi.databricks.PermissionsArgs;
+ * import com.pulumi.databricks.inputs.PermissionsAccessControlArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var this_ = new AppSpace("this", AppSpaceArgs.builder()
+ *             .name("marketing")
+ *             .description("Apps built by the marketing team")
+ *             .build());
+ * 
+ *         var appBuilders = new Group("appBuilders", GroupArgs.builder()
+ *             .displayName("Marketing app builders")
+ *             .build());
+ * 
+ *         var appSpaceUsage = new Permissions("appSpaceUsage", PermissionsArgs.builder()
+ *             .appSpaceId(this_.id())
+ *             .accessControls(            
+ *                 PermissionsAccessControlArgs.builder()
+ *                     .groupName(appBuilders.displayName())
+ *                     .permissionLevel("CAN_CREATE_APP")
+ *                     .build(),
+ *                 PermissionsAccessControlArgs.builder()
+ *                     .groupName("users")
+ *                     .permissionLevel("CAN_READ")
+ *                     .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Lakebase Database Instances usage
  * 
  * [Databricks Lakebase](https://docs.databricks.com/aws/en/oltp/) have two possible permissions: `CAN_USE` and `CAN_MANAGE`:
@@ -1808,6 +1866,51 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ## ZeroOps Agent usage
+ * 
+ * ZeroOps Agents support `CAN_VIEW`, `CAN_MANAGE_INSIGHTS` and `CAN_MANAGE`.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.databricks.Permissions;
+ * import com.pulumi.databricks.PermissionsArgs;
+ * import com.pulumi.databricks.inputs.PermissionsAccessControlArgs;
+ * import com.pulumi.std.StdFunctions;
+ * import com.pulumi.std.inputs.TrimprefixArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var zeroOpsAgentUsage = new Permissions("zeroOpsAgentUsage", PermissionsArgs.builder()
+ *             .zeroOpsAgentId(StdFunctions.trimprefix(TrimprefixArgs.builder()
+ *                 .input(this_.get("name"))
+ *                 .prefix("agents/")
+ *                 .build()).result())
+ *             .accessControls(PermissionsAccessControlArgs.builder()
+ *                 .groupName("On-call")
+ *                 .permissionLevel("CAN_MANAGE_INSIGHTS")
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Serverless compute usage
  * 
  * [Serverless compute](https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute) access controls decide who can run serverless workloads. Serverless computes and compute policies have two possible permissions: `CAN_USE` and `CAN_MANAGE`.
@@ -1958,6 +2061,12 @@ public class Permissions extends com.pulumi.resources.CustomResource {
 
     public Output<Optional<String>> appName() {
         return Codegen.optional(this.appName);
+    }
+    @Export(name="appSpaceId", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> appSpaceId;
+
+    public Output<Optional<String>> appSpaceId() {
+        return Codegen.optional(this.appSpaceId);
     }
     @Export(name="authorization", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> authorization;
@@ -2164,6 +2273,12 @@ public class Permissions extends com.pulumi.resources.CustomResource {
 
     public Output<Optional<String>> workspaceFilePath() {
         return Codegen.optional(this.workspaceFilePath);
+    }
+    @Export(name="zeroOpsAgentId", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> zeroOpsAgentId;
+
+    public Output<Optional<String>> zeroOpsAgentId() {
+        return Codegen.optional(this.zeroOpsAgentId);
     }
 
     /**

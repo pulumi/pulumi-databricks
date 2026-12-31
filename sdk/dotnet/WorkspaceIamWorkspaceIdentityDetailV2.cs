@@ -47,6 +47,10 @@ namespace Pulumi.Databricks
     /// ```sh
     /// terraform import databricks_workspace_iam_workspace_identity_detail_v2.this principals/&lt;principal_id&gt;/workspace-identity-detail
     /// ```
+    /// 
+    /// ## Destroy
+    /// 
+    /// Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
     /// </summary>
     [DatabricksResourceType("databricks:index/workspaceIamWorkspaceIdentityDetailV2:WorkspaceIamWorkspaceIdentityDetailV2")]
     public partial class WorkspaceIamWorkspaceIdentityDetailV2 : global::Pulumi.CustomResource

@@ -15,6 +15,10 @@ import (
 // [![Public Beta](https://img.shields.io/badge/Release_Stage-Public_Beta-orange)](https://docs.databricks.com/aws/en/release-notes/release-types)
 //
 // [API Documentation](https://docs.databricks.com/api/workspace/zeroops)
+//
+// ## Destroy
+//
+// Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
 type ZeroOpsAgentNotificationSubscription struct {
 	pulumi.CustomResourceState
 

@@ -53,6 +53,10 @@ import (
 //	}
 //
 // ```
+//
+// ## Destroy
+//
+// Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
 type WorkspaceNetworkOption struct {
 	pulumi.CustomResourceState
 

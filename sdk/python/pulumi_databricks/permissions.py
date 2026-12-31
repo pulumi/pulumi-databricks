@@ -24,6 +24,7 @@ class PermissionsArgs:
                  access_controls: pulumi.Input[Sequence[pulumi.Input['PermissionsAccessControlArgs']]],
                  alert_v2_id: pulumi.Input[Optional[_builtins.str]] = None,
                  app_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 app_space_id: pulumi.Input[Optional[_builtins.str]] = None,
                  authorization: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -56,7 +57,8 @@ class PermissionsArgs:
                  supervisor_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vector_search_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  workspace_file_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 workspace_file_path: pulumi.Input[Optional[_builtins.str]] = None):
+                 workspace_file_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 zero_ops_agent_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Permissions resource.
 
@@ -67,6 +69,8 @@ class PermissionsArgs:
             pulumi.set(__self__, "alert_v2_id", alert_v2_id)
         if app_name is not None:
             pulumi.set(__self__, "app_name", app_name)
+        if app_space_id is not None:
+            pulumi.set(__self__, "app_space_id", app_space_id)
         if authorization is not None:
             pulumi.set(__self__, "authorization", authorization)
         if cluster_id is not None:
@@ -133,6 +137,8 @@ class PermissionsArgs:
             pulumi.set(__self__, "workspace_file_id", workspace_file_id)
         if workspace_file_path is not None:
             pulumi.set(__self__, "workspace_file_path", workspace_file_path)
+        if zero_ops_agent_id is not None:
+            pulumi.set(__self__, "zero_ops_agent_id", zero_ops_agent_id)
 
     @_builtins.property
     @pulumi.getter(name="accessControls")
@@ -162,6 +168,15 @@ class PermissionsArgs:
         pulumi.set(self, "app_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="appSpaceId")
+    def app_space_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "app_space_id")
+
+    @app_space_id.setter
+    def app_space_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "app_space_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def authorization(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "authorization")
@@ -461,6 +476,15 @@ class PermissionsArgs:
     def workspace_file_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "workspace_file_path", value)
 
+    @_builtins.property
+    @pulumi.getter(name="zeroOpsAgentId")
+    def zero_ops_agent_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "zero_ops_agent_id")
+
+    @zero_ops_agent_id.setter
+    def zero_ops_agent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "zero_ops_agent_id", value)
+
 
 @pulumi.input_type
 class _PermissionsState:
@@ -468,6 +492,7 @@ class _PermissionsState:
                  access_controls: pulumi.Input[Optional[Sequence[pulumi.Input['PermissionsAccessControlArgs']]]] = None,
                  alert_v2_id: pulumi.Input[Optional[_builtins.str]] = None,
                  app_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 app_space_id: pulumi.Input[Optional[_builtins.str]] = None,
                  authorization: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -500,7 +525,8 @@ class _PermissionsState:
                  supervisor_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vector_search_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  workspace_file_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 workspace_file_path: pulumi.Input[Optional[_builtins.str]] = None):
+                 workspace_file_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 zero_ops_agent_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Permissions resources.
 
@@ -512,6 +538,8 @@ class _PermissionsState:
             pulumi.set(__self__, "alert_v2_id", alert_v2_id)
         if app_name is not None:
             pulumi.set(__self__, "app_name", app_name)
+        if app_space_id is not None:
+            pulumi.set(__self__, "app_space_id", app_space_id)
         if authorization is not None:
             pulumi.set(__self__, "authorization", authorization)
         if cluster_id is not None:
@@ -578,6 +606,8 @@ class _PermissionsState:
             pulumi.set(__self__, "workspace_file_id", workspace_file_id)
         if workspace_file_path is not None:
             pulumi.set(__self__, "workspace_file_path", workspace_file_path)
+        if zero_ops_agent_id is not None:
+            pulumi.set(__self__, "zero_ops_agent_id", zero_ops_agent_id)
 
     @_builtins.property
     @pulumi.getter(name="accessControls")
@@ -605,6 +635,15 @@ class _PermissionsState:
     @app_name.setter
     def app_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "app_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="appSpaceId")
+    def app_space_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "app_space_id")
+
+    @app_space_id.setter
+    def app_space_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "app_space_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -906,6 +945,15 @@ class _PermissionsState:
     def workspace_file_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "workspace_file_path", value)
 
+    @_builtins.property
+    @pulumi.getter(name="zeroOpsAgentId")
+    def zero_ops_agent_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "zero_ops_agent_id")
+
+    @zero_ops_agent_id.setter
+    def zero_ops_agent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "zero_ops_agent_id", value)
+
 
 @pulumi.type_token("databricks:index/permissions:Permissions")
 class Permissions(pulumi.CustomResource):
@@ -916,6 +964,7 @@ class Permissions(pulumi.CustomResource):
                  access_controls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PermissionsAccessControlArgs', 'PermissionsAccessControlArgsDict', 'outputs.PermissionsAccessControl']]]]] = None,
                  alert_v2_id: pulumi.Input[Optional[_builtins.str]] = None,
                  app_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 app_space_id: pulumi.Input[Optional[_builtins.str]] = None,
                  authorization: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -949,6 +998,7 @@ class Permissions(pulumi.CustomResource):
                  vector_search_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  workspace_file_id: pulumi.Input[Optional[_builtins.str]] = None,
                  workspace_file_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 zero_ops_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         [API Documentation](https://docs.databricks.com/api/workspace/permissions)
@@ -1732,6 +1782,32 @@ class Permissions(pulumi.CustomResource):
             ])
         ```
 
+        ## App Spaces usage
+
+        App spaces have three possible permissions: `CAN_READ`, `CAN_CREATE_APP` and `CAN_MANAGE`. `CAN_READ` lets a principal see the space, `CAN_CREATE_APP` lets it create apps in the space, and `CAN_MANAGE` lets it manage the space and grant permissions on it. The `admins` group inherits `CAN_MANAGE` on every app space and can't be configured here. The Permissions API identifies an app space by its `id`, not its name:
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        this = databricks.AppSpace("this",
+            name="marketing",
+            description="Apps built by the marketing team")
+        app_builders = databricks.Group("app_builders", display_name="Marketing app builders")
+        app_space_usage = databricks.Permissions("app_space_usage",
+            app_space_id=this.id,
+            access_controls=[
+                {
+                    "group_name": app_builders.display_name,
+                    "permission_level": "CAN_CREATE_APP",
+                },
+                {
+                    "group_name": "users",
+                    "permission_level": "CAN_READ",
+                },
+            ])
+        ```
+
         ## Lakebase Database Instances usage
 
         [Databricks Lakebase](https://docs.databricks.com/aws/en/oltp/) have two possible permissions: `CAN_USE` and `CAN_MANAGE`:
@@ -1822,6 +1898,24 @@ class Permissions(pulumi.CustomResource):
                     "permission_level": "CAN_MANAGE",
                 },
             ])
+        ```
+
+        ## ZeroOps Agent usage
+
+        ZeroOps Agents support `CAN_VIEW`, `CAN_MANAGE_INSIGHTS` and `CAN_MANAGE`.
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+        import pulumi_std as std
+
+        zero_ops_agent_usage = databricks.Permissions("zero_ops_agent_usage",
+            zero_ops_agent_id=std.trimprefix(input=this["name"],
+                prefix="agents/").result,
+            access_controls=[{
+                "group_name": "On-call",
+                "permission_level": "CAN_MANAGE_INSIGHTS",
+            }])
         ```
 
         ## Serverless compute usage
@@ -2692,6 +2786,32 @@ class Permissions(pulumi.CustomResource):
             ])
         ```
 
+        ## App Spaces usage
+
+        App spaces have three possible permissions: `CAN_READ`, `CAN_CREATE_APP` and `CAN_MANAGE`. `CAN_READ` lets a principal see the space, `CAN_CREATE_APP` lets it create apps in the space, and `CAN_MANAGE` lets it manage the space and grant permissions on it. The `admins` group inherits `CAN_MANAGE` on every app space and can't be configured here. The Permissions API identifies an app space by its `id`, not its name:
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+
+        this = databricks.AppSpace("this",
+            name="marketing",
+            description="Apps built by the marketing team")
+        app_builders = databricks.Group("app_builders", display_name="Marketing app builders")
+        app_space_usage = databricks.Permissions("app_space_usage",
+            app_space_id=this.id,
+            access_controls=[
+                {
+                    "group_name": app_builders.display_name,
+                    "permission_level": "CAN_CREATE_APP",
+                },
+                {
+                    "group_name": "users",
+                    "permission_level": "CAN_READ",
+                },
+            ])
+        ```
+
         ## Lakebase Database Instances usage
 
         [Databricks Lakebase](https://docs.databricks.com/aws/en/oltp/) have two possible permissions: `CAN_USE` and `CAN_MANAGE`:
@@ -2782,6 +2902,24 @@ class Permissions(pulumi.CustomResource):
                     "permission_level": "CAN_MANAGE",
                 },
             ])
+        ```
+
+        ## ZeroOps Agent usage
+
+        ZeroOps Agents support `CAN_VIEW`, `CAN_MANAGE_INSIGHTS` and `CAN_MANAGE`.
+
+        ```python
+        import pulumi
+        import pulumi_databricks as databricks
+        import pulumi_std as std
+
+        zero_ops_agent_usage = databricks.Permissions("zero_ops_agent_usage",
+            zero_ops_agent_id=std.trimprefix(input=this["name"],
+                prefix="agents/").result,
+            access_controls=[{
+                "group_name": "On-call",
+                "permission_level": "CAN_MANAGE_INSIGHTS",
+            }])
         ```
 
         ## Serverless compute usage
@@ -2878,6 +3016,7 @@ class Permissions(pulumi.CustomResource):
                  access_controls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PermissionsAccessControlArgs', 'PermissionsAccessControlArgsDict', 'outputs.PermissionsAccessControl']]]]] = None,
                  alert_v2_id: pulumi.Input[Optional[_builtins.str]] = None,
                  app_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 app_space_id: pulumi.Input[Optional[_builtins.str]] = None,
                  authorization: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2911,6 +3050,7 @@ class Permissions(pulumi.CustomResource):
                  vector_search_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  workspace_file_id: pulumi.Input[Optional[_builtins.str]] = None,
                  workspace_file_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 zero_ops_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -2925,6 +3065,7 @@ class Permissions(pulumi.CustomResource):
             __props__.__dict__["access_controls"] = access_controls
             __props__.__dict__["alert_v2_id"] = alert_v2_id
             __props__.__dict__["app_name"] = app_name
+            __props__.__dict__["app_space_id"] = app_space_id
             __props__.__dict__["authorization"] = authorization
             __props__.__dict__["cluster_id"] = cluster_id
             __props__.__dict__["cluster_policy_id"] = cluster_policy_id
@@ -2958,6 +3099,7 @@ class Permissions(pulumi.CustomResource):
             __props__.__dict__["vector_search_endpoint_id"] = vector_search_endpoint_id
             __props__.__dict__["workspace_file_id"] = workspace_file_id
             __props__.__dict__["workspace_file_path"] = workspace_file_path
+            __props__.__dict__["zero_ops_agent_id"] = zero_ops_agent_id
         super(Permissions, __self__).__init__(
             'databricks:index/permissions:Permissions',
             resource_name,
@@ -2971,6 +3113,7 @@ class Permissions(pulumi.CustomResource):
             access_controls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PermissionsAccessControlArgs', 'PermissionsAccessControlArgsDict', 'outputs.PermissionsAccessControl']]]]] = None,
             alert_v2_id: pulumi.Input[Optional[_builtins.str]] = None,
             app_name: pulumi.Input[Optional[_builtins.str]] = None,
+            app_space_id: pulumi.Input[Optional[_builtins.str]] = None,
             authorization: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3003,7 +3146,8 @@ class Permissions(pulumi.CustomResource):
             supervisor_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
             vector_search_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
             workspace_file_id: pulumi.Input[Optional[_builtins.str]] = None,
-            workspace_file_path: pulumi.Input[Optional[_builtins.str]] = None) -> 'Permissions':
+            workspace_file_path: pulumi.Input[Optional[_builtins.str]] = None,
+            zero_ops_agent_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'Permissions':
         """
         Get an existing Permissions resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -3020,6 +3164,7 @@ class Permissions(pulumi.CustomResource):
         __props__.__dict__["access_controls"] = access_controls
         __props__.__dict__["alert_v2_id"] = alert_v2_id
         __props__.__dict__["app_name"] = app_name
+        __props__.__dict__["app_space_id"] = app_space_id
         __props__.__dict__["authorization"] = authorization
         __props__.__dict__["cluster_id"] = cluster_id
         __props__.__dict__["cluster_policy_id"] = cluster_policy_id
@@ -3053,6 +3198,7 @@ class Permissions(pulumi.CustomResource):
         __props__.__dict__["vector_search_endpoint_id"] = vector_search_endpoint_id
         __props__.__dict__["workspace_file_id"] = workspace_file_id
         __props__.__dict__["workspace_file_path"] = workspace_file_path
+        __props__.__dict__["zero_ops_agent_id"] = zero_ops_agent_id
         return Permissions(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -3061,6 +3207,7 @@ class Permissions(pulumi.CustomResource):
             access_controls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PermissionsAccessControlArgs', 'PermissionsAccessControlArgsDict', 'outputs.PermissionsAccessControl']]]]] = None,
             alert_v2_id: pulumi.Input[Optional[_builtins.str]] = None,
             app_name: pulumi.Input[Optional[_builtins.str]] = None,
+            app_space_id: pulumi.Input[Optional[_builtins.str]] = None,
             authorization: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             cluster_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3093,11 +3240,13 @@ class Permissions(pulumi.CustomResource):
             supervisor_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
             vector_search_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
             workspace_file_id: pulumi.Input[Optional[_builtins.str]] = None,
-            workspace_file_path: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            workspace_file_path: pulumi.Input[Optional[_builtins.str]] = None,
+            zero_ops_agent_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["accessControls"] = access_controls
         __props__["alertV2Id"] = alert_v2_id
         __props__["appName"] = app_name
+        __props__["appSpaceId"] = app_space_id
         __props__["authorization"] = authorization
         __props__["clusterId"] = cluster_id
         __props__["clusterPolicyId"] = cluster_policy_id
@@ -3131,6 +3280,7 @@ class Permissions(pulumi.CustomResource):
         __props__["vectorSearchEndpointId"] = vector_search_endpoint_id
         __props__["workspaceFileId"] = workspace_file_id
         __props__["workspaceFilePath"] = workspace_file_path
+        __props__["zeroOpsAgentId"] = zero_ops_agent_id
         return pulumi.runtime.exists_resource(None, 'databricks:index/permissions:Permissions', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -3147,6 +3297,11 @@ class Permissions(pulumi.CustomResource):
     @pulumi.getter(name="appName")
     def app_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         return pulumi.get(self, "app_name")
+
+    @_builtins.property
+    @pulumi.getter(name="appSpaceId")
+    def app_space_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "app_space_id")
 
     @_builtins.property
     @pulumi.getter
@@ -3315,4 +3470,9 @@ class Permissions(pulumi.CustomResource):
     @pulumi.getter(name="workspaceFilePath")
     def workspace_file_path(self) -> pulumi.Output[Optional[_builtins.str]]:
         return pulumi.get(self, "workspace_file_path")
+
+    @_builtins.property
+    @pulumi.getter(name="zeroOpsAgentId")
+    def zero_ops_agent_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "zero_ops_agent_id")
 

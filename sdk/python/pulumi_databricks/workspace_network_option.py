@@ -147,6 +147,10 @@ class WorkspaceNetworkOption(pulumi.CustomResource):
             network_policy_id="default-policy")
         ```
 
+        ## Destroy
+
+        Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -189,6 +193,10 @@ class WorkspaceNetworkOption(pulumi.CustomResource):
             workspace_id="9999999999999999",
             network_policy_id="default-policy")
         ```
+
+        ## Destroy
+
+        Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
 
 
         :param str resource_name: The name of the resource.

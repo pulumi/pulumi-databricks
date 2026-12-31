@@ -66,6 +66,10 @@ namespace Pulumi.Databricks
     /// To disable automatic snapshots, set `schedule = []` and apply. Removing the
     /// resource from your configuration only removes it from Pulumi state; it does
     /// not change the schedule on the branch.
+    /// 
+    /// ## Destroy
+    /// 
+    /// Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
     /// </summary>
     [DatabricksResourceType("databricks:index/postgresSnapshotSchedule:PostgresSnapshotSchedule")]
     public partial class PostgresSnapshotSchedule : global::Pulumi.CustomResource

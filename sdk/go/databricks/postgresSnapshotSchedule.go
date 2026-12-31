@@ -77,6 +77,10 @@ import (
 // To disable automatic snapshots, set `schedule = []` and apply. Removing the
 // resource from your configuration only removes it from Pulumi state; it does
 // not change the schedule on the branch.
+//
+// ## Destroy
+//
+// Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
 type PostgresSnapshotSchedule struct {
 	pulumi.CustomResourceState
 

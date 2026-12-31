@@ -32,6 +32,10 @@ import * as utilities from "./utilities";
  *     networkPolicyId: "default-policy",
  * });
  * ```
+ *
+ * ## Destroy
+ *
+ * Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
  */
 export class WorkspaceNetworkOption extends pulumi.CustomResource {
     /**
