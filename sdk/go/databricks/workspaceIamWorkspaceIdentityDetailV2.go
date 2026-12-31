@@ -57,6 +57,10 @@ import (
 // ```sh
 // terraform import databricks_workspace_iam_workspace_identity_detail_v2.this principals/<principal_id>/workspace-identity-detail
 // ```
+//
+// ## Destroy
+//
+// Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
 type WorkspaceIamWorkspaceIdentityDetailV2 struct {
 	pulumi.CustomResourceState
 

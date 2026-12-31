@@ -1509,6 +1509,57 @@ import (
 //
 // ```
 //
+// ## App Spaces usage
+//
+// App spaces have three possible permissions: `CAN_READ`, `CAN_CREATE_APP` and `CAN_MANAGE`. `CAN_READ` lets a principal see the space, `CAN_CREATE_APP` lets it create apps in the space, and `CAN_MANAGE` lets it manage the space and grant permissions on it. The `admins` group inherits `CAN_MANAGE` on every app space and can't be configured here. The Permissions API identifies an app space by its `id`, not its name:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-databricks/sdk/go/databricks"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			this, err := databricks.NewAppSpace(ctx, "this", &databricks.AppSpaceArgs{
+//				Name:        pulumi.String("marketing"),
+//				Description: pulumi.String("Apps built by the marketing team"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			appBuilders, err := databricks.NewGroup(ctx, "app_builders", &databricks.GroupArgs{
+//				DisplayName: pulumi.String("Marketing app builders"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = databricks.NewPermissions(ctx, "app_space_usage", &databricks.PermissionsArgs{
+//				AppSpaceId: this.ID(),
+//				AccessControls: databricks.PermissionsAccessControlArray{
+//					&databricks.PermissionsAccessControlArgs{
+//						GroupName:       appBuilders.DisplayName,
+//						PermissionLevel: pulumi.String("CAN_CREATE_APP"),
+//					},
+//					&databricks.PermissionsAccessControlArgs{
+//						GroupName:       pulumi.String("users"),
+//						PermissionLevel: pulumi.String("CAN_READ"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Lakebase Database Instances usage
 //
 // [Databricks Lakebase](https://docs.databricks.com/aws/en/oltp/) have two possible permissions: `CAN_USE` and `CAN_MANAGE`:
@@ -1685,6 +1736,48 @@ import (
 //
 // ```
 //
+// ## ZeroOps Agent usage
+//
+// ZeroOps Agents support `CAN_VIEW`, `CAN_MANAGE_INSIGHTS` and `CAN_MANAGE`.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-databricks/sdk/go/databricks"
+//	"github.com/pulumi/pulumi-std/sdk/go/std"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			invokeTrimprefix, err := std.Trimprefix(ctx, &std.TrimprefixArgs{
+//				Input:  this.Name,
+//				Prefix: "agents/",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = databricks.NewPermissions(ctx, "zero_ops_agent_usage", &databricks.PermissionsArgs{
+//				ZeroOpsAgentId: pulumi.String(invokeTrimprefix.Result),
+//				AccessControls: databricks.PermissionsAccessControlArray{
+//					&databricks.PermissionsAccessControlArgs{
+//						GroupName:       pulumi.String("On-call"),
+//						PermissionLevel: pulumi.String("CAN_MANAGE_INSIGHTS"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Serverless compute usage
 //
 // [Serverless compute](https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute) access controls decide who can run serverless workloads. Serverless computes and compute policies have two possible permissions: `CAN_USE` and `CAN_MANAGE`.
@@ -1812,6 +1905,7 @@ type Permissions struct {
 	AccessControls           PermissionsAccessControlArrayOutput `pulumi:"accessControls"`
 	AlertV2Id                pulumi.StringPtrOutput              `pulumi:"alertV2Id"`
 	AppName                  pulumi.StringPtrOutput              `pulumi:"appName"`
+	AppSpaceId               pulumi.StringPtrOutput              `pulumi:"appSpaceId"`
 	Authorization            pulumi.StringPtrOutput              `pulumi:"authorization"`
 	ClusterId                pulumi.StringPtrOutput              `pulumi:"clusterId"`
 	ClusterPolicyId          pulumi.StringPtrOutput              `pulumi:"clusterPolicyId"`
@@ -1846,6 +1940,7 @@ type Permissions struct {
 	VectorSearchEndpointId pulumi.StringPtrOutput          `pulumi:"vectorSearchEndpointId"`
 	WorkspaceFileId        pulumi.StringPtrOutput          `pulumi:"workspaceFileId"`
 	WorkspaceFilePath      pulumi.StringPtrOutput          `pulumi:"workspaceFilePath"`
+	ZeroOpsAgentId         pulumi.StringPtrOutput          `pulumi:"zeroOpsAgentId"`
 }
 
 // NewPermissions registers a new resource with the given unique name, arguments, and options.
@@ -1884,6 +1979,7 @@ type permissionsState struct {
 	AccessControls           []PermissionsAccessControl `pulumi:"accessControls"`
 	AlertV2Id                *string                    `pulumi:"alertV2Id"`
 	AppName                  *string                    `pulumi:"appName"`
+	AppSpaceId               *string                    `pulumi:"appSpaceId"`
 	Authorization            *string                    `pulumi:"authorization"`
 	ClusterId                *string                    `pulumi:"clusterId"`
 	ClusterPolicyId          *string                    `pulumi:"clusterPolicyId"`
@@ -1918,12 +2014,14 @@ type permissionsState struct {
 	VectorSearchEndpointId *string                    `pulumi:"vectorSearchEndpointId"`
 	WorkspaceFileId        *string                    `pulumi:"workspaceFileId"`
 	WorkspaceFilePath      *string                    `pulumi:"workspaceFilePath"`
+	ZeroOpsAgentId         *string                    `pulumi:"zeroOpsAgentId"`
 }
 
 type PermissionsState struct {
 	AccessControls           PermissionsAccessControlArrayInput
 	AlertV2Id                pulumi.StringPtrInput
 	AppName                  pulumi.StringPtrInput
+	AppSpaceId               pulumi.StringPtrInput
 	Authorization            pulumi.StringPtrInput
 	ClusterId                pulumi.StringPtrInput
 	ClusterPolicyId          pulumi.StringPtrInput
@@ -1958,6 +2056,7 @@ type PermissionsState struct {
 	VectorSearchEndpointId pulumi.StringPtrInput
 	WorkspaceFileId        pulumi.StringPtrInput
 	WorkspaceFilePath      pulumi.StringPtrInput
+	ZeroOpsAgentId         pulumi.StringPtrInput
 }
 
 func (PermissionsState) ElementType() reflect.Type {
@@ -1974,6 +2073,7 @@ type permissionsArgs struct {
 	AccessControls           []PermissionsAccessControl `pulumi:"accessControls"`
 	AlertV2Id                *string                    `pulumi:"alertV2Id"`
 	AppName                  *string                    `pulumi:"appName"`
+	AppSpaceId               *string                    `pulumi:"appSpaceId"`
 	Authorization            *string                    `pulumi:"authorization"`
 	ClusterId                *string                    `pulumi:"clusterId"`
 	ClusterPolicyId          *string                    `pulumi:"clusterPolicyId"`
@@ -2008,6 +2108,7 @@ type permissionsArgs struct {
 	VectorSearchEndpointId *string                    `pulumi:"vectorSearchEndpointId"`
 	WorkspaceFileId        *string                    `pulumi:"workspaceFileId"`
 	WorkspaceFilePath      *string                    `pulumi:"workspaceFilePath"`
+	ZeroOpsAgentId         *string                    `pulumi:"zeroOpsAgentId"`
 }
 
 // The set of arguments for constructing a Permissions resource.
@@ -2015,6 +2116,7 @@ type PermissionsArgs struct {
 	AccessControls           PermissionsAccessControlArrayInput
 	AlertV2Id                pulumi.StringPtrInput
 	AppName                  pulumi.StringPtrInput
+	AppSpaceId               pulumi.StringPtrInput
 	Authorization            pulumi.StringPtrInput
 	ClusterId                pulumi.StringPtrInput
 	ClusterPolicyId          pulumi.StringPtrInput
@@ -2049,6 +2151,7 @@ type PermissionsArgs struct {
 	VectorSearchEndpointId pulumi.StringPtrInput
 	WorkspaceFileId        pulumi.StringPtrInput
 	WorkspaceFilePath      pulumi.StringPtrInput
+	ZeroOpsAgentId         pulumi.StringPtrInput
 }
 
 func (PermissionsArgs) ElementType() reflect.Type {
@@ -2148,6 +2251,10 @@ func (o PermissionsOutput) AlertV2Id() pulumi.StringPtrOutput {
 
 func (o PermissionsOutput) AppName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Permissions) pulumi.StringPtrOutput { return v.AppName }).(pulumi.StringPtrOutput)
+}
+
+func (o PermissionsOutput) AppSpaceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Permissions) pulumi.StringPtrOutput { return v.AppSpaceId }).(pulumi.StringPtrOutput)
 }
 
 func (o PermissionsOutput) Authorization() pulumi.StringPtrOutput {
@@ -2281,6 +2388,10 @@ func (o PermissionsOutput) WorkspaceFileId() pulumi.StringPtrOutput {
 
 func (o PermissionsOutput) WorkspaceFilePath() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Permissions) pulumi.StringPtrOutput { return v.WorkspaceFilePath }).(pulumi.StringPtrOutput)
+}
+
+func (o PermissionsOutput) ZeroOpsAgentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Permissions) pulumi.StringPtrOutput { return v.ZeroOpsAgentId }).(pulumi.StringPtrOutput)
 }
 
 type PermissionsArrayOutput struct{ *pulumi.OutputState }

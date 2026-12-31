@@ -65,6 +65,10 @@ namespace Pulumi.Databricks
     /// 
     /// });
     /// ```
+    /// 
+    /// ## Destroy
+    /// 
+    /// Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
     /// </summary>
     [DatabricksResourceType("databricks:index/accountSettingUserPreferenceV2:AccountSettingUserPreferenceV2")]
     public partial class AccountSettingUserPreferenceV2 : global::Pulumi.CustomResource

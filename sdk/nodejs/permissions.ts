@@ -836,6 +836,34 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * ## App Spaces usage
+ *
+ * App spaces have three possible permissions: `CAN_READ`, `CAN_CREATE_APP` and `CAN_MANAGE`. `CAN_READ` lets a principal see the space, `CAN_CREATE_APP` lets it create apps in the space, and `CAN_MANAGE` lets it manage the space and grant permissions on it. The `admins` group inherits `CAN_MANAGE` on every app space and can't be configured here. The Permissions API identifies an app space by its `id`, not its name:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as databricks from "@pulumi/databricks";
+ *
+ * const _this = new databricks.AppSpace("this", {
+ *     name: "marketing",
+ *     description: "Apps built by the marketing team",
+ * });
+ * const appBuilders = new databricks.Group("app_builders", {displayName: "Marketing app builders"});
+ * const appSpaceUsage = new databricks.Permissions("app_space_usage", {
+ *     appSpaceId: _this.id,
+ *     accessControls: [
+ *         {
+ *             groupName: appBuilders.displayName,
+ *             permissionLevel: "CAN_CREATE_APP",
+ *         },
+ *         {
+ *             groupName: "users",
+ *             permissionLevel: "CAN_READ",
+ *         },
+ *     ],
+ * });
+ * ```
+ *
  * ## Lakebase Database Instances usage
  *
  * [Databricks Lakebase](https://docs.databricks.com/aws/en/oltp/) have two possible permissions: `CAN_USE` and `CAN_MANAGE`:
@@ -929,6 +957,27 @@ import * as utilities from "./utilities";
  *             permissionLevel: "CAN_MANAGE",
  *         },
  *     ],
+ * });
+ * ```
+ *
+ * ## ZeroOps Agent usage
+ *
+ * ZeroOps Agents support `CAN_VIEW`, `CAN_MANAGE_INSIGHTS` and `CAN_MANAGE`.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as databricks from "@pulumi/databricks";
+ * import * as std from "@pulumi/std";
+ *
+ * const zeroOpsAgentUsage = new databricks.Permissions("zero_ops_agent_usage", {
+ *     zeroOpsAgentId: std.trimprefix({
+ *         input: _this.name,
+ *         prefix: "agents/",
+ *     }).then(invoke => invoke.result),
+ *     accessControls: [{
+ *         groupName: "On-call",
+ *         permissionLevel: "CAN_MANAGE_INSIGHTS",
+ *     }],
  * });
  * ```
  *
@@ -1052,6 +1101,7 @@ export class Permissions extends pulumi.CustomResource {
     declare public readonly accessControls: pulumi.Output<outputs.PermissionsAccessControl[]>;
     declare public readonly alertV2Id: pulumi.Output<string | undefined>;
     declare public readonly appName: pulumi.Output<string | undefined>;
+    declare public readonly appSpaceId: pulumi.Output<string | undefined>;
     declare public readonly authorization: pulumi.Output<string | undefined>;
     declare public readonly clusterId: pulumi.Output<string | undefined>;
     declare public readonly clusterPolicyId: pulumi.Output<string | undefined>;
@@ -1088,6 +1138,7 @@ export class Permissions extends pulumi.CustomResource {
     declare public readonly vectorSearchEndpointId: pulumi.Output<string | undefined>;
     declare public readonly workspaceFileId: pulumi.Output<string | undefined>;
     declare public readonly workspaceFilePath: pulumi.Output<string | undefined>;
+    declare public readonly zeroOpsAgentId: pulumi.Output<string | undefined>;
 
     /**
      * Create a Permissions resource with the given unique name, arguments, and options.
@@ -1105,6 +1156,7 @@ export class Permissions extends pulumi.CustomResource {
             resourceInputs["accessControls"] = state?.accessControls;
             resourceInputs["alertV2Id"] = state?.alertV2Id;
             resourceInputs["appName"] = state?.appName;
+            resourceInputs["appSpaceId"] = state?.appSpaceId;
             resourceInputs["authorization"] = state?.authorization;
             resourceInputs["clusterId"] = state?.clusterId;
             resourceInputs["clusterPolicyId"] = state?.clusterPolicyId;
@@ -1138,6 +1190,7 @@ export class Permissions extends pulumi.CustomResource {
             resourceInputs["vectorSearchEndpointId"] = state?.vectorSearchEndpointId;
             resourceInputs["workspaceFileId"] = state?.workspaceFileId;
             resourceInputs["workspaceFilePath"] = state?.workspaceFilePath;
+            resourceInputs["zeroOpsAgentId"] = state?.zeroOpsAgentId;
         } else {
             const args = argsOrState as PermissionsArgs | undefined;
             if (args?.accessControls === undefined && !opts.urn) {
@@ -1146,6 +1199,7 @@ export class Permissions extends pulumi.CustomResource {
             resourceInputs["accessControls"] = args?.accessControls;
             resourceInputs["alertV2Id"] = args?.alertV2Id;
             resourceInputs["appName"] = args?.appName;
+            resourceInputs["appSpaceId"] = args?.appSpaceId;
             resourceInputs["authorization"] = args?.authorization;
             resourceInputs["clusterId"] = args?.clusterId;
             resourceInputs["clusterPolicyId"] = args?.clusterPolicyId;
@@ -1179,6 +1233,7 @@ export class Permissions extends pulumi.CustomResource {
             resourceInputs["vectorSearchEndpointId"] = args?.vectorSearchEndpointId;
             resourceInputs["workspaceFileId"] = args?.workspaceFileId;
             resourceInputs["workspaceFilePath"] = args?.workspaceFilePath;
+            resourceInputs["zeroOpsAgentId"] = args?.zeroOpsAgentId;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Permissions.__pulumiType, name, resourceInputs, opts);
@@ -1192,6 +1247,7 @@ export interface PermissionsState {
     accessControls?: pulumi.Input<pulumi.Input<inputs.PermissionsAccessControl>[] | undefined>;
     alertV2Id?: pulumi.Input<string | undefined>;
     appName?: pulumi.Input<string | undefined>;
+    appSpaceId?: pulumi.Input<string | undefined>;
     authorization?: pulumi.Input<string | undefined>;
     clusterId?: pulumi.Input<string | undefined>;
     clusterPolicyId?: pulumi.Input<string | undefined>;
@@ -1228,6 +1284,7 @@ export interface PermissionsState {
     vectorSearchEndpointId?: pulumi.Input<string | undefined>;
     workspaceFileId?: pulumi.Input<string | undefined>;
     workspaceFilePath?: pulumi.Input<string | undefined>;
+    zeroOpsAgentId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -1237,6 +1294,7 @@ export interface PermissionsArgs {
     accessControls: pulumi.Input<pulumi.Input<inputs.PermissionsAccessControl>[]>;
     alertV2Id?: pulumi.Input<string | undefined>;
     appName?: pulumi.Input<string | undefined>;
+    appSpaceId?: pulumi.Input<string | undefined>;
     authorization?: pulumi.Input<string | undefined>;
     clusterId?: pulumi.Input<string | undefined>;
     clusterPolicyId?: pulumi.Input<string | undefined>;
@@ -1273,4 +1331,5 @@ export interface PermissionsArgs {
     vectorSearchEndpointId?: pulumi.Input<string | undefined>;
     workspaceFileId?: pulumi.Input<string | undefined>;
     workspaceFilePath?: pulumi.Input<string | undefined>;
+    zeroOpsAgentId?: pulumi.Input<string | undefined>;
 }

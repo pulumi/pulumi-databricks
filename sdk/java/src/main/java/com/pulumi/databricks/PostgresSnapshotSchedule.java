@@ -88,6 +88,10 @@ import javax.annotation.Nullable;
  * resource from your configuration only removes it from Pulumi state; it does
  * not change the schedule on the branch.
  * 
+ * ## Destroy
+ * 
+ * Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
+ * 
  */
 @ResourceType(type="databricks:index/postgresSnapshotSchedule:PostgresSnapshotSchedule")
 public class PostgresSnapshotSchedule extends com.pulumi.resources.CustomResource {

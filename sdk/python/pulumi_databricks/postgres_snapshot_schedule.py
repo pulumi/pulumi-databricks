@@ -212,6 +212,10 @@ class PostgresSnapshotSchedule(pulumi.CustomResource):
         resource from your configuration only removes it from Pulumi state; it does
         not change the schedule on the branch.
 
+        ## Destroy
+
+        Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -268,6 +272,10 @@ class PostgresSnapshotSchedule(pulumi.CustomResource):
         To disable automatic snapshots, set `schedule = []` and apply. Removing the
         resource from your configuration only removes it from Pulumi state; it does
         not change the schedule on the branch.
+
+        ## Destroy
+
+        Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
 
 
         :param str resource_name: The name of the resource.

@@ -74355,13 +74355,13 @@ class MwsNetworksGcpNetworkInfo(dict):
 
     @_builtins.property
     @pulumi.getter(name="podIpRangeName")
-    @_utilities.deprecated("""gcp_network_info.pod_ip_range_name is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.149.0/docs/guides/gcp-workspace#creating-a-vpc""")
+    @_utilities.deprecated("""gcp_network_info.pod_ip_range_name is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.150.0/docs/guides/gcp-workspace#creating-a-vpc""")
     def pod_ip_range_name(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "pod_ip_range_name")
 
     @_builtins.property
     @pulumi.getter(name="serviceIpRangeName")
-    @_utilities.deprecated("""gcp_network_info.service_ip_range_name is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.149.0/docs/guides/gcp-workspace#creating-a-vpc""")
+    @_utilities.deprecated("""gcp_network_info.service_ip_range_name is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.150.0/docs/guides/gcp-workspace#creating-a-vpc""")
     def service_ip_range_name(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "service_ip_range_name")
 
@@ -74633,13 +74633,13 @@ class MwsWorkspacesGcpManagedNetworkConfig(dict):
 
     @_builtins.property
     @pulumi.getter(name="gkeClusterPodIpRange")
-    @_utilities.deprecated("""gcp_managed_network_config.gke_cluster_pod_ip_range is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.149.0/docs/guides/gcp-workspace#creating-a-databricks-workspace""")
+    @_utilities.deprecated("""gcp_managed_network_config.gke_cluster_pod_ip_range is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.150.0/docs/guides/gcp-workspace#creating-a-databricks-workspace""")
     def gke_cluster_pod_ip_range(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "gke_cluster_pod_ip_range")
 
     @_builtins.property
     @pulumi.getter(name="gkeClusterServiceIpRange")
-    @_utilities.deprecated("""gcp_managed_network_config.gke_cluster_service_ip_range is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.149.0/docs/guides/gcp-workspace#creating-a-databricks-workspace""")
+    @_utilities.deprecated("""gcp_managed_network_config.gke_cluster_service_ip_range is deprecated and will be removed in a future release. For more information, review the documentation at https://registry.terraform.io/providers/databricks/databricks/1.150.0/docs/guides/gcp-workspace#creating-a-databricks-workspace""")
     def gke_cluster_service_ip_range(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "gke_cluster_service_ip_range")
 
@@ -196418,8 +196418,13 @@ class GetPrivateNetworkGatewaysPrivateNetworkGatewayResult(dict):
         """
         :param 'GetPrivateNetworkGatewaysPrivateNetworkGatewayAwsCloudConnectionArgs' aws_cloud_connection: (PrivateNetworkGatewayAwsCloudConnection) - The AWS connection used by the gateway
         :param 'GetPrivateNetworkGatewaysPrivateNetworkGatewayAzureCloudConnectionArgs' azure_cloud_connection: (PrivateNetworkGatewayAzureCloudConnection) - The Azure connection used by the gateway
-        :param _builtins.int bandwidth_tier_gigabits_per_second: (integer) - The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-               Required when creating an Azure gateway
+        :param _builtins.int bandwidth_tier_gigabits_per_second: (integer) - Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+               Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+               plus any additional tiers above 100 enabled for the account (multiples of 10,
+               up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+               selection, and must be one of the tiers enabled for it; an AWS gateway without a
+               tier runs at the 30 Gbps default. To update the tier, include this field in the
+               update mask. Clearing it with the mask restores the 30 Gbps default
         :param _builtins.str create_time: (string) - The time when the gateway was created
         :param Sequence['GetPrivateNetworkGatewaysPrivateNetworkGatewayDestinationArgs'] destinations: (list of PrivateNetworkGatewayDestination) - The destinations routed through this gateway
         :param _builtins.str display_name: (string) - The human-readable name of the gateway
@@ -196464,8 +196469,13 @@ class GetPrivateNetworkGatewaysPrivateNetworkGatewayResult(dict):
     @pulumi.getter(name="bandwidthTierGigabitsPerSecond")
     def bandwidth_tier_gigabits_per_second(self) -> _builtins.int:
         """
-        (integer) - The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-        Required when creating an Azure gateway
+        (integer) - Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+        Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+        plus any additional tiers above 100 enabled for the account (multiples of 10,
+        up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+        selection, and must be one of the tiers enabled for it; an AWS gateway without a
+        tier runs at the 30 Gbps default. To update the tier, include this field in the
+        update mask. Clearing it with the mask restores the 30 Gbps default
         """
         return pulumi.get(self, "bandwidth_tier_gigabits_per_second")
 

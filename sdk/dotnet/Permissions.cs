@@ -1344,6 +1344,50 @@ namespace Pulumi.Databricks
     /// });
     /// ```
     /// 
+    /// ## App Spaces usage
+    /// 
+    /// App spaces have three possible permissions: `CAN_READ`, `CAN_CREATE_APP` and `CAN_MANAGE`. `CAN_READ` lets a principal see the space, `CAN_CREATE_APP` lets it create apps in the space, and `CAN_MANAGE` lets it manage the space and grant permissions on it. The `Admins` group inherits `CAN_MANAGE` on every app space and can't be configured here. The Permissions API identifies an app space by its `Id`, not its name:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Databricks = Pulumi.Databricks;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var @this = new Databricks.AppSpace("this", new()
+    ///     {
+    ///         Name = "marketing",
+    ///         Description = "Apps built by the marketing team",
+    ///     });
+    /// 
+    ///     var appBuilders = new Databricks.Group("app_builders", new()
+    ///     {
+    ///         DisplayName = "Marketing app builders",
+    ///     });
+    /// 
+    ///     var appSpaceUsage = new Databricks.Permissions("app_space_usage", new()
+    ///     {
+    ///         AppSpaceId = @this.Id,
+    ///         AccessControls = new[]
+    ///         {
+    ///             new Databricks.Inputs.PermissionsAccessControlArgs
+    ///             {
+    ///                 GroupName = appBuilders.DisplayName,
+    ///                 PermissionLevel = "CAN_CREATE_APP",
+    ///             },
+    ///             new Databricks.Inputs.PermissionsAccessControlArgs
+    ///             {
+    ///                 GroupName = "users",
+    ///                 PermissionLevel = "CAN_READ",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Lakebase Database Instances usage
     /// 
     /// [Databricks Lakebase](https://docs.databricks.com/aws/en/oltp/) have two possible permissions: `CAN_USE` and `CAN_MANAGE`:
@@ -1496,6 +1540,39 @@ namespace Pulumi.Databricks
     /// });
     /// ```
     /// 
+    /// ## ZeroOps Agent usage
+    /// 
+    /// ZeroOps Agents support `CAN_VIEW`, `CAN_MANAGE_INSIGHTS` and `CAN_MANAGE`.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Databricks = Pulumi.Databricks;
+    /// using Std = Pulumi.Std;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zeroOpsAgentUsage = new Databricks.Permissions("zero_ops_agent_usage", new()
+    ///     {
+    ///         ZeroOpsAgentId = Std.Trimprefix.Invoke(new()
+    ///         {
+    ///             Input = @this.Name,
+    ///             Prefix = "agents/",
+    ///         }).Apply(invoke =&gt; invoke.Result),
+    ///         AccessControls = new[]
+    ///         {
+    ///             new Databricks.Inputs.PermissionsAccessControlArgs
+    ///             {
+    ///                 GroupName = "On-call",
+    ///                 PermissionLevel = "CAN_MANAGE_INSIGHTS",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Serverless compute usage
     /// 
     /// [Serverless compute](https://docs.databricks.com/aws/en/compute/serverless/manage-serverless-compute) access controls decide who can run serverless workloads. Serverless computes and compute policies have two possible permissions: `CAN_USE` and `CAN_MANAGE`.
@@ -1618,6 +1695,9 @@ namespace Pulumi.Databricks
         [Output("appName")]
         public Output<string?> AppName { get; private set; } = null!;
 
+        [Output("appSpaceId")]
+        public Output<string?> AppSpaceId { get; private set; } = null!;
+
         [Output("authorization")]
         public Output<string?> Authorization { get; private set; } = null!;
 
@@ -1720,6 +1800,9 @@ namespace Pulumi.Databricks
         [Output("workspaceFilePath")]
         public Output<string?> WorkspaceFilePath { get; private set; } = null!;
 
+        [Output("zeroOpsAgentId")]
+        public Output<string?> ZeroOpsAgentId { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a Permissions resource with the given unique name, arguments, and options.
@@ -1779,6 +1862,9 @@ namespace Pulumi.Databricks
 
         [Input("appName")]
         public Input<string>? AppName { get; set; }
+
+        [Input("appSpaceId")]
+        public Input<string>? AppSpaceId { get; set; }
 
         [Input("authorization")]
         public Input<string>? Authorization { get; set; }
@@ -1882,6 +1968,9 @@ namespace Pulumi.Databricks
         [Input("workspaceFilePath")]
         public Input<string>? WorkspaceFilePath { get; set; }
 
+        [Input("zeroOpsAgentId")]
+        public Input<string>? ZeroOpsAgentId { get; set; }
+
         public PermissionsArgs()
         {
         }
@@ -1903,6 +1992,9 @@ namespace Pulumi.Databricks
 
         [Input("appName")]
         public Input<string>? AppName { get; set; }
+
+        [Input("appSpaceId")]
+        public Input<string>? AppSpaceId { get; set; }
 
         [Input("authorization")]
         public Input<string>? Authorization { get; set; }
@@ -2005,6 +2097,9 @@ namespace Pulumi.Databricks
 
         [Input("workspaceFilePath")]
         public Input<string>? WorkspaceFilePath { get; set; }
+
+        [Input("zeroOpsAgentId")]
+        public Input<string>? ZeroOpsAgentId { get; set; }
 
         public PermissionsState()
         {

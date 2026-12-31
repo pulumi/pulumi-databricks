@@ -31,6 +31,10 @@ import * as utilities from "./utilities";
  *     },
  * });
  * ```
+ *
+ * ## Destroy
+ *
+ * Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
  */
 export class AccountSettingV2 extends pulumi.CustomResource {
     /**

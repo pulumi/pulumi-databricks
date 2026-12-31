@@ -91,6 +91,10 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ## Destroy
+ * 
+ * Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
+ * 
  */
 @ResourceType(type="databricks:index/accountSettingV2:AccountSettingV2")
 public class AccountSettingV2 extends com.pulumi.resources.CustomResource {

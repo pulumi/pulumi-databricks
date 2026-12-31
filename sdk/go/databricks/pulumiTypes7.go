@@ -51634,8 +51634,13 @@ type GetPrivateNetworkGatewaysPrivateNetworkGateway struct {
 	AwsCloudConnection GetPrivateNetworkGatewaysPrivateNetworkGatewayAwsCloudConnection `pulumi:"awsCloudConnection"`
 	// (PrivateNetworkGatewayAzureCloudConnection) - The Azure connection used by the gateway
 	AzureCloudConnection GetPrivateNetworkGatewaysPrivateNetworkGatewayAzureCloudConnection `pulumi:"azureCloudConnection"`
-	// (integer) - The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-	// Required when creating an Azure gateway
+	// (integer) - Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+	// Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+	// plus any additional tiers above 100 enabled for the account (multiples of 10,
+	// up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+	// selection, and must be one of the tiers enabled for it; an AWS gateway without a
+	// tier runs at the 30 Gbps default. To update the tier, include this field in the
+	// update mask. Clearing it with the mask restores the 30 Gbps default
 	BandwidthTierGigabitsPerSecond int `pulumi:"bandwidthTierGigabitsPerSecond"`
 	// (string) - The time when the gateway was created
 	CreateTime string `pulumi:"createTime"`
@@ -51674,8 +51679,13 @@ type GetPrivateNetworkGatewaysPrivateNetworkGatewayArgs struct {
 	AwsCloudConnection GetPrivateNetworkGatewaysPrivateNetworkGatewayAwsCloudConnectionInput `pulumi:"awsCloudConnection"`
 	// (PrivateNetworkGatewayAzureCloudConnection) - The Azure connection used by the gateway
 	AzureCloudConnection GetPrivateNetworkGatewaysPrivateNetworkGatewayAzureCloudConnectionInput `pulumi:"azureCloudConnection"`
-	// (integer) - The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-	// Required when creating an Azure gateway
+	// (integer) - Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+	// Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+	// plus any additional tiers above 100 enabled for the account (multiples of 10,
+	// up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+	// selection, and must be one of the tiers enabled for it; an AWS gateway without a
+	// tier runs at the 30 Gbps default. To update the tier, include this field in the
+	// update mask. Clearing it with the mask restores the 30 Gbps default
 	BandwidthTierGigabitsPerSecond pulumi.IntInput `pulumi:"bandwidthTierGigabitsPerSecond"`
 	// (string) - The time when the gateway was created
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
@@ -51763,8 +51773,13 @@ func (o GetPrivateNetworkGatewaysPrivateNetworkGatewayOutput) AzureCloudConnecti
 	}).(GetPrivateNetworkGatewaysPrivateNetworkGatewayAzureCloudConnectionOutput)
 }
 
-// (integer) - The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-// Required when creating an Azure gateway
+// (integer) - Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+// Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+// plus any additional tiers above 100 enabled for the account (multiples of 10,
+// up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+// selection, and must be one of the tiers enabled for it; an AWS gateway without a
+// tier runs at the 30 Gbps default. To update the tier, include this field in the
+// update mask. Clearing it with the mask restores the 30 Gbps default
 func (o GetPrivateNetworkGatewaysPrivateNetworkGatewayOutput) BandwidthTierGigabitsPerSecond() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPrivateNetworkGatewaysPrivateNetworkGateway) int { return v.BandwidthTierGigabitsPerSecond }).(pulumi.IntOutput)
 }

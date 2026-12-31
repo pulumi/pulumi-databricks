@@ -22,6 +22,10 @@ import javax.annotation.Nullable;
  * 
  * [API Documentation](https://docs.databricks.com/api/workspace/lakewatch)
  * 
+ * ## Destroy
+ * 
+ * Destroying this resource removes it from the Pulumi state and leaves its configuration unchanged in Databricks.
+ * 
  */
 @ResourceType(type="databricks:index/lakewatchDatasourceConfig:LakewatchDatasourceConfig")
 public class LakewatchDatasourceConfig extends com.pulumi.resources.CustomResource {

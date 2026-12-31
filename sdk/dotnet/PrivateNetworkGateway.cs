@@ -98,8 +98,13 @@ namespace Pulumi.Databricks
         public Output<Outputs.PrivateNetworkGatewayAzureCloudConnection?> AzureCloudConnection { get; private set; } = null!;
 
         /// <summary>
-        /// The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-        /// Required when creating an Azure gateway
+        /// Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+        /// Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+        /// plus any additional tiers above 100 enabled for the account (multiples of 10,
+        /// up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+        /// selection, and must be one of the tiers enabled for it; an AWS gateway without a
+        /// tier runs at the 30 Gbps default. To update the tier, include this field in the
+        /// update mask. Clearing it with the mask restores the 30 Gbps default
         /// </summary>
         [Output("bandwidthTierGigabitsPerSecond")]
         public Output<int?> BandwidthTierGigabitsPerSecond { get; private set; } = null!;
@@ -224,8 +229,13 @@ namespace Pulumi.Databricks
         public Input<Inputs.PrivateNetworkGatewayAzureCloudConnectionArgs>? AzureCloudConnection { get; set; }
 
         /// <summary>
-        /// The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-        /// Required when creating an Azure gateway
+        /// Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+        /// Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+        /// plus any additional tiers above 100 enabled for the account (multiples of 10,
+        /// up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+        /// selection, and must be one of the tiers enabled for it; an AWS gateway without a
+        /// tier runs at the 30 Gbps default. To update the tier, include this field in the
+        /// update mask. Clearing it with the mask restores the 30 Gbps default
         /// </summary>
         [Input("bandwidthTierGigabitsPerSecond")]
         public Input<int>? BandwidthTierGigabitsPerSecond { get; set; }
@@ -293,8 +303,13 @@ namespace Pulumi.Databricks
         public Input<Inputs.PrivateNetworkGatewayAzureCloudConnectionGetArgs>? AzureCloudConnection { get; set; }
 
         /// <summary>
-        /// The provisioned bandwidth tier for an Azure gateway, in gigabits per second.
-        /// Required when creating an Azure gateway
+        /// Provisioned bandwidth tier in gigabits per second for AWS and Azure gateways.
+        /// Required when creating an Azure gateway. Azure tiers are 10, 30, 50, and 100,
+        /// plus any additional tiers above 100 enabled for the account (multiples of 10,
+        /// up to 1800). On AWS, a tier can be set only when the account is enabled for tier
+        /// selection, and must be one of the tiers enabled for it; an AWS gateway without a
+        /// tier runs at the 30 Gbps default. To update the tier, include this field in the
+        /// update mask. Clearing it with the mask restores the 30 Gbps default
         /// </summary>
         [Input("bandwidthTierGigabitsPerSecond")]
         public Input<int>? BandwidthTierGigabitsPerSecond { get; set; }
